@@ -1,4 +1,5 @@
 name: Build MetalCore
+# Patch 3 release build: publishes the validated 20-ingot JAR and SHA-256 checksum.
 
 on:
   workflow_dispatch:
