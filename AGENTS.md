@@ -60,7 +60,7 @@ build/libs/MetalCore-0.1.0.jar
 ```
 
 GitHub Actions workflow: `.github/workflows/build.yml`.
-Push/manual builds upload the JAR as an artifact. Pull-request builds should compile and package-check the changes without uploading a distributable artifact.
+CI runs validator unit tests, builds the mod, validates the packaged JAR, and creates a SHA-256 checksum. Push/manual builds upload the JAR and checksum as an artifact; pull-request builds do not upload distributables. Dependabot may propose weekly Gradle and GitHub Actions updates; review them manually and never auto-merge.
 
 Before claiming completion:
 - inspect the actual Gradle/CI result;
