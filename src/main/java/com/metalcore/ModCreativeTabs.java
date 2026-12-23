@@ -16,8 +16,8 @@ public class ModCreativeTabs {
             output.accept(ModItems.ZINC_INGOT.get());
             output.accept(ModItems.SILVER_INGOT.get());
             output.accept(ModItems.VANADIUM_INGOT.get());
-            output.accept(ModItems.IRON_INGOT.get());
-            output.accept(ModItems.GOLD_INGOT.get());
+            output.accept(ModItems.MOLYBDENUM_INGOT.get());
+            output.accept(ModItems.BISMUTH_INGOT.get());
             output.accept(ModItems.ALUMINUM_INGOT.get());
             output.accept(ModItems.NICKEL_INGOT.get());
             output.accept(ModItems.COBALT_INGOT.get());
