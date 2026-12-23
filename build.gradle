@@ -35,14 +35,55 @@ tasks.register('generateItemTextures') {
         if (!reference.isFile()) {
             throw new GradleException("Missing approved ingot reference texture: ${reference}")
         }
+        // Remove only a near-black background connected to an image corner. Existing alpha is preserved.
+        def removeCornerBackground = { image ->
+            int w = image.width, h = image.height
+            int corner = image.getRGB(0, 0)
+            int cornerAlpha = (corner >>> 24) & 0xFF
+            int br = (corner >>> 16) & 0xFF, bg = (corner >>> 8) & 0xFF, bb = corner & 0xFF
+            if (cornerAlpha == 0 || Math.max(br, Math.max(bg, bb)) > 80) return image
+            boolean[] seen = new boolean[w * h]
+            int[] queue = new int[w * h]
+            int head = 0, tail = 0
+            queue[tail++] = 0
+            seen[0] = true
+            while (head < tail) {
+                int index = queue[head++]
+                int x = index % w, y = (int)(index / w)
+                int argb = image.getRGB(x, y)
+                int a = (argb >>> 24) & 0xFF
+                int r = (argb >>> 16) & 0xFF, g = (argb >>> 8) & 0xFF, b = argb & 0xFF
+                if (a == 0) continue
+                int dr = r - br, dg = g - bg, db = b - bb
+                if (dr*dr + dg*dg + db*db > 22*22*3) continue
+                image.setRGB(x, y, 0x00000000)
+                [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].each { p ->
+                    int nx=p[0], ny=p[1], ni=ny*w+nx
+                    if (nx>=0 && nx<w && ny>=0 && ny<h && !seen[ni]) {
+                        seen[ni]=true
+                        queue[tail++]=ni
+                    }
+                }
+            }
+            return image
+        }
+
+        // Clean all three approved reference sprites without changing the ingot pixels themselves.
+        ['tin_ingot.png', 'zinc_ingot.png', 'silver_ingot.png'].each { filename ->
+            def refFile = new File(textureDir, filename)
+            def refImage = javax.imageio.ImageIO.read(refFile)
+            if (refImage == null) throw new GradleException("Cannot read approved texture: ${refFile}")
+            javax.imageio.ImageIO.write(removeCornerBackground(refImage), 'png', refFile)
+        }
+
         def source = javax.imageio.ImageIO.read(reference)
         if (source == null) throw new GradleException("Cannot read ingot reference texture: ${reference}")
 
-        // Each entry changes hue only. Alpha, silhouette, pixel placement and source shading come from tin_ingot.png.
+        // Each entry changes hue only. Alpha, silhouette, pixel placement and source shading come from the cleaned tin sprite.
         def palettes = [
             vanadium_ingot: [125, 145, 115],
-            iron_ingot: [166, 174, 181],
-            gold_ingot: [235, 190, 55],
+            molybdenum_ingot: [125, 132, 145],
+            bismuth_ingot: [155, 125, 175],
             aluminum_ingot: [190, 198, 202],
             nickel_ingot: [155, 170, 163],
             cobalt_ingot: [70, 112, 190],
