@@ -40,7 +40,7 @@ tasks.register('generateItemTextures') {
 
         // Each entry changes hue only. Alpha, silhouette, pixel placement and source shading come from tin_ingot.png.
         def palettes = [
-            copper_ingot: [190, 112, 65],
+            vanadium_ingot: [125, 145, 115],
             iron_ingot: [166, 174, 181],
             gold_ingot: [235, 190, 55],
             aluminum_ingot: [190, 198, 202],
