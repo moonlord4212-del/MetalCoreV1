@@ -70,7 +70,6 @@ jobs:
           sha256sum build/libs/MetalCore-0.1.0-patch3.jar > build/libs/MetalCore-0.1.0-patch3.jar.sha256
 
       - name: Upload mod JAR and checksum
-        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: MetalCore-0.1.0-patch3
