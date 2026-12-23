@@ -50,6 +50,8 @@ With Gradle 8.1.1 and JDK 17 installed, run:
 
 ```bash
 gradle --no-daemon build
+python -m unittest discover -s tests -v
+python scripts/validate_mod.py build/libs/MetalCore-0.1.0.jar --source-root src/main
 ```
 
 Expected distributable:
