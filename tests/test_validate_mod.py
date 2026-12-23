@@ -62,6 +62,14 @@ class ValidateModTests(unittest.TestCase):
         self.write_jar()
         self.assertTrue(any("missing texture" in e for e in validate_mod(self.jar, self.source)))
 
+    def test_accepts_vanilla_texture_without_bundling_it(self):
+        self.entries["assets/metalcore/models/item/copper_ingot.json"] = json.dumps({
+            "parent": "minecraft:item/generated",
+            "textures": {"layer0": "minecraft:block/iron_ore"},
+        })
+        self.write_jar()
+        self.assertEqual(validate_mod(self.jar, self.source), [])
+
     def test_rejects_duplicate_item_registry_ids(self):
         java = self.source / "java" / "com" / "metalcore" / "ModItems.java"
         java.write_text(

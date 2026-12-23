@@ -108,6 +108,10 @@ def validate_mod(jar_path: Path | str, source_root: Path | str) -> list[str]:
                     namespace, texture_path = resource.split(":", 1)
                 else:
                     namespace, texture_path = "minecraft", resource
+                # Minecraft's built-in assets are supplied by the game and must not
+                # be duplicated inside a mod JAR.
+                if namespace == "minecraft":
+                    continue
                 texture_entry = f"assets/{namespace}/textures/{texture_path}.png"
                 if texture_entry not in name_set:
                     errors.append(
