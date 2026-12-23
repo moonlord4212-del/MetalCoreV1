@@ -7,8 +7,17 @@ on:
       - 'gradle.properties'
       - 'src/**'
       - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - '**.gradle'
+      - 'gradle.properties'
+      - 'src/**'
+      - '.github/workflows/build.yml'
 permissions:
   contents: read
+concurrency:
+  group: metalcore-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,6 +35,7 @@ jobs:
       - name: Build Forge mod
         run: gradle --no-daemon build
       - name: Upload mod JAR
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: MetalCore-0.1.0
