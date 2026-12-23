@@ -1,0 +1,66 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+group = 'com.metalcore'
+version = '0.1.0'
+base { archivesName = 'MetalCore' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods { metalcore { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+repositories { mavenCentral() }
+dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
+
+tasks.register('generateItemTextures') {
+    doLast {
+        def dir = file('src/main/resources/assets/metalcore/textures/item')
+        dir.mkdirs()
+        def palettes = [
+            tin_ingot: [[133,143,145],[205,213,211],[83,94,98],[53,62,66]],
+            zinc_ingot: [[166,153,124],[224,211,178],[112,99,77],[65,59,48]],
+            silver_ingot: [[174,183,194],[245,249,255],[107,119,137],[64,72,88]]
+        ]
+        palettes.each { name, p ->
+            def image = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def base=p[0]; def light=p[1]; def dark=p[2]; def edge=p[3]
+            for (int y=0; y<16; y++) for (int x=0; x<16; x++) {
+                def c=[0,0,0]
+                if (y>=4 && y<=11 && x>=2 && x<=13) {
+                    c=base
+                    if (y==4 || y==11 || x==2 || x==13) c=edge
+                    else if (y==5 || x==3) c=light
+                    else if (y==10 || x==12) c=dark
+                }
+                if (y==3 && x>=4 && x<=11) c=light
+                if (y==12 && x>=4 && x<=11) c=dark
+                if (x==1 && y>=6 && y<=9) c=dark
+                if (x==14 && y>=6 && y<=9) c=dark
+                int argb=0xFF000000 | (c[0]<<16) | (c[1]<<8) | c[2]
+                image.setRGB(x,y,argb)
+            }
+            javax.imageio.ImageIO.write(image, 'png', new File(dir, name + '.png'))
+        }
+    }
+}
+tasks.named('processResources').configure { dependsOn tasks.named('generateItemTextures') }
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [minecraft_version: '1.20.1', minecraft_version_range: '[1.20.1,1.21)', forge_version: '47.2.0', forge_version_range: '[47,)', loader_version_range: '[47,)', mod_id: 'metalcore', mod_name: 'MetalCore', mod_license: 'All Rights Reserved', mod_version: project.version, mod_authors: 'MetalCore Team', mod_description: 'MetalCore test content']
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties + [project: project] }
+}
+tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
