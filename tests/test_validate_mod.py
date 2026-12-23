@@ -80,13 +80,23 @@ class ValidateModTests(unittest.TestCase):
         self.write_jar()
         self.assertTrue(any("missing required entry" in e for e in validate_mod(self.jar, self.source)))
 
+    def test_rejects_registered_item_without_model(self):
+        del self.entries["assets/metalcore/models/item/copper_ingot.json"]
+        self.write_jar()
+        self.assertTrue(any("has no item model" in e for e in validate_mod(self.jar, self.source)))
+
+    def test_rejects_registered_item_without_translation(self):
+        self.entries["assets/metalcore/lang/ru_ru.json"] = json.dumps({})
+        self.write_jar()
+        self.assertTrue(any("has no ru_ru translation" in e for e in validate_mod(self.jar, self.source)))
+
     def test_rejects_duplicate_zip_entries(self):
-        with zipfile.ZipFile(self.jar, "w") as archive:
-            for name, value in self.entries.items():
-                archive.writestr(name, value)
-            archive.writestr("pack.mcmeta", self.entries["pack.mcmeta"])
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
+            with zipfile.ZipFile(self.jar, "w") as archive:
+                for name, value in self.entries.items():
+                    archive.writestr(name, value)
+                archive.writestr("pack.mcmeta", self.entries["pack.mcmeta"])
             errors = validate_mod(self.jar, self.source)
         self.assertTrue(any("duplicate JAR entry" in e for e in errors))
 
