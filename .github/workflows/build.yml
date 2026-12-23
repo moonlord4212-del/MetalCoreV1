@@ -63,16 +63,18 @@ jobs:
       - name: Validate packaged mod
         run: python scripts/validate_mod.py build/libs/MetalCore-0.1.0.jar --source-root src/main
 
-      - name: Create SHA-256 checksum
-        run: sha256sum build/libs/MetalCore-0.1.0.jar > build/libs/MetalCore-0.1.0.jar.sha256
+      - name: Create patch3 deliverables
+        run: |
+          cp build/libs/MetalCore-0.1.0.jar build/libs/MetalCore-0.1.0-patch3.jar
+          sha256sum build/libs/MetalCore-0.1.0-patch3.jar > build/libs/MetalCore-0.1.0-patch3.jar.sha256
 
       - name: Upload mod JAR and checksum
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: MetalCore-0.1.0
+          name: MetalCore-0.1.0-patch3
           path: |
-            build/libs/MetalCore-0.1.0.jar
-            build/libs/MetalCore-0.1.0.jar.sha256
+            build/libs/MetalCore-0.1.0-patch3.jar
+            build/libs/MetalCore-0.1.0-patch3.jar.sha256
           if-no-files-found: error
           retention-days: 30
