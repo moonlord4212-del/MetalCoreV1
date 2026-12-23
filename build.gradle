@@ -120,3 +120,71 @@ tasks.withType(ProcessResources).configureEach {
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties + [project: project] }
 }
 tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
+
+
+tasks.register('generateCatalogueResources') {
+    doLast {
+        def root = file('src/main/resources')
+        def asset = new File(root, 'assets/metalcore')
+        def writeJson = { File target, Object value ->
+            target.parentFile.mkdirs()
+            target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(value)) + System.lineSeparator()
+        }
+        def metals = 'tin zinc silver vanadium molybdenum bismuth aluminum nickel cobalt chromium titanium tungsten lead lithium magnesium platinum uranium iridium osmium palladium'.split(' ')
+        def dustOres = 'sulfur saltpeter apatite borax graphite quartzite fluorite phosphorite cinnabar gypsum'.split(' ')
+        def crystals = 'amethyst ruby sapphire emerald topaz onyx opal garnet jade tourmaline'.split(' ')
+        def allBlocks = []
+        metals.each { m -> allBlocks.addAll(["${m}_ore", "${m}_block"]) }
+        dustOres.each { allBlocks.add("${it}_ore") }
+        crystals.each { allBlocks.add("${it}_ore") }
+        def itemIds = []
+        metals.each { m -> itemIds.addAll(["${m}_ingot","${m}_nugget","${m}_raw","${m}_dust","${m}_ore","${m}_block"]) }
+        dustOres.each { d -> itemIds.addAll(["${d}_ore","${d}_dust"]) }
+        crystals.each { c -> itemIds.addAll(["${c}_ore","${c}_crystal"]) }
+        itemIds.each { id ->
+            def isBlockItem = id.endsWith('_ore') || id.endsWith('_block')
+            def texture = id.endsWith('_block') ? 'minecraft:block/iron_block' : (id.endsWith('_ore') ? 'minecraft:block/iron_ore' : 'metalcore:item/tin_ingot')
+            writeJson(new File(asset, "models/item/${id}.json"), [parent:'minecraft:item/generated', textures:[layer0:texture]])
+        }
+        allBlocks.each { id ->
+            def tex = id.endsWith('_block') ? 'minecraft:block/iron_block' : 'minecraft:block/iron_ore'
+            writeJson(new File(asset, "blockstates/${id}.json"), [variants:['':[model:"metalcore:block/${id}"]]])
+            writeJson(new File(asset, "models/block/${id}.json"), [parent:'minecraft:block/cube_all', textures:[all:tex]])
+            def drop = id.endsWith('_block') ? id : (metals.any { id == "${it}_ore" } ? id.replace('_ore','_raw') : (dustOres.any { id == "${it}_ore" } ? id.replace('_ore','_dust') : id.replace('_ore','_crystal')))
+            writeJson(new File(root, "data/metalcore/loot_tables/blocks/${id}.json"), [type:'minecraft:block', pools:[[rolls:1, entries:[[type:'minecraft:item',name:"metalcore:${drop}"]], conditions:[[condition:'minecraft:survives_explosion']]]]])
+        }
+        metals.each { m ->
+            def recipes = [
+                ["${m}_storage_block", [type:'minecraft:crafting_shaped',pattern:['III','III','III'],key:[I:[item:"metalcore:${m}_ingot"]],result:[item:"metalcore:${m}_block"]]],
+                ["${m}_ingots_from_block", [type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${m}_block"]],result:[item:"metalcore:${m}_ingot",count:9]]],
+                ["${m}_nuggets", [type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${m}_ingot"]],result:[item:"metalcore:${m}_nugget",count:9]]],
+                ["${m}_ingot_from_nuggets", [type:'minecraft:crafting_shaped',pattern:['NNN','NNN','NNN'],key:[N:[item:"metalcore:${m}_nugget"]],result:[item:"metalcore:${m}_ingot"]]],
+                ["${m}_smelting", [type:'minecraft:smelting',ingredient:[item:"metalcore:${m}_raw"],result:"metalcore:${m}_ingot",experience:0.1,cookingtime:200]]
+            ]
+            recipes.each { pair -> writeJson(new File(root, "data/metalcore/recipes/${pair[0]}.json"), pair[1]) }
+        }
+        def ruNames = [tin:'Олово',zinc:'Цинк',silver:'Серебро',vanadium:'Ванадий',molybdenum:'Молибден',bismuth:'Висмут',aluminum:'Алюминий',nickel:'Никель',cobalt:'Кобальт',chromium:'Хром',titanium:'Титан',tungsten:'Вольфрам',lead:'Свинец',lithium:'Литий',magnesium:'Магний',platinum:'Платина',uranium:'Уран',iridium:'Иридий',osmium:'Осмий',palladium:'Палладий',sulfur:'Сера',saltpeter:'Селитра',apatite:'Апатит',borax:'Бура',graphite:'Графит',quartzite:'Кварцит',fluorite:'Флюорит',phosphorite:'Фосфорит',cinnabar:'Киноварь',gypsum:'Гипс',amethyst:'Аметист',ruby:'Рубин',sapphire:'Сапфир',emerald:'Изумруд',topaz:'Топаз',onyx:'Оникс',opal:'Опал',garnet:'Гранат',jade:'Нефрит',tourmaline:'Турмалин']
+        def enNames = [tin:'Tin',zinc:'Zinc',silver:'Silver',vanadium:'Vanadium',molybdenum:'Molybdenum',bismuth:'Bismuth',aluminum:'Aluminum',nickel:'Nickel',cobalt:'Cobalt',chromium:'Chromium',titanium:'Titanium',tungsten:'Tungsten',lead:'Lead',lithium:'Lithium',magnesium:'Magnesium',platinum:'Platinum',uranium:'Uranium',iridium:'Iridium',osmium:'Osmium',palladium:'Palladium',sulfur:'Sulfur',saltpeter:'Saltpeter',apatite:'Apatite',borax:'Borax',graphite:'Graphite',quartzite:'Quartzite',fluorite:'Fluorite',phosphorite:'Phosphorite',cinnabar:'Cinnabar',gypsum:'Gypsum',amethyst:'Amethyst',ruby:'Ruby',sapphire:'Sapphire',emerald:'Emerald',topaz:'Topaz',onyx:'Onyx',opal:'Opal',garnet:'Garnet',jade:'Jade',tourmaline:'Tourmaline']
+        def suffixRu = [ore:'руда',block:'блок',ingot:'слиток',nugget:'самородок',raw:'необработанный материал',dust:'пыль',crystal:'кристалл']
+        def suffixEn = [ore:'Ore',block:'Block',ingot:'Ingot',nugget:'Nugget',raw:'Raw Material',dust:'Dust',crystal:'Crystal']
+        def en = [ 'itemGroup.metalcore.ores':'MetalCore | Ores','itemGroup.metalcore.ingots':'MetalCore | Ingots','itemGroup.metalcore.blocks':'MetalCore | Blocks','itemGroup.metalcore.dust':'MetalCore | Dust','itemGroup.metalcore.crystals':'MetalCore | Crystals' ]
+        def ru = [ 'itemGroup.metalcore.ores':'MetalCore | Руды','itemGroup.metalcore.ingots':'MetalCore | Слитки и самородки','itemGroup.metalcore.blocks':'MetalCore | Блоки','itemGroup.metalcore.dust':'MetalCore | Пыль','itemGroup.metalcore.crystals':'MetalCore | Кристаллы' ]
+        itemIds.each { id ->
+            def suffix = id.substring(id.lastIndexOf('_')+1)
+            def base = id.substring(0,id.lastIndexOf('_'))
+            def r = ruNames[base] ?: base
+            def e = enNames[base] ?: base
+            def ruLabel = suffix == 'block' ? "Блок ${r.toLowerCase()}" : (suffix == 'ore' ? "${r} руда" : (suffix == 'raw' ? "Необработанный ${r.toLowerCase()}" : "${r} ${suffixRu[suffix]}"))
+            def enLabel = suffix == 'block' ? "${e} Block" : (suffix == 'ore' ? "${e} Ore" : (suffix == 'raw' ? "Raw ${e}" : "${e} ${suffixEn[suffix]}"))
+            ru["item.metalcore.${id}"] = ruLabel; en["item.metalcore.${id}"] = enLabel
+            if (id.endsWith('_ore') || id.endsWith('_block')) { ru["block.metalcore.${id}"] = ruLabel; en["block.metalcore.${id}"] = enLabel }
+        }
+        ['ores','ingots','blocks','dust','crystals'].each { g ->
+            ru["itemGroup.metalcore.${g}"] = ru["itemGroup.metalcore.${g}"]
+            en["itemGroup.metalcore.${g}"] = en["itemGroup.metalcore.${g}"]
+        }
+        def ruFile = new File(asset,'lang/ru_ru.json'); def enFile = new File(asset,'lang/en_us.json')
+        writeJson(ruFile,ru); writeJson(enFile,en)
+    }
+}
+tasks.named('processResources').configure { dependsOn tasks.named('generateCatalogueResources') }
