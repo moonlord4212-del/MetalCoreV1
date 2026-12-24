@@ -4,10 +4,19 @@ plugins {
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
+
 group = 'com.metalcore'
-version = '0.1.0'
-base { archivesName = 'MetalCore' }
+version = '4.0.0'
+base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets {
+    main {
+        java.srcDir "$buildDir/generated/sources/catalog/java"
+        resources.srcDir "$buildDir/generated/resources/catalog"
+    }
+}
+
 minecraft {
     mappings channel: 'official', version: '1.20.1'
     copyIdeResources = true
@@ -22,101 +31,39 @@ minecraft {
         server { args '--nogui' }
     }
 }
+
 repositories { mavenCentral() }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
 
-tasks.register('generateItemTextures') {
-    doLast {
-        def textureDir = file('src/main/resources/assets/metalcore/textures/item')
-        def modelDir = file('src/main/resources/assets/metalcore/models/item')
-        textureDir.mkdirs()
-        modelDir.mkdirs()
-        def reference = new File(textureDir, 'tin_ingot.png')
-        if (!reference.isFile()) {
-            throw new GradleException("Missing approved ingot reference texture: ${reference}")
-        }
-
-        // Remove isolated low-alpha edge specks while preserving the approved ingot pixels and antialiased edges.
-        def cleanAlpha = { image, filename ->
-            if (image == null) throw new GradleException("Cannot read approved texture: ${filename}")
-            if (image.width != 16 || image.height != 16) {
-                throw new GradleException("Approved ingot texture must be 16x16: ${filename}")
-            }
-            for (int y = 0; y < image.height; y++) {
-                for (int x = 0; x < image.width; x++) {
-                    int argb = image.getRGB(x, y)
-                    int alpha = (argb >>> 24) & 0xFF
-                    if (alpha <= 8) image.setRGB(x, y, 0x00000000)
-                }
-            }
-            // The four outer corners must remain fully transparent in-game.
-            [[0,0], [15,0], [0,15], [15,15]].each { p ->
-                if (((image.getRGB(p[0], p[1]) >>> 24) & 0xFF) != 0) {
-                    throw new GradleException("Opaque corner pixel remains in ${filename}")
-                }
-            }
-            return image
-        }
-
-        // Keep the three approved reference designs intact; only clean alpha specks around their silhouettes.
-        ['tin_ingot.png', 'zinc_ingot.png', 'silver_ingot.png'].each { filename ->
-            def refFile = new File(textureDir, filename)
-            def refImage = cleanAlpha(javax.imageio.ImageIO.read(refFile), filename)
-            javax.imageio.ImageIO.write(refImage, 'png', refFile)
-        }
-
-        def source = cleanAlpha(javax.imageio.ImageIO.read(reference), reference.name)
-        // Each metal receives a distinct hue. Original silhouette, pixel placement, alpha and light/shadow structure are retained.
-        def palettes = [
-            vanadium_ingot: [105, 155, 125],
-            molybdenum_ingot: [110, 125, 155],
-            bismuth_ingot: [170, 105, 185],
-            aluminum_ingot: [205, 215, 220],
-            nickel_ingot: [150, 170, 140],
-            cobalt_ingot: [65, 105, 205],
-            chromium_ingot: [175, 200, 215],
-            titanium_ingot: [115, 145, 175],
-            tungsten_ingot: [75, 85, 105],
-            lead_ingot: [115, 120, 140],
-            lithium_ingot: [195, 125, 165],
-            magnesium_ingot: [180, 195, 160],
-            platinum_ingot: [220, 225, 235],
-            uranium_ingot: [95, 175, 70],
-            iridium_ingot: [145, 115, 190],
-            osmium_ingot: [90, 120, 145],
-            palladium_ingot: [190, 175, 145]
-        ]
-        palettes.each { name, tint ->
-            def image = new java.awt.image.BufferedImage(source.width, source.height, java.awt.image.BufferedImage.TYPE_INT_ARGB)
-            for (int y = 0; y < source.height; y++) {
-                for (int x = 0; x < source.width; x++) {
-                    int argb = source.getRGB(x, y)
-                    int alpha = (argb >>> 24) & 0xFF
-                    if (alpha <= 8) { image.setRGB(x, y, 0); continue }
-                    int red = (argb >>> 16) & 0xFF
-                    int green = (argb >>> 8) & 0xFF
-                    int blue = argb & 0xFF
-                    double luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255.0
-                    int r = Math.min(255, Math.max(0, Math.round(tint[0] * luminance) as int))
-                    int g = Math.min(255, Math.max(0, Math.round(tint[1] * luminance) as int))
-                    int b = Math.min(255, Math.max(0, Math.round(tint[2] * luminance) as int))
-                    image.setRGB(x, y, (alpha << 24) | (r << 16) | (g << 8) | b)
-                }
-            }
-            cleanAlpha(image, name + '.png')
-            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, name + '.png'))
-            new File(modelDir, name + '.json').text = groovy.json.JsonOutput.toJson([
-                parent: 'minecraft:item/generated',
-                textures: [layer0: "metalcore:item/${name}"]
-            ]) + System.lineSeparator()
-        }
-    }
+tasks.register('generateCatalog', Exec) {
+    group = 'arcon'
+    description = 'Validates the Arcon catalogue and generates Java registries, data resources and textures.'
+    commandLine 'python3', 'scripts/generate_catalog.py'
+    inputs.file 'scripts/generate_catalog.py'
+    inputs.dir 'assets/reference'
+    outputs.dir "$buildDir/generated/sources/catalog/java"
+    outputs.dir "$buildDir/generated/resources/catalog"
 }
-tasks.named('processResources').configure { dependsOn tasks.named('generateItemTextures') }
+
+tasks.named('compileJava').configure { dependsOn tasks.named('generateCatalog') }
+tasks.named('processResources').configure { dependsOn tasks.named('generateCatalog') }
 
 tasks.withType(ProcessResources).configureEach {
-    var replaceProperties = [minecraft_version: '1.20.1', minecraft_version_range: '[1.20.1,1.21)', forge_version: '47.2.0', forge_version_range: '[47,)', loader_version_range: '[47,)', mod_id: 'metalcore', mod_name: 'MetalCore', mod_license: 'All Rights Reserved', mod_version: project.version, mod_authors: 'MetalCore Team', mod_description: 'Metal ingot texture test']
+    def replaceProperties = [
+        minecraft_version: '1.20.1',
+        minecraft_version_range: '[1.20.1,1.21)',
+        forge_version: '47.2.0',
+        forge_version_range: '[47,)',
+        loader_version_range: '[47,)',
+        mod_id: 'metalcore',
+        mod_name: 'Arcon',
+        mod_license: 'All Rights Reserved',
+        mod_version: project.version,
+        mod_authors: 'Arcon Team',
+        mod_description: 'Expanded planetary resource, metal and alloy catalogue'
+    ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties + [project: project] }
 }
+
 tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
