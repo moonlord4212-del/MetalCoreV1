@@ -137,7 +137,7 @@ tasks.register('generateCatalogueJava') {
         if (ids.toSet().size() != ids.size()) throw new GradleException("Duplicate IDs in MetalCore catalogue")
         def rows = entries.collect { entry ->
             "        new Entry(\"${entry.id}\", \"${entry.en}\", \"${entry.ru}\", \"${entry.kind}\")"
-        }.join(',\\n')
+        }.join(',\n')
         def dustRows = catalogue.dust_ores.collect { "\"${it}\"" }.join(', ')
         def crystalRows = catalogue.crystals.collect { "\"${it}\"" }.join(', ')
         def target = layout.buildDirectory.file('generated/sources/metalcore/java/com/metalcore/MetalCatalogue.java').get().asFile
