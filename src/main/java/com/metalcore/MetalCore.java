@@ -7,6 +7,7 @@ public final class MetalCore {
  public static final String MOD_ID="metalcore";
  public MetalCore(){
   IEventBus modBus=FMLJavaModLoadingContext.get().getModEventBus();
+  ModEntities.ENTITY_TYPES.register(modBus);
   ModBlocks.BLOCKS.register(modBus);
   ModItems.ITEMS.register(modBus);
   ModCreativeTabs.CREATIVE_TABS.register(modBus);
