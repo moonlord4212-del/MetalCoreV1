@@ -29,7 +29,7 @@ def validate(jar):
         allowed_categories={"armor","shield","bow","crossbow","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"}
         for enchantment in enchantments:
             if enchantment.get("category") not in allowed_categories: errors.append("invalid enchantment category: "+str(enchantment.get("id")))
-            if not enchantment.get("effect") or not enchantment.get("ru") or not enchantment.get("en"): errors.append("incomplete enchantment definition: "+str(enchantment.get("id")))
+            if not enchantment.get("effect") or not enchantment.get("ru") or not enchantment.get("en") or "negative" not in enchantment: errors.append("incomplete enchantment definition: "+str(enchantment.get("id")))
             if enchantment.get("max_level") not in (1,10): errors.append("invalid enchantment max level: "+str(enchantment.get("id")))
             if len(enchantment.get("values",[]))!=enchantment.get("max_level"): errors.append("incorrect level progression length: "+str(enchantment.get("id")))
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
