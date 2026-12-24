@@ -2250,7 +2250,7 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "potassium",
@@ -2259,7 +2259,7 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "rubidium",
@@ -2268,7 +2268,7 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "cesium",
@@ -2277,7 +2277,7 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "francium",
@@ -2286,7 +2286,7 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "beryllium",
@@ -2295,7 +2295,7 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "magnesium",
@@ -2547,7 +2547,7 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "iron"
     },
     {
       "id": "palladium",
@@ -2574,7 +2574,7 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "iron"
     },
     {
       "id": "zinc",
@@ -2583,7 +2583,7 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "iron"
     },
     {
       "id": "cadmium",
@@ -2610,7 +2610,7 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "iron"
     },
     {
       "id": "gallium",
@@ -2646,7 +2646,7 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "iron"
     },
     {
       "id": "lead",
@@ -2655,7 +2655,7 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "iron"
     },
     {
       "id": "bismuth",
@@ -3843,7 +3843,7 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "sapphire",
@@ -3852,7 +3852,7 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "emerald",
@@ -3861,7 +3861,7 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "diamond"
     },
     {
       "id": "topaz",
