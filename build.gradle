@@ -26,97 +26,368 @@ repositories { mavenCentral() }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
 
 tasks.register('generateItemTextures') {
+    inputs.files(fileTree('src/main/resources/assets/metalcore/textures/reference'))
+    outputs.dir(file('src/main/resources/assets/metalcore/textures/item'))
+    outputs.dir(file('src/main/resources/assets/metalcore/textures/block'))
     doLast {
-        def textureDir = file('src/main/resources/assets/metalcore/textures/item')
-        def modelDir = file('src/main/resources/assets/metalcore/models/item')
-        textureDir.mkdirs()
-        modelDir.mkdirs()
-        def reference = new File(textureDir, 'tin_ingot.png')
-        if (!reference.isFile()) {
-            throw new GradleException("Missing approved ingot reference texture: ${reference}")
-        }
-
-        // Remove isolated low-alpha edge specks while preserving the approved ingot pixels and antialiased edges.
-        def cleanAlpha = { image, filename ->
-            if (image == null) throw new GradleException("Cannot read approved texture: ${filename}")
-            if (image.width != 16 || image.height != 16) {
-                throw new GradleException("Approved ingot texture must be 16x16: ${filename}")
-            }
-            for (int y = 0; y < image.height; y++) {
-                for (int x = 0; x < image.width; x++) {
-                    int argb = image.getRGB(x, y)
-                    int alpha = (argb >>> 24) & 0xFF
-                    if (alpha <= 8) image.setRGB(x, y, 0x00000000)
-                }
-            }
-            // The four outer corners must remain fully transparent in-game.
-            [[0,0], [15,0], [0,15], [15,15]].each { p ->
-                if (((image.getRGB(p[0], p[1]) >>> 24) & 0xFF) != 0) {
-                    throw new GradleException("Opaque corner pixel remains in ${filename}")
-                }
-            }
-            return image
-        }
-
-        // Keep the three approved reference designs intact; only clean alpha specks around their silhouettes.
-        ['tin_ingot.png', 'zinc_ingot.png', 'silver_ingot.png'].each { filename ->
-            def refFile = new File(textureDir, filename)
-            def refImage = cleanAlpha(javax.imageio.ImageIO.read(refFile), filename)
-            javax.imageio.ImageIO.write(refImage, 'png', refFile)
-        }
-
-        def source = cleanAlpha(javax.imageio.ImageIO.read(reference), reference.name)
-        // Each metal receives a distinct hue. Original silhouette, pixel placement, alpha and light/shadow structure are retained.
-        def palettes = [
-            vanadium_ingot: [105, 155, 125],
-            molybdenum_ingot: [110, 125, 155],
-            bismuth_ingot: [170, 105, 185],
-            aluminum_ingot: [205, 215, 220],
-            nickel_ingot: [150, 170, 140],
-            cobalt_ingot: [65, 105, 205],
-            chromium_ingot: [175, 200, 215],
-            titanium_ingot: [115, 145, 175],
-            tungsten_ingot: [75, 85, 105],
-            lead_ingot: [115, 120, 140],
-            lithium_ingot: [195, 125, 165],
-            magnesium_ingot: [180, 195, 160],
-            platinum_ingot: [220, 225, 235],
-            uranium_ingot: [95, 175, 70],
-            iridium_ingot: [145, 115, 190],
-            osmium_ingot: [90, 120, 145],
-            palladium_ingot: [190, 175, 145]
+        def refDir = file('src/main/resources/assets/metalcore/textures/reference')
+        def itemDir = file('src/main/resources/assets/metalcore/textures/item')
+        def blockDir = file('src/main/resources/assets/metalcore/textures/block')
+        itemDir.mkdirs()
+        blockDir.mkdirs()
+        itemDir.eachFileMatch(~/.*\.png/) { it.delete() }
+        blockDir.eachFileMatch(~/.*\.png/) { it.delete() }
+        def refs = [
+            ingot: new File(refDir, 'ingot_iron_1.20.1.png'),
+            raw: new File(refDir, 'raw_chunk_gold_1.16.5.png'),
+            nugget: new File(refDir, 'crafting_nugget_gold_1.12.2.png'),
+            dust: new File(refDir, 'dust_redstone_1.20.1.png'),
+            ore: new File(refDir, 'ore_lapis_1.20.1.png'),
+            crystal: new File(refDir, 'crystal_cluster_16x16.png')
         ]
-        palettes.each { name, tint ->
-            def image = new java.awt.image.BufferedImage(source.width, source.height, java.awt.image.BufferedImage.TYPE_INT_ARGB)
-            for (int y = 0; y < source.height; y++) {
-                for (int x = 0; x < source.width; x++) {
-                    int argb = source.getRGB(x, y)
-                    int alpha = (argb >>> 24) & 0xFF
-                    if (alpha <= 8) { image.setRGB(x, y, 0); continue }
-                    int red = (argb >>> 16) & 0xFF
-                    int green = (argb >>> 8) & 0xFF
-                    int blue = argb & 0xFF
-                    double luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255.0
-                    int r = Math.min(255, Math.max(0, Math.round(tint[0] * luminance) as int))
-                    int g = Math.min(255, Math.max(0, Math.round(tint[1] * luminance) as int))
-                    int b = Math.min(255, Math.max(0, Math.round(tint[2] * luminance) as int))
-                    image.setRGB(x, y, (alpha << 24) | (r << 16) | (g << 8) | b)
-                }
-            }
-            cleanAlpha(image, name + '.png')
-            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, name + '.png'))
-            new File(modelDir, name + '.json').text = groovy.json.JsonOutput.toJson([
-                parent: 'minecraft:item/generated',
-                textures: [layer0: "metalcore:item/${name}"]
-            ]) + System.lineSeparator()
+        refs.each { key, source ->
+            if (!source.isFile()) throw new GradleException("Missing approved ${key} reference: ${source}")
         }
+        def read16 = { File source ->
+            def image = javax.imageio.ImageIO.read(source)
+            if (image == null || image.width != 16 || image.height != 16) {
+                throw new GradleException("Approved reference must be a readable 16x16 PNG: ${source}")
+            }
+            image
+        }
+        def ingotSource = read16(refs.ingot)
+        def rawSource = read16(refs.raw)
+        def nuggetSource = read16(refs.nugget)
+        def dustSource = read16(refs.dust)
+        def oreSource = read16(refs.ore)
+        def crystalSource = read16(refs.crystal)
+        def clean = { image ->
+            for (int y=0; y<16; y++) for (int x=0; x<16; x++) {
+                int argb=image.getRGB(x,y)
+                if (((argb >>> 24) & 255) <= 8) image.setRGB(x,y,0)
+            }
+            image
+        }
+        def legacyPalettes = [
+            tin:[165,174,183], zinc:[184,193,202], silver:[211,218,229],
+            vanadium:[105,155,125], molybdenum:[110,125,155], bismuth:[170,105,185],
+            aluminum:[205,215,220], nickel:[150,170,140], cobalt:[65,105,205],
+            chromium:[175,200,215], titanium:[115,145,175], tungsten:[75,85,105],
+            lead:[115,120,140], lithium:[195,125,165], magnesium:[180,195,160],
+            platinum:[220,225,235], uranium:[95,175,70], iridium:[145,115,190],
+            osmium:[90,120,145], palladium:[190,175,145]
+        ]
+        def paletteFor = { String id, int index ->
+            if (legacyPalettes.containsKey(id)) return legacyPalettes[id]
+            int hueIndex = Math.floorMod(index * 137, 360)
+            int rgb = java.awt.Color.HSBtoRGB((float)(hueIndex / 360.0), 0.48f, 0.86f)
+            [((rgb >>> 16) & 255), ((rgb >>> 8) & 255), (rgb & 255)]
+        }
+        def recolor = { source, tint, boolean oreMode=false ->
+            def image = new java.awt.image.BufferedImage(16,16,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def base = new java.awt.image.BufferedImage(16,16,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            for (int y=0;y<16;y++) for (int x=0;x<16;x++) base.setRGB(x,y,source.getRGB(x,y))
+            clean(base)
+            for (int y=0;y<16;y++) for (int x=0;x<16;x++) {
+                int argb=base.getRGB(x,y)
+                int alpha=(argb >>> 24) & 255
+                if (alpha==0) { image.setRGB(x,y,0); continue }
+                int red=(argb >>> 16) & 255
+                int green=(argb >>> 8) & 255
+                int blue=argb & 255
+                if (oreMode) {
+                    boolean mineral = blue > red * 1.12 && blue > green * 1.03 && blue > 85
+                    if (!mineral) { image.setRGB(x,y,argb); continue }
+                }
+                double luminance=(0.2126*red+0.7152*green+0.0722*blue)/255.0
+                double shade=0.34 + luminance*0.78
+                int r=Math.min(255,Math.max(0,Math.round(tint[0]*shade) as int))
+                int g=Math.min(255,Math.max(0,Math.round(tint[1]*shade) as int))
+                int b=Math.min(255,Math.max(0,Math.round(tint[2]*shade) as int))
+                image.setRGB(x,y,(alpha<<24)|(r<<16)|(g<<8)|b)
+            }
+            clean(image)
+        }
+        def catalogue = new groovy.json.JsonSlurper().parse(file('src/main/resources/data/metalcore/metal_catalogue.json'))
+        def metals = catalogue.entries
+        def paletteIds = metals.collect{it.id} + catalogue.dust_ores + catalogue.crystals
+        def palettes = [:]
+        paletteIds.eachWithIndex { id, index -> palettes[id] = paletteFor(id as String, index) }
+        metals.each { m ->
+            def tint=palettes[m.id]
+            [
+                ingot:ingotSource,
+                nugget:nuggetSource,
+                raw:rawSource,
+                dust:dustSource
+            ].each { suffix, config ->
+                javax.imageio.ImageIO.write(recolor(config,tint,false),'png',new File(itemDir,"${m.id}_${suffix}.png"))
+            }
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${m.id}_ore.png"))
+        }
+        catalogue.dust_ores.each { id ->
+            def tint=palettes[id]
+            javax.imageio.ImageIO.write(recolor(dustSource,tint,false),'png',new File(itemDir,"${id}_dust.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${id}_ore.png"))
+        }
+        catalogue.crystals.each { id ->
+            def tint=palettes[id]
+            javax.imageio.ImageIO.write(recolor(crystalSource,tint,false),'png',new File(itemDir,"${id}_crystal.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${id}_ore.png"))
+        }
+        if (metals.size()!=200 || metals.collect{it.id}.toSet().size()!=200) throw new GradleException("Expected 200 unique catalogue materials")
+        if (itemDir.listFiles().count{it.name.endsWith('.png')} != 830) throw new GradleException("Expected 830 item textures (800 metal forms, 10 extra dusts, 20 crystals)")
+        if (blockDir.listFiles().count{it.name.endsWith('.png')} != 230) throw new GradleException("Expected 230 ore textures")
     }
 }
-tasks.named('processResources').configure { dependsOn tasks.named('generateItemTextures') }
-
 tasks.withType(ProcessResources).configureEach {
-    var replaceProperties = [minecraft_version: '1.20.1', minecraft_version_range: '[1.20.1,1.21)', forge_version: '47.2.0', forge_version_range: '[47,)', loader_version_range: '[47,)', mod_id: 'metalcore', mod_name: 'MetalCore', mod_license: 'All Rights Reserved', mod_version: project.version, mod_authors: 'MetalCore Team', mod_description: 'Metal ingot texture test']
+    var replaceProperties = [minecraft_version: '1.20.1', minecraft_version_range: '[1.20.1,1.21)', forge_version: '47.2.0', forge_version_range: '[47,)', loader_version_range: '[47,)', mod_id: 'metalcore', mod_name: 'MetalCore', mod_license: 'All Rights Reserved', mod_version: project.version, mod_authors: 'MetalCore Team', mod_description: 'Expanded metallic materials, ores, alloys, dusts and crystals']
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties + [project: project] }
 }
 tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
+
+
+
+// The catalogue JSON is the single source of truth for generated Java registrations and resources.
+sourceSets.main.java.srcDir(layout.buildDirectory.dir('generated/sources/metalcore/java'))
+
+tasks.register('generateCatalogueJava') {
+    inputs.file('src/main/resources/data/metalcore/metal_catalogue.json')
+    outputs.file(layout.buildDirectory.file('generated/sources/metalcore/java/com/metalcore/MetalCatalogue.java'))
+    doLast {
+        def catalogue = new groovy.json.JsonSlurper().parse(file('src/main/resources/data/metalcore/metal_catalogue.json'))
+        def entries = catalogue.entries
+        if (entries.size()!=200 || entries.collect{it.id}.toSet().size()!=200) throw new GradleException("MetalCore catalogue must contain exactly 200 unique entries")
+        def paletteIds = entries.collect{it.id} + catalogue.dust_ores + catalogue.crystals
+        def legacy = [
+            tin:[165,174,183], zinc:[184,193,202], silver:[211,218,229],
+            vanadium:[105,155,125], molybdenum:[110,125,155], bismuth:[170,105,185],
+            aluminum:[205,215,220], nickel:[150,170,140], cobalt:[65,105,205],
+            chromium:[175,200,215], titanium:[115,145,175], tungsten:[75,85,105],
+            lead:[115,120,140], lithium:[195,125,165], magnesium:[180,195,160],
+            platinum:[220,225,235], uranium:[95,175,70], iridium:[145,115,190],
+            osmium:[90,120,145], palladium:[190,175,145]
+        ]
+        def colorRowsList = []
+        paletteIds.eachWithIndex { id, index ->
+            def rgb = legacy.containsKey(id) ? legacy[id] : {
+                int h = Math.floorMod(index * 137, 360)
+                int value = java.awt.Color.HSBtoRGB((float)(h / 360.0), 0.48f, 0.86f)
+                [((value >>> 16)&255),((value >>> 8)&255),(value&255)]
+            }()
+            int packed=(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]
+            colorRowsList << "        Map.entry(\"${id}\", 0x${String.format('%06X',packed)})"
+        }
+        def colorRows = colorRowsList.join(',\n')
+        def rows = entries.collect { entry ->
+            "        new Entry(\"${entry.id}\", \"${entry.en}\", \"${entry.ru}\", \"${entry.kind}\")"
+        }.join(',\n')
+        def dustRows = catalogue.dust_ores.collect { "\"${it}\"" }.join(', ')
+        def crystalRows = catalogue.crystals.collect { "\"${it}\"" }.join(', ')
+        def target = layout.buildDirectory.file('generated/sources/metalcore/java/com/metalcore/MetalCatalogue.java').get().asFile
+        target.parentFile.mkdirs()
+        target.text = """package com.metalcore;
+import java.util.List;
+import java.util.Map;
+public final class MetalCatalogue {
+    public record Entry(String id, String englishName, String russianName, String kind) {}
+    public static final List<Entry> ENTRIES = List.of(
+${rows}
+    );
+    public static final List<String> DUST_ORE_IDS = List.of(${dustRows});
+    public static final List<String> CRYSTAL_IDS = List.of(${crystalRows});
+    public static final Map<String, Integer> COLORS = Map.ofEntries(
+${colorRows}
+    );
+    public static int colorForId(String id) { return COLORS.getOrDefault(id, 0xFFFFFF); }
+    private MetalCatalogue() {}
+}
+"""
+    }
+}
+tasks.named('compileJava').configure { dependsOn tasks.named('generateCatalogueJava') }
+
+tasks.register('generateCatalogueResources') {
+    inputs.file('src/main/resources/data/metalcore/metal_catalogue.json')
+    doLast {
+        def catalogue = new groovy.json.JsonSlurper().parse(file('src/main/resources/data/metalcore/metal_catalogue.json'))
+        def metals = catalogue.entries
+        if (metals.size()!=200 || metals.collect{it.id}.toSet().size()!=200) throw new GradleException("Expected 200 unique catalogue materials")
+        def dustOres = catalogue.dust_ores
+        def crystals = catalogue.crystals
+        def root = file('src/main/resources')
+        def asset = new File(root,'assets/metalcore')
+        def writeJson = { File target, Object value ->
+            target.parentFile.mkdirs()
+            target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(value)) + System.lineSeparator()
+        }
+        def metalIds = metals.collect{it.id}
+        def metalOreIds = metalIds.collect{"${it}_ore"}
+        def storageIds = metalIds.collect{"${it}_block"}
+        def dustOreIds = dustOres.collect{"${it}_ore"}
+        def crystalOreIds = crystals.collect{"${it}_ore"}
+        def oreIds = metalOreIds + dustOreIds + crystalOreIds
+        def allBlocks = oreIds + storageIds
+        def itemIds = []
+        metals.each { m -> itemIds.addAll(["${m.id}_ingot","${m.id}_nugget","${m.id}_raw","${m.id}_dust","${m.id}_ore","${m.id}_block"]) }
+        dustOres.each { d -> itemIds.addAll(["${d}_ore","${d}_dust"]) }
+        crystals.each { c -> itemIds.addAll(["${c}_ore","${c}_crystal"]) }
+        if (itemIds.size()!=1260 || itemIds.toSet().size()!=1260) throw new GradleException("Expected 1,260 unique item IDs")
+        if (allBlocks.size()!=430 || allBlocks.toSet().size()!=430) throw new GradleException("Expected 430 unique block IDs")
+        itemIds.each { id ->
+            boolean blockItem = id.endsWith('_ore') || id.endsWith('_block')
+            def model = blockItem ? [parent:"metalcore:block/${id}"] : [parent:'minecraft:item/generated',textures:[layer0:"metalcore:item/${id}"]]
+            writeJson(new File(asset,"models/item/${id}.json"),model)
+        }
+        allBlocks.each { id ->
+            boolean storage = id.endsWith('_block')
+            def model
+            if (storage) {
+                model = [
+                    parent:'minecraft:block/block',
+                    textures:[all:'minecraft:block/iron_block',particle:'minecraft:block/iron_block'],
+                    elements:[[
+                        from:[0,0,0],to:[16,16,16],
+                        faces:[
+                            down:[texture:'#all',cullface:'down',tintindex:0],
+                            up:[texture:'#all',cullface:'up',tintindex:0],
+                            north:[texture:'#all',cullface:'north',tintindex:0],
+                            south:[texture:'#all',cullface:'south',tintindex:0],
+                            west:[texture:'#all',cullface:'west',tintindex:0],
+                            east:[texture:'#all',cullface:'east',tintindex:0]
+                        ]
+                    ]]
+                ]
+            } else {
+                model = [parent:'minecraft:block/cube_all',textures:[all:"metalcore:block/${id}"]]
+            }
+            writeJson(new File(asset,"blockstates/${id}.json"),[variants:['':[model:"metalcore:block/${id}"]]])
+            writeJson(new File(asset,"models/block/${id}.json"),model)
+            def drop = storage ? id :
+                (metalOreIds.contains(id) ? id.replace('_ore','_raw') :
+                (dustOreIds.contains(id) ? id.replace('_ore','_dust') : id.replace('_ore','_crystal')))
+            def lootEntries
+            if (storage) {
+                lootEntries = [[type:'minecraft:item',name:"metalcore:${drop}"]]
+            } else {
+                lootEntries = [[type:'minecraft:alternatives',children:[
+                    [type:'minecraft:item',name:"metalcore:${id}",conditions:[[
+                        condition:'minecraft:match_tool',
+                        predicate:[enchantments:[[enchantment:'minecraft:silk_touch',levels:[min:1]]]]
+                    ]]],
+                    [type:'minecraft:item',name:"metalcore:${drop}",functions:[[
+                        function:'minecraft:apply_bonus',enchantment:'minecraft:fortune',formula:'minecraft:ore_drops'
+                    ]]]
+                ]]]
+            }
+            writeJson(new File(root,"data/metalcore/loot_tables/blocks/${id}.json"),[
+                type:'minecraft:block',
+                pools:[[rolls:1,entries:lootEntries,conditions:[[condition:'minecraft:survives_explosion']]]]
+            ])
+        }
+        def recipeCount=0
+        metals.each { m ->
+            def id=m.id
+            def recipes=[
+                ["${id}_storage_block",[type:'minecraft:crafting_shaped',pattern:['III','III','III'],key:[I:[item:"metalcore:${id}_ingot"]],result:[item:"metalcore:${id}_block"]]],
+                ["${id}_ingots_from_block",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${id}_block"]],result:[item:"metalcore:${id}_ingot",count:9]]],
+                ["${id}_nuggets",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${id}_ingot"]],result:[item:"metalcore:${id}_nugget",count:9]]],
+                ["${id}_ingot_from_nuggets",[type:'minecraft:crafting_shaped',pattern:['NNN','NNN','NNN'],key:[N:[item:"metalcore:${id}_nugget"]],result:[item:"metalcore:${id}_ingot"]]],
+                ["${id}_smelting",[type:'minecraft:smelting',ingredient:[item:"metalcore:${id}_raw"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:200]],
+                ["${id}_blasting",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_raw"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]],
+                ["${id}_ingot_from_dust",[type:'minecraft:smelting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:200]],
+                ["${id}_blasting_from_dust",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]],
+                ["${id}_dust_from_raw",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${id}_raw"]],result:[item:"metalcore:${id}_dust"]]]
+            ]
+            recipes.each { pair -> writeJson(new File(root,"data/metalcore/recipes/${pair[0]}.json"),pair[1]); recipeCount++ }
+        }
+        if (recipeCount!=1800) throw new GradleException("Expected 1,800 recipes; generated ${recipeCount}")
+        def en=[
+            'itemGroup.metalcore.ores':'MetalCore | Ores',
+            'itemGroup.metalcore.ingots':'MetalCore | Ingots',
+            'itemGroup.metalcore.raw_metals':'MetalCore | Raw Metals',
+            'itemGroup.metalcore.nuggets':'MetalCore | Nuggets',
+            'itemGroup.metalcore.blocks':'MetalCore | Metal Blocks',
+            'itemGroup.metalcore.dust':'MetalCore | Dust',
+            'itemGroup.metalcore.crystals':'MetalCore | Crystals'
+        ]
+        def ru=[
+            'itemGroup.metalcore.ores':'MetalCore | Руды',
+            'itemGroup.metalcore.ingots':'MetalCore | Слитки',
+            'itemGroup.metalcore.raw_metals':'MetalCore | Сырьё',
+            'itemGroup.metalcore.nuggets':'MetalCore | Самородки',
+            'itemGroup.metalcore.blocks':'MetalCore | Металлические блоки',
+            'itemGroup.metalcore.dust':'MetalCore | Пыль',
+            'itemGroup.metalcore.crystals':'MetalCore | Кристаллы'
+        ]
+        metals.each { m ->
+            ['ingot':'Ingot','nugget':'Nugget','raw':'Raw','dust':'Dust','ore':'Ore','block':'Block'].each { suffix,label ->
+                def id="${m.id}_${suffix}"
+                def enLabel=suffix=='raw' ? "Raw ${m.englishName}" : "${m.englishName} ${label}"
+                def ruLabel=suffix=='raw' ? "Сырьё: ${m.russianName}" :
+                    (suffix=='ore' ? "Руда: ${m.russianName}" :
+                    (suffix=='block' ? "Блок: ${m.russianName}" :
+                    (suffix=='ingot' ? "Слиток: ${m.russianName}" :
+                    (suffix=='nugget' ? "Самородок: ${m.russianName}" : "Пыль: ${m.russianName}"))))
+                en["item.metalcore.${id}"]=enLabel
+                ru["item.metalcore.${id}"]=ruLabel
+                if (suffix=='ore' || suffix=='block') {
+                    en["block.metalcore.${id}"]=enLabel
+                    ru["block.metalcore.${id}"]=ruLabel
+                }
+            }
+        }
+        def extraDustNames=[
+            sulfur:['Sulfur','Сера'],saltpeter:['Saltpeter','Селитра'],apatite:['Apatite','Апатит'],
+            borax:['Borax','Бура'],graphite:['Graphite','Графит'],quartzite:['Quartzite','Кварцит'],
+            fluorite:['Fluorite','Флюорит'],phosphorite:['Phosphorite','Фосфорит'],
+            cinnabar:['Cinnabar','Киноварь'],gypsum:['Gypsum','Гипс']
+        ]
+        dustOres.each { id ->
+            def names=extraDustNames[id] ?: [id.capitalize(),id]
+            en["item.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["item.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["block.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["block.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["item.metalcore.${id}_dust"]="${names[0]} Dust"
+            ru["item.metalcore.${id}_dust"]="Пыль: ${names[1]}"
+        }
+        def crystalNames=[
+            amethyst:['Amethyst','Аметист'],ruby:['Ruby','Рубин'],sapphire:['Sapphire','Сапфир'],
+            emerald:['Emerald','Изумруд'],topaz:['Topaz','Топаз'],onyx:['Onyx','Оникс'],
+            opal:['Opal','Опал'],garnet:['Garnet','Гранат'],jade:['Jade','Нефрит'],tourmaline:['Tourmaline','Турмалин'],
+            aquamarine:['Aquamarine','Аквамарин'],citrine:['Citrine','Цитрин'],peridot:['Peridot','Перидот'],
+            moonstone:['Moonstone','Лунный камень'],alexandrite:['Alexandrite','Александрит'],
+            spinel:['Spinel','Шпинель'],tanzanite:['Tanzanite','Танзанит'],zircon:['Zircon','Циркон'],
+            iolite:['Iolite','Иолит'],chrysoberyl:['Chrysoberyl','Хризоберилл']
+        ]
+        crystals.each { id ->
+            def names=crystalNames[id] ?: [id.capitalize(),id]
+            en["item.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["item.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["block.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["block.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["item.metalcore.${id}_crystal"]="${names[0]} Crystal"
+            ru["item.metalcore.${id}_crystal"]="Кристалл: ${names[1]}"
+        }
+        writeJson(new File(asset,'lang/en_us.json'),en)
+        writeJson(new File(asset,'lang/ru_ru.json'),ru)
+        def tags=[
+            'ingots':metals.collect{"metalcore:${it.id}_ingot"},
+            'nuggets':metals.collect{"metalcore:${it.id}_nugget"},
+            'raw_materials':metals.collect{"metalcore:${it.id}_raw"},
+            'dusts':(metals.collect{"metalcore:${it.id}_dust"} + dustOres.collect{"metalcore:${it}_dust"}),
+            'ores':oreIds.collect{"metalcore:${it}"},
+            'storage_blocks':storageIds.collect{"metalcore:${it}"},
+            'gems':crystals.collect{"metalcore:${it}_crystal"}
+        ]
+        tags.each { name, values -> writeJson(new File(root,"data/forge/tags/items/${name}.json"),[replace:false,values:values]) }
+        writeJson(new File(root,'data/forge/tags/blocks/ores.json'),[replace:false,values:oreIds.collect{"metalcore:${it}"}])
+        writeJson(new File(root,'data/forge/tags/blocks/storage_blocks.json'),[replace:false,values:storageIds.collect{"metalcore:${it}"}])
+        writeJson(new File(root,'data/minecraft/tags/blocks/mineable/pickaxe.json'),[replace:false,values:allBlocks.collect{"metalcore:${it}"}])
+        writeJson(new File(root,'data/minecraft/tags/blocks/needs_iron_tool.json'),[replace:false,values:oreIds.collect{"metalcore:${it}"}])
+    }
+}
+tasks.named('generateCatalogueResources').configure { dependsOn tasks.named('generateItemTextures') }
+tasks.named('processResources').configure { dependsOn tasks.named('generateCatalogueResources') }
