@@ -63,11 +63,11 @@ def _registered_item_ids(source_root: Path, errors: list[str]) -> list[str]:
             ids.extend(f"{item_id}_{suffix}" for suffix in ("ingot", "nugget", "raw", "dust", "ore", "block"))
         dust_ores = catalogue.get("dust_ores", [])
         crystals = catalogue.get("crystals", [])
-        if not isinstance(dust_ores, list) or len(dust_ores) != 40 or len(set(dust_ores)) != 40:
-            errors.append("catalogue must contain exactly 40 unique dust ores")
+        if not isinstance(dust_ores, list) or len(dust_ores) != 100 or len(set(dust_ores)) != 100:
+            errors.append("catalogue must contain exactly 100 unique dust ores")
             dust_ores = dust_ores if isinstance(dust_ores, list) else []
-        if not isinstance(crystals, list) or len(crystals) != 40 or len(set(crystals)) != 40:
-            errors.append("catalogue must contain exactly 40 unique crystals")
+        if not isinstance(crystals, list) or len(crystals) != 100 or len(set(crystals)) != 100:
+            errors.append("catalogue must contain exactly 100 unique crystals")
             crystals = crystals if isinstance(crystals, list) else []
         for field, values in (("dust_ore_names", dust_ores), ("crystal_names", crystals)):
             name_map = catalogue.get(field)
