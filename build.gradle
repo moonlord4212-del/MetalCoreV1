@@ -181,9 +181,11 @@ tasks.register('generateCatalogueResources') {
         crystals.each { c -> itemIds.addAll(["${c}_ore","${c}_crystal"]) }
         itemIds.each { id ->
             def isBlockItem = id.endsWith('_ore') || id.endsWith('_block')
+            def textureFile = new File(asset, "textures/item/${id}.png")
+            def textureId = textureFile.isFile() ? "metalcore:item/${id}" : 'metalcore:item/tin_ingot'
             def model = isBlockItem
                 ? [parent:"metalcore:block/${id}"]
-                : [parent:'minecraft:item/generated', textures:[layer0:'metalcore:item/tin_ingot']]
+                : [parent:'minecraft:item/generated', textures:[layer0:textureId]]
             writeJson(new File(asset, "models/item/${id}.json"), model)
         }
         allBlocks.each { id ->
@@ -256,4 +258,5 @@ tasks.register('generateCatalogueResources') {
         writeJson(new File(asset,'lang/ru_ru.json'), ru)
     }
 }
+tasks.named('generateCatalogueResources').configure { dependsOn tasks.named('generateItemTextures') }
 tasks.named('processResources').configure { dependsOn tasks.named('generateCatalogueResources') }
