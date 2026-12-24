@@ -53,6 +53,27 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
     def test_shrapnel_progression_is_three_to_twelve_projectiles(self):
         self.assertEqual(self.by_id["shrapnel"]["values"], list(range(3, 13)))
 
+    def test_shrapnel_is_a_crossbow_enchantment_with_approved_progression(self):
+        shrapnel = self.by_id["shrapnel"]
+        self.assertEqual(shrapnel["category"], "crossbow")
+        self.assertEqual(shrapnel["effect"], "shrapnel")
+        self.assertEqual(shrapnel["values"], list(range(3, 13)))
+
+    def test_bolt_item_and_physical_projectile_are_present(self):
+        items = (ROOT / "src/main/java/com/metalcore/ModItems.java").read_text(encoding="utf-8")
+        entities = (ROOT / "src/main/java/com/metalcore/ModEntities.java").read_text(encoding="utf-8")
+        self.assertIn('register("bolt"', items)
+        self.assertIn("new BoltItem", items)
+        self.assertIn("ARCON_BOLT", entities)
+        self.assertTrue((ROOT / "src/main/java/com/metalcore/ArconBoltEntity.java").exists())
+
+    def test_shrapnel_spawns_physical_bolts_with_half_damage(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("ARCON_BOLT", events)
+        self.assertIn("arcon_shrapnel_child", events)
+        self.assertIn("arrow.getBaseDamage() * 0.5D", events)
+        self.assertIn("server.addFreshEntity", events)
+
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
 
