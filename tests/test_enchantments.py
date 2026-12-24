@@ -113,7 +113,7 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("tooltip.metalcore.enchantment.value", events)
         self.assertIn('"tooltip.metalcore.enchantment.category"', generator)
         self.assertIn('"tooltip.metalcore.enchantment.negative"', generator)
-        self.assertIn('"tooltip.metalcore.category.fishing_rod"', generator)
+        self.assertIn('"fishing_rod": ("Fishing rods", "Удочки")', generator)
 
 
 if __name__ == "__main__":
