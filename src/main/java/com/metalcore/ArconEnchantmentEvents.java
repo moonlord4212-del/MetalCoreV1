@@ -41,6 +41,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -462,6 +463,43 @@ public final class ArconEnchantmentEvents {
             if (defender.getLookAngle().dot(towardAttacker) < minimumFacingDot) {
                 event.setBlockedDamage(0.0F);
                 event.setShieldTakesDamage(false);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onWideShieldGuard(LivingHurtEvent event) {
+        LivingEntity defender = event.getEntity();
+        if (defender.level().isClientSide || !defender.isBlocking()) return;
+        ItemStack shield = getBlockingShield(defender);
+        if (shield.isEmpty()) return;
+        Entity source = event.getSource().getEntity();
+        if (!(source instanceof LivingEntity attacker)) return;
+
+        double extensionDegrees = 0.0D;
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
+            if (entry.getKey() instanceof ArconEnchantment arcon
+                    && arcon.spec().effect().equals("shield_angle")) {
+                extensionDegrees += arcon.spec().value(entry.getValue());
+            }
+        }
+        if (extensionDegrees <= 0.0D) return;
+
+        Vec3 towardAttacker = attacker.position().subtract(defender.position()).normalize();
+        double facingDot = defender.getLookAngle().dot(towardAttacker);
+        // Vanilla blocks the front-facing half-plane. Wide Guard extends it by its level value.
+        double outerDot = -Math.sin(Math.toRadians(Math.min(45.0D, extensionDegrees)));
+        if (facingDot <= 0.0D && facingDot >= outerDot) {
+            event.setCanceled(true);
+            damageShield(shield, defender, Math.max(1, (int) Math.ceil(event.getAmount())));
+            if (defender instanceof Player player) {
+                for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
+                    if (entry.getKey() instanceof ArconEnchantment arcon
+                            && arcon.spec().effect().equals("shield_counterblow")) {
+                        player.getPersistentData().putInt("arcon_counterblow",
+                                Math.max(1, (int) arcon.spec().value(entry.getValue())));
+                    }
+                }
             }
         }
     }
