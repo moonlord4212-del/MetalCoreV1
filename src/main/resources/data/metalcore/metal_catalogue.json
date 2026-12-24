@@ -1,0 +1,5004 @@
+{
+  "schema_version": 1,
+  "description": "200 metallic catalogue entries, 100 dust ore resources, and 100 crystal resources. Natural world generation is configured per resource; named alloys remain craftable materials and do not generate as geological ore.",
+  "entries": [
+    {
+      "id": "lithium",
+      "en": "Lithium",
+      "ru": "Литий",
+      "kind": "element"
+    },
+    {
+      "id": "sodium",
+      "en": "Sodium",
+      "ru": "Натрий",
+      "kind": "element"
+    },
+    {
+      "id": "potassium",
+      "en": "Potassium",
+      "ru": "Калий",
+      "kind": "element"
+    },
+    {
+      "id": "rubidium",
+      "en": "Rubidium",
+      "ru": "Рубидий",
+      "kind": "element"
+    },
+    {
+      "id": "cesium",
+      "en": "Cesium",
+      "ru": "Цезий",
+      "kind": "element"
+    },
+    {
+      "id": "francium",
+      "en": "Francium",
+      "ru": "Франций",
+      "kind": "element"
+    },
+    {
+      "id": "beryllium",
+      "en": "Beryllium",
+      "ru": "Бериллий",
+      "kind": "element"
+    },
+    {
+      "id": "magnesium",
+      "en": "Magnesium",
+      "ru": "Магний",
+      "kind": "element"
+    },
+    {
+      "id": "calcium",
+      "en": "Calcium",
+      "ru": "Кальций",
+      "kind": "element"
+    },
+    {
+      "id": "strontium",
+      "en": "Strontium",
+      "ru": "Стронций",
+      "kind": "element"
+    },
+    {
+      "id": "barium",
+      "en": "Barium",
+      "ru": "Барий",
+      "kind": "element"
+    },
+    {
+      "id": "radium",
+      "en": "Radium",
+      "ru": "Радий",
+      "kind": "element"
+    },
+    {
+      "id": "scandium",
+      "en": "Scandium",
+      "ru": "Скандий",
+      "kind": "element"
+    },
+    {
+      "id": "yttrium",
+      "en": "Yttrium",
+      "ru": "Иттрий",
+      "kind": "element"
+    },
+    {
+      "id": "lanthanum",
+      "en": "Lanthanum",
+      "ru": "Лантан",
+      "kind": "element"
+    },
+    {
+      "id": "actinium",
+      "en": "Actinium",
+      "ru": "Актиний",
+      "kind": "element"
+    },
+    {
+      "id": "titanium",
+      "en": "Titanium",
+      "ru": "Титан",
+      "kind": "element"
+    },
+    {
+      "id": "zirconium",
+      "en": "Zirconium",
+      "ru": "Цирконий",
+      "kind": "element"
+    },
+    {
+      "id": "hafnium",
+      "en": "Hafnium",
+      "ru": "Гафний",
+      "kind": "element"
+    },
+    {
+      "id": "rutherfordium",
+      "en": "Rutherfordium",
+      "ru": "Резерфордий",
+      "kind": "element"
+    },
+    {
+      "id": "vanadium",
+      "en": "Vanadium",
+      "ru": "Ванадий",
+      "kind": "element"
+    },
+    {
+      "id": "niobium",
+      "en": "Niobium",
+      "ru": "Ниобий",
+      "kind": "element"
+    },
+    {
+      "id": "tantalum",
+      "en": "Tantalum",
+      "ru": "Тантал",
+      "kind": "element"
+    },
+    {
+      "id": "dubnium",
+      "en": "Dubnium",
+      "ru": "Дубний",
+      "kind": "element"
+    },
+    {
+      "id": "chromium",
+      "en": "Chromium",
+      "ru": "Хром",
+      "kind": "element"
+    },
+    {
+      "id": "molybdenum",
+      "en": "Molybdenum",
+      "ru": "Молибден",
+      "kind": "element"
+    },
+    {
+      "id": "tungsten",
+      "en": "Tungsten",
+      "ru": "Вольфрам",
+      "kind": "element"
+    },
+    {
+      "id": "seaborgium",
+      "en": "Seaborgium",
+      "ru": "Сиборгий",
+      "kind": "element"
+    },
+    {
+      "id": "manganese",
+      "en": "Manganese",
+      "ru": "Марганец",
+      "kind": "element"
+    },
+    {
+      "id": "technetium",
+      "en": "Technetium",
+      "ru": "Технеций",
+      "kind": "element"
+    },
+    {
+      "id": "rhenium",
+      "en": "Rhenium",
+      "ru": "Рений",
+      "kind": "element"
+    },
+    {
+      "id": "bohrium",
+      "en": "Bohrium",
+      "ru": "Борий",
+      "kind": "element"
+    },
+    {
+      "id": "ruthenium",
+      "en": "Ruthenium",
+      "ru": "Рутений",
+      "kind": "element"
+    },
+    {
+      "id": "osmium",
+      "en": "Osmium",
+      "ru": "Осмий",
+      "kind": "element"
+    },
+    {
+      "id": "hassium",
+      "en": "Hassium",
+      "ru": "Хассий",
+      "kind": "element"
+    },
+    {
+      "id": "cobalt",
+      "en": "Cobalt",
+      "ru": "Кобальт",
+      "kind": "element"
+    },
+    {
+      "id": "rhodium",
+      "en": "Rhodium",
+      "ru": "Родий",
+      "kind": "element"
+    },
+    {
+      "id": "iridium",
+      "en": "Iridium",
+      "ru": "Иридий",
+      "kind": "element"
+    },
+    {
+      "id": "meitnerium",
+      "en": "Meitnerium",
+      "ru": "Мейтнерий",
+      "kind": "element"
+    },
+    {
+      "id": "nickel",
+      "en": "Nickel",
+      "ru": "Никель",
+      "kind": "element"
+    },
+    {
+      "id": "palladium",
+      "en": "Palladium",
+      "ru": "Палладий",
+      "kind": "element"
+    },
+    {
+      "id": "platinum",
+      "en": "Platinum",
+      "ru": "Платина",
+      "kind": "element"
+    },
+    {
+      "id": "darmstadtium",
+      "en": "Darmstadtium",
+      "ru": "Дармштадтий",
+      "kind": "element"
+    },
+    {
+      "id": "silver",
+      "en": "Silver",
+      "ru": "Серебро",
+      "kind": "element"
+    },
+    {
+      "id": "roentgenium",
+      "en": "Roentgenium",
+      "ru": "Рентгений",
+      "kind": "element"
+    },
+    {
+      "id": "zinc",
+      "en": "Zinc",
+      "ru": "Цинк",
+      "kind": "element"
+    },
+    {
+      "id": "cadmium",
+      "en": "Cadmium",
+      "ru": "Кадмий",
+      "kind": "element"
+    },
+    {
+      "id": "mercury",
+      "en": "Mercury",
+      "ru": "Ртуть",
+      "kind": "element"
+    },
+    {
+      "id": "copernicium",
+      "en": "Copernicium",
+      "ru": "Коперниций",
+      "kind": "element"
+    },
+    {
+      "id": "aluminum",
+      "en": "Aluminum",
+      "ru": "Алюминий",
+      "kind": "element"
+    },
+    {
+      "id": "gallium",
+      "en": "Gallium",
+      "ru": "Галлий",
+      "kind": "element"
+    },
+    {
+      "id": "indium",
+      "en": "Indium",
+      "ru": "Индий",
+      "kind": "element"
+    },
+    {
+      "id": "thallium",
+      "en": "Thallium",
+      "ru": "Таллий",
+      "kind": "element"
+    },
+    {
+      "id": "nihonium",
+      "en": "Nihonium",
+      "ru": "Нихоний",
+      "kind": "element"
+    },
+    {
+      "id": "tin",
+      "en": "Tin",
+      "ru": "Олово",
+      "kind": "element"
+    },
+    {
+      "id": "lead",
+      "en": "Lead",
+      "ru": "Свинец",
+      "kind": "element"
+    },
+    {
+      "id": "flerovium",
+      "en": "Flerovium",
+      "ru": "Флеровий",
+      "kind": "element"
+    },
+    {
+      "id": "bismuth",
+      "en": "Bismuth",
+      "ru": "Висмут",
+      "kind": "element"
+    },
+    {
+      "id": "moscovium",
+      "en": "Moscovium",
+      "ru": "Московий",
+      "kind": "element"
+    },
+    {
+      "id": "polonium",
+      "en": "Polonium",
+      "ru": "Полоний",
+      "kind": "element"
+    },
+    {
+      "id": "livermorium",
+      "en": "Livermorium",
+      "ru": "Ливерморий",
+      "kind": "element"
+    },
+    {
+      "id": "cerium",
+      "en": "Cerium",
+      "ru": "Церий",
+      "kind": "element"
+    },
+    {
+      "id": "praseodymium",
+      "en": "Praseodymium",
+      "ru": "Празеодим",
+      "kind": "element"
+    },
+    {
+      "id": "neodymium",
+      "en": "Neodymium",
+      "ru": "Неодим",
+      "kind": "element"
+    },
+    {
+      "id": "promethium",
+      "en": "Promethium",
+      "ru": "Прометий",
+      "kind": "element"
+    },
+    {
+      "id": "samarium",
+      "en": "Samarium",
+      "ru": "Самарий",
+      "kind": "element"
+    },
+    {
+      "id": "europium",
+      "en": "Europium",
+      "ru": "Европий",
+      "kind": "element"
+    },
+    {
+      "id": "gadolinium",
+      "en": "Gadolinium",
+      "ru": "Гадолиний",
+      "kind": "element"
+    },
+    {
+      "id": "terbium",
+      "en": "Terbium",
+      "ru": "Тербий",
+      "kind": "element"
+    },
+    {
+      "id": "dysprosium",
+      "en": "Dysprosium",
+      "ru": "Диспрозий",
+      "kind": "element"
+    },
+    {
+      "id": "holmium",
+      "en": "Holmium",
+      "ru": "Гольмий",
+      "kind": "element"
+    },
+    {
+      "id": "erbium",
+      "en": "Erbium",
+      "ru": "Эрбий",
+      "kind": "element"
+    },
+    {
+      "id": "thulium",
+      "en": "Thulium",
+      "ru": "Тулий",
+      "kind": "element"
+    },
+    {
+      "id": "ytterbium",
+      "en": "Ytterbium",
+      "ru": "Иттербий",
+      "kind": "element"
+    },
+    {
+      "id": "lutetium",
+      "en": "Lutetium",
+      "ru": "Лютеций",
+      "kind": "element"
+    },
+    {
+      "id": "thorium",
+      "en": "Thorium",
+      "ru": "Торий",
+      "kind": "element"
+    },
+    {
+      "id": "protactinium",
+      "en": "Protactinium",
+      "ru": "Протактиний",
+      "kind": "element"
+    },
+    {
+      "id": "uranium",
+      "en": "Uranium",
+      "ru": "Уран",
+      "kind": "element"
+    },
+    {
+      "id": "neptunium",
+      "en": "Neptunium",
+      "ru": "Нептуний",
+      "kind": "element"
+    },
+    {
+      "id": "plutonium",
+      "en": "Plutonium",
+      "ru": "Плутоний",
+      "kind": "element"
+    },
+    {
+      "id": "americium",
+      "en": "Americium",
+      "ru": "Америций",
+      "kind": "element"
+    },
+    {
+      "id": "curium",
+      "en": "Curium",
+      "ru": "Кюрий",
+      "kind": "element"
+    },
+    {
+      "id": "berkelium",
+      "en": "Berkelium",
+      "ru": "Берклий",
+      "kind": "element"
+    },
+    {
+      "id": "californium",
+      "en": "Californium",
+      "ru": "Калифорний",
+      "kind": "element"
+    },
+    {
+      "id": "einsteinium",
+      "en": "Einsteinium",
+      "ru": "Эйнштейний",
+      "kind": "element"
+    },
+    {
+      "id": "fermium",
+      "en": "Fermium",
+      "ru": "Фермий",
+      "kind": "element"
+    },
+    {
+      "id": "mendelevium",
+      "en": "Mendelevium",
+      "ru": "Менделевий",
+      "kind": "element"
+    },
+    {
+      "id": "nobelium",
+      "en": "Nobelium",
+      "ru": "Нобелий",
+      "kind": "element"
+    },
+    {
+      "id": "lawrencium",
+      "en": "Lawrencium",
+      "ru": "Лоуренсий",
+      "kind": "element"
+    },
+    {
+      "id": "brass",
+      "en": "Brass",
+      "ru": "Латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "cartridge_brass",
+      "en": "Cartridge Brass",
+      "ru": "Патронная латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "naval_brass",
+      "en": "Naval Brass",
+      "ru": "Морская латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "admiralty_brass",
+      "en": "Admiralty Brass",
+      "ru": "Адмиралтейская латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "muntz_metal",
+      "en": "Muntz Metal",
+      "ru": "Мунц-металл",
+      "kind": "alloy"
+    },
+    {
+      "id": "red_brass",
+      "en": "Red Brass",
+      "ru": "Красная латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "yellow_brass",
+      "en": "Yellow Brass",
+      "ru": "Жёлтая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "alpha_brass",
+      "en": "Alpha Brass",
+      "ru": "Альфа-латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "alpha_beta_brass",
+      "en": "Alpha-Beta Brass",
+      "ru": "Альфа-бета латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "leaded_brass",
+      "en": "Leaded Brass",
+      "ru": "Свинцовистая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "silicon_brass",
+      "en": "Silicon Brass",
+      "ru": "Кремнистая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "manganese_brass",
+      "en": "Manganese Brass",
+      "ru": "Марганцевая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "tin_brass",
+      "en": "Tin Brass",
+      "ru": "Оловянистая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "dezincification_resistant_brass",
+      "en": "DZR Brass",
+      "ru": "Латунь, стойкая к обесцинкованию",
+      "kind": "alloy"
+    },
+    {
+      "id": "tin_bronze",
+      "en": "Tin Bronze",
+      "ru": "Оловянная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "phosphor_bronze",
+      "en": "Phosphor Bronze",
+      "ru": "Фосфористая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "aluminum_bronze",
+      "en": "Aluminum Bronze",
+      "ru": "Алюминиевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "silicon_bronze",
+      "en": "Silicon Bronze",
+      "ru": "Кремнистая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "manganese_bronze",
+      "en": "Manganese Bronze",
+      "ru": "Марганцевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "leaded_bronze",
+      "en": "Leaded Bronze",
+      "ru": "Свинцовистая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "nickel_aluminum_bronze",
+      "en": "Nickel Aluminum Bronze",
+      "ru": "Никель-алюминиевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "beryllium_copper",
+      "en": "Beryllium Copper",
+      "ru": "Бериллиевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "bell_metal",
+      "en": "Bell Metal",
+      "ru": "Колокольный металл",
+      "kind": "alloy"
+    },
+    {
+      "id": "gunmetal",
+      "en": "Gunmetal",
+      "ru": "Пушечная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "speculum_metal",
+      "en": "Speculum Metal",
+      "ru": "Зеркальный металл",
+      "kind": "alloy"
+    },
+    {
+      "id": "cannon_bronze",
+      "en": "Cannon Bronze",
+      "ru": "Орудийная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "statuary_bronze",
+      "en": "Statuary Bronze",
+      "ru": "Скульптурная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "arsenical_bronze",
+      "en": "Arsenical Bronze",
+      "ru": "Мышьяковистая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "carbon_steel",
+      "en": "Carbon Steel",
+      "ru": "Углеродистая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "mild_steel",
+      "en": "Mild Steel",
+      "ru": "Мягкая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "high_carbon_steel",
+      "en": "High-Carbon Steel",
+      "ru": "Высокоуглеродистая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "spring_steel",
+      "en": "Spring Steel",
+      "ru": "Рессорно-пружинная сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "tool_steel",
+      "en": "Tool Steel",
+      "ru": "Инструментальная сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "weathering_steel",
+      "en": "Weathering Steel",
+      "ru": "Атмосферостойкая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "hadfield_steel",
+      "en": "Hadfield Steel",
+      "ru": "Сталь Гадфильда",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_200",
+      "en": "Maraging Steel 200",
+      "ru": "Мартенситностареющая сталь 200",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_250",
+      "en": "Maraging Steel 250",
+      "ru": "Мартенситностареющая сталь 250",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_300",
+      "en": "Maraging Steel 300",
+      "ru": "Мартенситностареющая сталь 300",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_350",
+      "en": "Maraging Steel 350",
+      "ru": "Мартенситностареющая сталь 350",
+      "kind": "alloy"
+    },
+    {
+      "id": "4130_steel",
+      "en": "AISI 4130 Steel",
+      "ru": "Сталь AISI 4130",
+      "kind": "alloy"
+    },
+    {
+      "id": "4140_steel",
+      "en": "AISI 4140 Steel",
+      "ru": "Сталь AISI 4140",
+      "kind": "alloy"
+    },
+    {
+      "id": "4340_steel",
+      "en": "AISI 4340 Steel",
+      "ru": "Сталь AISI 4340",
+      "kind": "alloy"
+    },
+    {
+      "id": "52100_steel",
+      "en": "AISI 52100 Steel",
+      "ru": "Сталь AISI 52100",
+      "kind": "alloy"
+    },
+    {
+      "id": "8620_steel",
+      "en": "AISI 8620 Steel",
+      "ru": "Сталь AISI 8620",
+      "kind": "alloy"
+    },
+    {
+      "id": "9310_steel",
+      "en": "AISI 9310 Steel",
+      "ru": "Сталь AISI 9310",
+      "kind": "alloy"
+    },
+    {
+      "id": "1080_steel",
+      "en": "AISI 1080 Steel",
+      "ru": "Сталь AISI 1080",
+      "kind": "alloy"
+    },
+    {
+      "id": "1095_steel",
+      "en": "AISI 1095 Steel",
+      "ru": "Сталь AISI 1095",
+      "kind": "alloy"
+    },
+    {
+      "id": "a2_tool_steel",
+      "en": "A2 Tool Steel",
+      "ru": "Инструментальная сталь A2",
+      "kind": "alloy"
+    },
+    {
+      "id": "d2_tool_steel",
+      "en": "D2 Tool Steel",
+      "ru": "Инструментальная сталь D2",
+      "kind": "alloy"
+    },
+    {
+      "id": "o1_tool_steel",
+      "en": "O1 Tool Steel",
+      "ru": "Инструментальная сталь O1",
+      "kind": "alloy"
+    },
+    {
+      "id": "h13_tool_steel",
+      "en": "H13 Tool Steel",
+      "ru": "Инструментальная сталь H13",
+      "kind": "alloy"
+    },
+    {
+      "id": "m2_high_speed_steel",
+      "en": "M2 High-Speed Steel",
+      "ru": "Быстрорежущая сталь M2",
+      "kind": "alloy"
+    },
+    {
+      "id": "t1_high_speed_steel",
+      "en": "T1 High-Speed Steel",
+      "ru": "Быстрорежущая сталь T1",
+      "kind": "alloy"
+    },
+    {
+      "id": "5160_spring_steel",
+      "en": "AISI 5160 Spring Steel",
+      "ru": "Пружинная сталь AISI 5160",
+      "kind": "alloy"
+    },
+    {
+      "id": "6150_spring_steel",
+      "en": "AISI 6150 Spring Steel",
+      "ru": "Пружинная сталь AISI 6150",
+      "kind": "alloy"
+    },
+    {
+      "id": "9260_spring_steel",
+      "en": "AISI 9260 Spring Steel",
+      "ru": "Пружинная сталь AISI 9260",
+      "kind": "alloy"
+    },
+    {
+      "id": "304_stainless_steel",
+      "en": "AISI 304 Stainless Steel",
+      "ru": "Нержавеющая сталь AISI 304",
+      "kind": "alloy"
+    },
+    {
+      "id": "316_stainless_steel",
+      "en": "AISI 316 Stainless Steel",
+      "ru": "Нержавеющая сталь AISI 316",
+      "kind": "alloy"
+    },
+    {
+      "id": "410_stainless_steel",
+      "en": "AISI 410 Stainless Steel",
+      "ru": "Нержавеющая сталь AISI 410",
+      "kind": "alloy"
+    },
+    {
+      "id": "17_4ph_stainless_steel",
+      "en": "17-4 PH Stainless Steel",
+      "ru": "Нержавеющая сталь 17-4 PH",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_600",
+      "en": "Inconel 600",
+      "ru": "Инконель 600",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_625",
+      "en": "Inconel 625",
+      "ru": "Инконель 625",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_718",
+      "en": "Inconel 718",
+      "ru": "Инконель 718",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_x750",
+      "en": "Inconel X-750",
+      "ru": "Инконель X-750",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_690",
+      "en": "Inconel 690",
+      "ru": "Инконель 690",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_c276",
+      "en": "Hastelloy C-276",
+      "ru": "Хастеллой C-276",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_c22",
+      "en": "Hastelloy C-22",
+      "ru": "Хастеллой C-22",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_b2",
+      "en": "Hastelloy B-2",
+      "ru": "Хастеллой B-2",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_x",
+      "en": "Hastelloy X",
+      "ru": "Хастеллой X",
+      "kind": "alloy"
+    },
+    {
+      "id": "monel_400",
+      "en": "Monel 400",
+      "ru": "Монель 400",
+      "kind": "alloy"
+    },
+    {
+      "id": "monel_k500",
+      "en": "Monel K-500",
+      "ru": "Монель K-500",
+      "kind": "alloy"
+    },
+    {
+      "id": "nimonic_80a",
+      "en": "Nimonic 80A",
+      "ru": "Нимоник 80A",
+      "kind": "alloy"
+    },
+    {
+      "id": "nimonic_90",
+      "en": "Nimonic 90",
+      "ru": "Нимоник 90",
+      "kind": "alloy"
+    },
+    {
+      "id": "waspaloy",
+      "en": "Waspaloy",
+      "ru": "Васпалой",
+      "kind": "alloy"
+    },
+    {
+      "id": "haynes_25",
+      "en": "Haynes 25 (L-605)",
+      "ru": "Хейнс 25 (L-605)",
+      "kind": "alloy"
+    },
+    {
+      "id": "haynes_188",
+      "en": "Haynes 188",
+      "ru": "Хейнс 188",
+      "kind": "alloy"
+    },
+    {
+      "id": "incoloy_800",
+      "en": "Incoloy 800",
+      "ru": "Инколой 800",
+      "kind": "alloy"
+    },
+    {
+      "id": "incoloy_825",
+      "en": "Incoloy 825",
+      "ru": "Инколой 825",
+      "kind": "alloy"
+    },
+    {
+      "id": "invar_36",
+      "en": "Invar 36",
+      "ru": "Инвар 36",
+      "kind": "alloy"
+    },
+    {
+      "id": "kovar",
+      "en": "Kovar",
+      "ru": "Ковар",
+      "kind": "alloy"
+    },
+    {
+      "id": "2024_aluminum",
+      "en": "2024 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 2024",
+      "kind": "alloy"
+    },
+    {
+      "id": "2017_aluminum",
+      "en": "2017 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 2017",
+      "kind": "alloy"
+    },
+    {
+      "id": "2219_aluminum",
+      "en": "2219 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 2219",
+      "kind": "alloy"
+    },
+    {
+      "id": "3003_aluminum",
+      "en": "3003 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 3003",
+      "kind": "alloy"
+    },
+    {
+      "id": "5052_aluminum",
+      "en": "5052 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 5052",
+      "kind": "alloy"
+    },
+    {
+      "id": "5083_aluminum",
+      "en": "5083 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 5083",
+      "kind": "alloy"
+    },
+    {
+      "id": "6061_aluminum",
+      "en": "6061 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 6061",
+      "kind": "alloy"
+    },
+    {
+      "id": "6063_aluminum",
+      "en": "6063 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 6063",
+      "kind": "alloy"
+    },
+    {
+      "id": "7050_aluminum",
+      "en": "7050 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 7050",
+      "kind": "alloy"
+    },
+    {
+      "id": "7075_aluminum",
+      "en": "7075 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 7075",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti6al4v",
+      "en": "Ti-6Al-4V (Grade 5)",
+      "ru": "Титановый сплав Ti-6Al-4V",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti6al4veli",
+      "en": "Ti-6Al-4V ELI (Grade 23)",
+      "ru": "Титановый сплав Ti-6Al-4V ELI",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti3al2_5v",
+      "en": "Ti-3Al-2.5V (Grade 9)",
+      "ru": "Титановый сплав Ti-3Al-2.5V",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti6al2sn4zr2mo",
+      "en": "Ti-6Al-2Sn-4Zr-2Mo",
+      "ru": "Титановый сплав Ti-6Al-2Sn-4Zr-2Mo",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti10v2fe3al",
+      "en": "Ti-10V-2Fe-3Al",
+      "ru": "Титановый сплав Ti-10V-2Fe-3Al",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti15v3cr3sn3al",
+      "en": "Ti-15V-3Cr-3Sn-3Al",
+      "ru": "Титановый сплав Ti-15V-3Cr-3Sn-3Al",
+      "kind": "alloy"
+    },
+    {
+      "id": "titanium_grade12",
+      "en": "Titanium Grade 12",
+      "ru": "Титановый сплав Grade 12",
+      "kind": "alloy"
+    },
+    {
+      "id": "titanium_beta_c",
+      "en": "Ti Beta-C",
+      "ru": "Титановый сплав Beta-C",
+      "kind": "alloy"
+    },
+    {
+      "id": "az31_magnesium",
+      "en": "AZ31 Magnesium Alloy",
+      "ru": "Магниевый сплав AZ31",
+      "kind": "alloy"
+    },
+    {
+      "id": "az91_magnesium",
+      "en": "AZ91 Magnesium Alloy",
+      "ru": "Магниевый сплав AZ91",
+      "kind": "alloy"
+    },
+    {
+      "id": "zk60_magnesium",
+      "en": "ZK60 Magnesium Alloy",
+      "ru": "Магниевый сплав ZK60",
+      "kind": "alloy"
+    },
+    {
+      "id": "we43_magnesium",
+      "en": "WE43 Magnesium Alloy",
+      "ru": "Магниевый сплав WE43",
+      "kind": "alloy"
+    },
+    {
+      "id": "am60_magnesium",
+      "en": "AM60 Magnesium Alloy",
+      "ru": "Магниевый сплав AM60",
+      "kind": "alloy"
+    },
+    {
+      "id": "nitinol",
+      "en": "Nitinol",
+      "ru": "Нитинол",
+      "kind": "alloy"
+    },
+    {
+      "id": "nichrome_80_20",
+      "en": "Nichrome 80/20",
+      "ru": "Нихром 80/20",
+      "kind": "alloy"
+    },
+    {
+      "id": "constantan",
+      "en": "Constantan",
+      "ru": "Константан",
+      "kind": "alloy"
+    },
+    {
+      "id": "manganin",
+      "en": "Manganin",
+      "ru": "Манганин",
+      "kind": "alloy"
+    },
+    {
+      "id": "kanthal_a1",
+      "en": "Kanthal A-1",
+      "ru": "Кантал A-1",
+      "kind": "alloy"
+    },
+    {
+      "id": "stellite_6",
+      "en": "Stellite 6",
+      "ru": "Стеллит 6",
+      "kind": "alloy"
+    },
+    {
+      "id": "sac305",
+      "en": "SAC305 Lead-Free Solder",
+      "ru": "Бессвинцовый припой SAC305",
+      "kind": "alloy"
+    },
+    {
+      "id": "woods_metal",
+      "en": "Wood's Metal",
+      "ru": "Сплав Вуда",
+      "kind": "alloy"
+    }
+  ],
+  "dust_ores": [
+    "sulfur",
+    "saltpeter",
+    "apatite",
+    "borax",
+    "graphite",
+    "quartzite",
+    "fluorite",
+    "phosphorite",
+    "cinnabar",
+    "gypsum",
+    "calcite",
+    "dolomite",
+    "magnesite",
+    "kaolinite",
+    "talc",
+    "barite",
+    "celestite",
+    "scheelite",
+    "wolframite",
+    "cassiterite",
+    "galena",
+    "sphalerite",
+    "chromite",
+    "ilmenite",
+    "rutile",
+    "monazite",
+    "bastnasite",
+    "cryolite",
+    "alunite",
+    "sylvite",
+    "halite",
+    "carnallite",
+    "langbeinite",
+    "kieserite",
+    "epsomite",
+    "anhydrite",
+    "pyrite",
+    "arsenopyrite",
+    "realgar",
+    "orpiment",
+    "bauxite",
+    "bornite",
+    "chalcopyrite",
+    "chalcocite",
+    "covellite",
+    "enargite",
+    "tetrahedrite",
+    "stibnite",
+    "molybdenite",
+    "powellite",
+    "columbite",
+    "tantalite",
+    "pyrolusite",
+    "manganite",
+    "hausmannite",
+    "rhodochrosite",
+    "pentlandite",
+    "millerite",
+    "niccolite",
+    "cobaltite",
+    "skutterudite",
+    "uraninite",
+    "carnotite",
+    "autunite",
+    "torbernite",
+    "xenotime",
+    "allanite",
+    "euxenite",
+    "gadolinite",
+    "anglesite",
+    "cerussite",
+    "smithsonite",
+    "hemimorphite",
+    "willemite",
+    "franklinite",
+    "magnetite",
+    "hematite",
+    "goethite",
+    "limonite",
+    "siderite",
+    "ankerite",
+    "anatase",
+    "brookite",
+    "perovskite",
+    "vanadinite",
+    "lepidolite",
+    "spodumene",
+    "petalite",
+    "amblygonite",
+    "pollucite",
+    "garnierite",
+    "chrysotile",
+    "antigorite",
+    "serpentine",
+    "magnesiochromite",
+    "braunite",
+    "bournonite",
+    "jamesonite",
+    "ilvaite",
+    "dumortierite"
+  ],
+  "crystals": [
+    "amethyst",
+    "ruby",
+    "sapphire",
+    "emerald",
+    "topaz",
+    "onyx",
+    "opal",
+    "garnet",
+    "jade",
+    "tourmaline",
+    "aquamarine",
+    "citrine",
+    "peridot",
+    "moonstone",
+    "alexandrite",
+    "spinel",
+    "tanzanite",
+    "zircon",
+    "iolite",
+    "chrysoberyl",
+    "agate",
+    "carnelian",
+    "chalcedony",
+    "chrysoprase",
+    "turquoise",
+    "malachite",
+    "azurite",
+    "obsidian",
+    "labradorite",
+    "sunstone",
+    "pietersite",
+    "sugilite",
+    "charoite",
+    "amazonite",
+    "kyanite",
+    "kunzite",
+    "morganite",
+    "heliodor",
+    "phenakite",
+    "danburite",
+    "benitoite",
+    "painite",
+    "grandidierite",
+    "jeremejevite",
+    "taaffeite",
+    "musgravite",
+    "poudretteite",
+    "serendibite",
+    "eudialyte",
+    "scapolite",
+    "vesuvianite",
+    "prehnite",
+    "datolite",
+    "apophyllite",
+    "stilbite",
+    "heulandite",
+    "scolecite",
+    "natrolite",
+    "analcime",
+    "leucite",
+    "nepheline",
+    "lazurite",
+    "hackmanite",
+    "sodalite",
+    "hauyne",
+    "fluorapatite",
+    "moissanite",
+    "danalite",
+    "goshenite",
+    "red_beryl",
+    "milarite",
+    "cordierite",
+    "thulite",
+    "zoisite",
+    "epidote",
+    "clinozoisite",
+    "titanite",
+    "axinite",
+    "staurolite",
+    "andalusite",
+    "sillimanite",
+    "variscite",
+    "wardite",
+    "wulfenite",
+    "crocoite",
+    "fluorite_blue",
+    "fluorite_green",
+    "fluorite_purple",
+    "quartz_rose",
+    "smoky_quartz",
+    "rutilated_quartz",
+    "mookaite",
+    "unakite",
+    "rhodonite",
+    "rhodochrosite_gem",
+    "charoite_gem",
+    "sugilite_gem",
+    "variscite_gem",
+    "apatite_gem",
+    "iolite_gem"
+  ],
+  "sources": [
+    {
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "scope": "Element identities and official element names; elemental metal classification is conventional and may vary for borderline elements."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_named_alloys",
+      "scope": "Cross-check for established named alloy families and grades."
+    },
+    {
+      "url": "https://www.totalmateria.com/en-us/material-basics-properties/metal-composition/",
+      "scope": "Examples and naming of commercial aluminum, titanium, brass, bronze and steel alloy grades."
+    },
+    {
+      "url": "https://www.elmetals.com/materials.html",
+      "scope": "Cross-check of commercial alloy designations and families."
+    }
+  ],
+  "dust_ore_names": {
+    "sulfur": {
+      "en": "Sulfur",
+      "ru": "Сера"
+    },
+    "saltpeter": {
+      "en": "Saltpeter",
+      "ru": "Селитра"
+    },
+    "apatite": {
+      "en": "Apatite",
+      "ru": "Апатит"
+    },
+    "borax": {
+      "en": "Borax",
+      "ru": "Бура"
+    },
+    "graphite": {
+      "en": "Graphite",
+      "ru": "Графит"
+    },
+    "quartzite": {
+      "en": "Quartzite",
+      "ru": "Кварцит"
+    },
+    "fluorite": {
+      "en": "Fluorite",
+      "ru": "Флюорит"
+    },
+    "phosphorite": {
+      "en": "Phosphorite",
+      "ru": "Фосфорит"
+    },
+    "cinnabar": {
+      "en": "Cinnabar",
+      "ru": "Киноварь"
+    },
+    "gypsum": {
+      "en": "Gypsum",
+      "ru": "Гипс"
+    },
+    "calcite": {
+      "en": "Calcite",
+      "ru": "Кальцит"
+    },
+    "dolomite": {
+      "en": "Dolomite",
+      "ru": "Доломит"
+    },
+    "magnesite": {
+      "en": "Magnesite",
+      "ru": "Магнезит"
+    },
+    "kaolinite": {
+      "en": "Kaolinite",
+      "ru": "Каолинит"
+    },
+    "talc": {
+      "en": "Talc",
+      "ru": "Тальк"
+    },
+    "barite": {
+      "en": "Barite",
+      "ru": "Барит"
+    },
+    "celestite": {
+      "en": "Celestite",
+      "ru": "Целестин"
+    },
+    "scheelite": {
+      "en": "Scheelite",
+      "ru": "Шеелит"
+    },
+    "wolframite": {
+      "en": "Wolframite",
+      "ru": "Вольфрамит"
+    },
+    "cassiterite": {
+      "en": "Cassiterite",
+      "ru": "Касситерит"
+    },
+    "galena": {
+      "en": "Galena",
+      "ru": "Галенит"
+    },
+    "sphalerite": {
+      "en": "Sphalerite",
+      "ru": "Сфалерит"
+    },
+    "chromite": {
+      "en": "Chromite",
+      "ru": "Хромит"
+    },
+    "ilmenite": {
+      "en": "Ilmenite",
+      "ru": "Ильменит"
+    },
+    "rutile": {
+      "en": "Rutile",
+      "ru": "Рутил"
+    },
+    "monazite": {
+      "en": "Monazite",
+      "ru": "Монацит"
+    },
+    "bastnasite": {
+      "en": "Bastnasite",
+      "ru": "Бастнезит"
+    },
+    "cryolite": {
+      "en": "Cryolite",
+      "ru": "Криолит"
+    },
+    "alunite": {
+      "en": "Alunite",
+      "ru": "Алунит"
+    },
+    "sylvite": {
+      "en": "Sylvite",
+      "ru": "Сильвин"
+    },
+    "halite": {
+      "en": "Halite",
+      "ru": "Галит"
+    },
+    "carnallite": {
+      "en": "Carnallite",
+      "ru": "Карналлит"
+    },
+    "langbeinite": {
+      "en": "Langbeinite",
+      "ru": "Лангбейнит"
+    },
+    "kieserite": {
+      "en": "Kieserite",
+      "ru": "Кизерит"
+    },
+    "epsomite": {
+      "en": "Epsomite",
+      "ru": "Эпсомит"
+    },
+    "anhydrite": {
+      "en": "Anhydrite",
+      "ru": "Ангидрит"
+    },
+    "pyrite": {
+      "en": "Pyrite",
+      "ru": "Пирит"
+    },
+    "arsenopyrite": {
+      "en": "Arsenopyrite",
+      "ru": "Арсенопирит"
+    },
+    "realgar": {
+      "en": "Realgar",
+      "ru": "Реальгар"
+    },
+    "orpiment": {
+      "en": "Orpiment",
+      "ru": "Аурипигмент"
+    },
+    "bauxite": {
+      "en": "Bauxite",
+      "ru": "Боксит"
+    },
+    "bornite": {
+      "en": "Bornite",
+      "ru": "Борнит"
+    },
+    "chalcopyrite": {
+      "en": "Chalcopyrite",
+      "ru": "Халькопирит"
+    },
+    "chalcocite": {
+      "en": "Chalcocite",
+      "ru": "Халькозин"
+    },
+    "covellite": {
+      "en": "Covellite",
+      "ru": "Ковеллин"
+    },
+    "enargite": {
+      "en": "Enargite",
+      "ru": "Энаргит"
+    },
+    "tetrahedrite": {
+      "en": "Tetrahedrite",
+      "ru": "Тетраэдрит"
+    },
+    "stibnite": {
+      "en": "Stibnite",
+      "ru": "Стибнит"
+    },
+    "molybdenite": {
+      "en": "Molybdenite",
+      "ru": "Молибденит"
+    },
+    "powellite": {
+      "en": "Powellite",
+      "ru": "Повеллит"
+    },
+    "columbite": {
+      "en": "Columbite",
+      "ru": "Колумбит"
+    },
+    "tantalite": {
+      "en": "Tantalite",
+      "ru": "Танталит"
+    },
+    "pyrolusite": {
+      "en": "Pyrolusite",
+      "ru": "Пиролюзит"
+    },
+    "manganite": {
+      "en": "Manganite",
+      "ru": "Манганит"
+    },
+    "hausmannite": {
+      "en": "Hausmannite",
+      "ru": "Гаусманит"
+    },
+    "rhodochrosite": {
+      "en": "Rhodochrosite",
+      "ru": "Родохрозит"
+    },
+    "pentlandite": {
+      "en": "Pentlandite",
+      "ru": "Пентландит"
+    },
+    "millerite": {
+      "en": "Millerite",
+      "ru": "Миллерит"
+    },
+    "niccolite": {
+      "en": "Niccolite",
+      "ru": "Никколит"
+    },
+    "cobaltite": {
+      "en": "Cobaltite",
+      "ru": "Кобальтин"
+    },
+    "skutterudite": {
+      "en": "Skutterudite",
+      "ru": "Скуттерудит"
+    },
+    "uraninite": {
+      "en": "Uraninite",
+      "ru": "Уранинит"
+    },
+    "carnotite": {
+      "en": "Carnotite",
+      "ru": "Карнотит"
+    },
+    "autunite": {
+      "en": "Autunite",
+      "ru": "Аунинит"
+    },
+    "torbernite": {
+      "en": "Torbernite",
+      "ru": "Торбернит"
+    },
+    "xenotime": {
+      "en": "Xenotime",
+      "ru": "Ксенотим"
+    },
+    "allanite": {
+      "en": "Allanite",
+      "ru": "Алланит"
+    },
+    "euxenite": {
+      "en": "Euxenite",
+      "ru": "Эуксенит"
+    },
+    "gadolinite": {
+      "en": "Gadolinite",
+      "ru": "Гадолинит"
+    },
+    "anglesite": {
+      "en": "Anglesite",
+      "ru": "Англезит"
+    },
+    "cerussite": {
+      "en": "Cerussite",
+      "ru": "Церуссит"
+    },
+    "smithsonite": {
+      "en": "Smithsonite",
+      "ru": "Смитсонит"
+    },
+    "hemimorphite": {
+      "en": "Hemimorphite",
+      "ru": "Гемиморфит"
+    },
+    "willemite": {
+      "en": "Willemite",
+      "ru": "Виллемит"
+    },
+    "franklinite": {
+      "en": "Franklinite",
+      "ru": "Франклинит"
+    },
+    "magnetite": {
+      "en": "Magnetite",
+      "ru": "Магнетит"
+    },
+    "hematite": {
+      "en": "Hematite",
+      "ru": "Гематит"
+    },
+    "goethite": {
+      "en": "Goethite",
+      "ru": "Гётит"
+    },
+    "limonite": {
+      "en": "Limonite",
+      "ru": "Лимонит"
+    },
+    "siderite": {
+      "en": "Siderite",
+      "ru": "Сидерит"
+    },
+    "ankerite": {
+      "en": "Ankerite",
+      "ru": "Анкерит"
+    },
+    "anatase": {
+      "en": "Anatase",
+      "ru": "Анатаз"
+    },
+    "brookite": {
+      "en": "Brookite",
+      "ru": "Брукит"
+    },
+    "perovskite": {
+      "en": "Perovskite",
+      "ru": "Перовскит"
+    },
+    "vanadinite": {
+      "en": "Vanadinite",
+      "ru": "Ванадинит"
+    },
+    "lepidolite": {
+      "en": "Lepidolite",
+      "ru": "Лепидолит"
+    },
+    "spodumene": {
+      "en": "Spodumene",
+      "ru": "Сподумен"
+    },
+    "petalite": {
+      "en": "Petalite",
+      "ru": "Петалит"
+    },
+    "amblygonite": {
+      "en": "Amblygonite",
+      "ru": "Амблигонит"
+    },
+    "pollucite": {
+      "en": "Pollucite",
+      "ru": "Поллуцит"
+    },
+    "garnierite": {
+      "en": "Garnierite",
+      "ru": "Гарниерит"
+    },
+    "chrysotile": {
+      "en": "Chrysotile",
+      "ru": "Хризотил"
+    },
+    "antigorite": {
+      "en": "Antigorite",
+      "ru": "Антигорит"
+    },
+    "serpentine": {
+      "en": "Serpentine",
+      "ru": "Серпентин"
+    },
+    "magnesiochromite": {
+      "en": "Magnesiochromite",
+      "ru": "Магнезиохромит"
+    },
+    "braunite": {
+      "en": "Braunite",
+      "ru": "Браунит"
+    },
+    "bournonite": {
+      "en": "Bournonite",
+      "ru": "Бурнонит"
+    },
+    "jamesonite": {
+      "en": "Jamesonite",
+      "ru": "Джемсонит"
+    },
+    "dumortierite": {
+      "en": "Dumortierite",
+      "ru": "Дюмортьерит"
+    },
+    "ilvaite": {
+      "en": "Ilvaite",
+      "ru": "Ильваит"
+    }
+  },
+  "crystal_names": {
+    "amethyst": {
+      "en": "Amethyst",
+      "ru": "Аметист"
+    },
+    "ruby": {
+      "en": "Ruby",
+      "ru": "Рубин"
+    },
+    "sapphire": {
+      "en": "Sapphire",
+      "ru": "Сапфир"
+    },
+    "emerald": {
+      "en": "Emerald",
+      "ru": "Изумруд"
+    },
+    "topaz": {
+      "en": "Topaz",
+      "ru": "Топаз"
+    },
+    "onyx": {
+      "en": "Onyx",
+      "ru": "Оникс"
+    },
+    "opal": {
+      "en": "Opal",
+      "ru": "Опал"
+    },
+    "garnet": {
+      "en": "Garnet",
+      "ru": "Гранат"
+    },
+    "jade": {
+      "en": "Jade",
+      "ru": "Нефрит"
+    },
+    "tourmaline": {
+      "en": "Tourmaline",
+      "ru": "Турмалин"
+    },
+    "aquamarine": {
+      "en": "Aquamarine",
+      "ru": "Аквамарин"
+    },
+    "citrine": {
+      "en": "Citrine",
+      "ru": "Цитрин"
+    },
+    "peridot": {
+      "en": "Peridot",
+      "ru": "Перидот"
+    },
+    "moonstone": {
+      "en": "Moonstone",
+      "ru": "Лунный камень"
+    },
+    "alexandrite": {
+      "en": "Alexandrite",
+      "ru": "Александрит"
+    },
+    "spinel": {
+      "en": "Spinel",
+      "ru": "Шпинель"
+    },
+    "tanzanite": {
+      "en": "Tanzanite",
+      "ru": "Танзанит"
+    },
+    "zircon": {
+      "en": "Zircon",
+      "ru": "Циркон"
+    },
+    "iolite": {
+      "en": "Iolite",
+      "ru": "Иолит"
+    },
+    "chrysoberyl": {
+      "en": "Chrysoberyl",
+      "ru": "Хризоберилл"
+    },
+    "agate": {
+      "en": "Agate",
+      "ru": "Агат"
+    },
+    "carnelian": {
+      "en": "Carnelian",
+      "ru": "Сердолик"
+    },
+    "chalcedony": {
+      "en": "Chalcedony",
+      "ru": "Халцедон"
+    },
+    "chrysoprase": {
+      "en": "Chrysoprase",
+      "ru": "Хризопраз"
+    },
+    "turquoise": {
+      "en": "Turquoise",
+      "ru": "Бирюза"
+    },
+    "malachite": {
+      "en": "Malachite",
+      "ru": "Малахит"
+    },
+    "azurite": {
+      "en": "Azurite",
+      "ru": "Азурит"
+    },
+    "obsidian": {
+      "en": "Obsidian",
+      "ru": "Обсидиан"
+    },
+    "labradorite": {
+      "en": "Labradorite",
+      "ru": "Лабрадорит"
+    },
+    "sunstone": {
+      "en": "Sunstone",
+      "ru": "Солнечный камень"
+    },
+    "pietersite": {
+      "en": "Pietersite",
+      "ru": "Петерсит"
+    },
+    "sugilite": {
+      "en": "Sugilite",
+      "ru": "Сугилит"
+    },
+    "charoite": {
+      "en": "Charoite",
+      "ru": "Чароит"
+    },
+    "amazonite": {
+      "en": "Amazonite",
+      "ru": "Амазонит"
+    },
+    "kyanite": {
+      "en": "Kyanite",
+      "ru": "Кианит"
+    },
+    "kunzite": {
+      "en": "Kunzite",
+      "ru": "Кунцит"
+    },
+    "morganite": {
+      "en": "Morganite",
+      "ru": "Морганит"
+    },
+    "heliodor": {
+      "en": "Heliodor",
+      "ru": "Гелиодор"
+    },
+    "phenakite": {
+      "en": "Phenakite",
+      "ru": "Фенакит"
+    },
+    "danburite": {
+      "en": "Danburite",
+      "ru": "Данбурит"
+    },
+    "benitoite": {
+      "en": "Benitoite",
+      "ru": "Бенитоит"
+    },
+    "painite": {
+      "en": "Painite",
+      "ru": "Пейнит"
+    },
+    "grandidierite": {
+      "en": "Grandidierite",
+      "ru": "Гранди́дьерит"
+    },
+    "jeremejevite": {
+      "en": "Jeremejevite",
+      "ru": "Еремеевит"
+    },
+    "taaffeite": {
+      "en": "Taaffeite",
+      "ru": "Тааффеит"
+    },
+    "musgravite": {
+      "en": "Musgravite",
+      "ru": "Мусгравит"
+    },
+    "poudretteite": {
+      "en": "Poudretteite",
+      "ru": "Пудреттеит"
+    },
+    "serendibite": {
+      "en": "Serendibite",
+      "ru": "Серендибит"
+    },
+    "eudialyte": {
+      "en": "Eudialyte",
+      "ru": "Эвдиалит"
+    },
+    "scapolite": {
+      "en": "Scapolite",
+      "ru": "Скаполит"
+    },
+    "vesuvianite": {
+      "en": "Vesuvianite",
+      "ru": "Везувиан"
+    },
+    "prehnite": {
+      "en": "Prehnite",
+      "ru": "Пренит"
+    },
+    "datolite": {
+      "en": "Datolite",
+      "ru": "Датолит"
+    },
+    "apophyllite": {
+      "en": "Apophyllite",
+      "ru": "Апофиллит"
+    },
+    "stilbite": {
+      "en": "Stilbite",
+      "ru": "Стильбит"
+    },
+    "heulandite": {
+      "en": "Heulandite",
+      "ru": "Гейландит"
+    },
+    "scolecite": {
+      "en": "Scolecite",
+      "ru": "Сколецит"
+    },
+    "natrolite": {
+      "en": "Natrolite",
+      "ru": "Натролит"
+    },
+    "analcime": {
+      "en": "Analcime",
+      "ru": "Анальцим"
+    },
+    "leucite": {
+      "en": "Leucite",
+      "ru": "Лейцит"
+    },
+    "nepheline": {
+      "en": "Nepheline",
+      "ru": "Нефелин"
+    },
+    "lazurite": {
+      "en": "Lazurite",
+      "ru": "Лазурит"
+    },
+    "hackmanite": {
+      "en": "Hackmanite",
+      "ru": "Гакманит"
+    },
+    "sodalite": {
+      "en": "Sodalite",
+      "ru": "Содалит"
+    },
+    "hauyne": {
+      "en": "Hauyne",
+      "ru": "Ауин"
+    },
+    "fluorapatite": {
+      "en": "Fluorapatite",
+      "ru": "Фторапатит"
+    },
+    "moissanite": {
+      "en": "Moissanite",
+      "ru": "Муассанит"
+    },
+    "danalite": {
+      "en": "Danalite",
+      "ru": "Даналит"
+    },
+    "goshenite": {
+      "en": "Goshenite",
+      "ru": "Гошенит"
+    },
+    "red_beryl": {
+      "en": "Red Beryl",
+      "ru": "Красный берилл"
+    },
+    "milarite": {
+      "en": "Milarite",
+      "ru": "Миларит"
+    },
+    "cordierite": {
+      "en": "Cordierite",
+      "ru": "Кордиерит"
+    },
+    "thulite": {
+      "en": "Thulite",
+      "ru": "Тулит"
+    },
+    "zoisite": {
+      "en": "Zoisite",
+      "ru": "Цоизит"
+    },
+    "epidote": {
+      "en": "Epidote",
+      "ru": "Эпидот"
+    },
+    "clinozoisite": {
+      "en": "Clinozoisite",
+      "ru": "Клиноцоизит"
+    },
+    "titanite": {
+      "en": "Titanite",
+      "ru": "Титанит"
+    },
+    "axinite": {
+      "en": "Axinite",
+      "ru": "Аксинит"
+    },
+    "staurolite": {
+      "en": "Staurolite",
+      "ru": "Ставролит"
+    },
+    "andalusite": {
+      "en": "Andalusite",
+      "ru": "Андалузит"
+    },
+    "sillimanite": {
+      "en": "Sillimanite",
+      "ru": "Силлиманит"
+    },
+    "variscite": {
+      "en": "Variscite",
+      "ru": "Варисцит"
+    },
+    "wardite": {
+      "en": "Wardite",
+      "ru": "Вардит"
+    },
+    "wulfenite": {
+      "en": "Wulfenite",
+      "ru": "Вульфенит"
+    },
+    "crocoite": {
+      "en": "Crocoite",
+      "ru": "Крокоит"
+    },
+    "fluorite_blue": {
+      "en": "Blue Fluorite",
+      "ru": "Голубой флюорит"
+    },
+    "fluorite_green": {
+      "en": "Green Fluorite",
+      "ru": "Зелёный флюорит"
+    },
+    "fluorite_purple": {
+      "en": "Purple Fluorite",
+      "ru": "Фиолетовый флюорит"
+    },
+    "quartz_rose": {
+      "en": "Rose Quartz",
+      "ru": "Розовый кварц"
+    },
+    "smoky_quartz": {
+      "en": "Smoky Quartz",
+      "ru": "Дымчатый кварц"
+    },
+    "rutilated_quartz": {
+      "en": "Rutilated Quartz",
+      "ru": "Волосатик"
+    },
+    "mookaite": {
+      "en": "Mookaite",
+      "ru": "Мукаит"
+    },
+    "unakite": {
+      "en": "Unakite",
+      "ru": "Унакит"
+    },
+    "rhodonite": {
+      "en": "Rhodonite",
+      "ru": "Родонит"
+    },
+    "rhodochrosite_gem": {
+      "en": "Rhodochrosite Gem",
+      "ru": "Родохрозит-самоцвет"
+    },
+    "charoite_gem": {
+      "en": "Charoite Gem",
+      "ru": "Чароит-самоцвет"
+    },
+    "sugilite_gem": {
+      "en": "Sugilite Gem",
+      "ru": "Сугилит-самоцвет"
+    },
+    "variscite_gem": {
+      "en": "Variscite Gem",
+      "ru": "Варисцит-самоцвет"
+    },
+    "apatite_gem": {
+      "en": "Apatite Gem",
+      "ru": "Апатит-самоцвет"
+    },
+    "iolite_gem": {
+      "en": "Iolite Gem",
+      "ru": "Иолит-самоцвет"
+    }
+  },
+  "worldgen": [
+    {
+      "id": "lithium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "sodium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "potassium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "rubidium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "cesium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "francium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "beryllium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "magnesium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "calcium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "strontium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "barium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "radium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "scandium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "yttrium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "lanthanum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "actinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "titanium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "zirconium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "hafnium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "vanadium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "niobium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "tantalum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "chromium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "molybdenum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "tungsten",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "manganese",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "technetium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "rhenium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "ruthenium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "osmium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "hassium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "cobalt",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "rhodium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "iridium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "nickel",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "palladium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "platinum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "silver",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "zinc",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "cadmium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "mercury",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "aluminum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "gallium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "indium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "thallium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "tin",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "lead",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "iron",
+      "chunk_chance": 1
+    },
+    {
+      "id": "bismuth",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "polonium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "cerium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "praseodymium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "neodymium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "promethium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "samarium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "europium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "gadolinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "terbium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "dysprosium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "holmium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "erbium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "thulium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "ytterbium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "lutetium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "thorium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "protactinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "uranium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "neptunium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "plutonium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "americium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "curium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "berkelium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "californium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "einsteinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "fermium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "mendelevium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "nobelium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "lawrencium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 10
+    },
+    {
+      "id": "sulfur",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "saltpeter",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "apatite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "borax",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "graphite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "quartzite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "fluorite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "phosphorite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron",
+      "chunk_chance": 2
+    },
+    {
+      "id": "cinnabar",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "gypsum",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "calcite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "dolomite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "magnesite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "kaolinite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "talc",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond",
+      "chunk_chance": 2
+    },
+    {
+      "id": "barite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "celestite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "scheelite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "wolframite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "cassiterite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "galena",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "sphalerite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "chromite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "ilmenite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "rutile",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "monazite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "bastnasite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "cryolite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "alunite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "sylvite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "halite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "carnallite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "langbeinite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "kieserite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "epsomite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "anhydrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "pyrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "arsenopyrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "realgar",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "orpiment",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "bauxite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "bornite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "chalcopyrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "chalcocite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "covellite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "enargite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "tetrahedrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "stibnite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "molybdenite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "powellite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "columbite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "tantalite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "pyrolusite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "manganite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "hausmannite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "rhodochrosite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "pentlandite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "millerite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "niccolite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "cobaltite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "skutterudite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "uraninite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "carnotite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "autunite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "torbernite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 6
+    },
+    {
+      "id": "xenotime",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "allanite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "euxenite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "gadolinite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "anglesite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "cerussite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "smithsonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "hemimorphite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "willemite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "franklinite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "magnetite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "hematite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "goethite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "limonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "siderite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "ankerite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "anatase",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "brookite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "perovskite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "vanadinite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "lepidolite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "spodumene",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "petalite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "amblygonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "pollucite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "garnierite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "chrysotile",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "antigorite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "serpentine",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "magnesiochromite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "braunite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "bournonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "jamesonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "ilvaite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "dumortierite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 16
+    },
+    {
+      "id": "amethyst",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "iron",
+      "chunk_chance": 3
+    },
+    {
+      "id": "ruby",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "sapphire",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "emerald",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "topaz",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "onyx",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "opal",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "garnet",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "jade",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "tourmaline",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "aquamarine",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "citrine",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond",
+      "chunk_chance": 3
+    },
+    {
+      "id": "peridot",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "moonstone",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "alexandrite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "spinel",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "tanzanite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "zircon",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "iolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "chrysoberyl",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "agate",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "carnelian",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "chalcedony",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "chrysoprase",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "turquoise",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "malachite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "azurite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "obsidian",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "labradorite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "sunstone",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "pietersite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "sugilite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "charoite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "amazonite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "kyanite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "kunzite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "morganite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "heliodor",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "phenakite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "danburite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "benitoite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "painite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "grandidierite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "jeremejevite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "taaffeite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "musgravite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "poudretteite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "serendibite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "eudialyte",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "scapolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "vesuvianite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "prehnite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "datolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "apophyllite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "stilbite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "heulandite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "scolecite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "natrolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "analcime",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "leucite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "nepheline",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "lazurite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond",
+      "chunk_chance": 8
+    },
+    {
+      "id": "hackmanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "sodalite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "hauyne",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "fluorapatite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "moissanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "danalite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "goshenite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "red_beryl",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "milarite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "cordierite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "thulite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "zoisite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "epidote",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "clinozoisite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "titanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "axinite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "staurolite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "andalusite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "sillimanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "variscite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "wardite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "wulfenite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "crocoite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "fluorite_blue",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "fluorite_green",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "fluorite_purple",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "quartz_rose",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "smoky_quartz",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "rutilated_quartz",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "mookaite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "unakite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "rhodonite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "rhodochrosite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "charoite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "sugilite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "variscite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "apatite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    },
+    {
+      "id": "iolite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond",
+      "chunk_chance": 24
+    }
+  ]
+}

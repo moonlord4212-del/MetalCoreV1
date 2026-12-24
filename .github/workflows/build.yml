@@ -1,5 +1,5 @@
-name: Build MetalCore
-# Patch 3.1 release build: clean transparent ingot sprites and publish the validated JAR.
+name: Build Arcon
+# Arcon 0.3.6 release build: validate expanded ores, world generation and mining progression.
 on:
   workflow_dispatch:
   push:
@@ -12,6 +12,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'docs/superpowers/**'
+      - 'docs/releases/**'
       - 'AGENTS.md'
       - '.github/**'
   pull_request:
@@ -22,6 +23,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'docs/superpowers/**'
+      - 'docs/releases/**'
       - 'AGENTS.md'
       - '.github/**'
 
@@ -60,20 +62,19 @@ jobs:
       - name: Build Forge mod
         run: gradle --no-daemon build
 
-      - name: Validate packaged mod
-        run: python scripts/validate_mod.py build/libs/MetalCore-0.1.0.jar --source-root src/main
+      - name: Validate packaged Arcon 0.3.6
+        run: python scripts/validate_mod.py build/libs/Arcon-0.3.6.jar --source-root src/main
 
-      - name: Create patch3.1 deliverables
+      - name: Create Arcon 0.3.6 deliverables
         run: |
-          cp build/libs/MetalCore-0.1.0.jar build/libs/MetalCore-0.1.0-patch3.1.jar
-          sha256sum build/libs/MetalCore-0.1.0-patch3.1.jar > build/libs/MetalCore-0.1.0-patch3.1.jar.sha256
+          sha256sum build/libs/Arcon-0.3.6.jar > build/libs/Arcon-0.3.6.jar.sha256
 
       - name: Upload mod JAR and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: MetalCore-0.1.0-patch3.1
+          name: Arcon-0.3.6
           path: |
-            build/libs/MetalCore-0.1.0-patch3.1.jar
-            build/libs/MetalCore-0.1.0-patch3.1.jar.sha256
+            build/libs/Arcon-0.3.6.jar
+            build/libs/Arcon-0.3.6.jar.sha256
           if-no-files-found: error
           retention-days: 30
