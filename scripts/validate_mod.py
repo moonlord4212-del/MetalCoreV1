@@ -10,7 +10,7 @@ def validate(jar):
     except zipfile.BadZipFile as e: return [f"Invalid JAR: {e}"]
     with z:
         names=[x.filename for x in z.infolist()]; have=set(names)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","data/metalcore/loot_tables/entities/runner_zombie.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
