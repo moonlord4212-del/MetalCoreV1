@@ -41,7 +41,8 @@ public final class ModEnchantments {
                         item.get("category").getAsString(),
                         item.get("effect").getAsString(),
                         List.copyOf(values),
-                        item.get("max_level").getAsInt(),\n                        item.get("negative").getAsBoolean());
+                        item.get("max_level").getAsInt(),
+                        item.get("negative").getAsBoolean());
                 RegistryObject<Enchantment> registered = ENCHANTMENTS.register(id, () -> new ArconEnchantment(spec));
                 if (BY_ID.put(id, registered) != null) throw new IllegalStateException("Duplicate Arcon enchantment: " + id);
                 ALL.add(registered);
