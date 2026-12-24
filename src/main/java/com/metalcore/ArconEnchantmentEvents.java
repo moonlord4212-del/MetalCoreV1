@@ -15,6 +15,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import java.util.UUID;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
@@ -52,6 +56,8 @@ import net.minecraft.world.phys.Vec3;
 public final class ArconEnchantmentEvents {
     private static final ThreadLocal<Boolean> VEIN_GUARD = ThreadLocal.withInitial(() -> false);
     private static final String ARCON_ARROW_PREFIX = "arcon_enchantment_";
+    private static final UUID SHIELD_MOVE_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1001");
+    private static final UUID SHIELD_ATTACK_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1002");
 
     private ArconEnchantmentEvents() {}
 
@@ -430,6 +436,23 @@ public final class ArconEnchantmentEvents {
                         player.stopUsingItem();
                     }
                 }
+                case "shield_durability_penalty", "shield_cracks" -> {
+                    if (defender.getRandom().nextDouble() < value / 100.0D) {
+                        damageShield(shield, defender, 1);
+                    }
+                }
+                case "shield_projectile_penalty" -> {
+                    if (projectile && defender.getRandom().nextDouble() < value / 100.0D)
+                        damageShield(shield, defender, 1);
+                }
+                case "shield_axe_disable_penalty" -> {
+                    if (axeHit && defender instanceof Player player)
+                        player.getCooldowns().addCooldown(Items.SHIELD, 100 + (int) (value * 2.0D));
+                }
+                case "shield_attack_speed_penalty" -> {
+                    defender.getPersistentData().putInt("arcon_shield_attack_slow_ticks", 20);
+                    defender.getPersistentData().putDouble("arcon_shield_attack_slow_amount", value / 100.0D);
+                }
                 default -> { }
             }
         }
@@ -439,6 +462,49 @@ public final class ArconEnchantmentEvents {
             if (defender.getLookAngle().dot(towardAttacker) < minimumFacingDot) {
                 event.setBlockedDamage(0.0F);
                 event.setShieldTakesDamage(false);
+            }
+        }
+    }
+
+    private static void damageShield(ItemStack shield, LivingEntity defender, int amount) {
+        if (defender.level().isClientSide || shield.isEmpty()) return;
+        net.minecraft.world.InteractionHand hand = defender.getUsedItemHand();
+        shield.hurtAndBreak(amount, defender, entity -> entity.broadcastBreakEvent(hand));
+    }
+
+    @SubscribeEvent
+    public static void onShieldMovementAndRecovery(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide) return;
+
+        AttributeInstance movement = entity.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (movement != null) {
+            movement.removeModifier(SHIELD_MOVE_MODIFIER);
+            if (entity.isBlocking()) {
+                ItemStack shield = getBlockingShield(entity);
+                double modifier = 0.0D;
+                for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
+                    if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
+                    double value = arcon.spec().value(entry.getValue()) / 100.0D;
+                    if (arcon.spec().effect().equals("shield_slow_penalty")) modifier -= value;
+                    if (arcon.spec().effect().equals("shield_slow_save")) modifier += value;
+                }
+                if (modifier != 0.0D) movement.addTransientModifier(new AttributeModifier(
+                        SHIELD_MOVE_MODIFIER, "Arcon shield movement adjustment", modifier,
+                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+            }
+        }
+
+        AttributeInstance attackSpeed = entity.getAttribute(Attributes.ATTACK_SPEED);
+        int slowTicks = entity.getPersistentData().getInt("arcon_shield_attack_slow_ticks");
+        if (attackSpeed != null) {
+            attackSpeed.removeModifier(SHIELD_ATTACK_MODIFIER);
+            if (slowTicks > 0) {
+                double amount = entity.getPersistentData().getDouble("arcon_shield_attack_slow_amount");
+                attackSpeed.addTransientModifier(new AttributeModifier(SHIELD_ATTACK_MODIFIER,
+                        "Arcon shield clumsiness", -Math.max(0.0D, amount),
+                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+                entity.getPersistentData().putInt("arcon_shield_attack_slow_ticks", slowTicks - 1);
             }
         }
     }
