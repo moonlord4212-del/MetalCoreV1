@@ -74,3 +74,33 @@ Add a second zombie subtype using the vanilla zombie appearance:
 - [ ] Zombies and skeletons seek sunlight cover when not tracking a target.
 - [ ] Python tests, resource validation, Forge build and JAR inspection pass.
 - [ ] Actual Minecraft client test performed and reported separately.
+
+
+## Additional user-approved scope — gameplay progression and today's test build
+
+### Equipment stats and progression
+- Equipment remains cosmetic in appearance but uses functioning vanilla armour/tool item classes.
+- Common metals: approximately iron-tier defence and durability, with small per-material differences (about ±1 defence point where slot math permits).
+- Mid-tier metals, including cobalt and orichalc: diamond-tier or slightly above diamond, but below netherite.
+- Rare/high-end metals (examples: titanium, iridium, osmium and similarly scarce materials): above diamond and approaching or exceeding netherite. The rarest tier should be more desirable than netherite.
+- Use real material properties only as a light inspiration for durability (e.g. aluminium lower durability, tungsten high wear resistance); game balance takes priority over literal metallurgy.
+- Avoid making every item statistically identical: durability, mining speed, attack damage and defence should vary within the progression bands.
+
+### Crafting recipes
+- Add vanilla-shaped crafting recipes for each metal's four armour pieces and five tools, using that metal's ingots and sticks in familiar vanilla layouts.
+- Keep wooden handles/shafts in the tool textures; recipes use sticks as vanilla does.
+- Do not introduce alloy/press recipes as part of this equipment crafting pass.
+
+### Ore hardness and mining progression
+- Give each ore block an individually derived hardness/resistance and correct minimum harvest tier.
+- Common surface/large-volume ores should be relatively easy to mine and should not require diamond-tier tools by default.
+- Scarce/deep/planetary/high-tier ores can require progressively stronger tools.
+- Keep hardness separate from tool harvest tier; high hardness must not accidentally make a block unobtainable.
+
+### Seven-hour test priority
+1. Highest priority: make ingots visibly thicker/volumetric in hand and remove the unwanted translucent border/outline; keep their approved silhouettes.
+2. Add complete metal equipment item registrations, actual textures/models and crafting recipes.
+3. Apply tiered armour/tool stats and ore hardness/harvest tiers.
+4. Mob AI changes are still in the 0.4.1 scope, but do not sacrifice a valid installable JAR to rush untested AI. If the full AI cannot be compiled and tested in time, keep it isolated behind the next patch rather than ship a broken build.
+
+The repository currently has 90 base metals in the effective catalogue: the base METAL_ROWS list is extended by 11 entries in the 0.4.0 correction section. Do not count only the initial literal block.
