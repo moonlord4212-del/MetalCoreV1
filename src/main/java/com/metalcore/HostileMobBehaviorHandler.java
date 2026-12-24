@@ -3,7 +3,6 @@ package com.metalcore;
 import java.util.EnumSet;
 import java.util.UUID;
 
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
@@ -51,10 +50,7 @@ public final class HostileMobBehaviorHandler {
         runner.setNoAi(zombie.isNoAi());
         runner.setSilent(zombie.isSilent());
         runner.setInvulnerable(zombie.isInvulnerable());
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            runner.setItemSlot(slot, zombie.getItemBySlot(slot).copy());
-            runner.setDropChance(slot, zombie.getEquipmentDropChance(slot));
-        }
+        // finalizeSpawn above equips the replacement using the same spawn difficulty.
         if (zombie.level().addFreshEntity(runner)) {
             event.setSpawnCancelled(true);
         }
