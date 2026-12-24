@@ -14,8 +14,8 @@ The catalogue stores the exact Y range, vein size, attempts per chunk, and minim
 - Early resources: broader height ranges and larger, more frequent veins.
 - Mid-tier resources: narrower ranges, smaller veins, and fewer attempts.
 - Rare resources: deep layers, small veins, and one attempt per chunk.
-- 20 resources use iron-tier tools.
-- 257 of 277 naturally generated ores require diamond-tier tools. Registered alloy ore blocks are also diamond-tier.
+- 17 resources use iron-tier tools.
+- 260 of 277 naturally generated ores require diamond-tier tools. Registered alloy ore blocks are also diamond-tier.
 - Netherite tools satisfy diamond-tier requirements; no unsupported netherite-only mining tier is introduced.
 
 ## Mining and drops
