@@ -17,6 +17,9 @@ class HostileMobSourceContractTests(unittest.TestCase):
         self.assertIn("MobSpawnType.NATURAL", handler)
         self.assertIn("event.setSpawnCancelled(true)", handler)
         self.assertIn("ZombieRenderer::new", client)
+        loot = ROOT / "src/main/resources/data/metalcore/loot_tables/entities/runner_zombie.json"
+        self.assertTrue(loot.is_file())
+        self.assertIn("minecraft:rotten_flesh", loot.read_text(encoding="utf-8"))
         self.assertNotIn('getPersistentData().putBoolean("ArconRunner"', handler)
 
     def test_runner_replacement_does_not_reroll_on_chunk_join(self):
