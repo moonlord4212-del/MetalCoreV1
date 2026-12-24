@@ -397,6 +397,9 @@ tasks.register('generateCatalogueResources') {
         if (worldgenEntries.size()!=277 || worldgenEntries.collect{it.id}.toSet().size()!=277) {
             throw new GradleException("Expected 277 unique configured natural ore generation entries")
         }
+        if (worldgenEntries.any{it.chunk_chance < 1 || it.attempts < 1 || it.vein_size < 1 || it.min_y >= it.max_y}) {
+            throw new GradleException("Every worldgen ore needs a valid rarity, attempt count, vein size, and Y range")
+        }
         def generatedWorldgenIds = worldgenEntries.collect{it.id}.toSet()
         def ironToolIds = worldgenEntries.findAll{it.min_tool=='iron'}.collect{it.id}
         def diamondToolIds = oreIds.findAll{id ->
@@ -428,6 +431,7 @@ tasks.register('generateCatalogueResources') {
             def placed = [
                 feature:"metalcore:${ore.id}_ore",
                 placement:[
+                    [type:'minecraft:rarity_filter',chance:ore.chunk_chance],
                     [type:'minecraft:count',count:ore.attempts],
                     [type:'minecraft:in_square'],
                     [type:'minecraft:height_range',height:[
