@@ -134,6 +134,8 @@ public final class ArconEnchantmentEvents {
             if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
             ArconEnchantment.Spec spec = arcon.spec();
             event.getToolTip().add(Component.translatable(
+                    "tooltip.metalcore.enchantment.description." + spec.id()));
+            event.getToolTip().add(Component.translatable(
                     "tooltip.metalcore.enchantment.category",
                     Component.translatable("tooltip.metalcore.category." + spec.category())));
             event.getToolTip().add(Component.translatable(
