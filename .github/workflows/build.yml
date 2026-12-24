@@ -59,7 +59,7 @@ jobs:
       - name: Smoke-test dedicated Forge server startup
         run: |
           mkdir -p run
-          printf 'eula=true\\n' > run/eula.txt
+          printf 'eula=true\n' > run/eula.txt
           set +e
           timeout 180s gradle --no-daemon runServer > run/server-smoke.log 2>&1
           server_status=$?
