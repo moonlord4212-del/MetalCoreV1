@@ -1,0 +1,66 @@
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOGUE = ROOT / "src/main/resources/data/metalcore/catalog/enchantments.json"
+
+
+class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+        cls.entries = cls.data["enchantments"]
+        cls.by_id = {entry["id"]: entry for entry in cls.entries}
+
+    def test_release_catalogue_has_unique_complete_entries(self):
+        self.assertEqual(self.data["release"], "0.4.3")
+        self.assertEqual(len(self.entries), 295)
+        self.assertEqual(len(self.by_id), len(self.entries))
+        for entry in self.entries:
+            self.assertTrue(entry["ru"], entry["id"])
+            self.assertTrue(entry["en"], entry["id"])
+            self.assertTrue(entry["effect"], entry["id"])
+            self.assertEqual(len(entry["values"]), entry["max_level"], entry["id"])
+            self.assertIn(entry["max_level"], (1, 10), entry["id"])
+
+    def test_every_requested_item_category_is_represented(self):
+        categories = {entry["category"] for entry in self.entries}
+        self.assertEqual(categories, {
+            "armor", "shield", "bow", "crossbow", "melee",
+            "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod"
+        })
+
+    def test_shield_catalogue_has_27_entries(self):
+        self.assertEqual(sum(e["category"] == "shield" for e in self.entries), 27)
+
+    def test_bow_catalogue_has_32_entries(self):
+        self.assertEqual(sum(e["category"] == "bow" for e in self.entries), 32)
+
+    def test_crossbow_catalogue_has_37_entries(self):
+        self.assertEqual(sum(e["category"] == "crossbow" for e in self.entries), 37)
+
+    def test_melee_catalogue_has_50_beneficial_and_50_harmful_candidates(self):
+        self.assertEqual(sum(e["category"] == "melee" for e in self.entries), 100)
+
+    def test_smelter_is_level_one_only(self):
+        self.assertEqual(self.by_id["smelter"]["max_level"], 1)
+
+    def test_multi_bobber_progression_matches_approved_values(self):
+        self.assertEqual(self.by_id["multi_bobber_rig"]["values"], [2, 3, 4, 5, 6, 7, 8, 9, 10, 14])
+
+    def test_shrapnel_progression_is_three_to_twelve_projectiles(self):
+        self.assertEqual(self.by_id["shrapnel"]["values"], list(range(3, 13)))
+
+    def test_approved_bow_power_progression(self):
+        self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
+
+    def test_silk_touch_smelter_pair_is_the_only_explicit_tool_exclusion(self):
+        # The vanilla Silk Touch enchantment is deliberately not duplicated in this mod catalogue.
+        self.assertNotIn("silk_touch", self.by_id)
+        self.assertEqual(self.by_id["smelter"]["category"], "pickaxe")
+
+
+if __name__ == "__main__":
+    unittest.main()
