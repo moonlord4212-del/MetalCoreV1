@@ -1227,10 +1227,9 @@
       "en": "Power",
       "category": "bow",
       "effect": "damage_bonus",
-      "scale": 0.5,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.5,
         1,
         1.5,
         2,
@@ -1239,7 +1238,8 @@
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5
       ]
     },
     {
@@ -1668,18 +1668,18 @@
       "en": "Restraint",
       "category": "bow",
       "effect": "slow",
-      "scale": 5.5,
+      "scale": 10,
       "max_level": 10,
       "values": [
-        5.5,
-        11,
-        16.5,
-        22,
-        27.5,
-        33,
-        38.5,
-        44,
-        49.5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
         55
       ]
     },
@@ -1701,7 +1701,7 @@
         70,
         80,
         90,
-        100
+        95
       ]
     },
     {
@@ -1815,19 +1815,19 @@
       "en": "Poisoning",
       "category": "bow",
       "effect": "poison",
-      "scale": 0.5,
+      "scale": 2,
       "max_level": 10,
       "values": [
-        0.5,
-        1,
-        1.5,
         2,
         2.5,
         3,
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5,
+        6,
+        6.5
       ]
     },
     {
@@ -1836,10 +1836,9 @@
       "en": "Wither",
       "category": "bow",
       "effect": "wither",
-      "scale": 0.5,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.5,
         1,
         1.5,
         2,
@@ -1848,7 +1847,8 @@
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5
       ]
     },
     {
@@ -1857,10 +1857,9 @@
       "en": "Lacerations",
       "category": "bow",
       "effect": "bleed",
-      "scale": 0.5,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.5,
         1,
         1.5,
         2,
@@ -1869,7 +1868,8 @@
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5
       ]
     },
     {
@@ -1878,19 +1878,19 @@
       "en": "Black Microhole",
       "category": "bow",
       "effect": "gravity_pull",
-      "scale": 0.2,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.2,
-        0.4,
-        0.6000000000000001,
-        0.8,
         1,
-        1.2000000000000002,
-        1.4000000000000001,
+        1.2,
+        1.4,
         1.6,
         1.8,
-        2
+        2,
+        2.2,
+        2.4,
+        2.6,
+        3
       ]
     },
     {
@@ -1899,10 +1899,9 @@
       "en": "Crossbow Power",
       "category": "crossbow",
       "effect": "damage_bonus",
-      "scale": 0.5,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.5,
         1,
         1.5,
         2,
@@ -1911,7 +1910,8 @@
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5
       ]
     },
     {
@@ -2319,11 +2319,9 @@
       "en": "Shrapnel",
       "category": "crossbow",
       "effect": "shrapnel",
-      "scale": 1,
+      "scale": 3,
       "max_level": 10,
       "values": [
-        1,
-        2,
         3,
         4,
         5,
@@ -2331,7 +2329,9 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12
       ]
     },
     {
@@ -2340,19 +2340,19 @@
       "en": "Explosive Bolt",
       "category": "crossbow",
       "effect": "explosion",
-      "scale": 0.2,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.2,
-        0.4,
-        0.6000000000000001,
-        0.8,
         1,
-        1.2000000000000002,
-        1.4000000000000001,
+        1.2,
+        1.4,
         1.6,
         1.8,
-        2
+        2,
+        2.2,
+        2.4,
+        2.6,
+        3
       ]
     },
     {
@@ -2361,19 +2361,19 @@
       "en": "Shockwave Bolt",
       "category": "crossbow",
       "effect": "shockwave",
-      "scale": 0.2,
+      "scale": 2,
       "max_level": 10,
       "values": [
-        0.2,
-        0.4,
-        0.6000000000000001,
-        0.8,
-        1,
-        1.2000000000000002,
-        1.4000000000000001,
-        1.6,
-        1.8,
-        2
+        2,
+        2.2,
+        2.4,
+        2.6,
+        2.8,
+        3,
+        3.2,
+        3.4,
+        3.6,
+        4
       ]
     },
     {
@@ -2445,18 +2445,18 @@
       "en": "Crossbow Restraint",
       "category": "crossbow",
       "effect": "slow",
-      "scale": 5.5,
+      "scale": 10,
       "max_level": 10,
       "values": [
-        5.5,
-        11,
-        16.5,
-        22,
-        27.5,
-        33,
-        38.5,
-        44,
-        49.5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
         55
       ]
     },
@@ -2478,7 +2478,7 @@
         70,
         80,
         90,
-        100
+        95
       ]
     },
     {
@@ -2592,19 +2592,19 @@
       "en": "Crossbow Poison",
       "category": "crossbow",
       "effect": "poison",
-      "scale": 0.5,
+      "scale": 2,
       "max_level": 10,
       "values": [
-        0.5,
-        1,
-        1.5,
         2,
         2.5,
         3,
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5,
+        6,
+        6.5
       ]
     },
     {
@@ -2613,10 +2613,9 @@
       "en": "Crossbow Wither",
       "category": "crossbow",
       "effect": "wither",
-      "scale": 0.5,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.5,
         1,
         1.5,
         2,
@@ -2625,7 +2624,8 @@
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5
       ]
     },
     {
@@ -2634,10 +2634,9 @@
       "en": "Crossbow Lacerations",
       "category": "crossbow",
       "effect": "bleed",
-      "scale": 0.5,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.5,
         1,
         1.5,
         2,
@@ -2646,7 +2645,8 @@
         3.5,
         4,
         4.5,
-        5
+        5,
+        5.5
       ]
     },
     {
@@ -2655,19 +2655,19 @@
       "en": "Crossbow Black Microhole",
       "category": "crossbow",
       "effect": "gravity_pull",
-      "scale": 0.2,
+      "scale": 1,
       "max_level": 10,
       "values": [
-        0.2,
-        0.4,
-        0.6000000000000001,
-        0.8,
         1,
-        1.2000000000000002,
-        1.4000000000000001,
+        1.2,
+        1.4,
         1.6,
         1.8,
-        2
+        2,
+        2.2,
+        2.4,
+        2.6,
+        3
       ]
     },
     {
@@ -6174,10 +6174,9 @@
       "en": "Multi Bobber Rig",
       "category": "fishing_rod",
       "effect": "multi_bobber",
-      "scale": 1,
+      "scale": 2,
       "max_level": 10,
       "values": [
-        1,
         2,
         3,
         4,
@@ -6186,7 +6185,8 @@
         7,
         8,
         9,
-        10
+        10,
+        14
       ]
     }
   ]
