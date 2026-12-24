@@ -1,10 +1,9 @@
 import json
-import re
 import tempfile
 import unittest
 from pathlib import Path
-
 import sys
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import generate_catalog
@@ -20,8 +19,8 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         end = self.tabs.index(" " + next_constant + " =", start)
         return self.tabs[start:end]
 
-    def test_existing_six_material_tabs_are_preserved(self):
-        for tab in ("ores", "ingots", "alloys", "blocks", "dust", "crystals"):
+    def test_existing_six_material_tabs_and_book_tab_are_preserved(self):
+        for tab in ("ores", "ingots", "alloys", "blocks", "dust", "crystals", "enchantment_books"):
             with self.subTest(tab=tab):
                 self.assertIn('register("' + tab + '"', self.tabs)
 
@@ -37,7 +36,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
     def test_melee_weapons_have_a_dedicated_tab(self):
         section = self.section("MELEE_WEAPONS", "ARMOR")
         self.assertIn('register("melee_weapons"', section)
-        self.assertIn('+"_sword"', section)
+        self.assertIn('m + "_sword"', section)
         for forbidden in ('"_helmet"', '"_pickaxe"', 'get("bolt")'):
             self.assertNotIn(forbidden, section)
 
@@ -45,13 +44,14 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         section = self.section("ARMOR", "TOOLS")
         self.assertIn('register("armor"', section)
         for part in ("helmet", "chestplate", "leggings", "boots"):
-            self.assertIn('+"_ ' .replace(" ", "") + part', section)
+            self.assertIn('m + "_" + part', section)
+            self.assertIn('"' + part + '"', section)
 
     def test_tools_have_a_dedicated_tab(self):
         section = self.section("TOOLS", "AMMUNITION")
         self.assertIn('register("tools"', section)
         for part in ("pickaxe", "axe", "shovel", "hoe"):
-            self.assertIn('+"_ ' .replace(" ", "") + part', section)
+            self.assertIn('"' + part + '"', section)
 
     def test_bolts_have_a_dedicated_ammunition_tab(self):
         section = self.section("AMMUNITION", "ENCHANTMENT_BOOKS")
@@ -76,8 +76,8 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 }
                 self.assertTrue(keys.issubset(en.keys()))
                 self.assertTrue(keys.issubset(ru.keys()))
-                self.assertEqual({en[k] for k in keys}.__len__(), 4)
-                self.assertEqual({ru[k] for k in keys}.__len__(), 4)
+                self.assertEqual(len({en[k] for k in keys}), 4)
+                self.assertEqual(len({ru[k] for k in keys}), 4)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
