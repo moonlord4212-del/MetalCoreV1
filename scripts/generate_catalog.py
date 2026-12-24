@@ -29,7 +29,7 @@ palladium|Палладий|Palladium|overworld
 vanadium|Ванадий|Vanadium|overworld
 molybdenum|Молибден|Molybdenum|overworld
 bismuth|Висмут|Bismuth|overworld
-scandium|Скандий|Scandium|Scandium|overworld
+scandium|Скандий|Scandium|overworld
 yttrium|Иттрий|Yttrium|overworld
 zirconium|Цирконий|Zirconium|overworld
 niobium|Ниобий|Niobium|overworld
