@@ -28,7 +28,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.AnvilUpdateEvent;
-import net.minecraftforge.event.entity.ProjectileLaunchEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
@@ -181,8 +181,8 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
-    public static void onProjectileLaunch(ProjectileLaunchEvent event) {
-        if (!(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.getOwner() instanceof Player player)) return;
+    public static void onProjectileJoin(EntityJoinLevelEvent event) {
+        if (!(event.getEntity() instanceof AbstractArrow arrow) || arrow.level().isClientSide || !(arrow.getOwner() instanceof Player player)) return;
         ItemStack weapon = player.getMainHandItem();
         if (!(weapon.getItem() instanceof BowItem) && !(weapon.getItem() instanceof CrossbowItem)) {
             weapon = player.getOffhandItem();
@@ -258,7 +258,8 @@ public final class ArconEnchantmentEvents {
                 double value = arcon.spec().value(entry.getValue());
                 if (effect.equals("damage_reduction")) reduction += value;
                 if (effect.equals("incoming_damage_penalty")) increase += value;
-                if (effect.equals("back_vulnerability") && event.getSource().getEntity() instanceof Entity attacker) {
+                Entity attacker = event.getSource().getEntity();
+                if (effect.equals("back_vulnerability") && attacker != null) {
                     Vec3 toward = attacker.position().subtract(wearer.position()).normalize();
                     Vec3 facing = wearer.getLookAngle();
                     if (facing.dot(toward) < -0.5D) increase += value;
@@ -342,7 +343,7 @@ public final class ArconEnchantmentEvents {
         VEIN_GUARD.set(true);
         try {
             for (BlockPos pos : visited) {
-                if (!pos.equals(start)) player.destroyBlock(pos, true);
+                if (!pos.equals(start)) player.level().destroyBlock(pos, true, player);
             }
         } finally {
             VEIN_GUARD.set(false);
