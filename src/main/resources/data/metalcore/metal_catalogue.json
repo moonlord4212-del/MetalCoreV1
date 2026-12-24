@@ -2241,7 +2241,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "sodium",
@@ -2250,7 +2251,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "potassium",
@@ -2259,7 +2261,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "rubidium",
@@ -2268,7 +2271,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "cesium",
@@ -2277,7 +2281,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "francium",
@@ -2286,7 +2291,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "beryllium",
@@ -2295,7 +2301,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "magnesium",
@@ -2304,7 +2311,8 @@
       "max_y": 64,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "calcium",
@@ -2313,7 +2321,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "strontium",
@@ -2322,7 +2331,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "barium",
@@ -2331,7 +2341,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "radium",
@@ -2340,7 +2351,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "scandium",
@@ -2349,7 +2361,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "yttrium",
@@ -2358,7 +2371,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "lanthanum",
@@ -2367,7 +2381,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "actinium",
@@ -2376,7 +2391,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "titanium",
@@ -2385,7 +2401,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "zirconium",
@@ -2394,7 +2411,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "hafnium",
@@ -2403,7 +2421,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "vanadium",
@@ -2412,7 +2431,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "niobium",
@@ -2421,7 +2441,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "tantalum",
@@ -2430,7 +2451,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "chromium",
@@ -2439,7 +2461,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "molybdenum",
@@ -2448,7 +2471,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "tungsten",
@@ -2457,7 +2481,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "manganese",
@@ -2466,7 +2491,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "technetium",
@@ -2475,7 +2501,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "rhenium",
@@ -2484,7 +2511,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "ruthenium",
@@ -2493,7 +2521,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "osmium",
@@ -2502,7 +2531,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "hassium",
@@ -2511,7 +2541,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "cobalt",
@@ -2520,7 +2551,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "rhodium",
@@ -2529,7 +2561,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "iridium",
@@ -2538,7 +2571,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "nickel",
@@ -2547,7 +2581,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "palladium",
@@ -2556,7 +2591,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "platinum",
@@ -2565,7 +2601,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "silver",
@@ -2574,7 +2611,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "zinc",
@@ -2583,7 +2621,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "cadmium",
@@ -2592,7 +2631,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "mercury",
@@ -2601,7 +2641,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "aluminum",
@@ -2610,7 +2651,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "gallium",
@@ -2619,7 +2661,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "indium",
@@ -2628,7 +2671,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "thallium",
@@ -2637,7 +2681,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "tin",
@@ -2646,7 +2691,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "lead",
@@ -2655,7 +2701,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 1
     },
     {
       "id": "bismuth",
@@ -2664,7 +2711,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "polonium",
@@ -2673,7 +2721,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "cerium",
@@ -2682,7 +2731,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "praseodymium",
@@ -2691,7 +2741,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "neodymium",
@@ -2700,7 +2751,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "promethium",
@@ -2709,7 +2761,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "samarium",
@@ -2718,7 +2771,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "europium",
@@ -2727,7 +2781,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "gadolinium",
@@ -2736,7 +2791,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "terbium",
@@ -2745,7 +2801,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "dysprosium",
@@ -2754,7 +2811,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "holmium",
@@ -2763,7 +2821,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "erbium",
@@ -2772,7 +2831,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "thulium",
@@ -2781,7 +2841,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "ytterbium",
@@ -2790,7 +2851,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "lutetium",
@@ -2799,7 +2861,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "thorium",
@@ -2808,7 +2871,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "protactinium",
@@ -2817,7 +2881,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "uranium",
@@ -2826,7 +2891,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "neptunium",
@@ -2835,7 +2901,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "plutonium",
@@ -2844,7 +2911,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "americium",
@@ -2853,7 +2921,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "curium",
@@ -2862,7 +2931,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "berkelium",
@@ -2871,7 +2941,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "californium",
@@ -2880,7 +2951,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "einsteinium",
@@ -2889,7 +2961,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "fermium",
@@ -2898,7 +2971,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "mendelevium",
@@ -2907,7 +2981,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "nobelium",
@@ -2916,7 +2991,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "lawrencium",
@@ -2925,7 +3001,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 10
     },
     {
       "id": "sulfur",
@@ -2934,7 +3011,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "saltpeter",
@@ -2943,7 +3021,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "apatite",
@@ -2952,7 +3031,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "borax",
@@ -2961,7 +3041,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "graphite",
@@ -2970,7 +3051,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "quartzite",
@@ -2979,7 +3061,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "fluorite",
@@ -2988,7 +3071,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "phosphorite",
@@ -2997,7 +3081,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 2
     },
     {
       "id": "cinnabar",
@@ -3006,7 +3091,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "gypsum",
@@ -3015,7 +3101,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "calcite",
@@ -3024,7 +3111,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "dolomite",
@@ -3033,7 +3121,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "magnesite",
@@ -3042,7 +3131,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "kaolinite",
@@ -3051,7 +3141,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "talc",
@@ -3060,7 +3151,8 @@
       "max_y": 96,
       "vein_size": 7,
       "attempts": 8,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 2
     },
     {
       "id": "barite",
@@ -3069,7 +3161,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "celestite",
@@ -3078,7 +3171,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "scheelite",
@@ -3087,7 +3181,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "wolframite",
@@ -3096,7 +3191,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "cassiterite",
@@ -3105,7 +3201,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "galena",
@@ -3114,7 +3211,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "sphalerite",
@@ -3123,7 +3221,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "chromite",
@@ -3132,7 +3231,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "ilmenite",
@@ -3141,7 +3241,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "rutile",
@@ -3150,7 +3251,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "monazite",
@@ -3159,7 +3261,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "bastnasite",
@@ -3168,7 +3271,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "cryolite",
@@ -3177,7 +3281,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "alunite",
@@ -3186,7 +3291,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "sylvite",
@@ -3195,7 +3301,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "halite",
@@ -3204,7 +3311,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "carnallite",
@@ -3213,7 +3321,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "langbeinite",
@@ -3222,7 +3331,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "kieserite",
@@ -3231,7 +3341,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "epsomite",
@@ -3240,7 +3351,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "anhydrite",
@@ -3249,7 +3361,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "pyrite",
@@ -3258,7 +3371,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "arsenopyrite",
@@ -3267,7 +3381,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "realgar",
@@ -3276,7 +3391,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "orpiment",
@@ -3285,7 +3401,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "bauxite",
@@ -3294,7 +3411,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "bornite",
@@ -3303,7 +3421,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "chalcopyrite",
@@ -3312,7 +3431,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "chalcocite",
@@ -3321,7 +3441,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "covellite",
@@ -3330,7 +3451,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "enargite",
@@ -3339,7 +3461,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "tetrahedrite",
@@ -3348,7 +3471,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "stibnite",
@@ -3357,7 +3481,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "molybdenite",
@@ -3366,7 +3491,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "powellite",
@@ -3375,7 +3501,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "columbite",
@@ -3384,7 +3511,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "tantalite",
@@ -3393,7 +3521,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "pyrolusite",
@@ -3402,7 +3531,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "manganite",
@@ -3411,7 +3541,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "hausmannite",
@@ -3420,7 +3551,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "rhodochrosite",
@@ -3429,7 +3561,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "pentlandite",
@@ -3438,7 +3571,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "millerite",
@@ -3447,7 +3581,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "niccolite",
@@ -3456,7 +3591,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "cobaltite",
@@ -3465,7 +3601,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "skutterudite",
@@ -3474,7 +3611,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "uraninite",
@@ -3483,7 +3621,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "carnotite",
@@ -3492,7 +3631,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "autunite",
@@ -3501,7 +3641,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "torbernite",
@@ -3510,7 +3651,8 @@
       "max_y": 40,
       "vein_size": 5,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 6
     },
     {
       "id": "xenotime",
@@ -3519,7 +3661,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "allanite",
@@ -3528,7 +3671,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "euxenite",
@@ -3537,7 +3681,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "gadolinite",
@@ -3546,7 +3691,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "anglesite",
@@ -3555,7 +3701,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "cerussite",
@@ -3564,7 +3711,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "smithsonite",
@@ -3573,7 +3721,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "hemimorphite",
@@ -3582,7 +3731,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "willemite",
@@ -3591,7 +3741,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "franklinite",
@@ -3600,7 +3751,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "magnetite",
@@ -3609,7 +3761,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "hematite",
@@ -3618,7 +3771,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "goethite",
@@ -3627,7 +3781,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "limonite",
@@ -3636,7 +3791,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "siderite",
@@ -3645,7 +3801,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "ankerite",
@@ -3654,7 +3811,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "anatase",
@@ -3663,7 +3821,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "brookite",
@@ -3672,7 +3831,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "perovskite",
@@ -3681,7 +3841,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "vanadinite",
@@ -3690,7 +3851,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "lepidolite",
@@ -3699,7 +3861,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "spodumene",
@@ -3708,7 +3871,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "petalite",
@@ -3717,7 +3881,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "amblygonite",
@@ -3726,7 +3891,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "pollucite",
@@ -3735,7 +3901,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "garnierite",
@@ -3744,7 +3911,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "chrysotile",
@@ -3753,7 +3921,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "antigorite",
@@ -3762,7 +3931,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "serpentine",
@@ -3771,7 +3941,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "magnesiochromite",
@@ -3780,7 +3951,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "braunite",
@@ -3789,7 +3961,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "bournonite",
@@ -3798,7 +3971,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "jamesonite",
@@ -3807,7 +3981,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "ilvaite",
@@ -3816,7 +3991,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "dumortierite",
@@ -3825,7 +4001,8 @@
       "max_y": 8,
       "vein_size": 3,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 16
     },
     {
       "id": "amethyst",
@@ -3834,7 +4011,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "iron"
+      "min_tool": "iron",
+      "chunk_chance": 3
     },
     {
       "id": "ruby",
@@ -3843,7 +4021,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "sapphire",
@@ -3852,7 +4031,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "emerald",
@@ -3861,7 +4041,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "topaz",
@@ -3870,7 +4051,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "onyx",
@@ -3879,7 +4061,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "opal",
@@ -3888,7 +4071,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "garnet",
@@ -3897,7 +4081,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "jade",
@@ -3906,7 +4091,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "tourmaline",
@@ -3915,7 +4101,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "aquamarine",
@@ -3924,7 +4111,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "citrine",
@@ -3933,7 +4121,8 @@
       "max_y": 64,
       "vein_size": 4,
       "attempts": 4,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 3
     },
     {
       "id": "peridot",
@@ -3942,7 +4131,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "moonstone",
@@ -3951,7 +4141,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "alexandrite",
@@ -3960,7 +4151,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "spinel",
@@ -3969,7 +4161,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "tanzanite",
@@ -3978,7 +4171,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "zircon",
@@ -3987,7 +4181,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "iolite",
@@ -3996,7 +4191,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "chrysoberyl",
@@ -4005,7 +4201,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "agate",
@@ -4014,7 +4211,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "carnelian",
@@ -4023,7 +4221,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "chalcedony",
@@ -4032,7 +4231,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "chrysoprase",
@@ -4041,7 +4241,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "turquoise",
@@ -4050,7 +4251,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "malachite",
@@ -4059,7 +4261,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "azurite",
@@ -4068,7 +4271,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "obsidian",
@@ -4077,7 +4281,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "labradorite",
@@ -4086,7 +4291,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "sunstone",
@@ -4095,7 +4301,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "pietersite",
@@ -4104,7 +4311,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "sugilite",
@@ -4113,7 +4321,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "charoite",
@@ -4122,7 +4331,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "amazonite",
@@ -4131,7 +4341,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "kyanite",
@@ -4140,7 +4351,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "kunzite",
@@ -4149,7 +4361,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "morganite",
@@ -4158,7 +4371,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "heliodor",
@@ -4167,7 +4381,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "phenakite",
@@ -4176,7 +4391,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "danburite",
@@ -4185,7 +4401,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "benitoite",
@@ -4194,7 +4411,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "painite",
@@ -4203,7 +4421,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "grandidierite",
@@ -4212,7 +4431,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "jeremejevite",
@@ -4221,7 +4441,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "taaffeite",
@@ -4230,7 +4451,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "musgravite",
@@ -4239,7 +4461,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "poudretteite",
@@ -4248,7 +4471,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "serendibite",
@@ -4257,7 +4481,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "eudialyte",
@@ -4266,7 +4491,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "scapolite",
@@ -4275,7 +4501,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "vesuvianite",
@@ -4284,7 +4511,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "prehnite",
@@ -4293,7 +4521,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "datolite",
@@ -4302,7 +4531,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "apophyllite",
@@ -4311,7 +4541,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "stilbite",
@@ -4320,7 +4551,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "heulandite",
@@ -4329,7 +4561,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "scolecite",
@@ -4338,7 +4571,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "natrolite",
@@ -4347,7 +4581,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "analcime",
@@ -4356,7 +4591,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "leucite",
@@ -4365,7 +4601,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "nepheline",
@@ -4374,7 +4611,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "lazurite",
@@ -4383,7 +4621,8 @@
       "max_y": 24,
       "vein_size": 3,
       "attempts": 2,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 8
     },
     {
       "id": "hackmanite",
@@ -4392,7 +4631,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "sodalite",
@@ -4401,7 +4641,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "hauyne",
@@ -4410,7 +4651,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "fluorapatite",
@@ -4419,7 +4661,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "moissanite",
@@ -4428,7 +4671,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "danalite",
@@ -4437,7 +4681,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "goshenite",
@@ -4446,7 +4691,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "red_beryl",
@@ -4455,7 +4701,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "milarite",
@@ -4464,7 +4711,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "cordierite",
@@ -4473,7 +4721,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "thulite",
@@ -4482,7 +4731,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "zoisite",
@@ -4491,7 +4741,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "epidote",
@@ -4500,7 +4751,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "clinozoisite",
@@ -4509,7 +4761,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "titanite",
@@ -4518,7 +4771,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "axinite",
@@ -4527,7 +4781,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "staurolite",
@@ -4536,7 +4791,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "andalusite",
@@ -4545,7 +4801,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "sillimanite",
@@ -4554,7 +4811,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "variscite",
@@ -4563,7 +4821,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "wardite",
@@ -4572,7 +4831,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "wulfenite",
@@ -4581,7 +4841,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "crocoite",
@@ -4590,7 +4851,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "fluorite_blue",
@@ -4599,7 +4861,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "fluorite_green",
@@ -4608,7 +4871,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "fluorite_purple",
@@ -4617,7 +4881,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "quartz_rose",
@@ -4626,7 +4891,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "smoky_quartz",
@@ -4635,7 +4901,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "rutilated_quartz",
@@ -4644,7 +4911,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "mookaite",
@@ -4653,7 +4921,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "unakite",
@@ -4662,7 +4931,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "rhodonite",
@@ -4671,7 +4941,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "rhodochrosite_gem",
@@ -4680,7 +4951,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "charoite_gem",
@@ -4689,7 +4961,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "sugilite_gem",
@@ -4698,7 +4971,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "variscite_gem",
@@ -4707,7 +4981,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "apatite_gem",
@@ -4716,7 +4991,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     },
     {
       "id": "iolite_gem",
@@ -4725,7 +5001,8 @@
       "max_y": -8,
       "vein_size": 2,
       "attempts": 1,
-      "min_tool": "diamond"
+      "min_tool": "diamond",
+      "chunk_chance": 24
     }
   ]
 }
