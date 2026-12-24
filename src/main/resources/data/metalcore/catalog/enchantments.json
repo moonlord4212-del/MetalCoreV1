@@ -1104,8 +1104,8 @@
         10
       ],
       "negative": true,
-      "description_ru": "После блокирования особенно сильного удара увеличивает задержку повторного поднятия щита.",
-      "description_en": "Increases shield recovery time after blocking a particularly heavy hit."
+      "description_ru": "После блокирования особенно сильного удара увеличивает задержку перед повторным поднятием щита.",
+      "description_en": "After a particularly heavy block, lengthens the delay before the shield can be raised again."
     },
     {
       "id": "slippery_grip",
