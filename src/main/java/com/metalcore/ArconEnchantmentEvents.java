@@ -456,10 +456,14 @@ public final class ArconEnchantmentEvents {
                         player.stopUsingItem();
                     }
                 }
-                case "shield_durability_penalty", "shield_cracks" -> {
-                    if (defender.getRandom().nextDouble() < value / 100.0D) {
+                case "shield_durability_penalty" -> {
+                    if (defender.getRandom().nextDouble() < value / 100.0D)
                         damageShield(shield, defender, 1);
-                    }
+                }
+                case "shield_cracks" -> {
+                    if (event.getOriginalBlockedDamage() >= 6.0F
+                            && defender.getRandom().nextDouble() < value / 100.0D)
+                        damageShield(shield, defender, 1);
                 }
                 case "shield_projectile_penalty" -> {
                     if (projectile && defender.getRandom().nextDouble() < value / 100.0D)
@@ -601,12 +605,16 @@ public final class ArconEnchantmentEvents {
 
         double resistance = 0.0D;
         double penalty = 0.0D;
+        DamageSource recentDamage = defender.getLastDamageSource();
+        boolean projectileKnockback = recentDamage != null
+                && recentDamage.getDirectEntity() instanceof AbstractArrow;
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
             if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
             double value = arcon.spec().value(entry.getValue());
             if (arcon.spec().effect().equals("shield_knockback_resist")) resistance += value;
             if (arcon.spec().effect().equals("shield_knockback_penalty")) penalty += value;
-            if (arcon.spec().effect().equals("shield_projectile_knockback_save")) resistance += value;
+            if (arcon.spec().effect().equals("shield_projectile_knockback_save") && projectileKnockback)
+                resistance += value;
         }
         double multiplier = Math.max(0.0D, 1.0D - resistance / 100.0D + penalty / 100.0D);
         event.setStrength((float) (event.getStrength() * multiplier));
