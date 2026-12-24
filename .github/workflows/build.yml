@@ -2,7 +2,7 @@ name: Build Arcon 0.4.3
 
 on:
   push:
-    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.3-gameplay-qa]
+    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system]
     paths:
       - 'src/**'
       - 'assets/reference/**'
