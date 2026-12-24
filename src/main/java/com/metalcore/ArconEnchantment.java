@@ -89,9 +89,7 @@ public final class ArconEnchantment extends Enchantment {
 
     @Override
     public int getDamageProtection(int level, DamageSource source) {
-        if (spec.effect().equals("damage_reduction")) {
-            return Math.max(0, (int) Math.floor(spec.value(level) / 5.0D));
-        }
+        // Percentage-based armor stacking is handled once in LivingHurtEvent.
         return 0;
     }
 
