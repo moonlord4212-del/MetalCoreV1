@@ -157,16 +157,14 @@ tasks.named('compileJava').configure { dependsOn tasks.named('generateCatalogueJ
 
 tasks.register('generateCatalogueResources') {
     inputs.file('src/main/resources/data/metalcore/metal_catalogue.json')
-    outputs.dir('src/main/resources/assets/metalcore')
-    outputs.dir('src/main/resources/data/metalcore')
-    doLast {
+        doLast {
         def catalogue = new groovy.json.JsonSlurper().parse(file('src/main/resources/data/metalcore/metal_catalogue.json'))
         def metals = catalogue.entries
         if (metals.size() != 200 || metals.collect { it.id }.toSet().size() != 200) {
             throw new GradleException("MetalCore catalogue must contain 200 unique metals/alloys")
         }
-        def dustOres = ['sulfur','saltpeter','apatite','borax','graphite','quartzite','fluorite','phosphorite','cinnabar','gypsum']
-        def crystals = ['amethyst','ruby','sapphire','emerald','topaz','onyx','opal','garnet','jade','tourmaline']
+        def dustOres = catalogue.dust_ores
+        def crystals = catalogue.crystals
         def root = file('src/main/resources')
         def asset = new File(root, 'assets/metalcore')
         def writeJson = { File target, Object value ->

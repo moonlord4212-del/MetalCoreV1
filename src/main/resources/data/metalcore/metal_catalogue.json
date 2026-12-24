@@ -1202,5 +1202,47 @@
       "ru": "Кантал A-1",
       "kind": "alloy"
     }
+  ],
+  "dust_ores": [
+    "sulfur",
+    "saltpeter",
+    "apatite",
+    "borax",
+    "graphite",
+    "quartzite",
+    "fluorite",
+    "phosphorite",
+    "cinnabar",
+    "gypsum"
+  ],
+  "crystals": [
+    "amethyst",
+    "ruby",
+    "sapphire",
+    "emerald",
+    "topaz",
+    "onyx",
+    "opal",
+    "garnet",
+    "jade",
+    "tourmaline"
+  ],
+  "sources": [
+    {
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "scope": "Element identities and official element names; elemental metal classification is conventional and may vary for borderline elements."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_named_alloys",
+      "scope": "Cross-check for established named alloy families and grades."
+    },
+    {
+      "url": "https://www.totalmateria.com/en-us/material-basics-properties/metal-composition/",
+      "scope": "Examples and naming of commercial aluminum, titanium, brass, bronze and steel alloy grades."
+    },
+    {
+      "url": "https://www.elmetals.com/materials.html",
+      "scope": "Cross-check of commercial alloy designations and families."
+    }
   ]
 }

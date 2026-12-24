@@ -61,11 +61,9 @@ def _registered_item_ids(source_root: Path, errors: list[str]) -> list[str]:
                 if not isinstance(entry.get(field), str) or not entry[field].strip():
                     errors.append(f"missing {field} display name for metal catalogue entry '{item_id}'")
             ids.extend(f"{item_id}_{suffix}" for suffix in ("ingot", "nugget", "raw", "dust", "ore", "block"))
-        for extra in ("sulfur", "saltpeter", "apatite", "borax", "graphite", "quartzite",
-                      "fluorite", "phosphorite", "cinnabar", "gypsum"):
+        for extra in catalogue.get("dust_ores", []):
             ids.extend((f"{extra}_ore", f"{extra}_dust"))
-        for extra in ("amethyst", "ruby", "sapphire", "emerald", "topaz",
-                      "onyx", "opal", "garnet", "jade", "tourmaline"):
+        for extra in catalogue.get("crystals", []):
             ids.extend((f"{extra}_ore", f"{extra}_crystal"))
         counts = Counter(ids)
         for item_id, count in sorted(counts.items()):

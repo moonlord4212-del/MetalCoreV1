@@ -108,6 +108,23 @@ class ValidateModTests(unittest.TestCase):
             errors = validate_mod(self.jar, self.source)
         self.assertTrue(any("duplicate JAR entry" in e for e in errors))
 
+    def test_catalogue_requires_exactly_200_entries(self):
+        catalogue = self.source / "resources" / "data" / "metalcore" / "metal_catalogue.json"
+        catalogue.parent.mkdir(parents=True, exist_ok=True)
+        catalogue.write_text(json.dumps({"entries": [
+            {"id": "copper", "en": "Copper", "ru": "Медь", "kind": "element"}
+        ]}), encoding="utf-8")
+        errors = validate_mod(self.jar, self.source)
+        self.assertTrue(any("exactly 200 entries" in e for e in errors))
+
+    def test_catalogue_rejects_duplicate_ids(self):
+        catalogue = self.source / "resources" / "data" / "metalcore" / "metal_catalogue.json"
+        catalogue.parent.mkdir(parents=True, exist_ok=True)
+        entry = {"id": "copper", "en": "Copper", "ru": "Медь", "kind": "element"}
+        catalogue.write_text(json.dumps({"entries": [entry, entry]}), encoding="utf-8")
+        errors = validate_mod(self.jar, self.source)
+        self.assertTrue(any("duplicate generated item ID" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
