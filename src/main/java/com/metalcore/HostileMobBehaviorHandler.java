@@ -33,10 +33,18 @@ public final class HostileMobBehaviorHandler {
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
         Entity entity = event.getEntity();
-        if (entity instanceof Zombie zombie && !zombie.getPersistentData().getBoolean(RUNNER) && zombie.getRandom().nextFloat() < 0.20F) {
-            zombie.getPersistentData().putBoolean(RUNNER, true);
-            AttributeInstance speed = zombie.getAttribute(Attributes.MOVEMENT_SPEED);
-            if (speed != null && !speed.hasModifier(SLOW)) speed.addTransientModifier(SLOW);
+        if (entity instanceof Zombie zombie) {
+            boolean runner = zombie.getPersistentData().getBoolean(RUNNER);
+            if (!runner && zombie.getRandom().nextFloat() < 0.20F) {
+                zombie.getPersistentData().putBoolean(RUNNER, true);
+                runner = true;
+            }
+            if (runner) {
+                AttributeInstance speed = zombie.getAttribute(Attributes.MOVEMENT_SPEED);
+                if (speed != null && !speed.hasModifier(SLOW) && !speed.hasModifier(FAST)) {
+                    speed.addTransientModifier(SLOW);
+                }
+            }
         }
         if (entity instanceof AbstractSkeleton skeleton) skeleton.goalSelector.addGoal(2, new KickGoal(skeleton));
     }
