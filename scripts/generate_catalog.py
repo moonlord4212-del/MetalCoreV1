@@ -438,8 +438,14 @@ def make_catalog():
         ("spring","Пружинный","Spring"),
         ("chemical_resistant","Химически стойкий","Chemical-resistant")]
     alloys=[]
-    pairs=list(combinations(metals,2))
-    for i,(a,b) in enumerate(pairs[:400]):
+    metal_pairs=set(); cursor=0; metal_count=len(metals)
+    while len(metal_pairs)<400:
+        ai=(cursor*37+7)%metal_count
+        bi=(ai+1+(cursor*53+13)%(metal_count-1))%metal_count
+        metal_pairs.add(tuple(sorted((ai,bi))))
+        cursor+=1
+    pairs=[(metals[a],metals[b]) for a,b in sorted(metal_pairs)]
+    for i,(a,b) in enumerate(pairs):
         fid,fru,fen=families[i%len(families)]
         ratio=((1,1),(2,1),(1,2),(3,1),(1,3))[i%5]
         alloys.append(dict(id=f"{fid}_{a['id']}_{b['id']}",
@@ -447,21 +453,26 @@ def make_catalog():
             en=f"{a['en']}-{b['en']} {fen} alloy",color=colour(i+350,0.34,0.88),
             tier=1,family=fid,composition=[
                 dict(metal=a["id"],parts=ratio[0]),dict(metal=b["id"],parts=ratio[1])]))
-    used=set(); cursor=0
-    while len(used)<600:
-        ai=(cursor*37+11)%400
-        bi=(ai+1+(cursor*53+17)%399)%400
-        used.add(tuple(sorted((ai,bi))))
-        cursor+=1
-        if cursor>100000: raise ValueError("failed to create unique alloy pairs")
-    for i,(ai,bi) in enumerate(sorted(used)):
+    candidates=[]
+    for ai,bi in combinations(range(400),2):
+        a_metals={x["metal"] for x in alloys[ai]["composition"]}
+        b_metals={x["metal"] for x in alloys[bi]["composition"]}
+        if a_metals.intersection(b_metals): candidates.append((ai,bi))
+    if len(candidates)<600: raise ValueError("not enough shared-metal pairs for second-stage alloys")
+    step=max(1,len(candidates)//600)
+    used=candidates[::step][:600]
+    if len(used)<600:
+        selected=set(used)
+        used += [pair for pair in candidates if pair not in selected][:600-len(used)]
+    for i,(ai,bi) in enumerate(used):
         a,b=alloys[ai],alloys[bi]
         fid,fru,fen=families[(i+5)%len(families)]
+        ratio=((1,1),(2,1),(1,2))[i%3]
         alloys.append(dict(id=f"synergy_{a['id']}_{b['id']}",
             ru=f"{fru} композит «{a['ru']} + {b['ru']}»",
             en=f"{fen} composite ({a['en']} + {b['en']})",
             color=colour(i+900,0.3,0.9),tier=2,family=fid,
-            composition=[dict(alloy=a["id"],parts=1),dict(alloy=b["id"],parts=1)]))
+            composition=[dict(alloy=a["id"],parts=ratio[0]),dict(alloy=b["id"],parts=ratio[1])]))
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys)
 
 def validate(data):
