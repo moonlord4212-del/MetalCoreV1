@@ -201,15 +201,17 @@ tasks.register('generateCatalogueJava') {
             platinum:[220,225,235], uranium:[95,175,70], iridium:[145,115,190],
             osmium:[90,120,145], palladium:[190,175,145]
         ]
-        def colorRows = paletteIds.eachWithIndex.collect { id, index ->
+        def colorRowsList = []
+        paletteIds.eachWithIndex { id, index ->
             def rgb = legacy.containsKey(id) ? legacy[id] : {
                 int h = Math.floorMod(index * 137, 360)
                 int value = java.awt.Color.HSBtoRGB(h / 360.0f, 0.48f, 0.86f)
                 [((value >>> 16)&255),((value >>> 8)&255),(value&255)]
             }()
             int packed=(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]
-            "        Map.entry(\"${id}\", 0x${String.format('%06X',packed)})"
-        }.join(',\n')
+            colorRowsList << "        Map.entry(\"${id}\", 0x${String.format('%06X',packed)})"
+        }
+        def colorRows = colorRowsList.join(',\n')
         def rows = entries.collect { entry ->
             "        new Entry(\"${entry.id}\", \"${entry.en}\", \"${entry.ru}\", \"${entry.kind}\")"
         }.join(',\n')
