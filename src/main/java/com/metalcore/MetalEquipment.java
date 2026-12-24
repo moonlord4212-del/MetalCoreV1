@@ -63,7 +63,7 @@ public final class MetalEquipment {
         if (metal.equals("titanium") || metal.equals("cobalt") || metal.equals("chromium")
                 || metal.equals("vanadium") || metal.equals("zirconium") || metal.equals("niobium")) {
             return new Stats(3, 19, 30, 900, 8.0F, 2.5F, 1.5F, 0.05F,
-                    new int[]{3, 7, 5, 4});
+                    new int[]{3, 8, 5, 4});
         }
         if (metal.equals("tungsten") || metal.equals("iridium") || metal.equals("osmium")
                 || metal.equals("platinum") || metal.equals("rhenium") || metal.equals("tantalum")) {
@@ -75,7 +75,7 @@ public final class MetalEquipment {
         return new Stats(2, 10 + (h % 4), 13 + (h % 3), 250 + (h % 3) * 80,
                 5.5F + (h % 4) * 0.35F, 1.0F + (h % 3) * 0.2F,
                 0.0F, 0.0F,
-                new int[]{Math.max(1, 2 + variation), 6 + variation, 5 + variation, Math.max(1, 2 + variation)});
+                new int[]{Math.max(1, 2 + variation), 6, 5, 2});
     }
 
     private static final class Stats {
