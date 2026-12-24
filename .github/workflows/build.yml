@@ -56,6 +56,19 @@ jobs:
         run: gradle --no-daemon build
       - name: Validate packaged JAR
         run: python scripts/validate_mod.py build/libs/Arcon-0.4.2.jar
+      - name: Smoke-test dedicated Forge server startup
+        run: |
+          mkdir -p run
+          printf 'eula=true\\n' > run/eula.txt
+          set +e
+          timeout 180s gradle --no-daemon runServer > run/server-smoke.log 2>&1
+          server_status=$?
+          set -e
+          if ! grep -q 'Done (' run/server-smoke.log; then
+            cat run/server-smoke.log
+            exit 1
+          fi
+          echo "Forge dedicated server reached the Done state (timeout exit: $server_status)."
       - name: Create SHA-256 checksum
         run: sha256sum build/libs/Arcon-0.4.2.jar > build/libs/Arcon-0.4.2.jar.sha256
       - uses: actions/upload-artifact@v4
