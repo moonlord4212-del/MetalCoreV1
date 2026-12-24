@@ -122,6 +122,40 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
             self.assertNotIn("increases shield ", entry["description_en"].lower(), entry["id"])
             self.assertNotIn("decreases shield ", entry["description_en"].lower(), entry["id"])
 
+    def test_shield_overload_scales_mouse_turning_on_both_axes(self):
+        mixin = ROOT / "src/main/java/com/metalcore/mixin/MouseHandlerMixin.java"
+        self.assertTrue(mixin.exists())
+        source = mixin.read_text(encoding="utf-8")
+        self.assertIn('method = "turnPlayer"', source)
+        self.assertIn("accumulatedDX", source)
+        self.assertIn("accumulatedDY", source)
+        self.assertIn("ArconClientEvents.getTurnMultiplier", source)
+
+    def test_bad_balance_is_sent_to_the_client_after_a_real_shield_block(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        network = ROOT / "src/main/java/com/metalcore/ArconNetwork.java"
+        self.assertTrue(network.exists())
+        self.assertIn('"shield_turn_after_block"', events)
+        self.assertIn("event.getBlockedDamage() > 0.0F", events)
+        self.assertIn("ArconNetwork.sendTurnPenalty", events)
+        self.assertIn("PLAY_TO_CLIENT", network.read_text(encoding="utf-8"))
+
+    def test_shield_mouse_turn_mixin_is_registered_for_the_packaged_mod(self):
+        config = ROOT / "src/main/resources/metalcore.mixins.json"
+        self.assertTrue(config.exists())
+        self.assertIn("MouseHandlerMixin", config.read_text(encoding="utf-8"))
+        build = (ROOT / "build.gradle").read_text(encoding="utf-8")
+        self.assertIn("MixinConfigs", build)
+        self.assertIn("metalcore.mixins.json", build)
+        main = (ROOT / "src/main/java/com/metalcore/MetalCore.java").read_text(encoding="utf-8")
+        self.assertIn("ArconNetwork.register()", main)
+
+    def test_bad_balance_book_description_states_the_one_second_duration(self):
+        entry = self.by_id["bad_balance"]
+        self.assertIn("1 секунду", entry["description_ru"])
+        self.assertIn("1 second", entry["description_en"])
+        self.assertNotIn("требует отдельной", entry["description_ru"].lower())
+
     def test_smelter_is_level_one_only(self):
         self.assertEqual(self.by_id["smelter"]["max_level"], 1)
 
