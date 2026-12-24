@@ -49,13 +49,20 @@ Do not enchant firearms, powered drills, mechanized equipment or throwable weapo
 
 ## Enchanting table and acquisition
 
-- Add a dedicated Arcon page/category to the enchanting-table UI while retaining vanilla enchanting.
-- Arcon enchantments may roll at any level from I to X; do not cap them at III.
+- Keep the ordinary vanilla enchanting-table interface. Do not add a separate Arcon page, category, tab or custom screen.
+- The same enchanting table must be able to offer both vanilla enchantments and Arcon enchantments. The available options are filtered by the item being enchanted; do not replace or disable vanilla enchantments.
+- Arcon enchantments may roll at any level from I to X; do not cap them at III. Vanilla enchantments retain their normal vanilla level rules.
 - Enchantment generation must be data-driven and deterministic under a seeded test harness.
 - Define and test rarity weights, level weights, item applicability and positive/negative roll rules. Do not silently use placeholder weights as final balance.
 - The enchanting table must not offer enchantments invalid for the item.
 - Books can carry Arcon enchantments and can be applied through the anvil.
 - Additional acquisition routes (structures, mobs, exploration rewards, NPC trades) are optional follow-up systems, not a reason to block the core table/anvil implementation.
+
+## Creative book descriptions
+
+- Every one of the 295 Arcon enchantments must have a Russian and English natural-language description in the catalogue.
+- The Creative enchantment-books tab remains the only special book browsing interface. Each book tooltip shows its description, valid item category, positive/negative group and level-specific numerical value.
+- Descriptions explain the intended effect; they do not imply that the corresponding gameplay mechanic is already implemented. Effect implementation and runtime verification remain separate work.
 
 ## Anvil rules
 
