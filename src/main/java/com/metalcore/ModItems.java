@@ -37,13 +37,13 @@ public final class ModItems {
                 id + "_block", () -> new BlockItem(ModBlocks.STORAGE_BLOCKS.get(id).get(), new Item.Properties())
             ));
         }
-        for (String id : ModBlocks.DUST_ORE_IDS) {
+        for (String id : MetalCatalogue.DUST_ORE_IDS) {
             DUST_ORE_ITEMS.put(id, ITEMS.register(
                 id + "_ore", () -> new BlockItem(ModBlocks.DUST_ORES.get(id).get(), new Item.Properties())
             ));
             EXTRA_DUSTS.put(id, registerSimple(id + "_dust"));
         }
-        for (String id : ModBlocks.CRYSTAL_IDS) {
+        for (String id : MetalCatalogue.CRYSTAL_IDS) {
             CRYSTAL_ORE_ITEMS.put(id, ITEMS.register(
                 id + "_ore", () -> new BlockItem(ModBlocks.CRYSTAL_ORES.get(id).get(), new Item.Properties())
             ));
