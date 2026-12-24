@@ -49,7 +49,28 @@ public final class MetalEquipment {
             @Override public int getUses() { return s.durability * 2; }
             @Override public float getSpeed() { return s.miningSpeed; }
             @Override public float getAttackDamageBonus() { return s.attackBonus; }
-            @Override public int getLevel() { return s.harvestLevel; }
+            @Override public int getLevel() {
+                if (metal.equals("iron") || metal.equals("copper") || metal.equals("tin")
+                        || metal.equals("zinc") || metal.equals("aluminum") || metal.equals("lead")
+                        || metal.equals("lithium") || metal.equals("magnesium") || metal.equals("potassium")
+                        || metal.equals("sodium") || metal.equals("calcium") || metal.equals("bismuth")
+                        || metal.equals("gallium") || metal.equals("indium") || metal.equals("silicon")
+                        || metal.equals("boron")) return 1;
+                if (metal.equals("titanium") || metal.equals("cobalt") || metal.equals("chromium")
+                        || metal.equals("vanadium") || metal.equals("zirconium") || metal.equals("niobium")
+                        || metal.equals("tungsten") || metal.equals("iridium") || metal.equals("osmium")
+                        || metal.equals("platinum") || metal.equals("rhenium") || metal.equals("tantalum")
+                        || metal.equals("ruthenium") || metal.equals("rhodium") || metal.equals("hafnium")
+                        || metal.equals("scandium") || metal.equals("yttrium") || metal.equals("uranium")
+                        || metal.equals("thorium") || metal.equals("neptunium") || metal.equals("plutonium")
+                        || metal.equals("americium") || metal.equals("curium") || metal.equals("berkelium")
+                        || metal.equals("californium") || metal.equals("einsteinium") || metal.equals("fermium")
+                        || metal.equals("mendelevium") || metal.equals("nobelium") || metal.equals("lawrencium")
+                        || metal.equals("actinium") || metal.equals("protactinium") || metal.equals("polonium")
+                        || metal.equals("rutherfordium") || metal.equals("dubnium") || metal.equals("seaborgium")
+                        || metal.equals("bohrium") || metal.equals("hassium")) return 3;
+                return 2;
+            }
             @Override public int getEnchantmentValue() { return s.enchantability; }
             @Override public Ingredient getRepairIngredient() {
                 return Ingredient.of(ModItems.get(metal + "_ingot").get());
