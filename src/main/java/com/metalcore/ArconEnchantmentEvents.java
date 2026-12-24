@@ -141,7 +141,11 @@ public final class ArconEnchantmentEvents {
         Map<Enchantment, Integer> rightEnchantments = EnchantmentHelper.getEnchantments(right);
         boolean hasArcon = leftEnchantments.keySet().stream().anyMatch(ArconEnchantment.class::isInstance)
                 || rightEnchantments.keySet().stream().anyMatch(ArconEnchantment.class::isInstance);
-        if (!hasArcon || rightEnchantments.isEmpty() || left.getItem() == Items.ENCHANTED_BOOK) return;
+        boolean leftIsBook = left.is(Items.ENCHANTED_BOOK);
+        boolean rightIsBook = right.is(Items.ENCHANTED_BOOK);
+        // An enchanted book may be the target only when combining it with another book.
+        // This keeps repeated Arcon book upgrades on the same uncapped custom anvil path.
+        if (!hasArcon || rightEnchantments.isEmpty() || (leftIsBook && !rightIsBook)) return;
 
         ItemStack output = left.copy();
         Map<Enchantment, Integer> combined = new HashMap<>(leftEnchantments);
@@ -149,7 +153,7 @@ public final class ArconEnchantmentEvents {
         for (Map.Entry<Enchantment, Integer> entry : rightEnchantments.entrySet()) {
             Enchantment incoming = entry.getKey();
             int incomingLevel = entry.getValue();
-            if (incoming instanceof ArconEnchantment arcon && !arcon.canEnchant(left)) return;
+            if (incoming instanceof ArconEnchantment arcon && !leftIsBook && !arcon.canEnchant(left)) return;
             String incomingId = ForgeRegistries.ENCHANTMENTS.getKey(incoming) == null
                     ? "" : ForgeRegistries.ENCHANTMENTS.getKey(incoming).getPath();
             for (Enchantment existing : combined.keySet()) {
