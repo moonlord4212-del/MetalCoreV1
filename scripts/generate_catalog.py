@@ -460,7 +460,9 @@ def make_textures(data):
                 ad.rectangle((20,20,27,31),fill=base+(255,)); ad.rectangle((28,20,35,31),fill=shade+(255,))
             else:
                 ad.rectangle((4,20,11,31),fill=base+(255,)); ad.rectangle((12,20,19,31),fill=shade+(255,))
-            armor_path=OUT/f"assets/metalcore/textures/models/armor/{i}_layer_{layer}.png"\n            armor_path.parent.mkdir(parents=True,exist_ok=True)\n            armor.save(armor_path)
+            armor_path=OUT/f"assets/metalcore/textures/models/armor/{i}_layer_{layer}.png"
+            armor_path.parent.mkdir(parents=True,exist_ok=True)
+            armor.save(armor_path)
     for m in data["mineral_dusts"]:
         dust(m["color"]).save(item_dir/f"{m['id']}_dust.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
     for m in data["crystals"]:
