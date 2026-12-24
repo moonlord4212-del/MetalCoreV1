@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 4.0.0 JAR against its embedded catalogue."""
+"""Validate the packaged Arcon 0.4.0 JAR against its embedded catalogue."""
 import argparse,json,struct,sys,zipfile
 from pathlib import Path
 
@@ -20,6 +20,22 @@ def validate(jar):
         except Exception as e:
             errors.append("missing or invalid packaged catalogue: "+str(e)); return errors
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
+        if len(metals)<90 or len(minerals)<100 or len(crystals)<100:
+            errors.append("Arcon 0.4.0 resource catalogue is below required scale")
+        if len(alloys)<900: errors.append("Arcon 0.4.0 alloy catalogue is below ~1000 entries")
+        if len({x["id"] for x in metals+minerals+crystals+alloys}) != len(metals)+len(minerals)+len(crystals)+len(alloys):
+            errors.append("duplicate resource catalogue IDs")
+        tier1={x["id"] for x in alloys if x.get("tier")==1}
+        tier2=[x for x in alloys if x.get("tier")==2]
+        if len(tier1)!=400 or len(tier2)!=600:
+            errors.append(f"alloy tier counts mismatch: tier1={len(tier1)}, tier2={len(tier2)}")
+        for a in alloys:
+            comp=a.get("composition",[])
+            if a.get("tier")==1 and (len(comp)!=2 or any(x.get("metal") not in {m["id"] for m in metals} or x.get("parts",0)<1 for x in comp)):
+                errors.append("invalid first-stage alloy composition: "+a["id"])
+            if a.get("tier")==2 and (len(comp)!=2 or any(x.get("alloy") not in tier1 or x.get("parts",0)<1 for x in comp) or len({x.get("alloy") for x in comp})!=2):
+                errors.append("invalid second-stage alloy composition: "+a["id"])
+
         metal_ids=[m["id"] for m in metals]; mineral_ids=[m["id"] for m in minerals]; crystal_ids=[m["id"] for m in crystals]; alloy_ids=[m["id"] for m in alloys]
         ore_ids=metal_ids+mineral_ids+crystal_ids
         ore_blocks=[x+"_ore" for x in ore_ids]; storage=[x+"_block" for x in metal_ids]
@@ -44,6 +60,9 @@ def validate(jar):
                 if isinstance(value,str) and not value.startswith("#"):
                     ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
                     if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
+        tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
+        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals"):
+            if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
         if not isinstance(en,dict) or not isinstance(ru,dict): errors.append("missing EN/RU locale files")
