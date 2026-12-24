@@ -73,6 +73,7 @@ def validate(jar):
         for m in metal_ids:
             expected.update({f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
+        expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
             for suffix in ("raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
@@ -92,6 +93,24 @@ def validate(jar):
                     if r.get("result",{}).get("item")!="metalcore:"+m+"_block": errors.append("incorrect storage block recipe: "+name)
                 elif suffix=="block_to_ingots":
                     if r.get("ingredients",[{}])[0].get("item")!="metalcore:"+m+"_block" or r.get("result",{}).get("count")!=9: errors.append("incorrect reverse storage recipe: "+name)
+        # Equipment crafting: each metal uses its own ingots; tool handles use vanilla sticks.
+        for metal in metals:
+            ident=metal["id"]
+            for part in equipment_parts:
+                name=f"data/metalcore/recipes/{ident}_{part}.json"
+                if name not in have: continue
+                try:
+                    recipe=json.loads(z.read(name))
+                    if recipe.get("result",{}).get("item")!="metalcore:"+ident+"_"+part:
+                        errors.append("incorrect equipment recipe output: "+name)
+                    if recipe.get("key",{}).get("I",{}).get("item")!="metalcore:"+ident+"_ingot":
+                        errors.append("equipment recipe does not use matching metal ingot: "+name)
+                    if part in ("sword","pickaxe","axe","shovel","hoe") and recipe.get("key",{}).get("S",{}).get("item")!="minecraft:stick":
+                        errors.append("tool recipe does not use vanilla stick: "+name)
+                except Exception as e: errors.append("invalid equipment recipe "+name+": "+str(e))
+            for layer in (1,2):
+                texture=f"assets/metalcore/textures/models/armor/{ident}_layer_{layer}.png"
+                if texture not in have: errors.append("missing armor layer texture: "+texture)
         # One configured feature, placed feature, modifier and loot drop per ore.
         drops={m["id"]+"_ore":"raw_"+m["id"]+"_chunk" for m in metals}
         drops.update({m["id"]+"_ore":m["id"]+"_dust" for m in minerals})
@@ -109,7 +128,7 @@ def validate(jar):
         for planet in ("moon","mars","venus","mercury"):
             for p in (f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",f"data/metalcore/tags/blocks/planet/{planet}_host.json"):
                 if p not in have: errors.append("missing planet tag: "+p)
-        # All generated textures must be valid 16x16 PNG files.
+        # Item textures are 16x16; vanilla armor layer textures are 64x32.
         for n in names:
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
