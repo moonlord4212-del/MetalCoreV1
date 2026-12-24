@@ -172,8 +172,8 @@ tasks.register('generateItemTextures') {
             javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${id}_ore.png"))
         }
         if (metals.size()!=200 || metals.collect{it.id}.toSet().size()!=200) throw new GradleException("Expected 200 unique catalogue materials")
-        if (itemDir.listFiles().count{it.name.endsWith('.png')} != 820) throw new GradleException("Expected 820 item textures (800 metal forms, 10 extra dusts, 10 crystals)")
-        if (blockDir.listFiles().count{it.name.endsWith('.png')} != 220) throw new GradleException("Expected 220 ore textures")
+        if (itemDir.listFiles().count{it.name.endsWith('.png')} != 830) throw new GradleException("Expected 830 item textures (800 metal forms, 10 extra dusts, 20 crystals)")
+        if (blockDir.listFiles().count{it.name.endsWith('.png')} != 230) throw new GradleException("Expected 230 ore textures")
     }
 }
 tasks.withType(ProcessResources).configureEach {
@@ -269,8 +269,8 @@ tasks.register('generateCatalogueResources') {
         metals.each { m -> itemIds.addAll(["${m.id}_ingot","${m.id}_nugget","${m.id}_raw","${m.id}_dust","${m.id}_ore","${m.id}_block"]) }
         dustOres.each { d -> itemIds.addAll(["${d}_ore","${d}_dust"]) }
         crystals.each { c -> itemIds.addAll(["${c}_ore","${c}_crystal"]) }
-        if (itemIds.size()!=1240 || itemIds.toSet().size()!=1240) throw new GradleException("Expected 1,240 unique item IDs")
-        if (allBlocks.size()!=420 || allBlocks.toSet().size()!=420) throw new GradleException("Expected 420 unique block IDs")
+        if (itemIds.size()!=1260 || itemIds.toSet().size()!=1260) throw new GradleException("Expected 1,260 unique item IDs")
+        if (allBlocks.size()!=430 || allBlocks.toSet().size()!=430) throw new GradleException("Expected 430 unique block IDs")
         itemIds.each { id ->
             boolean blockItem = id.endsWith('_ore') || id.endsWith('_block')
             def model = blockItem ? [parent:"metalcore:block/${id}"] : [parent:'minecraft:item/generated',textures:[layer0:"metalcore:item/${id}"]]
@@ -392,7 +392,11 @@ tasks.register('generateCatalogueResources') {
         def crystalNames=[
             amethyst:['Amethyst','Аметист'],ruby:['Ruby','Рубин'],sapphire:['Sapphire','Сапфир'],
             emerald:['Emerald','Изумруд'],topaz:['Topaz','Топаз'],onyx:['Onyx','Оникс'],
-            opal:['Opal','Опал'],garnet:['Garnet','Гранат'],jade:['Jade','Нефрит'],tourmaline:['Tourmaline','Турмалин']
+            opal:['Opal','Опал'],garnet:['Garnet','Гранат'],jade:['Jade','Нефрит'],tourmaline:['Tourmaline','Турмалин'],
+            aquamarine:['Aquamarine','Аквамарин'],citrine:['Citrine','Цитрин'],peridot:['Peridot','Перидот'],
+            moonstone:['Moonstone','Лунный камень'],alexandrite:['Alexandrite','Александрит'],
+            spinel:['Spinel','Шпинель'],tanzanite:['Tanzanite','Танзанит'],zircon:['Zircon','Циркон'],
+            iolite:['Iolite','Иолит'],chrysoberyl:['Chrysoberyl','Хризоберилл']
         ]
         crystals.each { id ->
             def names=crystalNames[id] ?: [id.capitalize(),id]
