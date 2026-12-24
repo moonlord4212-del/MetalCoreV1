@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""Build Arcon 4.0 catalogue, registrations, JSON data and 16x16 textures."""
+import json, colorsys, shutil
+from pathlib import Path
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"build/generated/resources/catalog"
+JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
+REF=ROOT/"assets/reference"
+
+METAL_ROWS="""tin|Олово|Tin|overworld
+zinc|Цинк|Zinc|overworld
+silver|Серебро|Silver|overworld
+aluminum|Алюминий|Aluminum|overworld
+nickel|Никель|Nickel|overworld
+cobalt|Кобальт|Cobalt|overworld
+chromium|Хром|Chromium|overworld
+titanium|Титан|Titanium|overworld
+tungsten|Вольфрам|Tungsten|overworld
+lead|Свинец|Lead|overworld
+lithium|Литий|Lithium|overworld
+magnesium|Магний|Magnesium|overworld
+platinum|Платина|Platinum|overworld
+uranium|Уран|Uranium|overworld
+iridium|Иридий|Iridium|overworld
+osmium|Осмий|Osmium|overworld
+palladium|Палладий|Palladium|overworld
+vanadium|Ванадий|Vanadium|overworld
+molybdenum|Молибден|Molybdenum|overworld
+bismuth|Висмут|Bismuth|overworld
+scandium|Скандий|Scandium|Scandium|overworld
+yttrium|Иттрий|Yttrium|overworld
+zirconium|Цирконий|Zirconium|overworld
+niobium|Ниобий|Niobium|overworld
+ruthenium|Рутений|Ruthenium|overworld
+rhodium|Родий|Rhodium|overworld
+hafnium|Гафний|Hafnium|overworld
+tantalum|Тантал|Tantalum|overworld
+rhenium|Рений|Rhenium|overworld
+gallium|Галлий|Gallium|overworld
+indium|Индий|Indium|nether
+thallium|Таллий|Thallium|nether
+germanium|Германий|Germanium|nether
+antimony|Сурьма|Antimony|nether
+tellurium|Теллур|Tellurium|nether
+selenium|Селен|Selenium|nether
+beryllium|Бериллий|Beryllium|nether
+strontium|Стронций|Strontium|nether
+barium|Барий|Barium|nether
+cesium|Цезий|Cesium|nether
+lanthanum|Лантан|Lanthanum|end
+cerium|Церий|Cerium|end
+praseodymium|Празеодим|Praseodymium|end
+neodymium|Неодим|Neodymium|end
+promethium|Прометий|Promethium|end
+samarium|Самарий|Samarium|end
+europium|Европий|Europium|end
+gadolinium|Гадолиний|Gadolinium|end
+terbium|Тербий|Terbium|end
+dysprosium|Диспрозий|Dysprosium|end
+holmium|Гольмий|Holmium|moon
+erbium|Эрбий|Erbium|moon
+thulium|Тулий|Thulium|moon
+ytterbium|Иттербий|Ytterbium|moon
+lutetium|Лютеций|Lutetium|moon
+actinium|Актиний|Actinium|moon
+thorium|Торий|Thorium|moon
+protactinium|Протактиний|Protactinium|moon
+neptunium|Нептуний|Neptunium|moon
+plutonium|Плутоний|Plutonium|moon
+americium|Америций|Americium|mars
+curium|Кюрий|Curium|mars
+berkelium|Берклий|Berkelium|mars
+californium|Калифорний|Californium|mars
+einsteinium|Эйнштейний|Einsteinium|mars
+fermium|Фермий|Fermium|mars
+mendelevium|Менделевий|Mendelevium|mars
+nobelium|Нобелий|Nobelium|mars
+lawrencium|Лоуренсий|Lawrencium|mars
+francium|Франций|Francium|mars
+rubidium|Рубидий|Rubidium|venus
+potassium|Калий|Potassium|venus
+sodium|Натрий|Sodium|venus
+calcium|Кальций|Calcium|venus
+radium|Радий|Radium|venus
+rutherfordium|Резерфордий|Rutherfordium|mercury
+dubnium|Дубний|Dubnium|mercury
+seaborgium|Сиборгий|Seaborgium|mercury
+bohrium|Борий|Bohrium|mercury
+hassium|Хассий|Hassium|mercury"""
+MINERAL_ROWS="""sulfur|Сера|Sulfur|overworld
+graphite|Графит|Graphite|overworld
+bauxite|Боксит|Bauxite|overworld
+hematite|Гематит|Hematite|overworld
+magnetite|Магнетит|Magnetite|overworld
+pyrite|Пирит|Pyrite|overworld
+fluorite|Флюорит|Fluorite|overworld
+apatite|Апатит|Apatite|overworld
+barite|Барит|Barite|overworld
+calcite|Кальцит|Calcite|overworld
+borax|Бура|Borax|overworld
+sylvite|Сильвин|Sylvite|overworld
+rutile|Рутил|Rutile|nether
+ilmenite|Ильменит|Ilmenite|nether
+zircon_sand|Цирконовый минерал|Zircon Mineral|nether
+monazite|Монацит|Monazite|end
+celestite|Целестин|Celestite|end
+cryolite|Криолит|Cryolite|moon
+perchlorate|Перхлорат|Perchlorate|mars
+vanadinite|Ванадинит|Vanadinite|mars
+cinnabar|Киноварь|Cinnabar|venus
+realgar|Реальгар|Realgar|venus
+molybdenite|Молибденит|Molybdenite|mercury
+chromite|Хромит|Chromite|mercury"""
+CRYSTAL_ROWS="""amethyst|Аметист|Amethyst|overworld
+ruby|Рубин|Ruby|overworld
+sapphire|Сапфир|Sapphire|overworld
+topaz|Топаз|Topaz|overworld
+emeraldine|Изумрудный кристалл|Emerald Crystal|overworld
+garnet|Гранат|Garnet|overworld
+opal|Опал|Opal|overworld
+tourmaline|Турмалин|Tourmaline|overworld
+zircon|Циркон|Zircon|overworld
+quartz_crystal|Горный хрусталь|Clear Quartz|overworld
+void_crystal|Пустотный кристалл|Void Crystal|end
+energy_crystal|Энергокристалл|Energy Crystal|end
+xenocrystal|Ксенокристалл|Xenocrystal|end
+luminite|Люминит|Luminite|end
+heliodor|Гелиодор|Heliodor|moon
+selenite|Селенит|Selenite|moon
+mars_opal|Марсианский опал|Martian Opal|mars
+red_beryl|Красный берилл|Red Beryl|mars
+sulfur_crystal|Серный кристалл|Sulfur Crystal|venus
+obsidian_crystal|Обсидиановый кристалл|Obsidian Crystal|nether
+ice_crystal|Ледяной кристалл|Ice Crystal|moon
+iridescent_crystal|Иридесцентный кристалл|Iridescent Crystal|mercury
+plasma_crystal|Плазменный кристалл|Plasma Crystal|mercury
+deep_core_crystal|Глубинный кристалл|Deep Core Crystal|mars"""
+ALLOY_ROWS="""tin_zinc|Оловянно-цинковый сплав|Tin-Zinc Alloy|tin:1,zinc:1
+zinc_nickel|Цинк-никелевый сплав|Zinc-Nickel Alloy|zinc:2,nickel:1
+chromium_nickel_titanium|Хром-никель-титановый сплав|Chromium-Nickel-Titanium Alloy|chromium:2,nickel:1,titanium:1
+vanadium_molybdenum_chromium|Ванадий-молибден-хромовый сплав|Vanadium-Molybdenum-Chromium Alloy|vanadium:1,molybdenum:1,chromium:1
+duralumin|Дюралюминий|Duralumin|aluminum:3,magnesium:1
+aluminum_magnesium|Алюминий-магниевый сплав|Aluminum-Magnesium Alloy|aluminum:2,magnesium:1
+nickel_zinc_cobalt|Никель-цинк-кобальтовый сплав|Nickel-Zinc-Cobalt Alloy|nickel:2,zinc:1,cobalt:1
+bismuth_silver|Висмут-серебряный сплав|Bismuth-Silver Alloy|silver:2,bismuth:1
+nichrome|Нихром|Nichrome|nickel:2,chromium:1
+nickel_cobalt|Никель-кобальтовый сплав|Nickel-Cobalt Alloy|nickel:2,cobalt:1
+nickel_cobalt_tungsten|Никель-кобальт-вольфрамовый сплав|Nickel-Cobalt-Tungsten Alloy|nickel:2,cobalt:1,tungsten:1
+alnico|Альнико|Alnico|aluminum:1,nickel:1,cobalt:2
+titanium_aluminide|Титаналюм|Titanium Aluminide|titanium:1,aluminum:1
+titanium_niobium|Титан-ниобий|Titanium Niobium|titanium:2,niobium:1
+zircaloy|Циркалой|Zircaloy|zirconium:3,tin:1
+stellite|Стеллит|Stellite|cobalt:3,chromium:1
+hastelloy|Хастеллой|Hastelloy|nickel:3,molybdenum:1,chromium:1
+nickel_cobalt_rich|Высоконикелевый кобальтовый сплав|Nickel-Cobalt Rich Alloy|nickel:3,cobalt:1
+nichrome_80|Нихром-80|Nichrome 80|nickel:4,chromium:1
+cobalt_vanadium|Кобальт-ванадиевый сплав|Cobalt-Vanadium Alloy|cobalt:3,vanadium:1
+mischmetal|Мишметалл|Mischmetal|cerium:2,lanthanum:1
+superalloy_x|Суперсплав X|Superalloy X|rhenium:1,tungsten:1,nickel:2
+osmiridium|Осмиридий|Osmiridium|osmium:1,iridium:1
+platinum_iridium|Платиноиридий|Platinum Iridium|platinum:3,iridium:1
+palladium_silver|Палладиевое серебро|Palladium Silver|palladium:1,silver:2
+bismuth_telluride|Теллурид висмута|Bismuth Telluride|bismuth:2,tellurium:3
+lead_free_solder|Бессвинцовый припой|Lead-free Solder|tin:2,bismuth:1
+tungsten_cobalt|Вольфрам-кобальтовый сплав|Tungsten-Cobalt Alloy|tungsten:3,cobalt:1
+rhenium_tungsten|Рений-вольфрам|Rhenium Tungsten|rhenium:1,tungsten:2
+vanadium_titanium|Ванадий-титан|Vanadium Titanium|vanadium:1,titanium:2
+magnesium_lithium|Магний-литий|Magnesium Lithium|magnesium:3,lithium:1
+rare_earth_alloy|Редкоземельный сплав|Rare-earth Alloy|neodymium:2,samarium:1,dysprosium:1"""
+
+WORLD={
+ "overworld":("minecraft:is_overworld","minecraft:stone_ore_replaceables",-48,64),
+ "nether":("minecraft:is_nether","minecraft:base_stone_nether",8,120),
+ "end":("minecraft:is_end","metalcore:planet/end_host",0,120),
+ "moon":("metalcore:planet/moon","metalcore:planet/moon_host",-48,80),
+ "mars":("metalcore:planet/mars","metalcore:planet/mars_host",-32,96),
+ "venus":("metalcore:planet/venus","metalcore:planet/venus_host",-16,112),
+ "mercury":("metalcore:planet/mercury","metalcore:planet/mercury_host",-64,48)}
+NO_DUST={"uranium","platinum","iridium","osmium","tungsten","rhenium","hafnium","tantalum","promethium","actinium","protactinium","neptunium","plutonium","americium","californium","francium"}
+
+def rows(source):
+    return [line.split("|") for line in source.strip().splitlines() if line.strip()]
+def colour(i,s=0.42,v=0.86):
+    r,g,b=colorsys.hsv_to_rgb((i*0.61803398875)%1,s,v)
+    return "#%02X%02X%02X"%(int(r*255),int(g*255),int(b*255))
+def make_catalog():
+    metals=[]
+    for i,(ident,ru,en,world) in enumerate(rows(METAL_ROWS)):
+        biome,host,y0,y1=WORLD[world]
+        metals.append(dict(id=ident,ru=ru,en=en,color=colour(i),dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size=7+i%6,attempts=3+i%5,rarity=2+i%17,tool_tier="iron" if i<18 else "diamond"))
+    minerals=[]
+    for i,(ident,ru,en,world) in enumerate(rows(MINERAL_ROWS)):
+        biome,host,y0,y1=WORLD[world]
+        minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+85,0.5,0.82),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size=5+i%5,attempts=2+i%4,rarity=6+i%19,tool_tier="iron" if i<8 else "diamond"))
+    crystals=[]
+    for i,(ident,ru,en,world) in enumerate(rows(CRYSTAL_ROWS)):
+        biome,host,y0,y1=WORLD[world]
+        crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+140,0.55,0.9),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size=3+i%4,attempts=1+i%3,rarity=10+i%20,tool_tier="iron" if i<6 else "diamond"))
+    alloys=[]
+    for i,(ident,ru,en,parts) in enumerate(rows(ALLOY_ROWS)):
+        comp=[dict(metal=p.split(":")[0],parts=int(p.split(":")[1])) for p in parts.split(",")]
+        alloys.append(dict(id=ident,ru=ru,en=en,color=colour(i+190,0.34,0.88),composition=comp))
+    return dict(schema_version=1,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys)
+
+def write_json(path,obj):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def item_ref(i): return {"item":"metalcore:"+i}
+def shaped(pattern,key,result,count=1):
+    return {"type":"minecraft:crafting_shaped","pattern":pattern,"key":key,"result":{"item":"metalcore:"+result,"count":count}}
+def shapeless(inputs,result,count=1):
+    return {"type":"minecraft:crafting_shapeless","ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
+def item_model(i):
+    write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"metalcore:item/{i}"}})
+def block_model(i):
+    write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
+    write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
+    write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
+def loot(i,drop):
+    write_json(OUT/f"data/metalcore/loot_tables/blocks/{i}.json",{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"metalcore:"+drop}]}]})
+def worldgen(ore,block):
+    ident=ore["id"]
+    write_json(OUT/f"data/metalcore/worldgen/configured_feature/ore_{ident}.json",{"type":"minecraft:ore","config":{"size":ore["vein_size"],"discard_chance_on_air_exposure":0.0,"targets":[{"target":{"predicate_type":"minecraft:tag_match","tag":ore["host_tag"]},"state":{"Name":"metalcore:"+block}}]}})
+    write_json(OUT/f"data/metalcore/worldgen/placed_feature/ore_{ident}.json",{"feature":"metalcore:ore_"+ident,"placement":[{"type":"minecraft:count","count":ore["attempts"]},{"type":"minecraft:in_square"},{"type":"minecraft:rarity_filter","chance":ore["rarity"]},{"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"absolute":ore["y_min"]},"max_inclusive":{"absolute":ore["y_max"]}}},{"type":"minecraft:biome"}]})
+    write_json(OUT/f"data/metalcore/forge/biome_modifier/ore_{ident}.json",{"type":"forge:add_features","biomes":"#"+ore["biome_tag"] if ":" in ore["biome_tag"] and not ore["biome_tag"].startswith("#") else ore["biome_tag"],"features":"metalcore:ore_"+ident,"step":"underground_ores"})
+
+def validate(data):
+    ids=[]
+    for group in ("metals","mineral_dusts","crystals","alloys"):
+        ids.extend(x["id"] for x in data[group])
+    if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
+    metal_ids={x["id"] for x in data["metals"]}
+    for group in ("metals","mineral_dusts","crystals"):
+        for ore in data[group]:
+            if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or min(ore["vein_size"],ore["attempts"],ore["rarity"])<1: raise ValueError("invalid ore worldgen: "+ore["id"])
+    for alloy in data["alloys"]:
+        if not alloy["composition"] or any(x["metal"] not in metal_ids or x["parts"]<1 for x in alloy["composition"]): raise ValueError("invalid alloy composition: "+alloy["id"])
+
+def make_java(data):
+    def list_java(values): return ",\n        ".join('"'+x+'"' for x in values)
+    metals=[x["id"] for x in data["metals"]]
+    metal_dusts=[x["id"] for x in data["metals"] if x["dust"]]
+    minerals=[x["id"] for x in data["mineral_dusts"]]
+    crystals=[x["id"] for x in data["crystals"]]
+    alloys=[x["id"] for x in data["alloys"]]
+    ores=[(x["id"]+"_ore","raw_"+x["id"]+"_chunk") for x in data["metals"]]+[(x["id"]+"_ore",x["id"]+"_dust") for x in data["mineral_dusts"]]+[(x["id"]+"_ore",x["id"]+"_crystal") for x in data["crystals"]]
+    ore_java=",\n        ".join('new Ore("%s", "%s")'%x for x in ores)
+    JAVA.parent.mkdir(parents=True,exist_ok=True)
+    JAVA.write_text("""package com.metalcore;
+import java.util.List;
+/** Generated from the Arcon catalogue. */
+public final class GeneratedCatalog {
+ public record Ore(String blockId,String dropId) {}
+ public static final List<String> METALS=List.of(
+        """+list_java(metals)+""");
+ public static final List<String> METAL_DUSTS=List.of(
+        """+list_java(metal_dusts)+""");
+ public static final List<String> MINERAL_DUSTS=List.of(
+        """+list_java(minerals)+""");
+ public static final List<String> CRYSTALS=List.of(
+        """+list_java(crystals)+""");
+ public static final List<String> ALLOYS=List.of(
+        """+list_java(alloys)+""");
+ public static final List<Ore> ORES=List.of(
+        """+ore_java+""");
+ private GeneratedCatalog() {}
+}
+""",encoding="utf-8")
+
+def gen_resources(data):
+    if OUT.exists(): shutil.rmtree(OUT)
+    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals"}
+    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы"}
+    blocks=[]; tool={"iron":[],"diamond":[]}
+    for m in data["metals"]:
+        i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
+        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Наггет "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
+            item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
+        if m["dust"]:
+            item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+m["ru"]; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
+            write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
+        block_model(block); loot(block,"raw_"+i+"_chunk")
+        ru["block.metalcore."+block]="Руда: "+m["ru"]; en["block.metalcore."+block]=m["en"]+" Ore"
+        block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
+        ru["block.metalcore."+i+"_block"]="Блок "+m["ru"]; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
+        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
+        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":100})
+        write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_nugget",9))
+        write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},i+"_ingot"))
+        write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_block"))
+        write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([i+"_block"],i+"_ingot",9))
+        write_json(OUT/f"data/metalcore/recipes/{i}_plate.json",shaped(["II"],{"I":item_ref(i+"_ingot")},i+"_plate"))
+        worldgen(m,block)
+    for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
+        for ore in group:
+            i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
+            item_model(drop); block_model(block); loot(block,drop); worldgen(ore,block)
+            en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
+            en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
+    for a in data["alloys"]:
+        i=a["id"]; item_model(i+"_alloy"); en["item.metalcore."+i+"_alloy"]=a["en"]; ru["item.metalcore."+i+"_alloy"]=a["ru"]
+    for planet in ("moon","mars","venus","mercury"):
+        write_json(OUT/f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",{"replace":False,"values":[]})
+        write_json(OUT/f"data/metalcore/tags/blocks/planet/{planet}_host.json",{"replace":False,"values":[]})
+    write_json(OUT/"data/metalcore/tags/blocks/planet/end_host.json",{"replace":False,"values":["minecraft:end_stone"]})
+    for tier,values in tool.items(): write_json(OUT/f"data/minecraft/tags/blocks/needs_{tier}_tool.json",{"replace":False,"values":values})
+    write_json(OUT/"data/minecraft/tags/blocks/mineable/pickaxe.json",{"replace":False,"values":["metalcore:"+x for x in blocks]})
+    write_json(OUT/"assets/metalcore/lang/en_us.json",en); write_json(OUT/"assets/metalcore/lang/ru_ru.json",ru)
+    write_json(OUT/"data/metalcore/catalog/resources.json",data)
+    make_java(data)
+
+def make_textures(data):
+    item_dir=OUT/"assets/metalcore/textures/item"; block_dir=OUT/"assets/metalcore/textures/block"
+    item_dir.mkdir(parents=True,exist_ok=True); block_dir.mkdir(parents=True,exist_ok=True)
+    def load(name):
+        p=REF/name
+        if not p.is_file(): raise FileNotFoundError("Missing approved texture reference: "+str(p))
+        im=Image.open(p).convert("RGBA")
+        if im.size!=(16,16): raise ValueError("Reference texture must be 16x16: "+str(p))
+        return im
+    ingot=load("ingot_16x16.png"); nugget=load("nugget_16x16.png"); raw=load("raw_chunk_16x16.png"); ore=load("ore_16x16.png"); crystal=load("crystal_16x16.png")
+    def tint(src,hexcol):
+        c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
+        for y in range(16):
+            for x in range(16):
+                r,g,b,a=src.getpixel((x,y))
+                if not a: continue
+                lum=(.2126*r+.7152*g+.0722*b)/255
+                out.putpixel((x,y),tuple(max(0,min(255,round(v*lum))) for v in c)+(a,))
+        return out
+    def ore_tint(hexcol):
+        c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=ore.copy()
+        for y in range(16):
+            for x in range(16):
+                r,g,b,a=ore.getpixel((x,y))
+                if b>r+12 and b>g+2:
+                    lum=(.2126*r+.7152*g+.0722*b)/255
+                    out.putpixel((x,y),tuple(max(0,min(255,round(v*lum))) for v in c)+(a,))
+        return out
+    def dust(hexcol):
+        c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
+        points=[(7,11),(8,10),(9,10),(6,12),(7,12),(8,11),(9,11),(10,11),(5,13),(6,13),(7,13),(8,13),(9,12),(10,12),(11,12),(4,14),(5,14),(6,14),(7,14),(8,14),(9,14),(10,14),(11,13),(12,13),(3,14),(12,14),(5,10),(10,9)]
+        for x,y in points:
+            s=1.1 if y<12 else (.62 if y==14 else .86)
+            out.putpixel((x,y),tuple(int(v*s) for v in c)+(255,))
+        return out
+    def plate(hexcol):
+        c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
+        for y in range(5,12):
+            for x in range(2,14):
+                s=1.12 if y==5 or x==2 else (.48 if y==11 or x==13 else .84)
+                out.putpixel((x,y),tuple(min(255,int(v*s)) for v in c)+(255,))
+        return out
+    def block(hexcol):
+        c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
+        for y in range(16):
+            for x in range(16):
+                s=.62 if x==0 or y==0 else (.48 if x==15 or y==15 else (1.08 if y<3 else .88))
+                vals=[max(0,min(255,int(v*s))) for v in c]
+                if x in (0,15) or y in (0,15): vals=[int(v*.55) for v in vals]
+                out.putpixel((x,y),tuple(vals)+(255,))
+        return out
+    for m in data["metals"]:
+        i=m["id"]; c=m["color"]
+        tint(raw,c).save(item_dir/f"raw_{i}_chunk.png"); tint(ingot,c).save(item_dir/f"{i}_ingot.png"); tint(nugget,c).save(item_dir/f"{i}_nugget.png")
+        plate(c).save(item_dir/f"{i}_plate.png"); block(c).save(block_dir/f"{i}_block.png"); ore_tint(c).save(block_dir/f"{i}_ore.png")
+        if m["dust"]: dust(c).save(item_dir/f"{i}_dust.png")
+    for m in data["mineral_dusts"]:
+        dust(m["color"]).save(item_dir/f"{m['id']}_dust.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
+    for m in data["crystals"]:
+        tint(crystal,m["color"]).save(item_dir/f"{m['id']}_crystal.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
+    for a in data["alloys"]: tint(ingot,a["color"]).save(item_dir/f"{a['id']}_alloy.png")
+
+def main():
+    data=make_catalog(); validate(data)
+    if OUT.exists(): shutil.rmtree(OUT)
+    gen_resources(data); make_textures(data)
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"])},ensure_ascii=False))
+if __name__=="__main__": main()
