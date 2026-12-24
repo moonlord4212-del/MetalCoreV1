@@ -14,6 +14,7 @@ public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MetalCore.MOD_ID);
 
+    // Material tabs: preserve the established Arcon 0.4.2 organization.
     public static final RegistryObject<CreativeModeTab> ORES = CREATIVE_TABS.register("ores", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metalcore.ores"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ore").get()))
@@ -30,10 +31,7 @@ public final class ModCreativeTabs {
                     o.accept(ModItems.get(m + "_ingot").get());
                     o.accept(ModItems.get(m + "_nugget").get());
                     o.accept(ModItems.get(m + "_plate").get());
-                    for (String part : java.util.List.of("helmet", "chestplate", "leggings", "boots", "sword", "pickaxe", "axe", "shovel", "hoe"))
-                        o.accept(ModItems.get(m + "_" + part).get());
                 }
-                o.accept(ModItems.get("bolt").get());
             }).build());
 
     public static final RegistryObject<CreativeModeTab> ALLOYS = CREATIVE_TABS.register("alloys", () -> CreativeModeTab.builder()
@@ -59,6 +57,42 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.CRYSTALS.get(0) + "_crystal").get()))
             .displayItems((p, o) -> GeneratedCatalog.CRYSTALS.forEach(id -> o.accept(ModItems.get(id + "_crystal").get()))).build());
 
+    // Equipment tabs: items are separated by their actual gameplay role.
+    public static final RegistryObject<CreativeModeTab> MELEE_WEAPONS = CREATIVE_TABS.register("melee_weapons", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.melee_weapons"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_sword").get()))
+            .displayItems((p, o) -> GeneratedCatalog.METALS.forEach(m -> o.accept(ModItems.get(m + "_sword").get())))
+            .build());
+
+    public static final RegistryObject<CreativeModeTab> ARMOR = CREATIVE_TABS.register("armor", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.armor"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_helmet").get()))
+            .displayItems((p, o) -> {
+                for (String m : GeneratedCatalog.METALS) {
+                    for (String part : java.util.List.of("helmet", "chestplate", "leggings", "boots")) {
+                        o.accept(ModItems.get(m + "_" + part).get());
+                    }
+                }
+            }).build());
+
+    public static final RegistryObject<CreativeModeTab> TOOLS = CREATIVE_TABS.register("tools", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.tools"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_pickaxe").get()))
+            .displayItems((p, o) -> {
+                for (String m : GeneratedCatalog.METALS) {
+                    for (String part : java.util.List.of("pickaxe", "axe", "shovel", "hoe")) {
+                        o.accept(ModItems.get(m + "_" + part).get());
+                    }
+                }
+            }).build());
+
+    public static final RegistryObject<CreativeModeTab> AMMUNITION = CREATIVE_TABS.register("ammunition", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.ammunition"))
+            .icon(() -> new ItemStack(ModItems.get("bolt").get()))
+            .displayItems((p, o) -> o.accept(ModItems.get("bolt").get()))
+            .build());
+
+    // Kept as the final separate tab; enchantment work is intentionally unchanged here.
     public static final RegistryObject<CreativeModeTab> ENCHANTMENT_BOOKS = CREATIVE_TABS.register("enchantment_books", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metalcore.enchantment_books"))
             .icon(() -> enchantedBook(ModEnchantments.ALL.get(0).get(), 1))
