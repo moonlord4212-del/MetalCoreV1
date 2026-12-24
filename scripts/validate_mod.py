@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.4.0 JAR against its embedded catalogue."""
+"""Validate the packaged Arcon 0.4.2 JAR against its embedded catalogue."""
 import argparse,json,struct,sys,zipfile
 from pathlib import Path
 
@@ -10,7 +10,7 @@ def validate(jar):
     except zipfile.BadZipFile as e: return [f"Invalid JAR: {e}"]
     with z:
         names=[x.filename for x in z.infolist()]; have=set(names)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/GeneratedCatalog.class"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","data/metalcore/loot_tables/entities/runner_zombie.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -36,6 +36,18 @@ def validate(jar):
             if a.get("tier")==2 and (len(comp)!=2 or any(x.get("alloy") not in tier1 or x.get("parts",0)<1 for x in comp) or len({x.get("alloy") for x in comp})!=2):
                 errors.append("invalid second-stage alloy composition: "+a["id"])
 
+        # Every base-metal ore must use the same tier as its corresponding metal pickaxe.
+        tier_entries = {tier: set(json.loads(z.read(f"data/minecraft/tags/blocks/needs_{tier}_tool.json")).get("values", []))
+                        for tier in ("stone", "iron", "diamond")}
+        for metal in metals:
+            expected_tier = metal.get("tool_tier")
+            if expected_tier not in tier_entries:
+                errors.append("invalid base metal harvest tier: " + metal["id"])
+            elif "metalcore:" + metal["id"] + "_ore" not in tier_entries[expected_tier]:
+                errors.append("base metal ore missing from its declared harvest tier: " + metal["id"])
+            for other_tier, values in tier_entries.items():
+                if other_tier != expected_tier and "metalcore:" + metal["id"] + "_ore" in values:
+                    errors.append("base metal ore appears in conflicting harvest tier: " + metal["id"])
         metal_ids=[m["id"] for m in metals]; mineral_ids=[m["id"] for m in minerals]; crystal_ids=[m["id"] for m in crystals]; alloy_ids=[m["id"] for m in alloys]
         ore_ids=metal_ids+mineral_ids+crystal_ids
         ore_blocks=[x+"_ore" for x in ore_ids]; storage=[x+"_block" for x in metal_ids]

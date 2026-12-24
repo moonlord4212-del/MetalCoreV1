@@ -476,6 +476,29 @@ def make_textures(data):
 
 # Arcon 0.4.0 catalogue correction: larger planetary catalogue and two-tier alloys.
 from itertools import combinations
+
+# Keep base-ore harvest requirements in lockstep with MetalEquipment.tool().
+STONE_TOOL_METALS = {
+    "iron", "copper", "tin", "zinc", "aluminum", "lead", "lithium",
+    "magnesium", "potassium", "sodium", "calcium", "bismuth", "gallium",
+    "indium", "silicon", "boron",
+}
+DIAMOND_TOOL_METALS = {
+    "titanium", "cobalt", "chromium", "vanadium", "zirconium", "niobium",
+    "tungsten", "iridium", "osmium", "platinum", "rhenium", "tantalum",
+    "ruthenium", "rhodium", "hafnium", "scandium", "yttrium", "uranium",
+    "thorium", "neptunium", "plutonium", "americium", "curium",
+    "berkelium", "californium", "einsteinium", "fermium", "mendelevium",
+    "nobelium", "lawrencium", "actinium", "protactinium", "polonium",
+    "rutherfordium", "dubnium", "seaborgium", "bohrium", "hassium",
+}
+
+def metal_tool_tier(ident):
+    if ident in STONE_TOOL_METALS:
+        return "stone"
+    if ident in DIAMOND_TOOL_METALS:
+        return "diamond"
+    return "iron"
 METAL_ROWS += """
 iron|Железо|Iron|overworld
 copper|Медь|Copper|overworld
@@ -496,7 +519,7 @@ def make_catalog():
         metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
             dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,
             y_min=y0,y_max=y1,vein_size=6+i%7,attempts=2+i%6,rarity=3+i%19,
-            tool_tier="stone" if i<12 else ("iron" if i<36 else "diamond"),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
+            tool_tier=metal_tool_tier(ident),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
     planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
         "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
     mineral_src=rows(MINERAL_ROWS); crystal_src=rows(CRYSTAL_ROWS)
