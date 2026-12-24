@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -31,6 +32,14 @@ class Arcon041EquipmentTests(unittest.TestCase):
         self.assertNotIn("metal.equals", level_method)
         self.assertIn("STONE_TOOL_METALS.contains(metal)", java)
         self.assertIn("DIAMOND_TOOL_METALS.contains(metal)", java)
+        stone_match = re.search(r"STONE_TOOL_METALS = java.util.Set.of\\((.*?)\\);", java, re.S)
+        diamond_match = re.search(r"DIAMOND_TOOL_METALS = java.util.Set.of\\((.*?)\\);", java, re.S)
+        self.assertIsNotNone(stone_match)
+        self.assertIsNotNone(diamond_match)
+        stone_ids = set(re.findall(r'"([a-z0-9_]+)"', stone_match.group(1)))
+        diamond_ids = set(re.findall(r'"([a-z0-9_]+)"', diamond_match.group(1)))
+        self.assertEqual(stone_ids, generate_catalog.STONE_TOOL_METALS)
+        self.assertEqual(diamond_ids, generate_catalog.DIAMOND_TOOL_METALS)
 
     def test_all_90_metals_generate_nine_equipment_items(self):
         catalogue = generate_catalog.make_catalog()
