@@ -5,8 +5,8 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 group = 'com.metalcore'
-version = '0.1.0'
-base { archivesName = 'MetalCore' }
+version = '0.3.5'
+base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft {
     mappings channel: 'official', version: '1.20.1'
@@ -136,12 +136,14 @@ tasks.register('generateItemTextures') {
             javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${id}_ore.png"))
         }
         if (metals.size()!=200 || metals.collect{it.id}.toSet().size()!=200) throw new GradleException("Expected 200 unique catalogue materials")
-        if (itemDir.listFiles().count{it.name.endsWith('.png')} != 830) throw new GradleException("Expected 830 item textures (800 metal forms, 10 extra dusts, 20 crystals)")
-        if (blockDir.listFiles().count{it.name.endsWith('.png')} != 230) throw new GradleException("Expected 230 ore textures")
+        def expectedItemTextures = metals.size()*4 + catalogue.dust_ores.size() + catalogue.crystals.size()
+        if (itemDir.listFiles().count{it.name.endsWith('.png')} != expectedItemTextures) throw new GradleException("Expected ${expectedItemTextures} item textures")
+        def expectedOreTextures = metals.size() + catalogue.dust_ores.size() + catalogue.crystals.size()
+        if (blockDir.listFiles().count{it.name.endsWith('.png')} != expectedOreTextures) throw new GradleException("Expected ${expectedOreTextures} ore textures")
     }
 }
 tasks.withType(ProcessResources).configureEach {
-    var replaceProperties = [minecraft_version: '1.20.1', minecraft_version_range: '[1.20.1,1.21)', forge_version: '47.2.0', forge_version_range: '[47,)', loader_version_range: '[47,)', mod_id: 'metalcore', mod_name: 'MetalCore', mod_license: 'All Rights Reserved', mod_version: project.version, mod_authors: 'MetalCore Team', mod_description: 'Expanded metallic materials, ores, alloys, dusts and crystals']
+    var replaceProperties = [minecraft_version: '1.20.1', minecraft_version_range: '[1.20.1,1.21)', forge_version: '47.2.0', forge_version_range: '[47,)', loader_version_range: '[47,)', mod_id: 'metalcore', mod_name: 'Arcon', mod_license: 'All Rights Reserved', mod_version: project.version, mod_authors: 'Arcon Team', mod_description: 'A broad resource, mineral, crystal and industrial expansion for Minecraft']
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties + [project: project] }
 }
@@ -158,7 +160,9 @@ tasks.register('generateCatalogueJava') {
     doLast {
         def catalogue = new groovy.json.JsonSlurper().parse(file('src/main/resources/data/metalcore/metal_catalogue.json'))
         def entries = catalogue.entries
-        if (entries.size()!=200 || entries.collect{it.id}.toSet().size()!=200) throw new GradleException("MetalCore catalogue must contain exactly 200 unique entries")
+        if (entries.size()!=200 || entries.collect{it.id}.toSet().size()!=200) throw new GradleException("Arcon catalogue must contain exactly 200 unique metallic materials")
+        if (catalogue.dust_ores.size()!=40 || catalogue.dust_ores.toSet().size()!=40) throw new GradleException("Arcon requires exactly 40 unique dust ores")
+        if (catalogue.crystals.size()!=40 || catalogue.crystals.toSet().size()!=40) throw new GradleException("Arcon requires exactly 40 unique crystals")
         def paletteIds = entries.collect{it.id} + catalogue.dust_ores + catalogue.crystals
         def legacy = [
             tin:[165,174,183], zinc:[184,193,202], silver:[211,218,229],
@@ -233,8 +237,10 @@ tasks.register('generateCatalogueResources') {
         metals.each { m -> itemIds.addAll(["${m.id}_ingot","${m.id}_nugget","${m.id}_raw","${m.id}_dust","${m.id}_ore","${m.id}_block"]) }
         dustOres.each { d -> itemIds.addAll(["${d}_ore","${d}_dust"]) }
         crystals.each { c -> itemIds.addAll(["${c}_ore","${c}_crystal"]) }
-        if (itemIds.size()!=1260 || itemIds.toSet().size()!=1260) throw new GradleException("Expected 1,260 unique item IDs")
-        if (allBlocks.size()!=430 || allBlocks.toSet().size()!=430) throw new GradleException("Expected 430 unique block IDs")
+        def expectedItemCount = metals.size()*6 + dustOres.size()*2 + crystals.size()*2
+        def expectedBlockCount = metalIds.size()*2 + dustOres.size() + crystals.size()
+        if (itemIds.size()!=expectedItemCount || itemIds.toSet().size()!=expectedItemCount) throw new GradleException("Expected ${expectedItemCount} unique item IDs")
+        if (allBlocks.size()!=expectedBlockCount || allBlocks.toSet().size()!=expectedBlockCount) throw new GradleException("Expected ${expectedBlockCount} unique block IDs")
         itemIds.each { id ->
             boolean blockItem = id.endsWith('_ore') || id.endsWith('_block')
             def model = blockItem ? [parent:"metalcore:block/${id}"] : [parent:'minecraft:item/generated',textures:[layer0:"metalcore:item/${id}"]]
@@ -302,24 +308,25 @@ tasks.register('generateCatalogueResources') {
             ]
             recipes.each { pair -> writeJson(new File(root,"data/metalcore/recipes/${pair[0]}.json"),pair[1]); recipeCount++ }
         }
-        if (recipeCount!=1800) throw new GradleException("Expected 1,800 recipes; generated ${recipeCount}")
+        def expectedRecipeCount = metals.size()*9
+        if (recipeCount!=expectedRecipeCount) throw new GradleException("Expected ${expectedRecipeCount} recipes; generated ${recipeCount}")
         def en=[
-            'itemGroup.metalcore.ores':'MetalCore | Ores',
-            'itemGroup.metalcore.ingots':'MetalCore | Ingots',
-            'itemGroup.metalcore.raw_metals':'MetalCore | Raw Metals',
-            'itemGroup.metalcore.nuggets':'MetalCore | Nuggets',
-            'itemGroup.metalcore.blocks':'MetalCore | Metal Blocks',
-            'itemGroup.metalcore.dust':'MetalCore | Dust',
-            'itemGroup.metalcore.crystals':'MetalCore | Crystals'
+            'itemGroup.metalcore.ores':'Arcon | Ores',
+            'itemGroup.metalcore.ingots':'Arcon | Ingots',
+            'itemGroup.metalcore.raw_metals':'Arcon | Raw Metals',
+            'itemGroup.metalcore.nuggets':'Arcon | Nuggets',
+            'itemGroup.metalcore.blocks':'Arcon | Metal Blocks',
+            'itemGroup.metalcore.dust':'Arcon | Dust',
+            'itemGroup.metalcore.crystals':'Arcon | Crystals'
         ]
         def ru=[
-            'itemGroup.metalcore.ores':'MetalCore | Руды',
-            'itemGroup.metalcore.ingots':'MetalCore | Слитки',
-            'itemGroup.metalcore.raw_metals':'MetalCore | Сырьё',
-            'itemGroup.metalcore.nuggets':'MetalCore | Самородки',
-            'itemGroup.metalcore.blocks':'MetalCore | Металлические блоки',
-            'itemGroup.metalcore.dust':'MetalCore | Пыль',
-            'itemGroup.metalcore.crystals':'MetalCore | Кристаллы'
+            'itemGroup.metalcore.ores':'Arcon | Руды',
+            'itemGroup.metalcore.ingots':'Arcon | Слитки',
+            'itemGroup.metalcore.raw_metals':'Arcon | Сырьё',
+            'itemGroup.metalcore.nuggets':'Arcon | Самородки',
+            'itemGroup.metalcore.blocks':'Arcon | Металлические блоки',
+            'itemGroup.metalcore.dust':'Arcon | Пыль',
+            'itemGroup.metalcore.crystals':'Arcon | Кристаллы'
         ]
         metals.each { m ->
             ['ingot':'Ingot','nugget':'Nugget','raw':'Raw','dust':'Dust','ore':'Ore','block':'Block'].each { suffix,label ->
@@ -338,38 +345,25 @@ tasks.register('generateCatalogueResources') {
                 }
             }
         }
-        def extraDustNames=[
-            sulfur:['Sulfur','Сера'],saltpeter:['Saltpeter','Селитра'],apatite:['Apatite','Апатит'],
-            borax:['Borax','Бура'],graphite:['Graphite','Графит'],quartzite:['Quartzite','Кварцит'],
-            fluorite:['Fluorite','Флюорит'],phosphorite:['Phosphorite','Фосфорит'],
-            cinnabar:['Cinnabar','Киноварь'],gypsum:['Gypsum','Гипс']
-        ]
         dustOres.each { id ->
-            def names=extraDustNames[id] ?: [id.capitalize(),id]
-            en["item.metalcore.${id}_ore"]="${names[0]} Ore"
-            ru["item.metalcore.${id}_ore"]="Руда: ${names[1]}"
-            en["block.metalcore.${id}_ore"]="${names[0]} Ore"
-            ru["block.metalcore.${id}_ore"]="Руда: ${names[1]}"
-            en["item.metalcore.${id}_dust"]="${names[0]} Dust"
-            ru["item.metalcore.${id}_dust"]="Пыль: ${names[1]}"
+            def names = catalogue.dust_ore_names[id]
+            if (!names?.en || !names?.ru) throw new GradleException("Missing explicit EN/RU names for dust ore: ${id}")
+            en["item.metalcore.${id}_ore"]="${names.en} Ore"
+            ru["item.metalcore.${id}_ore"]="Руда: ${names.ru}"
+            en["block.metalcore.${id}_ore"]="${names.en} Ore"
+            ru["block.metalcore.${id}_ore"]="Руда: ${names.ru}"
+            en["item.metalcore.${id}_dust"]="${names.en} Dust"
+            ru["item.metalcore.${id}_dust"]="Пыль: ${names.ru}"
         }
-        def crystalNames=[
-            amethyst:['Amethyst','Аметист'],ruby:['Ruby','Рубин'],sapphire:['Sapphire','Сапфир'],
-            emerald:['Emerald','Изумруд'],topaz:['Topaz','Топаз'],onyx:['Onyx','Оникс'],
-            opal:['Opal','Опал'],garnet:['Garnet','Гранат'],jade:['Jade','Нефрит'],tourmaline:['Tourmaline','Турмалин'],
-            aquamarine:['Aquamarine','Аквамарин'],citrine:['Citrine','Цитрин'],peridot:['Peridot','Перидот'],
-            moonstone:['Moonstone','Лунный камень'],alexandrite:['Alexandrite','Александрит'],
-            spinel:['Spinel','Шпинель'],tanzanite:['Tanzanite','Танзанит'],zircon:['Zircon','Циркон'],
-            iolite:['Iolite','Иолит'],chrysoberyl:['Chrysoberyl','Хризоберилл']
-        ]
         crystals.each { id ->
-            def names=crystalNames[id] ?: [id.capitalize(),id]
-            en["item.metalcore.${id}_ore"]="${names[0]} Ore"
-            ru["item.metalcore.${id}_ore"]="Руда: ${names[1]}"
-            en["block.metalcore.${id}_ore"]="${names[0]} Ore"
-            ru["block.metalcore.${id}_ore"]="Руда: ${names[1]}"
-            en["item.metalcore.${id}_crystal"]="${names[0]} Crystal"
-            ru["item.metalcore.${id}_crystal"]="Кристалл: ${names[1]}"
+            def names = catalogue.crystal_names[id]
+            if (!names?.en || !names?.ru) throw new GradleException("Missing explicit EN/RU names for crystal: ${id}")
+            en["item.metalcore.${id}_ore"]="${names.en} Ore"
+            ru["item.metalcore.${id}_ore"]="Руда: ${names.ru}"
+            en["block.metalcore.${id}_ore"]="${names.en} Ore"
+            ru["block.metalcore.${id}_ore"]="Руда: ${names.ru}"
+            en["item.metalcore.${id}_crystal"]="${names.en} Crystal"
+            ru["item.metalcore.${id}_crystal"]="Кристалл: ${names.ru}"
         }
         writeJson(new File(asset,'lang/en_us.json'),en)
         writeJson(new File(asset,'lang/ru_ru.json'),ru)

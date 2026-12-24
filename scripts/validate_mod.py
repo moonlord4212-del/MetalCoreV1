@@ -61,9 +61,26 @@ def _registered_item_ids(source_root: Path, errors: list[str]) -> list[str]:
                 if not isinstance(entry.get(field), str) or not entry[field].strip():
                     errors.append(f"missing {field} display name for metal catalogue entry '{item_id}'")
             ids.extend(f"{item_id}_{suffix}" for suffix in ("ingot", "nugget", "raw", "dust", "ore", "block"))
-        for extra in catalogue.get("dust_ores", []):
+        dust_ores = catalogue.get("dust_ores", [])
+        crystals = catalogue.get("crystals", [])
+        if not isinstance(dust_ores, list) or len(dust_ores) != 40 or len(set(dust_ores)) != 40:
+            errors.append("catalogue must contain exactly 40 unique dust ores")
+            dust_ores = dust_ores if isinstance(dust_ores, list) else []
+        if not isinstance(crystals, list) or len(crystals) != 40 or len(set(crystals)) != 40:
+            errors.append("catalogue must contain exactly 40 unique crystals")
+            crystals = crystals if isinstance(crystals, list) else []
+        for field, values in (("dust_ore_names", dust_ores), ("crystal_names", crystals)):
+            name_map = catalogue.get(field)
+            if not isinstance(name_map, dict) or set(name_map) != set(values):
+                errors.append(f"{field} must explicitly name every registered resource")
+                continue
+            for resource_id in values:
+                names = name_map.get(resource_id)
+                if not isinstance(names, dict) or not all(isinstance(names.get(lang), str) and names[lang].strip() for lang in ("en", "ru")):
+                    errors.append(f"{field} entry '{resource_id}' must have non-empty en and ru names")
+        for extra in dust_ores:
             ids.extend((f"{extra}_ore", f"{extra}_dust"))
-        for extra in catalogue.get("crystals", []):
+        for extra in crystals:
             ids.extend((f"{extra}_ore", f"{extra}_crystal"))
         counts = Counter(ids)
         for item_id, count in sorted(counts.items()):
@@ -154,14 +171,18 @@ def _validate_generated_catalogue_resources(
             if dimensions != (16, 16):
                 errors.append(f"item texture must be 16x16 PNG: {texture_path}")
 
+    expected_item_count = len(metal_ids) * 6 + len(dust_ores) * 2 + len(crystals) * 2
+    expected_block_count = len(metal_ids) * 2 + len(dust_ores) + len(crystals)
+    expected_item_textures = len(metal_ids) * 4 + len(dust_ores) + len(crystals)
+    expected_ore_textures = len(metal_ids) + len(dust_ores) + len(crystals)
     expected_counts = {
-        f"assets/{MOD_ID}/models/item/": 1260,
-        f"assets/{MOD_ID}/models/block/": 430,
-        f"assets/{MOD_ID}/blockstates/": 430,
-        f"data/{MOD_ID}/loot_tables/blocks/": 430,
-        f"data/{MOD_ID}/recipes/": 1800,
-        f"assets/{MOD_ID}/textures/item/": 830,
-        f"assets/{MOD_ID}/textures/block/": 230,
+        f"assets/{MOD_ID}/models/item/": expected_item_count,
+        f"assets/{MOD_ID}/models/block/": expected_block_count,
+        f"assets/{MOD_ID}/blockstates/": expected_block_count,
+        f"data/{MOD_ID}/loot_tables/blocks/": expected_block_count,
+        f"data/{MOD_ID}/recipes/": len(metal_ids) * 9,
+        f"assets/{MOD_ID}/textures/item/": expected_item_textures,
+        f"assets/{MOD_ID}/textures/block/": expected_ore_textures,
     }
     for prefix, expected in expected_counts.items():
         actual = sum(name.startswith(prefix) and name.endswith(".json" if "/models/" in prefix or "/blockstates/" in prefix or "/loot_tables/" in prefix or "/recipes/" in prefix else ".png") for name in names)

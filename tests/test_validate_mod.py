@@ -117,6 +117,24 @@ class ValidateModTests(unittest.TestCase):
         errors = validate_mod(self.jar, self.source)
         self.assertTrue(any("exactly 200 entries" in e for e in errors))
 
+    def test_catalogue_requires_explicit_names_for_dust_and_crystal_resources(self):
+        catalogue = self.source / "resources" / "data" / "metalcore" / "metal_catalogue.json"
+        catalogue.parent.mkdir(parents=True, exist_ok=True)
+        entries = [
+            {"id": f"metal_{i}", "en": f"Metal {i}", "ru": f"Металл {i}", "kind": "element"}
+            for i in range(200)
+        ]
+        ids = [f"resource_{i}" for i in range(40)]
+        catalogue.write_text(json.dumps({
+            "entries": entries,
+            "dust_ores": ids,
+            "crystals": ids,
+            "dust_ore_names": {},
+            "crystal_names": {},
+        }), encoding="utf-8")
+        errors = validate_mod(self.jar, self.source)
+        self.assertTrue(any("must explicitly name every registered resource" in error for error in errors))
+
     def test_png_dimensions_reads_native_16x16_header(self):
         import struct
         payload = b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR" + struct.pack(">II", 16, 16)
