@@ -1,0 +1,1206 @@
+{
+  "schema_version": 1,
+  "description": "200 distinct elemental metals and named commercial alloys. Elemental entries include some synthetic elements for catalogue completeness; alloy entries are named alloy families or grades.",
+  "entries": [
+    {
+      "id": "lithium",
+      "en": "Lithium",
+      "ru": "Литий",
+      "kind": "element"
+    },
+    {
+      "id": "sodium",
+      "en": "Sodium",
+      "ru": "Натрий",
+      "kind": "element"
+    },
+    {
+      "id": "potassium",
+      "en": "Potassium",
+      "ru": "Калий",
+      "kind": "element"
+    },
+    {
+      "id": "rubidium",
+      "en": "Rubidium",
+      "ru": "Рубидий",
+      "kind": "element"
+    },
+    {
+      "id": "cesium",
+      "en": "Cesium",
+      "ru": "Цезий",
+      "kind": "element"
+    },
+    {
+      "id": "francium",
+      "en": "Francium",
+      "ru": "Франций",
+      "kind": "element"
+    },
+    {
+      "id": "beryllium",
+      "en": "Beryllium",
+      "ru": "Бериллий",
+      "kind": "element"
+    },
+    {
+      "id": "magnesium",
+      "en": "Magnesium",
+      "ru": "Магний",
+      "kind": "element"
+    },
+    {
+      "id": "calcium",
+      "en": "Calcium",
+      "ru": "Кальций",
+      "kind": "element"
+    },
+    {
+      "id": "strontium",
+      "en": "Strontium",
+      "ru": "Стронций",
+      "kind": "element"
+    },
+    {
+      "id": "barium",
+      "en": "Barium",
+      "ru": "Барий",
+      "kind": "element"
+    },
+    {
+      "id": "radium",
+      "en": "Radium",
+      "ru": "Радий",
+      "kind": "element"
+    },
+    {
+      "id": "scandium",
+      "en": "Scandium",
+      "ru": "Скандий",
+      "kind": "element"
+    },
+    {
+      "id": "yttrium",
+      "en": "Yttrium",
+      "ru": "Иттрий",
+      "kind": "element"
+    },
+    {
+      "id": "lanthanum",
+      "en": "Lanthanum",
+      "ru": "Лантан",
+      "kind": "element"
+    },
+    {
+      "id": "actinium",
+      "en": "Actinium",
+      "ru": "Актиний",
+      "kind": "element"
+    },
+    {
+      "id": "titanium",
+      "en": "Titanium",
+      "ru": "Титан",
+      "kind": "element"
+    },
+    {
+      "id": "zirconium",
+      "en": "Zirconium",
+      "ru": "Цирконий",
+      "kind": "element"
+    },
+    {
+      "id": "hafnium",
+      "en": "Hafnium",
+      "ru": "Гафний",
+      "kind": "element"
+    },
+    {
+      "id": "rutherfordium",
+      "en": "Rutherfordium",
+      "ru": "Резерфордий",
+      "kind": "element"
+    },
+    {
+      "id": "vanadium",
+      "en": "Vanadium",
+      "ru": "Ванадий",
+      "kind": "element"
+    },
+    {
+      "id": "niobium",
+      "en": "Niobium",
+      "ru": "Ниобий",
+      "kind": "element"
+    },
+    {
+      "id": "tantalum",
+      "en": "Tantalum",
+      "ru": "Тантал",
+      "kind": "element"
+    },
+    {
+      "id": "dubnium",
+      "en": "Dubnium",
+      "ru": "Дубний",
+      "kind": "element"
+    },
+    {
+      "id": "chromium",
+      "en": "Chromium",
+      "ru": "Хром",
+      "kind": "element"
+    },
+    {
+      "id": "molybdenum",
+      "en": "Molybdenum",
+      "ru": "Молибден",
+      "kind": "element"
+    },
+    {
+      "id": "tungsten",
+      "en": "Tungsten",
+      "ru": "Вольфрам",
+      "kind": "element"
+    },
+    {
+      "id": "seaborgium",
+      "en": "Seaborgium",
+      "ru": "Сиборгий",
+      "kind": "element"
+    },
+    {
+      "id": "manganese",
+      "en": "Manganese",
+      "ru": "Марганец",
+      "kind": "element"
+    },
+    {
+      "id": "technetium",
+      "en": "Technetium",
+      "ru": "Технеций",
+      "kind": "element"
+    },
+    {
+      "id": "rhenium",
+      "en": "Rhenium",
+      "ru": "Рений",
+      "kind": "element"
+    },
+    {
+      "id": "bohrium",
+      "en": "Bohrium",
+      "ru": "Борий",
+      "kind": "element"
+    },
+    {
+      "id": "iron",
+      "en": "Iron",
+      "ru": "Железо",
+      "kind": "element"
+    },
+    {
+      "id": "ruthenium",
+      "en": "Ruthenium",
+      "ru": "Рутений",
+      "kind": "element"
+    },
+    {
+      "id": "osmium",
+      "en": "Osmium",
+      "ru": "Осмий",
+      "kind": "element"
+    },
+    {
+      "id": "hassium",
+      "en": "Hassium",
+      "ru": "Хассий",
+      "kind": "element"
+    },
+    {
+      "id": "cobalt",
+      "en": "Cobalt",
+      "ru": "Кобальт",
+      "kind": "element"
+    },
+    {
+      "id": "rhodium",
+      "en": "Rhodium",
+      "ru": "Родий",
+      "kind": "element"
+    },
+    {
+      "id": "iridium",
+      "en": "Iridium",
+      "ru": "Иридий",
+      "kind": "element"
+    },
+    {
+      "id": "meitnerium",
+      "en": "Meitnerium",
+      "ru": "Мейтнерий",
+      "kind": "element"
+    },
+    {
+      "id": "nickel",
+      "en": "Nickel",
+      "ru": "Никель",
+      "kind": "element"
+    },
+    {
+      "id": "palladium",
+      "en": "Palladium",
+      "ru": "Палладий",
+      "kind": "element"
+    },
+    {
+      "id": "platinum",
+      "en": "Platinum",
+      "ru": "Платина",
+      "kind": "element"
+    },
+    {
+      "id": "darmstadtium",
+      "en": "Darmstadtium",
+      "ru": "Дармштадтий",
+      "kind": "element"
+    },
+    {
+      "id": "copper",
+      "en": "Copper",
+      "ru": "Медь",
+      "kind": "element"
+    },
+    {
+      "id": "silver",
+      "en": "Silver",
+      "ru": "Серебро",
+      "kind": "element"
+    },
+    {
+      "id": "gold",
+      "en": "Gold",
+      "ru": "Золото",
+      "kind": "element"
+    },
+    {
+      "id": "roentgenium",
+      "en": "Roentgenium",
+      "ru": "Рентгений",
+      "kind": "element"
+    },
+    {
+      "id": "zinc",
+      "en": "Zinc",
+      "ru": "Цинк",
+      "kind": "element"
+    },
+    {
+      "id": "cadmium",
+      "en": "Cadmium",
+      "ru": "Кадмий",
+      "kind": "element"
+    },
+    {
+      "id": "mercury",
+      "en": "Mercury",
+      "ru": "Ртуть",
+      "kind": "element"
+    },
+    {
+      "id": "copernicium",
+      "en": "Copernicium",
+      "ru": "Коперниций",
+      "kind": "element"
+    },
+    {
+      "id": "aluminum",
+      "en": "Aluminum",
+      "ru": "Алюминий",
+      "kind": "element"
+    },
+    {
+      "id": "gallium",
+      "en": "Gallium",
+      "ru": "Галлий",
+      "kind": "element"
+    },
+    {
+      "id": "indium",
+      "en": "Indium",
+      "ru": "Индий",
+      "kind": "element"
+    },
+    {
+      "id": "thallium",
+      "en": "Thallium",
+      "ru": "Таллий",
+      "kind": "element"
+    },
+    {
+      "id": "nihonium",
+      "en": "Nihonium",
+      "ru": "Нихоний",
+      "kind": "element"
+    },
+    {
+      "id": "tin",
+      "en": "Tin",
+      "ru": "Олово",
+      "kind": "element"
+    },
+    {
+      "id": "lead",
+      "en": "Lead",
+      "ru": "Свинец",
+      "kind": "element"
+    },
+    {
+      "id": "flerovium",
+      "en": "Flerovium",
+      "ru": "Флеровий",
+      "kind": "element"
+    },
+    {
+      "id": "bismuth",
+      "en": "Bismuth",
+      "ru": "Висмут",
+      "kind": "element"
+    },
+    {
+      "id": "moscovium",
+      "en": "Moscovium",
+      "ru": "Московий",
+      "kind": "element"
+    },
+    {
+      "id": "polonium",
+      "en": "Polonium",
+      "ru": "Полоний",
+      "kind": "element"
+    },
+    {
+      "id": "livermorium",
+      "en": "Livermorium",
+      "ru": "Ливерморий",
+      "kind": "element"
+    },
+    {
+      "id": "cerium",
+      "en": "Cerium",
+      "ru": "Церий",
+      "kind": "element"
+    },
+    {
+      "id": "praseodymium",
+      "en": "Praseodymium",
+      "ru": "Празеодим",
+      "kind": "element"
+    },
+    {
+      "id": "neodymium",
+      "en": "Neodymium",
+      "ru": "Неодим",
+      "kind": "element"
+    },
+    {
+      "id": "promethium",
+      "en": "Promethium",
+      "ru": "Прометий",
+      "kind": "element"
+    },
+    {
+      "id": "samarium",
+      "en": "Samarium",
+      "ru": "Самарий",
+      "kind": "element"
+    },
+    {
+      "id": "europium",
+      "en": "Europium",
+      "ru": "Европий",
+      "kind": "element"
+    },
+    {
+      "id": "gadolinium",
+      "en": "Gadolinium",
+      "ru": "Гадолиний",
+      "kind": "element"
+    },
+    {
+      "id": "terbium",
+      "en": "Terbium",
+      "ru": "Тербий",
+      "kind": "element"
+    },
+    {
+      "id": "dysprosium",
+      "en": "Dysprosium",
+      "ru": "Диспрозий",
+      "kind": "element"
+    },
+    {
+      "id": "holmium",
+      "en": "Holmium",
+      "ru": "Гольмий",
+      "kind": "element"
+    },
+    {
+      "id": "erbium",
+      "en": "Erbium",
+      "ru": "Эрбий",
+      "kind": "element"
+    },
+    {
+      "id": "thulium",
+      "en": "Thulium",
+      "ru": "Тулий",
+      "kind": "element"
+    },
+    {
+      "id": "ytterbium",
+      "en": "Ytterbium",
+      "ru": "Иттербий",
+      "kind": "element"
+    },
+    {
+      "id": "lutetium",
+      "en": "Lutetium",
+      "ru": "Лютеций",
+      "kind": "element"
+    },
+    {
+      "id": "thorium",
+      "en": "Thorium",
+      "ru": "Торий",
+      "kind": "element"
+    },
+    {
+      "id": "protactinium",
+      "en": "Protactinium",
+      "ru": "Протактиний",
+      "kind": "element"
+    },
+    {
+      "id": "uranium",
+      "en": "Uranium",
+      "ru": "Уран",
+      "kind": "element"
+    },
+    {
+      "id": "neptunium",
+      "en": "Neptunium",
+      "ru": "Нептуний",
+      "kind": "element"
+    },
+    {
+      "id": "plutonium",
+      "en": "Plutonium",
+      "ru": "Плутоний",
+      "kind": "element"
+    },
+    {
+      "id": "americium",
+      "en": "Americium",
+      "ru": "Америций",
+      "kind": "element"
+    },
+    {
+      "id": "curium",
+      "en": "Curium",
+      "ru": "Кюрий",
+      "kind": "element"
+    },
+    {
+      "id": "berkelium",
+      "en": "Berkelium",
+      "ru": "Берклий",
+      "kind": "element"
+    },
+    {
+      "id": "californium",
+      "en": "Californium",
+      "ru": "Калифорний",
+      "kind": "element"
+    },
+    {
+      "id": "einsteinium",
+      "en": "Einsteinium",
+      "ru": "Эйнштейний",
+      "kind": "element"
+    },
+    {
+      "id": "fermium",
+      "en": "Fermium",
+      "ru": "Фермий",
+      "kind": "element"
+    },
+    {
+      "id": "mendelevium",
+      "en": "Mendelevium",
+      "ru": "Менделевий",
+      "kind": "element"
+    },
+    {
+      "id": "nobelium",
+      "en": "Nobelium",
+      "ru": "Нобелий",
+      "kind": "element"
+    },
+    {
+      "id": "lawrencium",
+      "en": "Lawrencium",
+      "ru": "Лоуренсий",
+      "kind": "element"
+    },
+    {
+      "id": "brass",
+      "en": "Brass",
+      "ru": "Латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "cartridge_brass",
+      "en": "Cartridge Brass",
+      "ru": "Патронная латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "naval_brass",
+      "en": "Naval Brass",
+      "ru": "Морская латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "admiralty_brass",
+      "en": "Admiralty Brass",
+      "ru": "Адмиралтейская латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "muntz_metal",
+      "en": "Muntz Metal",
+      "ru": "Мунц-металл",
+      "kind": "alloy"
+    },
+    {
+      "id": "red_brass",
+      "en": "Red Brass",
+      "ru": "Красная латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "yellow_brass",
+      "en": "Yellow Brass",
+      "ru": "Жёлтая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "alpha_brass",
+      "en": "Alpha Brass",
+      "ru": "Альфа-латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "alpha_beta_brass",
+      "en": "Alpha-Beta Brass",
+      "ru": "Альфа-бета латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "leaded_brass",
+      "en": "Leaded Brass",
+      "ru": "Свинцовистая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "silicon_brass",
+      "en": "Silicon Brass",
+      "ru": "Кремнистая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "manganese_brass",
+      "en": "Manganese Brass",
+      "ru": "Марганцевая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "tin_brass",
+      "en": "Tin Brass",
+      "ru": "Оловянистая латунь",
+      "kind": "alloy"
+    },
+    {
+      "id": "dezincification_resistant_brass",
+      "en": "DZR Brass",
+      "ru": "Латунь, стойкая к обесцинкованию",
+      "kind": "alloy"
+    },
+    {
+      "id": "tin_bronze",
+      "en": "Tin Bronze",
+      "ru": "Оловянная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "phosphor_bronze",
+      "en": "Phosphor Bronze",
+      "ru": "Фосфористая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "aluminum_bronze",
+      "en": "Aluminum Bronze",
+      "ru": "Алюминиевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "silicon_bronze",
+      "en": "Silicon Bronze",
+      "ru": "Кремнистая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "manganese_bronze",
+      "en": "Manganese Bronze",
+      "ru": "Марганцевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "leaded_bronze",
+      "en": "Leaded Bronze",
+      "ru": "Свинцовистая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "nickel_aluminum_bronze",
+      "en": "Nickel Aluminum Bronze",
+      "ru": "Никель-алюминиевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "beryllium_copper",
+      "en": "Beryllium Copper",
+      "ru": "Бериллиевая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "bell_metal",
+      "en": "Bell Metal",
+      "ru": "Колокольный металл",
+      "kind": "alloy"
+    },
+    {
+      "id": "gunmetal",
+      "en": "Gunmetal",
+      "ru": "Пушечная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "speculum_metal",
+      "en": "Speculum Metal",
+      "ru": "Зеркальный металл",
+      "kind": "alloy"
+    },
+    {
+      "id": "cannon_bronze",
+      "en": "Cannon Bronze",
+      "ru": "Орудийная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "statuary_bronze",
+      "en": "Statuary Bronze",
+      "ru": "Скульптурная бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "arsenical_bronze",
+      "en": "Arsenical Bronze",
+      "ru": "Мышьяковистая бронза",
+      "kind": "alloy"
+    },
+    {
+      "id": "carbon_steel",
+      "en": "Carbon Steel",
+      "ru": "Углеродистая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "mild_steel",
+      "en": "Mild Steel",
+      "ru": "Мягкая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "high_carbon_steel",
+      "en": "High-Carbon Steel",
+      "ru": "Высокоуглеродистая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "spring_steel",
+      "en": "Spring Steel",
+      "ru": "Рессорно-пружинная сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "tool_steel",
+      "en": "Tool Steel",
+      "ru": "Инструментальная сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "weathering_steel",
+      "en": "Weathering Steel",
+      "ru": "Атмосферостойкая сталь",
+      "kind": "alloy"
+    },
+    {
+      "id": "hadfield_steel",
+      "en": "Hadfield Steel",
+      "ru": "Сталь Гадфильда",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_200",
+      "en": "Maraging Steel 200",
+      "ru": "Мартенситностареющая сталь 200",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_250",
+      "en": "Maraging Steel 250",
+      "ru": "Мартенситностареющая сталь 250",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_300",
+      "en": "Maraging Steel 300",
+      "ru": "Мартенситностареющая сталь 300",
+      "kind": "alloy"
+    },
+    {
+      "id": "maraging_steel_350",
+      "en": "Maraging Steel 350",
+      "ru": "Мартенситностареющая сталь 350",
+      "kind": "alloy"
+    },
+    {
+      "id": "4130_steel",
+      "en": "AISI 4130 Steel",
+      "ru": "Сталь AISI 4130",
+      "kind": "alloy"
+    },
+    {
+      "id": "4140_steel",
+      "en": "AISI 4140 Steel",
+      "ru": "Сталь AISI 4140",
+      "kind": "alloy"
+    },
+    {
+      "id": "4340_steel",
+      "en": "AISI 4340 Steel",
+      "ru": "Сталь AISI 4340",
+      "kind": "alloy"
+    },
+    {
+      "id": "52100_steel",
+      "en": "AISI 52100 Steel",
+      "ru": "Сталь AISI 52100",
+      "kind": "alloy"
+    },
+    {
+      "id": "8620_steel",
+      "en": "AISI 8620 Steel",
+      "ru": "Сталь AISI 8620",
+      "kind": "alloy"
+    },
+    {
+      "id": "9310_steel",
+      "en": "AISI 9310 Steel",
+      "ru": "Сталь AISI 9310",
+      "kind": "alloy"
+    },
+    {
+      "id": "1080_steel",
+      "en": "AISI 1080 Steel",
+      "ru": "Сталь AISI 1080",
+      "kind": "alloy"
+    },
+    {
+      "id": "1095_steel",
+      "en": "AISI 1095 Steel",
+      "ru": "Сталь AISI 1095",
+      "kind": "alloy"
+    },
+    {
+      "id": "a2_tool_steel",
+      "en": "A2 Tool Steel",
+      "ru": "Инструментальная сталь A2",
+      "kind": "alloy"
+    },
+    {
+      "id": "d2_tool_steel",
+      "en": "D2 Tool Steel",
+      "ru": "Инструментальная сталь D2",
+      "kind": "alloy"
+    },
+    {
+      "id": "o1_tool_steel",
+      "en": "O1 Tool Steel",
+      "ru": "Инструментальная сталь O1",
+      "kind": "alloy"
+    },
+    {
+      "id": "h13_tool_steel",
+      "en": "H13 Tool Steel",
+      "ru": "Инструментальная сталь H13",
+      "kind": "alloy"
+    },
+    {
+      "id": "m2_high_speed_steel",
+      "en": "M2 High-Speed Steel",
+      "ru": "Быстрорежущая сталь M2",
+      "kind": "alloy"
+    },
+    {
+      "id": "t1_high_speed_steel",
+      "en": "T1 High-Speed Steel",
+      "ru": "Быстрорежущая сталь T1",
+      "kind": "alloy"
+    },
+    {
+      "id": "5160_spring_steel",
+      "en": "AISI 5160 Spring Steel",
+      "ru": "Пружинная сталь AISI 5160",
+      "kind": "alloy"
+    },
+    {
+      "id": "6150_spring_steel",
+      "en": "AISI 6150 Spring Steel",
+      "ru": "Пружинная сталь AISI 6150",
+      "kind": "alloy"
+    },
+    {
+      "id": "9260_spring_steel",
+      "en": "AISI 9260 Spring Steel",
+      "ru": "Пружинная сталь AISI 9260",
+      "kind": "alloy"
+    },
+    {
+      "id": "304_stainless_steel",
+      "en": "AISI 304 Stainless Steel",
+      "ru": "Нержавеющая сталь AISI 304",
+      "kind": "alloy"
+    },
+    {
+      "id": "316_stainless_steel",
+      "en": "AISI 316 Stainless Steel",
+      "ru": "Нержавеющая сталь AISI 316",
+      "kind": "alloy"
+    },
+    {
+      "id": "410_stainless_steel",
+      "en": "AISI 410 Stainless Steel",
+      "ru": "Нержавеющая сталь AISI 410",
+      "kind": "alloy"
+    },
+    {
+      "id": "17_4ph_stainless_steel",
+      "en": "17-4 PH Stainless Steel",
+      "ru": "Нержавеющая сталь 17-4 PH",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_600",
+      "en": "Inconel 600",
+      "ru": "Инконель 600",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_625",
+      "en": "Inconel 625",
+      "ru": "Инконель 625",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_718",
+      "en": "Inconel 718",
+      "ru": "Инконель 718",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_x750",
+      "en": "Inconel X-750",
+      "ru": "Инконель X-750",
+      "kind": "alloy"
+    },
+    {
+      "id": "inconel_690",
+      "en": "Inconel 690",
+      "ru": "Инконель 690",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_c276",
+      "en": "Hastelloy C-276",
+      "ru": "Хастеллой C-276",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_c22",
+      "en": "Hastelloy C-22",
+      "ru": "Хастеллой C-22",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_b2",
+      "en": "Hastelloy B-2",
+      "ru": "Хастеллой B-2",
+      "kind": "alloy"
+    },
+    {
+      "id": "hastelloy_x",
+      "en": "Hastelloy X",
+      "ru": "Хастеллой X",
+      "kind": "alloy"
+    },
+    {
+      "id": "monel_400",
+      "en": "Monel 400",
+      "ru": "Монель 400",
+      "kind": "alloy"
+    },
+    {
+      "id": "monel_k500",
+      "en": "Monel K-500",
+      "ru": "Монель K-500",
+      "kind": "alloy"
+    },
+    {
+      "id": "nimonic_80a",
+      "en": "Nimonic 80A",
+      "ru": "Нимоник 80A",
+      "kind": "alloy"
+    },
+    {
+      "id": "nimonic_90",
+      "en": "Nimonic 90",
+      "ru": "Нимоник 90",
+      "kind": "alloy"
+    },
+    {
+      "id": "waspaloy",
+      "en": "Waspaloy",
+      "ru": "Васпалой",
+      "kind": "alloy"
+    },
+    {
+      "id": "haynes_25",
+      "en": "Haynes 25 (L-605)",
+      "ru": "Хейнс 25 (L-605)",
+      "kind": "alloy"
+    },
+    {
+      "id": "haynes_188",
+      "en": "Haynes 188",
+      "ru": "Хейнс 188",
+      "kind": "alloy"
+    },
+    {
+      "id": "incoloy_800",
+      "en": "Incoloy 800",
+      "ru": "Инколой 800",
+      "kind": "alloy"
+    },
+    {
+      "id": "incoloy_825",
+      "en": "Incoloy 825",
+      "ru": "Инколой 825",
+      "kind": "alloy"
+    },
+    {
+      "id": "invar_36",
+      "en": "Invar 36",
+      "ru": "Инвар 36",
+      "kind": "alloy"
+    },
+    {
+      "id": "kovar",
+      "en": "Kovar",
+      "ru": "Ковар",
+      "kind": "alloy"
+    },
+    {
+      "id": "2024_aluminum",
+      "en": "2024 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 2024",
+      "kind": "alloy"
+    },
+    {
+      "id": "2017_aluminum",
+      "en": "2017 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 2017",
+      "kind": "alloy"
+    },
+    {
+      "id": "2219_aluminum",
+      "en": "2219 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 2219",
+      "kind": "alloy"
+    },
+    {
+      "id": "3003_aluminum",
+      "en": "3003 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 3003",
+      "kind": "alloy"
+    },
+    {
+      "id": "5052_aluminum",
+      "en": "5052 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 5052",
+      "kind": "alloy"
+    },
+    {
+      "id": "5083_aluminum",
+      "en": "5083 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 5083",
+      "kind": "alloy"
+    },
+    {
+      "id": "6061_aluminum",
+      "en": "6061 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 6061",
+      "kind": "alloy"
+    },
+    {
+      "id": "6063_aluminum",
+      "en": "6063 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 6063",
+      "kind": "alloy"
+    },
+    {
+      "id": "7050_aluminum",
+      "en": "7050 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 7050",
+      "kind": "alloy"
+    },
+    {
+      "id": "7075_aluminum",
+      "en": "7075 Aluminum Alloy",
+      "ru": "Алюминиевый сплав 7075",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti6al4v",
+      "en": "Ti-6Al-4V (Grade 5)",
+      "ru": "Титановый сплав Ti-6Al-4V",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti6al4veli",
+      "en": "Ti-6Al-4V ELI (Grade 23)",
+      "ru": "Титановый сплав Ti-6Al-4V ELI",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti3al2_5v",
+      "en": "Ti-3Al-2.5V (Grade 9)",
+      "ru": "Титановый сплав Ti-3Al-2.5V",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti6al2sn4zr2mo",
+      "en": "Ti-6Al-2Sn-4Zr-2Mo",
+      "ru": "Титановый сплав Ti-6Al-2Sn-4Zr-2Mo",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti10v2fe3al",
+      "en": "Ti-10V-2Fe-3Al",
+      "ru": "Титановый сплав Ti-10V-2Fe-3Al",
+      "kind": "alloy"
+    },
+    {
+      "id": "ti15v3cr3sn3al",
+      "en": "Ti-15V-3Cr-3Sn-3Al",
+      "ru": "Титановый сплав Ti-15V-3Cr-3Sn-3Al",
+      "kind": "alloy"
+    },
+    {
+      "id": "titanium_grade12",
+      "en": "Titanium Grade 12",
+      "ru": "Титановый сплав Grade 12",
+      "kind": "alloy"
+    },
+    {
+      "id": "titanium_beta_c",
+      "en": "Ti Beta-C",
+      "ru": "Титановый сплав Beta-C",
+      "kind": "alloy"
+    },
+    {
+      "id": "az31_magnesium",
+      "en": "AZ31 Magnesium Alloy",
+      "ru": "Магниевый сплав AZ31",
+      "kind": "alloy"
+    },
+    {
+      "id": "az91_magnesium",
+      "en": "AZ91 Magnesium Alloy",
+      "ru": "Магниевый сплав AZ91",
+      "kind": "alloy"
+    },
+    {
+      "id": "zk60_magnesium",
+      "en": "ZK60 Magnesium Alloy",
+      "ru": "Магниевый сплав ZK60",
+      "kind": "alloy"
+    },
+    {
+      "id": "we43_magnesium",
+      "en": "WE43 Magnesium Alloy",
+      "ru": "Магниевый сплав WE43",
+      "kind": "alloy"
+    },
+    {
+      "id": "am60_magnesium",
+      "en": "AM60 Magnesium Alloy",
+      "ru": "Магниевый сплав AM60",
+      "kind": "alloy"
+    },
+    {
+      "id": "nitinol",
+      "en": "Nitinol",
+      "ru": "Нитинол",
+      "kind": "alloy"
+    },
+    {
+      "id": "nichrome_80_20",
+      "en": "Nichrome 80/20",
+      "ru": "Нихром 80/20",
+      "kind": "alloy"
+    },
+    {
+      "id": "constantan",
+      "en": "Constantan",
+      "ru": "Константан",
+      "kind": "alloy"
+    },
+    {
+      "id": "manganin",
+      "en": "Manganin",
+      "ru": "Манганин",
+      "kind": "alloy"
+    },
+    {
+      "id": "kanthal_a1",
+      "en": "Kanthal A-1",
+      "ru": "Кантал A-1",
+      "kind": "alloy"
+    }
+  ]
+}

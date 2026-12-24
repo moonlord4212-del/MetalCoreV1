@@ -1,68 +1,57 @@
 package com.metalcore;
-import net.minecraft.world.level.block.*;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraftforge.registries.*;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
 public final class ModBlocks {
- public static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(ForgeRegistries.BLOCKS,MetalCore.MOD_ID);
- public static final RegistryObject<Block> TIN_ORE=BLOCKS.register("tin_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> TIN_BLOCK=BLOCKS.register("tin_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> ZINC_ORE=BLOCKS.register("zinc_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> ZINC_BLOCK=BLOCKS.register("zinc_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> SILVER_ORE=BLOCKS.register("silver_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> SILVER_BLOCK=BLOCKS.register("silver_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> VANADIUM_ORE=BLOCKS.register("vanadium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> VANADIUM_BLOCK=BLOCKS.register("vanadium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> MOLYBDENUM_ORE=BLOCKS.register("molybdenum_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> MOLYBDENUM_BLOCK=BLOCKS.register("molybdenum_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> BISMUTH_ORE=BLOCKS.register("bismuth_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> BISMUTH_BLOCK=BLOCKS.register("bismuth_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> ALUMINUM_ORE=BLOCKS.register("aluminum_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> ALUMINUM_BLOCK=BLOCKS.register("aluminum_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> NICKEL_ORE=BLOCKS.register("nickel_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> NICKEL_BLOCK=BLOCKS.register("nickel_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> COBALT_ORE=BLOCKS.register("cobalt_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> COBALT_BLOCK=BLOCKS.register("cobalt_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> CHROMIUM_ORE=BLOCKS.register("chromium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> CHROMIUM_BLOCK=BLOCKS.register("chromium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> TITANIUM_ORE=BLOCKS.register("titanium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> TITANIUM_BLOCK=BLOCKS.register("titanium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> TUNGSTEN_ORE=BLOCKS.register("tungsten_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> TUNGSTEN_BLOCK=BLOCKS.register("tungsten_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> LEAD_ORE=BLOCKS.register("lead_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> LEAD_BLOCK=BLOCKS.register("lead_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> LITHIUM_ORE=BLOCKS.register("lithium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> LITHIUM_BLOCK=BLOCKS.register("lithium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> MAGNESIUM_ORE=BLOCKS.register("magnesium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> MAGNESIUM_BLOCK=BLOCKS.register("magnesium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> PLATINUM_ORE=BLOCKS.register("platinum_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> PLATINUM_BLOCK=BLOCKS.register("platinum_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> URANIUM_ORE=BLOCKS.register("uranium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> URANIUM_BLOCK=BLOCKS.register("uranium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> IRIDIUM_ORE=BLOCKS.register("iridium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> IRIDIUM_BLOCK=BLOCKS.register("iridium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> OSMIUM_ORE=BLOCKS.register("osmium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> OSMIUM_BLOCK=BLOCKS.register("osmium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> PALLADIUM_ORE=BLOCKS.register("palladium_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> PALLADIUM_BLOCK=BLOCKS.register("palladium_block",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
- public static final RegistryObject<Block> SULFUR_ORE=BLOCKS.register("sulfur_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> SALTPETER_ORE=BLOCKS.register("saltpeter_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> APATITE_ORE=BLOCKS.register("apatite_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> BORAX_ORE=BLOCKS.register("borax_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> GRAPHITE_ORE=BLOCKS.register("graphite_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> QUARTZITE_ORE=BLOCKS.register("quartzite_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> FLUORITE_ORE=BLOCKS.register("fluorite_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> PHOSPHORITE_ORE=BLOCKS.register("phosphorite_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> CINNABAR_ORE=BLOCKS.register("cinnabar_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> GYPSUM_ORE=BLOCKS.register("gypsum_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> AMETHYST_ORE=BLOCKS.register("amethyst_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> RUBY_ORE=BLOCKS.register("ruby_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> SAPPHIRE_ORE=BLOCKS.register("sapphire_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> EMERALD_ORE=BLOCKS.register("emerald_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> TOPAZ_ORE=BLOCKS.register("topaz_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> ONYX_ORE=BLOCKS.register("onyx_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> OPAL_ORE=BLOCKS.register("opal_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> GARNET_ORE=BLOCKS.register("garnet_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> JADE_ORE=BLOCKS.register("jade_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- public static final RegistryObject<Block> TOURMALINE_ORE=BLOCKS.register("tourmaline_ore",()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
- private ModBlocks(){}
+    public static final DeferredRegister<Block> BLOCKS =
+        DeferredRegister.create(ForgeRegistries.BLOCKS, MetalCore.MOD_ID);
+
+    public static final Map<String, RegistryObject<Block>> METAL_ORES = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Block>> STORAGE_BLOCKS = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Block>> DUST_ORES = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Block>> CRYSTAL_ORES = new LinkedHashMap<>();
+
+    public static final List<String> DUST_ORE_IDS = List.of(
+        "sulfur", "saltpeter", "apatite", "borax", "graphite",
+        "quartzite", "fluorite", "phosphorite", "cinnabar", "gypsum"
+    );
+    public static final List<String> CRYSTAL_IDS = List.of(
+        "amethyst", "ruby", "sapphire", "emerald", "topaz",
+        "onyx", "opal", "garnet", "jade", "tourmaline"
+    );
+
+    static {
+        for (MetalCatalogue.Entry metal : MetalCatalogue.ENTRIES) {
+            METAL_ORES.put(metal.id(), BLOCKS.register(
+                metal.id() + "_ore",
+                () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE))
+            ));
+            STORAGE_BLOCKS.put(metal.id(), BLOCKS.register(
+                metal.id() + "_block",
+                () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK))
+            ));
+        }
+        for (String id : DUST_ORE_IDS) {
+            DUST_ORES.put(id, BLOCKS.register(
+                id + "_ore",
+                () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE))
+            ));
+        }
+        for (String id : CRYSTAL_IDS) {
+            CRYSTAL_ORES.put(id, BLOCKS.register(
+                id + "_ore",
+                () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE))
+            ));
+        }
+    }
+
+    private ModBlocks() {}
 }
