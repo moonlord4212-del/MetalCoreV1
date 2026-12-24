@@ -15,7 +15,7 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.3")
+        self.assertEqual(self.data["release"], "0.4.4")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -43,6 +43,24 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_melee_catalogue_has_50_beneficial_and_50_harmful_candidates(self):
         self.assertEqual(sum(e["category"] == "melee" for e in self.entries), 100)
+
+    def test_shield_effects_have_gameplay_event_hooks(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        for effect in (
+            "shield_repulse", "shield_shockwave", "shield_stop_sprint", "shield_sprint_lock",
+            "shield_counterblow", "shield_angle_penalty", "shield_side_angle_penalty",
+            "shield_projectile_durability", "shield_melee_durability_save",
+            "shield_axe_disable_save", "shield_recovery", "shield_recovery_penalty",
+            "shield_strong_hit_delay", "shield_drop", "shield_knockback_resist",
+            "shield_knockback_penalty", "shield_projectile_knockback_save"
+        ):
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', events)
+
+    def test_counterblow_is_consumed_on_the_next_melee_hit(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('getInt("arcon_counterblow")', events)
+        self.assertIn('getPersistentData().remove("arcon_counterblow")', events)
 
     def test_smelter_is_level_one_only(self):
         self.assertEqual(self.by_id["smelter"]["max_level"], 1)
