@@ -332,7 +332,7 @@ def gen_resources(data):
         "boots": ["I I","I I"],
         "sword": ["I","I","S"],
         "pickaxe": ["III"," S "," S "],
-        "axe": ["II","IS"," S "],
+        "axe": ["II","IS"," S"],
         "shovel": ["I","S","S"],
         "hoe": ["II"," S"," S"]
     }
