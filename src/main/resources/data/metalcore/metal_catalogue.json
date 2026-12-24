@@ -1213,7 +1213,37 @@
     "fluorite",
     "phosphorite",
     "cinnabar",
-    "gypsum"
+    "gypsum",
+    "calcite",
+    "dolomite",
+    "magnesite",
+    "kaolinite",
+    "talc",
+    "barite",
+    "celestite",
+    "scheelite",
+    "wolframite",
+    "cassiterite",
+    "galena",
+    "sphalerite",
+    "chromite",
+    "ilmenite",
+    "rutile",
+    "monazite",
+    "bastnasite",
+    "cryolite",
+    "alunite",
+    "sylvite",
+    "halite",
+    "carnallite",
+    "langbeinite",
+    "kieserite",
+    "epsomite",
+    "anhydrite",
+    "pyrite",
+    "arsenopyrite",
+    "realgar",
+    "orpiment"
   ],
   "crystals": [
     "amethyst",
@@ -1235,7 +1265,27 @@
     "tanzanite",
     "zircon",
     "iolite",
-    "chrysoberyl"
+    "chrysoberyl",
+    "agate",
+    "carnelian",
+    "chalcedony",
+    "chrysoprase",
+    "turquoise",
+    "malachite",
+    "azurite",
+    "obsidian",
+    "labradorite",
+    "sunstone",
+    "pietersite",
+    "sugilite",
+    "charoite",
+    "amazonite",
+    "kyanite",
+    "kunzite",
+    "morganite",
+    "heliodor",
+    "phenakite",
+    "danburite"
   ],
   "sources": [
     {
@@ -1254,5 +1304,329 @@
       "url": "https://www.elmetals.com/materials.html",
       "scope": "Cross-check of commercial alloy designations and families."
     }
-  ]
+  ],
+  "dust_ore_names": {
+    "sulfur": {
+      "en": "Sulfur",
+      "ru": "Сера"
+    },
+    "saltpeter": {
+      "en": "Saltpeter",
+      "ru": "Селитра"
+    },
+    "apatite": {
+      "en": "Apatite",
+      "ru": "Апатит"
+    },
+    "borax": {
+      "en": "Borax",
+      "ru": "Бура"
+    },
+    "graphite": {
+      "en": "Graphite",
+      "ru": "Графит"
+    },
+    "quartzite": {
+      "en": "Quartzite",
+      "ru": "Кварцит"
+    },
+    "fluorite": {
+      "en": "Fluorite",
+      "ru": "Флюорит"
+    },
+    "phosphorite": {
+      "en": "Phosphorite",
+      "ru": "Фосфорит"
+    },
+    "cinnabar": {
+      "en": "Cinnabar",
+      "ru": "Киноварь"
+    },
+    "gypsum": {
+      "en": "Gypsum",
+      "ru": "Гипс"
+    },
+    "calcite": {
+      "en": "Calcite",
+      "ru": "Кальцит"
+    },
+    "dolomite": {
+      "en": "Dolomite",
+      "ru": "Доломит"
+    },
+    "magnesite": {
+      "en": "Magnesite",
+      "ru": "Магнезит"
+    },
+    "kaolinite": {
+      "en": "Kaolinite",
+      "ru": "Каолинит"
+    },
+    "talc": {
+      "en": "Talc",
+      "ru": "Тальк"
+    },
+    "barite": {
+      "en": "Barite",
+      "ru": "Барит"
+    },
+    "celestite": {
+      "en": "Celestite",
+      "ru": "Целестин"
+    },
+    "scheelite": {
+      "en": "Scheelite",
+      "ru": "Шеелит"
+    },
+    "wolframite": {
+      "en": "Wolframite",
+      "ru": "Вольфрамит"
+    },
+    "cassiterite": {
+      "en": "Cassiterite",
+      "ru": "Касситерит"
+    },
+    "galena": {
+      "en": "Galena",
+      "ru": "Галенит"
+    },
+    "sphalerite": {
+      "en": "Sphalerite",
+      "ru": "Сфалерит"
+    },
+    "chromite": {
+      "en": "Chromite",
+      "ru": "Хромит"
+    },
+    "ilmenite": {
+      "en": "Ilmenite",
+      "ru": "Ильменит"
+    },
+    "rutile": {
+      "en": "Rutile",
+      "ru": "Рутил"
+    },
+    "monazite": {
+      "en": "Monazite",
+      "ru": "Монацит"
+    },
+    "bastnasite": {
+      "en": "Bastnasite",
+      "ru": "Бастнезит"
+    },
+    "cryolite": {
+      "en": "Cryolite",
+      "ru": "Криолит"
+    },
+    "alunite": {
+      "en": "Alunite",
+      "ru": "Алунит"
+    },
+    "sylvite": {
+      "en": "Sylvite",
+      "ru": "Сильвин"
+    },
+    "halite": {
+      "en": "Halite",
+      "ru": "Галит"
+    },
+    "carnallite": {
+      "en": "Carnallite",
+      "ru": "Карналлит"
+    },
+    "langbeinite": {
+      "en": "Langbeinite",
+      "ru": "Лангбейнит"
+    },
+    "kieserite": {
+      "en": "Kieserite",
+      "ru": "Кизерит"
+    },
+    "epsomite": {
+      "en": "Epsomite",
+      "ru": "Эпсомит"
+    },
+    "anhydrite": {
+      "en": "Anhydrite",
+      "ru": "Ангидрит"
+    },
+    "pyrite": {
+      "en": "Pyrite",
+      "ru": "Пирит"
+    },
+    "arsenopyrite": {
+      "en": "Arsenopyrite",
+      "ru": "Арсенопирит"
+    },
+    "realgar": {
+      "en": "Realgar",
+      "ru": "Реальгар"
+    },
+    "orpiment": {
+      "en": "Orpiment",
+      "ru": "Аурипигмент"
+    }
+  },
+  "crystal_names": {
+    "amethyst": {
+      "en": "Amethyst",
+      "ru": "Аметист"
+    },
+    "ruby": {
+      "en": "Ruby",
+      "ru": "Рубин"
+    },
+    "sapphire": {
+      "en": "Sapphire",
+      "ru": "Сапфир"
+    },
+    "emerald": {
+      "en": "Emerald",
+      "ru": "Изумруд"
+    },
+    "topaz": {
+      "en": "Topaz",
+      "ru": "Топаз"
+    },
+    "onyx": {
+      "en": "Onyx",
+      "ru": "Оникс"
+    },
+    "opal": {
+      "en": "Opal",
+      "ru": "Опал"
+    },
+    "garnet": {
+      "en": "Garnet",
+      "ru": "Гранат"
+    },
+    "jade": {
+      "en": "Jade",
+      "ru": "Нефрит"
+    },
+    "tourmaline": {
+      "en": "Tourmaline",
+      "ru": "Турмалин"
+    },
+    "aquamarine": {
+      "en": "Aquamarine",
+      "ru": "Аквамарин"
+    },
+    "citrine": {
+      "en": "Citrine",
+      "ru": "Цитрин"
+    },
+    "peridot": {
+      "en": "Peridot",
+      "ru": "Перидот"
+    },
+    "moonstone": {
+      "en": "Moonstone",
+      "ru": "Лунный камень"
+    },
+    "alexandrite": {
+      "en": "Alexandrite",
+      "ru": "Александрит"
+    },
+    "spinel": {
+      "en": "Spinel",
+      "ru": "Шпинель"
+    },
+    "tanzanite": {
+      "en": "Tanzanite",
+      "ru": "Танзанит"
+    },
+    "zircon": {
+      "en": "Zircon",
+      "ru": "Циркон"
+    },
+    "iolite": {
+      "en": "Iolite",
+      "ru": "Иолит"
+    },
+    "chrysoberyl": {
+      "en": "Chrysoberyl",
+      "ru": "Хризоберилл"
+    },
+    "agate": {
+      "en": "Agate",
+      "ru": "Агат"
+    },
+    "carnelian": {
+      "en": "Carnelian",
+      "ru": "Сердолик"
+    },
+    "chalcedony": {
+      "en": "Chalcedony",
+      "ru": "Халцедон"
+    },
+    "chrysoprase": {
+      "en": "Chrysoprase",
+      "ru": "Хризопраз"
+    },
+    "turquoise": {
+      "en": "Turquoise",
+      "ru": "Бирюза"
+    },
+    "malachite": {
+      "en": "Malachite",
+      "ru": "Малахит"
+    },
+    "azurite": {
+      "en": "Azurite",
+      "ru": "Азурит"
+    },
+    "obsidian": {
+      "en": "Obsidian",
+      "ru": "Обсидиан"
+    },
+    "labradorite": {
+      "en": "Labradorite",
+      "ru": "Лабрадорит"
+    },
+    "sunstone": {
+      "en": "Sunstone",
+      "ru": "Солнечный камень"
+    },
+    "pietersite": {
+      "en": "Pietersite",
+      "ru": "Петерсит"
+    },
+    "sugilite": {
+      "en": "Sugilite",
+      "ru": "Сугилит"
+    },
+    "charoite": {
+      "en": "Charoite",
+      "ru": "Чароит"
+    },
+    "amazonite": {
+      "en": "Amazonite",
+      "ru": "Амазонит"
+    },
+    "kyanite": {
+      "en": "Kyanite",
+      "ru": "Кианит"
+    },
+    "kunzite": {
+      "en": "Kunzite",
+      "ru": "Кунцит"
+    },
+    "morganite": {
+      "en": "Morganite",
+      "ru": "Морганит"
+    },
+    "heliodor": {
+      "en": "Heliodor",
+      "ru": "Гелиодор"
+    },
+    "phenakite": {
+      "en": "Phenakite",
+      "ru": "Фенакит"
+    },
+    "danburite": {
+      "en": "Danburite",
+      "ru": "Данбурит"
+    }
+  }
 }
