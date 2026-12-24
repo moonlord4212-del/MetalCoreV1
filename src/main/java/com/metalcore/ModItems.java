@@ -20,6 +20,7 @@ public final class ModItems {
  public static final DeferredRegister<Item> ITEMS=DeferredRegister.create(ForgeRegistries.ITEMS,MetalCore.MOD_ID);
  private static final Map<String,RegistryObject<Item>> BY_ID=new LinkedHashMap<>();
  static {
+  register("bolt",()->new BoltItem(new Item.Properties()));
   for(String m:GeneratedCatalog.METALS){
    register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);
