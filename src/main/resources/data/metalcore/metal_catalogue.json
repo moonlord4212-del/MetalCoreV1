@@ -1302,7 +1302,7 @@
     "braunite",
     "bournonite",
     "jamesonite",
-    "lazulite",
+    "ilvaite",
     "dumortierite"
   ],
   "crystals": [
@@ -1817,10 +1817,6 @@
     "jamesonite": {
       "en": "Jamesonite",
       "ru": "Джемсонит"
-    },
-    "lazulite": {
-      "en": "Lazulite",
-      "ru": "Лазулит"
     },
     "dumortierite": {
       "en": "Dumortierite",
@@ -3814,7 +3810,7 @@
       "min_tool": "diamond"
     },
     {
-      "id": "lazulite",
+      "id": "ilvaite",
       "family": "dust",
       "min_y": -56,
       "max_y": 8,
