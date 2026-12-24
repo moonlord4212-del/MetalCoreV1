@@ -21,6 +21,7 @@ Status: implementation in progress on `fix/arcon-0.4.2-gameplay-qa`, based on ve
 - Only natural vanilla zombie spawns are eligible for the 20% replacement roll; chunk reloads and spawner-created zombies are not rerolled.
 - Runner retains slow-start, sustained-pursuit acceleration and obstacle vault behavior.
 - Replacement runs vanilla spawn finalization again at the same difficulty and spawn type, then preserves baby state, persistence, name, AI, silence and invulnerability flags.
+- Runner has its own loot table matching vanilla zombie rotten-flesh and rare iron/carrot/potato drops.
 
 ### Skeleton close-range behavior
 - Under 4 blocks, the close-range goal pre-empts the ranged goal and approaches the target.
