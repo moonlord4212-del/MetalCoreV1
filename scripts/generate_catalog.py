@@ -448,7 +448,6 @@ def make_textures(data):
         for kind in ("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe"):
             icon(kind).save(item_dir/f"{i}_{kind}.png")
         # Standard 64x32 armor layer textures for the vanilla humanoid armor renderer.
-        from PIL import ImageDraw
         for layer in (1,2):
             armor=Image.new("RGBA",(64,32),(0,0,0,0)); ad=ImageDraw.Draw(armor)
             hi=tuple(min(255,int(v*1.18)) for v in base); shade=tuple(int(v*.58) for v in base)
