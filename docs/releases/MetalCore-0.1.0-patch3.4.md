@@ -4,7 +4,7 @@
 - 200 metallic materials: 89 elemental entries and 111 named alloys.
 - Existing IDs preserved; standalone vanilla copper, iron, and gold remain excluded.
 - Every material has six registered forms: ingot, crafting nugget, raw chunk, dust, ore block, and storage block.
-- The separate 10 dust ores and 10 crystal ores remain available.
+- The separate 10 dust ores remain; the crystal catalogue expands from 10 to 20 types with 10 new gemstone ores and crystals.
 
 ## Visual resources
 All generated sprites are derived from immutable, repository-stored approved PNG masters:
@@ -28,12 +28,12 @@ A deterministic palette is shared by every form of the same material.
 - Forge tags, English/Russian translations, item/block models, blockstates, and loot tables are generated from the catalogue.
 
 ## Expected generated content
-- 1,240 item models
-- 420 block models
-- 420 blockstates
-- 420 loot tables
-- 820 item textures
-- 220 ore textures
+- 1,260 item models
+- 430 block models
+- 430 blockstates
+- 430 loot tables
+- 830 item textures
+- 230 ore textures
 - 1,800 recipes
 
 ## Known boundaries
