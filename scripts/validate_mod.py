@@ -232,6 +232,18 @@ def _validate_generated_catalogue_resources(
             errors.append(f"worldgen ore '{ore_id}' has an invalid height range")
         if ore.get("min_tool") not in {"iron", "diamond"}:
             errors.append(f"worldgen ore '{ore_id}' has unsupported mining tier")
+        if not isinstance(ore.get("chunk_chance"), int) or ore["chunk_chance"] < 1:
+            errors.append(f"worldgen ore '{ore_id}' has no valid per-chunk rarity chance")
+        placed_path = f"data/{MOD_ID}/worldgen/placed_feature/{ore_id}_ore.json"
+        if placed_path in names:
+            try:
+                placed = json.loads(archive.read(placed_path).decode("utf-8"))
+                placements = placed.get("placement", [])
+                rarity = next((p for p in placements if p.get("type") == "minecraft:rarity_filter"), None)
+                if rarity is None or rarity.get("chance") != ore.get("chunk_chance"):
+                    errors.append(f"worldgen ore '{ore_id}' does not use its configured chunk rarity")
+            except (UnicodeDecodeError, json.JSONDecodeError, KeyError, AttributeError):
+                errors.append(f"worldgen ore '{ore_id}' has an invalid placed-feature definition")
 
     # Mineral drops are rolled from 1 to 3, then hard-capped after Fortune.
     for ore_id in [*dust_ores, *crystals]:
