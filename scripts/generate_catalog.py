@@ -507,19 +507,19 @@ def make_catalog():
             minerals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+300,0.5,0.82),world=p,biome_tag=biome,host_tag=host,
                 y_min=y0,y_max=y1,vein_size=4+i%5,attempts=1+i%4,
-                rarity=7+i%21,tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),hardness=3.5+(i%5)*0.55,resistance=5.0+(i%5)*0.8))
+                rarity=7+i%21,tool_tier="diamond",hardness=3.5+(i%5)*0.55,resistance=5.0+(i%5)*0.8))
     for i,(ident,ru,en,world) in enumerate(crystal_src):
         biome,host,y0,y1=WORLD[world]
         crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+230,0.55,0.9),
             world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size=3+i%5,attempts=1+i%4,rarity=8+i%25,tool_tier="diamond"))
+            vein_size=3+i%5,attempts=1+i%4,rarity=8+i%25,tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(crystal_src):
             crystals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+500,0.55,0.9),world=p,biome_tag=biome,host_tag=host,
                 y_min=y0,y_max=y1,vein_size=3+i%4,attempts=1+i%3,
-                rarity=10+i%23,tool_tier="diamond"))
+                rarity=10+i%23,tool_tier="diamond",hardness=5.0+(i%5)*0.65,resistance=7.0+(i%5)*1.0))
     families=[
         ("structural","Конструкционный","Structural"),
         ("corrosion_resistant","Коррозионностойкий","Corrosion-resistant"),
