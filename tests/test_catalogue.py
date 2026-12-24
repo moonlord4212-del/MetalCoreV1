@@ -26,6 +26,10 @@ class Arcon040CatalogueTests(unittest.TestCase):
         self.assertEqual(len(first), 400)
         self.assertEqual(len(second), 600)
         first_ids = {a["id"] for a in first}
+        base_ids = {m["id"] for m in self.catalogue["metals"]}
+        used_base_ids = {x["metal"] for alloy in first for x in alloy["composition"]}
+        self.assertEqual(used_base_ids, base_ids)
+        first_by_id = {a["id"]: a for a in first}
         for alloy in first:
             self.assertEqual(len(alloy["composition"]), 2)
             self.assertTrue(all(x["metal"] in {m["id"] for m in self.catalogue["metals"]} for x in alloy["composition"]))
@@ -33,6 +37,9 @@ class Arcon040CatalogueTests(unittest.TestCase):
             self.assertEqual(len(alloy["composition"]), 2)
             self.assertEqual(len({x["alloy"] for x in alloy["composition"]}), 2)
             self.assertTrue(all(x["alloy"] in first_ids for x in alloy["composition"]))
+            left = {x["metal"] for x in first_by_id[alloy["composition"][0]["alloy"]]["composition"]}
+            right = {x["metal"] for x in first_by_id[alloy["composition"][1]["alloy"]]["composition"]}
+            self.assertTrue(left.intersection(right), "synergy alloy inputs must share a base metal")
 
     def test_all_resource_ids_are_unique(self):
         ids = [x["id"] for group in ("metals", "mineral_dusts", "crystals", "alloys") for x in self.catalogue[group]]
