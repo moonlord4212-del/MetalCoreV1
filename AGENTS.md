@@ -8,10 +8,10 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-4.0.0.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.0.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Arcon 4.0.0 is a fresh design
+## Arcon 0.4.0 is a fresh design
 - Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Older releases are historical references only.
 - Exactly six Creative tabs: Руда, Слитки, Сплавы, Блоки, Пыль, Кристаллы.
 - Base-metal ore drops a raw chunk only; chunks smelt to their matching ingots.
@@ -20,7 +20,7 @@
 - Metal dusts are made only by dedicated recipes from selected base-metal ingots.
 - Every ore has a specific world/planet, host tag, Y range, vein size, attempts, rarity, and mining tier.
 - Planet-exclusive ores use dedicated biome tags. Addon datapacks must add biome IDs unique to that dimension and host blocks to the matching planet tags.
-- Alloys are Creative-only material entries with explicit composition ratios. No alloy recipes, press, UI, production, or alloy use in recipes in 4.0.0.
+- Alloys are Creative-only material entries with explicit composition ratios. No alloy recipes, press, UI, production, or alloy use in recipes in 0.4.0.
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
@@ -49,7 +49,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-4.0.0.jar
+python scripts/validate_mod.py build/libs/Arcon-0.4.0.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
