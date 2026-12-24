@@ -120,7 +120,12 @@ public final class MobHearingHandler {
         }
 
         @Override public void stop() {
-            if (mob.getTarget() != null) STIMULI.remove(mob.getUUID());
+            Stimulus stimulus = STIMULI.get(mob.getUUID());
+            if (stimulus == null || mob.getTarget() != null
+                    || mob.distanceToSqr(Vec3.atCenterOf(stimulus.position())) <= 2.25D
+                    || stimulus.expiresAt() < mob.level().getGameTime()) {
+                STIMULI.remove(mob.getUUID());
+            }
             mob.getNavigation().stop();
         }
     }
