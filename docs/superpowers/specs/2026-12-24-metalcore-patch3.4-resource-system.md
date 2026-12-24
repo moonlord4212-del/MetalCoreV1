@@ -14,7 +14,7 @@ Turn the 200-entry metallic catalogue into a coherent, visually differentiated r
 - Correct creative tabs: Ores, Ingots, Raw Metals, Nuggets, Metal Blocks, Dust, Crystals.
 - Generate correct blockstates, models, loot tables, English/Russian translations, Forge tags and recipes.
 - Metal ores drop matching raw chunks; dust ores drop dust; crystal ores drop crystals. Silk Touch returns the ore block; Fortune affects normal ore drops.
-- Raw chunks and metal dust smelt/blast into their matching ingots. Include the two storage-block conversions and two nugget conversions for every metal.
+- Raw chunks can be crafted into matching dust; raw chunks and metal dust smelt/blast into their matching ingots. Include the two storage-block conversions and two nugget conversions for every metal.
 
 ## Explicit boundaries
 - Do not add world generation in this patch; all ore blocks remain obtainable from Creative for the first full resource test.
@@ -27,7 +27,7 @@ Turn the 200-entry metallic catalogue into a coherent, visually differentiated r
 - 420 block models, blockstates and loot tables.
 - 800 metal item textures (200 each of ingots, nuggets, raw chunks and dust), 220 ore-block textures, and 10 crystal textures.
 - All item textures are 16×16 PNGs with transparent backgrounds; ingot outline cleanup does not alter the approved sprite silhouette.
-- 1,600 processing/crafting recipes (8 per metal), plus no duplicate IDs or resource paths.
+- 1,800 processing/crafting recipes (9 per metal), plus no duplicate IDs or resource paths.
 - Seven distinct creative tabs and complete RU/EN translations.
 - CI unit tests, Forge build, JAR validation and artifact inspection pass.
 - Report separately that Minecraft in-game testing has not occurred unless it is actually performed.
