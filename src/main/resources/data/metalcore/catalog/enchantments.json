@@ -1056,8 +1056,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает скорость поворота владельца, пока щит поднят. Требует отдельной клиентской обработки управления.",
-      "description_en": "Reduces the wielder's turning speed while the shield is raised. Requires a dedicated client-side input hook."
+      "description_ru": "Снижает скорость поворота владельца на величину, указанную уровнем зачарования, пока щит поднят.",
+      "description_en": "Reduces the wielder's mouse-turn speed by the percentage shown for the enchantment level while the shield is raised."
     },
     {
       "id": "shield_cracks",
@@ -1392,8 +1392,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает скорость поворота владельца после блокирования. Требует отдельной клиентской обработки управления.",
-      "description_en": "Reduces the wielder's turning speed after blocking. Requires a dedicated client-side input hook."
+      "description_ru": "После успешного блокирования снижает скорость поворота владельца на величину, указанную уровнем зачарования, в течение 1 секунды.",
+      "description_en": "After a successful block, reduces the wielder's mouse-turn speed by the percentage shown for the enchantment level for 1 second."
     },
     {
       "id": "power",
