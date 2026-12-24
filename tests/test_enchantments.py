@@ -98,6 +98,23 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertNotIn("silk_touch", self.by_id)
         self.assertEqual(self.by_id["smelter"]["category"], "pickaxe")
 
+    def test_enchantment_book_tab_offers_level_one_and_max_level_books(self):
+        tabs = (ROOT / "src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
+        self.assertIn("enchantment.getMaxLevel()", tabs)
+        self.assertIn("ENCHANTMENT_CATEGORY_ORDER", tabs)
+        self.assertIn("ArconEnchantment.Spec::negative", tabs)
+
+    def test_enchantment_book_tooltips_expose_category_polarity_and_value(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn("onEnchantmentBookTooltip", events)
+        self.assertIn("tooltip.metalcore.enchantment.category", events)
+        self.assertIn("tooltip.metalcore.enchantment.polarity", events)
+        self.assertIn("tooltip.metalcore.enchantment.value", events)
+        self.assertIn('"tooltip.metalcore.enchantment.category"', generator)
+        self.assertIn('"tooltip.metalcore.enchantment.negative"', generator)
+        self.assertIn('"tooltip.metalcore.category.fishing_rod"', generator)
+
 
 if __name__ == "__main__":
     unittest.main()
