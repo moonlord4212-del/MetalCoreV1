@@ -24,7 +24,7 @@ public final class HostileMobBehaviorHandler {
     private static final UUID SLOW_ID = UUID.fromString("6e06a3f2-4c44-4f2c-9c2a-0f65f17d01b1");
     private static final UUID FAST_ID = UUID.fromString("d3470f5c-c8d8-4d57-bfcb-31c29c06a30c");
     private static final AttributeModifier SLOW = new AttributeModifier(SLOW_ID, "Arcon runner slow start", -0.20D, AttributeModifier.Operation.MULTIPLY_TOTAL);
-    private static final AttributeModifier FAST = new AttributeModifier(FAST_ID, "Arcon runner pursuit burst", 0.55D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+    private static final AttributeModifier FAST = new AttributeModifier(FAST_ID, "Arcon runner pursuit burst", 0.15D, AttributeModifier.Operation.MULTIPLY_TOTAL);
 
     private HostileMobBehaviorHandler() {}
 
@@ -51,7 +51,7 @@ public final class HostileMobBehaviorHandler {
             int ticks = zombie.getPersistentData().getInt(PURSUIT) + 1;
             zombie.getPersistentData().putInt(PURSUIT, ticks);
             if (ticks >= 50) {
-                if (speed.hasModifier(SLOW_ID)) speed.removeModifier(SLOW);
+                if (speed.hasModifier(SLOW)) speed.removeModifier(SLOW);
                 if (!speed.hasModifier(FAST)) speed.addTransientModifier(FAST);
                 if (zombie.horizontalCollision && zombie.onGround) {
                     zombie.setDeltaMovement(zombie.getDeltaMovement().x, 0.92D, zombie.getDeltaMovement().z);
@@ -60,7 +60,7 @@ public final class HostileMobBehaviorHandler {
             }
         } else {
             zombie.getPersistentData().putInt(PURSUIT, 0);
-            if (speed.hasModifier(FAST_ID)) speed.removeModifier(FAST);
+            if (speed.hasModifier(FAST)) speed.removeModifier(FAST);
             if (!speed.hasModifier(SLOW_ID)) speed.addTransientModifier(SLOW);
         }
     }
