@@ -1,0 +1,86 @@
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import generate_catalog
+
+
+class ArconCreativeInventoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tabs = (ROOT / "src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
+
+    def section(self, constant, next_constant):
+        start = self.tabs.index(" " + constant + " =")
+        end = self.tabs.index(" " + next_constant + " =", start)
+        return self.tabs[start:end]
+
+    def test_existing_six_material_tabs_are_preserved(self):
+        for tab in ("ores", "ingots", "alloys", "blocks", "dust", "crystals"):
+            with self.subTest(tab=tab):
+                self.assertIn('register("' + tab + '"', self.tabs)
+
+    def test_ingots_tab_contains_only_metal_forms(self):
+        section = self.section("INGOTS", "ALLOYS")
+        for forbidden in ('"_helmet"', '"_chestplate"', '"_leggings"', '"_boots"',
+                          '"_sword"', '"_pickaxe"', '"_axe"', '"_shovel"', '"_hoe"',
+                          'get("bolt")'):
+            self.assertNotIn(forbidden, section)
+        for required in ('"_ingot"', '"_nugget"', '"_plate"'):
+            self.assertIn(required, section)
+
+    def test_melee_weapons_have_a_dedicated_tab(self):
+        section = self.section("MELEE_WEAPONS", "ARMOR")
+        self.assertIn('register("melee_weapons"', section)
+        self.assertIn('+"_sword"', section)
+        for forbidden in ('"_helmet"', '"_pickaxe"', 'get("bolt")'):
+            self.assertNotIn(forbidden, section)
+
+    def test_armor_has_a_dedicated_tab(self):
+        section = self.section("ARMOR", "TOOLS")
+        self.assertIn('register("armor"', section)
+        for part in ("helmet", "chestplate", "leggings", "boots"):
+            self.assertIn('+"_ ' .replace(" ", "") + part', section)
+
+    def test_tools_have_a_dedicated_tab(self):
+        section = self.section("TOOLS", "AMMUNITION")
+        self.assertIn('register("tools"', section)
+        for part in ("pickaxe", "axe", "shovel", "hoe"):
+            self.assertIn('+"_ ' .replace(" ", "") + part', section)
+
+    def test_bolts_have_a_dedicated_ammunition_tab(self):
+        section = self.section("AMMUNITION", "ENCHANTMENT_BOOKS")
+        self.assertIn('register("ammunition"', section)
+        self.assertIn('get("bolt")', section)
+
+    def test_equipment_tab_names_are_generated_in_both_locales(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                en = json.loads((generate_catalog.OUT / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
+                ru = json.loads((generate_catalog.OUT / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
+                keys = {
+                    "itemGroup.metalcore.melee_weapons",
+                    "itemGroup.metalcore.armor",
+                    "itemGroup.metalcore.tools",
+                    "itemGroup.metalcore.ammunition",
+                }
+                self.assertTrue(keys.issubset(en.keys()))
+                self.assertTrue(keys.issubset(ru.keys()))
+                self.assertEqual({en[k] for k in keys}.__len__(), 4)
+                self.assertEqual({ru[k] for k in keys}.__len__(), 4)
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+
+if __name__ == "__main__":
+    unittest.main()
