@@ -17,7 +17,7 @@
 There is currently no Gradle Wrapper in the repository. CI installs Gradle 8.1.1 explicitly. Do not assume `./gradlew` or `gradlew.bat` exists.
 
 ## Current baseline
-The current small test build registers tin, zinc, and silver ingots and a MetalCore creative tab. This is only a smoke-test baseline, not the intended full mod.
+The `main` branch remains a small smoke-test baseline with tin, zinc, and silver ingots and one MetalCore creative tab. The open patch 3.3 feature branch contains the expanded 200-entry metallic-material catalogue; it is not part of `main` until the PR is merged.
 
 A successful CI build proves compilation and packaging only. It does not prove that Minecraft launches, the mod loads, items appear in-game, or textures render correctly. Report these verification levels separately.
 
@@ -33,7 +33,8 @@ Preserve these established decisions unless the user explicitly changes them:
 - Storage cell capacity: 2,000,000.
 - Chunk anchor radii: 1 / 3 / 5 chunks.
 - Mob perception prioritizes hearing over vision.
-- A future resource-catalogue target of at least 120 distinct ores was requested. Do not implement duplicates; verify registry IDs and resource names for uniqueness before generating content. This target is not yet implemented in the current baseline.
+- The approved expanded resource-catalogue target is 200 distinct metallic materials: elemental metals plus named alloys. The current patch 3.3 feature branch implements 89 elemental entries and 111 alloy entries (200 unique IDs). Preserve the 20 existing metal IDs. Standalone vanilla copper, iron, and gold are excluded; alloy families containing these elements remain distinct alloy entries. Do not implement duplicate IDs; verify registry IDs and resource names for uniqueness before generating content.
+- Alloys are not naturally occurring ores. The current generic ore/raw registrations for alloy entries are a provisional game abstraction, not a claim about geology; realistic alloy production recipes and acquisition remain a separate design pass.
 
 ## Development workflow
 1. Inspect the current code, assets, build configuration, and repository history before changing anything.
@@ -60,7 +61,7 @@ build/libs/MetalCore-0.1.0.jar
 ```
 
 GitHub Actions workflow: `.github/workflows/build.yml`.
-CI runs validator unit tests, builds the mod, validates the packaged JAR, and creates a SHA-256 checksum. Push/manual builds upload the JAR and checksum as an artifact; pull-request builds do not upload distributables.
+CI runs validator unit tests, builds the mod, validates the packaged JAR, and creates a SHA-256 checksum. The current workflow uploads the JAR and checksum as an artifact on pull-request, push, and manual runs (30-day retention). Patch 3.3 PR run #51510835879 confirmed this behavior and uploaded artifact `MetalCore-0.1.0-patch3.3` (artifact ID `17737186883`), expiring 2027-01-23.
 
 Before claiming completion:
 - inspect the actual Gradle/CI result;
