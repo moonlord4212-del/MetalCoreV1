@@ -270,14 +270,18 @@ def make_java(data):
     minerals=[x["id"] for x in data["mineral_dusts"]]
     crystals=[x["id"] for x in data["crystals"]]
     alloys=[x["id"] for x in data["alloys"]]
-    ores=[(x["id"]+"_ore","raw_"+x["id"]+"_chunk") for x in data["metals"]]+[(x["id"]+"_ore",x["id"]+"_dust") for x in data["mineral_dusts"]]+[(x["id"]+"_ore",x["id"]+"_crystal") for x in data["crystals"]]
-    ore_java=",\n        ".join('new Ore("%s", "%s")'%x for x in ores)
+    ore_rows=[]
+    for group,drop_suffix in ((data["metals"],"raw_chunk"),(data["mineral_dusts"],"dust"),(data["crystals"],"crystal")):
+        for ore in group:
+            drop=("raw_"+ore["id"]+"_chunk") if drop_suffix=="raw_chunk" else ore["id"]+"_"+drop_suffix
+            ore_rows.append((ore["id"]+"_ore",drop,ore["hardness"],ore["resistance"],ore["tool_tier"]))
+    ore_java=",\n        ".join('new Ore("%s", "%s", %.2fF, %.2fF, "%s")'%x for x in ore_rows)
     JAVA.parent.mkdir(parents=True,exist_ok=True)
     JAVA.write_text("""package com.metalcore;
 import java.util.List;
 /** Generated from the Arcon catalogue. */
 public final class GeneratedCatalog {
- public record Ore(String blockId,String dropId) {}
+ public record Ore(String blockId,String dropId,float hardness,float resistance,String toolTier) {}
  public static final List<String> METALS=List.of(
         """+list_java(metals)+""");
  public static final List<String> METAL_DUSTS=List.of(
