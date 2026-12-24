@@ -119,7 +119,7 @@ class ValidateModTests(unittest.TestCase):
 
     def test_png_dimensions_reads_native_16x16_header(self):
         import struct
-        payload = b"\\x89PNG\\r\\n\\x1a\\n" + b"\\x00\\x00\\x00\\rIHDR" + struct.pack(">II", 16, 16)
+        payload = b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR" + struct.pack(">II", 16, 16)
         self.assertEqual(_png_dimensions(payload), (16, 16))
 
     def test_png_dimensions_rejects_non_png(self):
