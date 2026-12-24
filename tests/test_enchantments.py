@@ -87,6 +87,12 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
 
+    def test_packaged_jar_validator_checks_bolt_localizations(self):
+        validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
+        self.assertIn('"item.metalcore.bolt"', validator)
+        self.assertIn('"Crossbow Bolt"', validator)
+        self.assertIn('"Арбалетный болт"', validator)
+
     def test_silk_touch_smelter_pair_is_the_only_explicit_tool_exclusion(self):
         # The vanilla Silk Touch enchantment is deliberately not duplicated in this mod catalogue.
         self.assertNotIn("silk_touch", self.by_id)
