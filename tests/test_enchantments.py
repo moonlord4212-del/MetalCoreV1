@@ -67,7 +67,7 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
         shield = [entry for entry in self.entries if entry["category"] == "shield"]
         self.assertEqual(len(shield), 27)
-        deferred_client_effects = {"shield_turn_penalty", "shield_turn_after_block"}
+        deferred_client_effects = set()
         effects = {entry["effect"] for entry in shield}
         self.assertEqual(effects - deferred_client_effects, {
             "shield_repulse", "shield_angle", "shield_knockback_resist", "shield_recovery",
@@ -78,11 +78,15 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
             "shield_counterblow", "shield_axe_disable_save", "shield_slow_save",
             "shield_stop_sprint", "shield_projectile_knockback_save",
             "shield_attack_speed_penalty", "shield_sprint_lock",
-            "shield_axe_disable_penalty", "shield_side_angle_penalty"
+            "shield_axe_disable_penalty", "shield_side_angle_penalty",
+            "shield_turn_penalty", "shield_turn_after_block"
         })
+        client = (ROOT / "src/main/java/com/metalcore/ArconClientEvents.java").read_text(encoding="utf-8")
+        network = (ROOT / "src/main/java/com/metalcore/ArconNetwork.java").read_text(encoding="utf-8")
+        all_sources = events + client + network
         for effect in effects - deferred_client_effects:
             with self.subTest(effect=effect):
-                self.assertIn('"' + effect + '"', events)
+                self.assertIn('"' + effect + '"', all_sources)
 
     def test_shield_cracks_only_adds_wear_after_a_heavy_block(self):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
