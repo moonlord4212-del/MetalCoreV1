@@ -28,7 +28,7 @@
 
 - Active branch: `feature/arcon-0.4.4-shields`.
 - 0.4.4 is the incremental shield-enchantment implementation update. The 0.4.3 catalogue and all unrelated categories remain unchanged.
-- Implemented shield hooks must be distinguished from effects still requiring client/mixin support; do not describe the shield category as complete until every one of its 27 entries has an observed gameplay effect.
+- All 27 shield enchantments now have server/client implementation hooks, including the two mouse-turn effects via a client-only MouseHandler mixin and a server-to-client packet. The client mixin is packaged and mapped; actual Minecraft client gameplay testing is still outstanding. Do not equate CI/server startup with in-game client QA.
 
 ## Historical release line — Arcon 0.4.3
 
