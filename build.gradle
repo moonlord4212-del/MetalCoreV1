@@ -46,12 +46,12 @@ tasks.register('generateItemTextures') {
             crystal: new File(refDir, 'crystal_cluster_16x16.png')
         ]
         refs.each { key, source ->
-            if (!source.isFile()) throw new GradleException("Missing approved @{key} reference: @{source}")
+            if (!source.isFile()) throw new GradleException("Missing approved ${key} reference: ${source}")
         }
         def read16 = { File source ->
             def image = javax.imageio.ImageIO.read(source)
             if (image == null || image.width != 16 || image.height != 16) {
-                throw new GradleException("Approved reference must be a readable 16x16 PNG: @{source}")
+                throw new GradleException("Approved reference must be a readable 16x16 PNG: ${source}")
             }
             image
         }
@@ -153,19 +153,19 @@ tasks.register('generateItemTextures') {
                 raw:[source:rawSource,outline:false],
                 dust:[source:dustSource,outline:false]
             ].each { suffix, config ->
-                javax.imageio.ImageIO.write(recolor(config.source,tint,false,config.outline),'png',new File(itemDir,"@{m.id}_@{suffix}.png"))
+                javax.imageio.ImageIO.write(recolor(config.source,tint,false,config.outline),'png',new File(itemDir,"${m.id}_${suffix}.png"))
             }
-            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"@{m.id}_ore.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${m.id}_ore.png"))
         }
         catalogue.dust_ores.each { id ->
             def tint=palettes[id]
-            javax.imageio.ImageIO.write(recolor(dustSource,tint,false,false),'png',new File(itemDir,"@{id}_dust.png"))
-            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"@{id}_ore.png"))
+            javax.imageio.ImageIO.write(recolor(dustSource,tint,false,false),'png',new File(itemDir,"${id}_dust.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${id}_ore.png"))
         }
         catalogue.crystals.each { id ->
             def tint=palettes[id]
-            javax.imageio.ImageIO.write(recolor(crystalSource,tint,false,false),'png',new File(itemDir,"@{id}_crystal.png"))
-            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"@{id}_ore.png"))
+            javax.imageio.ImageIO.write(recolor(crystalSource,tint,false,false),'png',new File(itemDir,"${id}_crystal.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${id}_ore.png"))
         }
         if (metals.size()!=200 || metals.collect{it.id}.toSet().size()!=200) throw new GradleException("Expected 200 unique catalogue materials")
         if (itemDir.listFiles().count{it.name.endsWith('.png')} != 820) throw new GradleException("Expected 820 item textures (800 metal forms, 10 extra dusts, 10 crystals)")
@@ -208,13 +208,13 @@ tasks.register('generateCatalogueJava') {
                 [((value >>> 16)&255),((value >>> 8)&255),(value&255)]
             }()
             int packed=(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]
-            "        Map.entry(\"@{id}\", 0x@{String.format('%06X',packed)})"
+            "        Map.entry(\"${id}\", 0x${String.format('%06X',packed)})"
         }.join(',\n')
         def rows = entries.collect { entry ->
-            "        new Entry(\"@{entry.id}\", \"@{entry.en}\", \"@{entry.ru}\", \"@{entry.kind}\")"
+            "        new Entry(\"${entry.id}\", \"${entry.en}\", \"${entry.ru}\", \"${entry.kind}\")"
         }.join(',\n')
-        def dustRows = catalogue.dust_ores.collect { "\"@{it}\"" }.join(', ')
-        def crystalRows = catalogue.crystals.collect { "\"@{it}\"" }.join(', ')
+        def dustRows = catalogue.dust_ores.collect { "\"${it}\"" }.join(', ')
+        def crystalRows = catalogue.crystals.collect { "\"${it}\"" }.join(', ')
         def target = layout.buildDirectory.file('generated/sources/metalcore/java/com/metalcore/MetalCatalogue.java').get().asFile
         target.parentFile.mkdirs()
         target.text = """package com.metalcore;
@@ -223,12 +223,12 @@ import java.util.Map;
 public final class MetalCatalogue {
     public record Entry(String id, String englishName, String russianName, String kind) {}
     public static final List<Entry> ENTRIES = List.of(
-@{rows}
+${rows}
     );
-    public static final List<String> DUST_ORE_IDS = List.of(@{dustRows});
-    public static final List<String> CRYSTAL_IDS = List.of(@{crystalRows});
+    public static final List<String> DUST_ORE_IDS = List.of(${dustRows});
+    public static final List<String> CRYSTAL_IDS = List.of(${crystalRows});
     public static final Map<String, Integer> COLORS = Map.ofEntries(
-@{colorRows}
+${colorRows}
     );
     public static int colorForId(String id) { return COLORS.getOrDefault(id, 0xFFFFFF); }
     private MetalCatalogue() {}
@@ -253,22 +253,22 @@ tasks.register('generateCatalogueResources') {
             target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(value)) + System.lineSeparator()
         }
         def metalIds = metals.collect{it.id}
-        def metalOreIds = metalIds.collect{"@{it}_ore"}
-        def storageIds = metalIds.collect{"@{it}_block"}
-        def dustOreIds = dustOres.collect{"@{it}_ore"}
-        def crystalOreIds = crystals.collect{"@{it}_ore"}
+        def metalOreIds = metalIds.collect{"${it}_ore"}
+        def storageIds = metalIds.collect{"${it}_block"}
+        def dustOreIds = dustOres.collect{"${it}_ore"}
+        def crystalOreIds = crystals.collect{"${it}_ore"}
         def oreIds = metalOreIds + dustOreIds + crystalOreIds
         def allBlocks = oreIds + storageIds
         def itemIds = []
-        metals.each { m -> itemIds.addAll(["@{m.id}_ingot","@{m.id}_nugget","@{m.id}_raw","@{m.id}_dust","@{m.id}_ore","@{m.id}_block"]) }
-        dustOres.each { d -> itemIds.addAll(["@{d}_ore","@{d}_dust"]) }
-        crystals.each { c -> itemIds.addAll(["@{c}_ore","@{c}_crystal"]) }
+        metals.each { m -> itemIds.addAll(["${m.id}_ingot","${m.id}_nugget","${m.id}_raw","${m.id}_dust","${m.id}_ore","${m.id}_block"]) }
+        dustOres.each { d -> itemIds.addAll(["${d}_ore","${d}_dust"]) }
+        crystals.each { c -> itemIds.addAll(["${c}_ore","${c}_crystal"]) }
         if (itemIds.size()!=1240 || itemIds.toSet().size()!=1240) throw new GradleException("Expected 1,240 unique item IDs")
         if (allBlocks.size()!=420 || allBlocks.toSet().size()!=420) throw new GradleException("Expected 420 unique block IDs")
         itemIds.each { id ->
             boolean blockItem = id.endsWith('_ore') || id.endsWith('_block')
-            def model = blockItem ? [parent:"metalcore:block/@{id}"] : [parent:'minecraft:item/generated',textures:[layer0:"metalcore:item/@{id}"]]
-            writeJson(new File(asset,"models/item/@{id}.json"),model)
+            def model = blockItem ? [parent:"metalcore:block/${id}"] : [parent:'minecraft:item/generated',textures:[layer0:"metalcore:item/${id}"]]
+            writeJson(new File(asset,"models/item/${id}.json"),model)
         }
         allBlocks.each { id ->
             boolean storage = id.endsWith('_block')
@@ -289,28 +289,28 @@ tasks.register('generateCatalogueResources') {
                     ]]
                 ]
             } else {
-                model = [parent:'minecraft:block/cube_all',textures:[all:"metalcore:block/@{id}"]]
+                model = [parent:'minecraft:block/cube_all',textures:[all:"metalcore:block/${id}"]]
             }
-            writeJson(new File(asset,"blockstates/@{id}.json"),[variants:['':[model:"metalcore:block/@{id}"]]])
-            writeJson(new File(asset,"models/block/@{id}.json"),model)
+            writeJson(new File(asset,"blockstates/${id}.json"),[variants:['':[model:"metalcore:block/${id}"]]])
+            writeJson(new File(asset,"models/block/${id}.json"),model)
             def drop = storage ? id :
                 (metalOreIds.contains(id) ? id.replace('_ore','_raw') :
                 (dustOreIds.contains(id) ? id.replace('_ore','_dust') : id.replace('_ore','_crystal')))
             def lootEntries
             if (storage) {
-                lootEntries = [[type:'minecraft:item',name:"metalcore:@{drop}"]]
+                lootEntries = [[type:'minecraft:item',name:"metalcore:${drop}"]]
             } else {
                 lootEntries = [[type:'minecraft:alternatives',children:[
-                    [type:'minecraft:item',name:"metalcore:@{id}",conditions:[[
+                    [type:'minecraft:item',name:"metalcore:${id}",conditions:[[
                         condition:'minecraft:match_tool',
                         predicate:[enchantments:[[enchantment:'minecraft:silk_touch',levels:[min:1]]]]
                     ]]],
-                    [type:'minecraft:item',name:"metalcore:@{drop}",functions:[[
+                    [type:'minecraft:item',name:"metalcore:${drop}",functions:[[
                         function:'minecraft:apply_bonus',enchantment:'minecraft:fortune',formula:'minecraft:ore_drops'
                     ]]]
                 ]]]
             }
-            writeJson(new File(root,"data/metalcore/loot_tables/blocks/@{id}.json"),[
+            writeJson(new File(root,"data/metalcore/loot_tables/blocks/${id}.json"),[
                 type:'minecraft:block',
                 pools:[[rolls:1,entries:lootEntries,conditions:[[condition:'minecraft:survives_explosion']]]]
             ])
@@ -319,18 +319,18 @@ tasks.register('generateCatalogueResources') {
         metals.each { m ->
             def id=m.id
             def recipes=[
-                ["@{id}_storage_block",[type:'minecraft:crafting_shaped',pattern:['III','III','III'],key:[I:[item:"metalcore:@{id}_ingot"]],result:[item:"metalcore:@{id}_block"]]],
-                ["@{id}_ingots_from_block",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:@{id}_block"]],result:[item:"metalcore:@{id}_ingot",count:9]]],
-                ["@{id}_nuggets",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:@{id}_ingot"]],result:[item:"metalcore:@{id}_nugget",count:9]]],
-                ["@{id}_ingot_from_nuggets",[type:'minecraft:crafting_shaped',pattern:['NNN','NNN','NNN'],key:[N:[item:"metalcore:@{id}_nugget"]],result:[item:"metalcore:@{id}_ingot"]]],
-                ["@{id}_smelting",[type:'minecraft:smelting',ingredient:[item:"metalcore:@{id}_raw"],result:"metalcore:@{id}_ingot",experience:0.1,cookingtime:200]],
-                ["@{id}_blasting",[type:'minecraft:blasting',ingredient:[item:"metalcore:@{id}_raw"],result:"metalcore:@{id}_ingot",experience:0.1,cookingtime:100]],
-                ["@{id}_ingot_from_dust",[type:'minecraft:smelting',ingredient:[item:"metalcore:@{id}_dust"],result:"metalcore:@{id}_ingot",experience:0.1,cookingtime:200]],
-                ["@{id}_blasting_from_dust",[type:'minecraft:blasting',ingredient:[item:"metalcore:@{id}_dust"],result:"metalcore:@{id}_ingot",experience:0.1,cookingtime:100]]
+                ["${id}_storage_block",[type:'minecraft:crafting_shaped',pattern:['III','III','III'],key:[I:[item:"metalcore:${id}_ingot"]],result:[item:"metalcore:${id}_block"]]],
+                ["${id}_ingots_from_block",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${id}_block"]],result:[item:"metalcore:${id}_ingot",count:9]]],
+                ["${id}_nuggets",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${id}_ingot"]],result:[item:"metalcore:${id}_nugget",count:9]]],
+                ["${id}_ingot_from_nuggets",[type:'minecraft:crafting_shaped',pattern:['NNN','NNN','NNN'],key:[N:[item:"metalcore:${id}_nugget"]],result:[item:"metalcore:${id}_ingot"]]],
+                ["${id}_smelting",[type:'minecraft:smelting',ingredient:[item:"metalcore:${id}_raw"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:200]],
+                ["${id}_blasting",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_raw"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]],
+                ["${id}_ingot_from_dust",[type:'minecraft:smelting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:200]],
+                ["${id}_blasting_from_dust",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]]
             ]
-            recipes.each { pair -> writeJson(new File(root,"data/metalcore/recipes/@{pair[0]}.json"),pair[1]); recipeCount++ }
+            recipes.each { pair -> writeJson(new File(root,"data/metalcore/recipes/${pair[0]}.json"),pair[1]); recipeCount++ }
         }
-        if (recipeCount!=1600) throw new GradleException("Expected 1,600 recipes; generated @{recipeCount}")
+        if (recipeCount!=1600) throw new GradleException("Expected 1,600 recipes; generated ${recipeCount}")
         def en=[
             'itemGroup.metalcore.ores':'MetalCore | Ores',
             'itemGroup.metalcore.ingots':'MetalCore | Ingots',
@@ -351,18 +351,18 @@ tasks.register('generateCatalogueResources') {
         ]
         metals.each { m ->
             ['ingot':'Ingot','nugget':'Nugget','raw':'Raw','dust':'Dust','ore':'Ore','block':'Block'].each { suffix,label ->
-                def id="@{m.id}_@{suffix}"
-                def enLabel=suffix=='raw' ? "Raw @{m.englishName}" : "@{m.englishName} @{label}"
-                def ruLabel=suffix=='raw' ? "Сырьё: @{m.russianName}" :
-                    (suffix=='ore' ? "Руда: @{m.russianName}" :
-                    (suffix=='block' ? "Блок: @{m.russianName}" :
-                    (suffix=='ingot' ? "Слиток: @{m.russianName}" :
-                    (suffix=='nugget' ? "Самородок: @{m.russianName}" : "Пыль: @{m.russianName}"))))
-                en["item.metalcore.@{id}"]=enLabel
-                ru["item.metalcore.@{id}"]=ruLabel
+                def id="${m.id}_${suffix}"
+                def enLabel=suffix=='raw' ? "Raw ${m.englishName}" : "${m.englishName} ${label}"
+                def ruLabel=suffix=='raw' ? "Сырьё: ${m.russianName}" :
+                    (suffix=='ore' ? "Руда: ${m.russianName}" :
+                    (suffix=='block' ? "Блок: ${m.russianName}" :
+                    (suffix=='ingot' ? "Слиток: ${m.russianName}" :
+                    (suffix=='nugget' ? "Самородок: ${m.russianName}" : "Пыль: ${m.russianName}"))))
+                en["item.metalcore.${id}"]=enLabel
+                ru["item.metalcore.${id}"]=ruLabel
                 if (suffix=='ore' || suffix=='block') {
-                    en["block.metalcore.@{id}"]=enLabel
-                    ru["block.metalcore.@{id}"]=ruLabel
+                    en["block.metalcore.${id}"]=enLabel
+                    ru["block.metalcore.${id}"]=ruLabel
                 }
             }
         }
@@ -374,12 +374,12 @@ tasks.register('generateCatalogueResources') {
         ]
         dustOres.each { id ->
             def names=extraDustNames[id] ?: [id.capitalize(),id]
-            en["item.metalcore.@{id}_ore"]="@{names[0]} Ore"
-            ru["item.metalcore.@{id}_ore"]="Руда: @{names[1]}"
-            en["block.metalcore.@{id}_ore"]="@{names[0]} Ore"
-            ru["block.metalcore.@{id}_ore"]="Руда: @{names[1]}"
-            en["item.metalcore.@{id}_dust"]="@{names[0]} Dust"
-            ru["item.metalcore.@{id}_dust"]="Пыль: @{names[1]}"
+            en["item.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["item.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["block.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["block.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["item.metalcore.${id}_dust"]="${names[0]} Dust"
+            ru["item.metalcore.${id}_dust"]="Пыль: ${names[1]}"
         }
         def crystalNames=[
             amethyst:['Amethyst','Аметист'],ruby:['Ruby','Рубин'],sapphire:['Sapphire','Сапфир'],
@@ -388,29 +388,29 @@ tasks.register('generateCatalogueResources') {
         ]
         crystals.each { id ->
             def names=crystalNames[id] ?: [id.capitalize(),id]
-            en["item.metalcore.@{id}_ore"]="@{names[0]} Ore"
-            ru["item.metalcore.@{id}_ore"]="Руда: @{names[1]}"
-            en["block.metalcore.@{id}_ore"]="@{names[0]} Ore"
-            ru["block.metalcore.@{id}_ore"]="Руда: @{names[1]}"
-            en["item.metalcore.@{id}_crystal"]="@{names[0]} Crystal"
-            ru["item.metalcore.@{id}_crystal"]="Кристалл: @{names[1]}"
+            en["item.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["item.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["block.metalcore.${id}_ore"]="${names[0]} Ore"
+            ru["block.metalcore.${id}_ore"]="Руда: ${names[1]}"
+            en["item.metalcore.${id}_crystal"]="${names[0]} Crystal"
+            ru["item.metalcore.${id}_crystal"]="Кристалл: ${names[1]}"
         }
         writeJson(new File(asset,'lang/en_us.json'),en)
         writeJson(new File(asset,'lang/ru_ru.json'),ru)
         def tags=[
-            'ingots':metals.collect{"metalcore:@{it.id}_ingot"},
-            'nuggets':metals.collect{"metalcore:@{it.id}_nugget"},
-            'raw_materials':metals.collect{"metalcore:@{it.id}_raw"},
-            'dusts':(metals.collect{"metalcore:@{it.id}_dust"} + dustOres.collect{"metalcore:@{it}_dust"}),
-            'ores':oreIds.collect{"metalcore:@{it}"},
-            'storage_blocks':storageIds.collect{"metalcore:@{it}"},
-            'gems':crystals.collect{"metalcore:@{it}_crystal"}
+            'ingots':metals.collect{"metalcore:${it.id}_ingot"},
+            'nuggets':metals.collect{"metalcore:${it.id}_nugget"},
+            'raw_materials':metals.collect{"metalcore:${it.id}_raw"},
+            'dusts':(metals.collect{"metalcore:${it.id}_dust"} + dustOres.collect{"metalcore:${it}_dust"}),
+            'ores':oreIds.collect{"metalcore:${it}"},
+            'storage_blocks':storageIds.collect{"metalcore:${it}"},
+            'gems':crystals.collect{"metalcore:${it}_crystal"}
         ]
-        tags.each { name, values -> writeJson(new File(root,"data/forge/tags/items/@{name}.json"),[replace:false,values:values]) }
-        writeJson(new File(root,'data/forge/tags/blocks/ores.json'),[replace:false,values:oreIds.collect{"metalcore:@{it}"}])
-        writeJson(new File(root,'data/forge/tags/blocks/storage_blocks.json'),[replace:false,values:storageIds.collect{"metalcore:@{it}"}])
-        writeJson(new File(root,'data/minecraft/tags/blocks/mineable/pickaxe.json'),[replace:false,values:allBlocks.collect{"metalcore:@{it}"}])
-        writeJson(new File(root,'data/minecraft/tags/blocks/needs_iron_tool.json'),[replace:false,values:oreIds.collect{"metalcore:@{it}"}])
+        tags.each { name, values -> writeJson(new File(root,"data/forge/tags/items/${name}.json"),[replace:false,values:values]) }
+        writeJson(new File(root,'data/forge/tags/blocks/ores.json'),[replace:false,values:oreIds.collect{"metalcore:${it}"}])
+        writeJson(new File(root,'data/forge/tags/blocks/storage_blocks.json'),[replace:false,values:storageIds.collect{"metalcore:${it}"}])
+        writeJson(new File(root,'data/minecraft/tags/blocks/mineable/pickaxe.json'),[replace:false,values:allBlocks.collect{"metalcore:${it}"}])
+        writeJson(new File(root,'data/minecraft/tags/blocks/needs_iron_tool.json'),[replace:false,values:oreIds.collect{"metalcore:${it}"}])
     }
 }
 tasks.named('generateCatalogueResources').configure { dependsOn tasks.named('generateItemTextures') }
