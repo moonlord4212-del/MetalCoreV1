@@ -381,6 +381,7 @@ public final class ArconEnchantmentEvents {
         int axeDisablePenaltyTicks = 0;
         int recoveryTicks = 20;
         boolean recoveryModified = false;
+        double badBalanceSlowdown = 0.0D;
 
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
             if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
@@ -469,6 +470,7 @@ public final class ArconEnchantmentEvents {
                     defender.getPersistentData().putInt("arcon_shield_attack_slow_ticks", 20);
                     defender.getPersistentData().putDouble("arcon_shield_attack_slow_amount", value / 100.0D);
                 }
+                case "shield_turn_after_block" -> badBalanceSlowdown = Math.max(badBalanceSlowdown, value);
                 default -> { }
             }
         }
@@ -490,6 +492,10 @@ public final class ArconEnchantmentEvents {
                     player.getCooldowns().addCooldown(Items.SHIELD, axeDisablePenaltyTicks);
             }
             if (recoveryModified) player.getCooldowns().addCooldown(Items.SHIELD, Math.max(0, recoveryTicks));
+        }
+        if (defender instanceof ServerPlayer serverPlayer
+                && event.getBlockedDamage() > 0.0F && badBalanceSlowdown > 0.0D) {
+            ArconNetwork.sendTurnPenalty(serverPlayer, 20, badBalanceSlowdown);
         }
     }
 
