@@ -768,8 +768,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield repulse.",
-      "description_en": "Increases shield repulse."
+      "description_ru": "При блокировании отталкивает атакующего. Сила отталкивания растёт с уровнем зачарования.",
+      "description_en": "Knocks back the attacker when you block an attack. Knockback strength increases with enchantment level."
     },
     {
       "id": "wide_guard",
@@ -792,8 +792,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield angle.",
-      "description_en": "Increases shield angle."
+      "description_ru": "Расширяет угол, в котором щит способен блокировать атаки, за пределы обычного угла защиты.",
+      "description_en": "Widens the shield's blocking angle beyond its normal protection arc."
     },
     {
       "id": "stance",
@@ -816,8 +816,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield knockback resist.",
-      "description_en": "Increases shield knockback resist."
+      "description_ru": "Уменьшает силу отбрасывания владельца, пока тот блокирует щитом.",
+      "description_en": "Reduces knockback received while the wielder is actively blocking with the shield."
     },
     {
       "id": "quick_grip",
@@ -840,8 +840,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield recovery.",
-      "description_en": "Increases shield recovery."
+      "description_ru": "Сокращает задержку повторного поднятия щита после успешного блокирования.",
+      "description_en": "Shortens the recovery delay before the shield can be raised again after a block."
     },
     {
       "id": "interception",
@@ -864,8 +864,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield projectile durability.",
-      "description_en": "Increases shield projectile durability."
+      "description_ru": "Даёт шанс полностью избежать потери прочности при блокировании снаряда.",
+      "description_en": "Grants a chance to prevent durability loss when blocking a projectile."
     },
     {
       "id": "heaviness_shield",
@@ -888,8 +888,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает замедление при использовании щита.",
-      "description_en": "Reduces movement slowdown while using a shield."
+      "description_ru": "Усиливает замедление передвижения при поднятом щите.",
+      "description_en": "Increases the movement-speed penalty while the shield is raised."
     },
     {
       "id": "fragility_shield",
@@ -912,8 +912,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает потеря прочности щита.",
-      "description_en": "Reduces shield durability loss."
+      "description_ru": "При блокировании даёт шанс получить дополнительный износ прочности щита.",
+      "description_en": "Each block has a chance to cause one additional point of shield durability loss."
     },
     {
       "id": "narrow_guard",
@@ -936,8 +936,8 @@
         10
       ],
       "negative": true,
-      "description_ru": "Снижает угол защиты щитом.",
-      "description_en": "Reduces shield protection angle."
+      "description_ru": "Сужает фронтальный угол защиты щита, делая блокирование менее эффективным против атак сбоку.",
+      "description_en": "Narrows the shield's frontal protection angle, making side attacks harder to block."
     },
     {
       "id": "weak_grip",
@@ -960,8 +960,8 @@
         10
       ],
       "negative": true,
-      "description_ru": "Увеличивает время восстановления щита.",
-      "description_en": "Increases shield recovery time."
+      "description_ru": "Увеличивает задержку повторного поднятия щита после блокирования.",
+      "description_en": "Increases the recovery delay before the shield can be raised again after a block."
     },
     {
       "id": "poor_stance",
@@ -984,8 +984,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает устойчивость владельца при блокировании.",
-      "description_en": "Reduces wielder stability while blocking."
+      "description_ru": "Увеличивает силу отбрасывания владельца, пока тот блокирует щитом.",
+      "description_en": "Increases knockback received while the wielder is actively blocking with the shield."
     },
     {
       "id": "hardened_edge",
@@ -1008,8 +1008,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield melee durability save.",
-      "description_en": "Increases shield melee durability save."
+      "description_ru": "Даёт шанс не потратить прочность щита при блокировании удара в ближнем бою.",
+      "description_en": "Grants a chance to avoid durability loss when blocking a melee hit."
     },
     {
       "id": "shockwave",
@@ -1032,8 +1032,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield shockwave.",
-      "description_en": "Increases shield shockwave."
+      "description_ru": "При блокировании отталкивает находящихся рядом существ вокруг владельца щита.",
+      "description_en": "Releases a shockwave on block that knocks back nearby creatures around the wielder."
     },
     {
       "id": "shield_overload",
@@ -1056,8 +1056,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает скорость поворота с поднятым щитом.",
-      "description_en": "Reduces turning speed with the shield raised."
+      "description_ru": "Снижает скорость поворота владельца, пока щит поднят. Требует отдельной клиентской обработки управления.",
+      "description_en": "Reduces the wielder's turning speed while the shield is raised. Requires a dedicated client-side input hook."
     },
     {
       "id": "shield_cracks",
@@ -1080,8 +1080,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Увеличивает повреждение щита при блокировании.",
-      "description_en": "Increases shield damage while blocking."
+      "description_ru": "При блокировании даёт шанс получить дополнительный износ прочности щита.",
+      "description_en": "Each block has a chance to cause one additional point of shield durability loss."
     },
     {
       "id": "imbalance",
@@ -1104,8 +1104,8 @@
         10
       ],
       "negative": true,
-      "description_ru": "Увеличивает задержка поднятия щита после сильного удара.",
-      "description_en": "Increases shield raise delay after a heavy hit."
+      "description_ru": "После блокирования особенно сильного удара увеличивает задержку повторного поднятия щита.",
+      "description_en": "Increases shield recovery time after blocking a particularly heavy hit."
     },
     {
       "id": "slippery_grip",
@@ -1128,8 +1128,8 @@
         20
       ],
       "negative": true,
-      "description_ru": "Увеличивает шанс выронить щит.",
-      "description_en": "Increases chance to drop the shield."
+      "description_ru": "При блокировании даёт шанс выронить щит из руки.",
+      "description_en": "Blocking an attack has a chance to make the wielder drop the shield."
     },
     {
       "id": "weak_coating",
@@ -1152,8 +1152,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Увеличивает потеря прочности при блокировании снарядов.",
-      "description_en": "Increases shield durability loss when blocking projectiles."
+      "description_ru": "При блокировании снаряда даёт шанс получить дополнительный износ прочности щита.",
+      "description_en": "Blocking a projectile has a chance to cause one additional point of shield durability loss."
     },
     {
       "id": "counterblow",
@@ -1176,8 +1176,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield counterblow.",
-      "description_en": "Increases shield counterblow."
+      "description_ru": "Следующая успешная атака владельца после блокирования наносит дополнительный урон.",
+      "description_en": "The wielder's next successful attack after blocking deals additional damage."
     },
     {
       "id": "firm_grip",
@@ -1200,8 +1200,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield axe disable save.",
-      "description_en": "Increases shield axe disable save."
+      "description_ru": "Даёт шанс избежать отключения щита после удара топором.",
+      "description_en": "Grants a chance to avoid shield disable when struck by an axe."
     },
     {
       "id": "light_grip",
@@ -1224,8 +1224,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield slow save.",
-      "description_en": "Increases shield slow save."
+      "description_ru": "Ослабляет замедление передвижения при поднятом щите.",
+      "description_en": "Reduces the movement-speed penalty while the shield is raised."
     },
     {
       "id": "overbalance",
@@ -1248,8 +1248,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield stop sprint.",
-      "description_en": "Increases shield stop sprint."
+      "description_ru": "При блокировании даёт шанс остановить бег атакующего.",
+      "description_en": "Blocking an attack has a chance to stop the attacker from sprinting."
     },
     {
       "id": "solid_body",
@@ -1272,8 +1272,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shield projectile knockback save.",
-      "description_en": "Increases shield projectile knockback save."
+      "description_ru": "Уменьшает силу отбрасывания владельца при блокировании.",
+      "description_en": "Reduces knockback received by the wielder while blocking."
     },
     {
       "id": "clumsiness_shield",
@@ -1296,8 +1296,8 @@
         20
       ],
       "negative": true,
-      "description_ru": "Снижает скорость атаки после блокирования.",
-      "description_en": "Reduces attack speed after blocking."
+      "description_ru": "На короткое время после блокирования снижает скорость атаки владельца.",
+      "description_en": "Temporarily reduces the wielder's attack speed after blocking."
     },
     {
       "id": "short_breath",
@@ -1320,8 +1320,8 @@
         5
       ],
       "negative": false,
-      "description_ru": "Сокращает время, в течение которого бег недоступен после блокирования.",
-      "description_en": "Reduces the time sprinting remains unavailable after blocking."
+      "description_ru": "После блокирования временно запрещает бег; высокий уровень сокращает время этого ограничения.",
+      "description_en": "Temporarily prevents sprinting after a block; higher levels shorten the restriction."
     },
     {
       "id": "weakened_handle",
@@ -1344,8 +1344,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Увеличивает уязвимость щита к ударам топором.",
-      "description_en": "Increases shield vulnerability to axe hits."
+      "description_ru": "Увеличивает время отключения щита после удара топором.",
+      "description_en": "Increases the duration of shield disable after an axe hit."
     },
     {
       "id": "open_side",
@@ -1368,8 +1368,8 @@
         20
       ],
       "negative": true,
-      "description_ru": "Снижает защита от атак сбоку.",
-      "description_en": "Reduces protection against side attacks."
+      "description_ru": "Дополнительно сужает угол защиты от атак сбоку. Эффект складывается с «Узким заслоном».",
+      "description_en": "Further narrows protection against side attacks. This effect stacks with Narrow Guard."
     },
     {
       "id": "bad_balance",
@@ -1392,8 +1392,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает скорость поворота после блокирования.",
-      "description_en": "Reduces turning speed after blocking."
+      "description_ru": "Снижает скорость поворота владельца после блокирования. Требует отдельной клиентской обработки управления.",
+      "description_en": "Reduces the wielder's turning speed after blocking. Requires a dedicated client-side input hook."
     },
     {
       "id": "power",
