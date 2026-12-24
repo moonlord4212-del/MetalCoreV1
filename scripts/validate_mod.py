@@ -93,7 +93,7 @@ def validate(jar):
                     ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
                     if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
         tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
-        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"enchantment_books"):
+        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"enchantment_books"):
             if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
@@ -102,6 +102,10 @@ def validate(jar):
         elif any("enchantment.metalcore."+ident not in en for ident in enchant_ids): errors.append("missing enchantment localization keys")
         elif en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
             errors.append("missing or incorrect bolt localization")
+        elif any(key not in en or not en[key] or not ru[key] for key in (
+                "itemGroup.metalcore.melee_weapons", "itemGroup.metalcore.armor",
+                "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition")):
+            errors.append("missing equipment Creative tab localization")
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
