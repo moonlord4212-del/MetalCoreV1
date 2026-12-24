@@ -159,7 +159,7 @@ def _validate_generated_catalogue_resources(
         f"assets/{MOD_ID}/models/block/": 420,
         f"assets/{MOD_ID}/blockstates/": 420,
         f"data/{MOD_ID}/loot_tables/blocks/": 420,
-        f"data/{MOD_ID}/recipes/": 1600,
+        f"data/{MOD_ID}/recipes/": 1800,
         f"assets/{MOD_ID}/textures/item/": 820,
         f"assets/{MOD_ID}/textures/block/": 220,
     }
