@@ -127,7 +127,7 @@ public final class ArconEnchantmentEvents {
 
     @SubscribeEvent
     public static void onEnchantmentBookTooltip(ItemTooltipEvent event) {
-        ItemStack stack = event.getItem();
+        ItemStack stack = event.getItemStack();
         if (!stack.is(Items.ENCHANTED_BOOK)) return;
 
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(stack).entrySet()) {
