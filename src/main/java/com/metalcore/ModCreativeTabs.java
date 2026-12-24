@@ -92,11 +92,30 @@ public final class ModCreativeTabs {
             .displayItems((p, o) -> o.accept(ModItems.get("bolt").get()))
             .build());
 
-    // Kept as the final separate tab; enchantment work is intentionally unchanged here.
+    // One tab, with positive books first and negative books last. Each enchantment
+    // is represented by a level-I book and a max-level book for direct testing/use.
+    private static final java.util.List<String> ENCHANTMENT_CATEGORY_ORDER = java.util.List.of(
+            "armor", "shield", "bow", "crossbow", "melee",
+            "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod");
+
     public static final RegistryObject<CreativeModeTab> ENCHANTMENT_BOOKS = CREATIVE_TABS.register("enchantment_books", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metalcore.enchantment_books"))
-            .icon(() -> enchantedBook(ModEnchantments.ALL.get(0).get(), 1))
-            .displayItems((p, o) -> ModEnchantments.ALL.forEach(enchantment -> o.accept(enchantedBook(enchantment.get(), 1))))
+            .icon(() -> enchantedBook((net.minecraft.world.item.enchantment.Enchantment) ModEnchantments.ALL.get(0).get(), 1))
+            .displayItems((p, o) -> {
+                java.util.List<ArconEnchantment> ordered = ModEnchantments.ALL.stream()
+                        .map(holder -> (ArconEnchantment) holder.get())
+                        .sorted(java.util.Comparator
+                                .comparing(ArconEnchantment::spec, java.util.Comparator.comparing(ArconEnchantment.Spec::negative))
+                                .thenComparingInt(enchantment -> ENCHANTMENT_CATEGORY_ORDER.indexOf(enchantment.spec().category()))
+                                .thenComparing(enchantment -> enchantment.spec().ru()))
+                        .toList();
+                for (ArconEnchantment enchantment : ordered) {
+                    o.accept(enchantedBook(enchantment, 1));
+                    if (enchantment.getMaxLevel() > 1) {
+                        o.accept(enchantedBook(enchantment, enchantment.getMaxLevel()));
+                    }
+                }
+            })
             .build());
 
     private static ItemStack enchantedBook(net.minecraft.world.item.enchantment.Enchantment enchantment, int level) {
