@@ -195,7 +195,7 @@ public final class ArconEnchantmentEvents {
         boolean crossbowShot = weapon.getItem() instanceof CrossbowItem;
         if (!(weapon.getItem() instanceof BowItem) && !crossbowShot) return;
 
-        int shrapnelLevel = 0;
+        int shrapnelBolts = 0;
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
             if (entry.getKey() instanceof ArconEnchantment arcon) {
                 int level = entry.getValue();
@@ -203,21 +203,17 @@ public final class ArconEnchantmentEvents {
                 if (arcon.spec().effect().equals("damage_bonus")) {
                     arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
                 }
-                if (crossbowShot && arcon.spec().id().equals("shrapnel")) shrapnelLevel = level;
+                if (crossbowShot && arcon.spec().id().equals("shrapnel")) shrapnelBolts = (int) arcon.spec().value(level);
             }
         }
 
         // Shrapnel replaces the one loaded bolt with a physical volley of independent bolts.
-        if (crossbowShot && arrow instanceof ArconBoltEntity && shrapnelLevel > 0
+        if (crossbowShot && arrow instanceof ArconBoltEntity && shrapnelBolts > 0
                 && arrow.level() instanceof ServerLevel server) {
             Vec3 velocity = arrow.getDeltaMovement();
             if (velocity.lengthSqr() < 1.0E-6D) return;
 
-            int boltCount = (int) ModEnchantments.ALL.stream()
-                    .filter(holder -> holder.get() instanceof ArconEnchantment enchantment
-                            && enchantment.spec().id().equals("shrapnel"))
-                    .map(holder -> ((ArconEnchantment) holder.get()).spec().value(shrapnelLevel))
-                    .findFirst().orElse(0.0D);
+            int boltCount = shrapnelBolts;
             if (boltCount < 3 || boltCount > 12) return;
 
             event.setCanceled(true);
