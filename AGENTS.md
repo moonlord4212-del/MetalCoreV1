@@ -13,7 +13,7 @@
 - Mod ID: `metalcore`
 - Java package: `com.metalcore`
 - Display name: Arcon; internal mod ID remains metalcore and Java package remains com.metalcore for compatibility.
-- Current target artifact: build/libs/Arcon-0.3.5.jar.
+- Current target artifact: build/libs/Arcon-0.3.6.jar.
 
 There is currently no Gradle Wrapper in the repository. CI installs Gradle 8.1.1 explicitly. Do not assume `./gradlew` or `gradlew.bat` exists.
 
@@ -53,12 +53,12 @@ With Gradle 8.1.1 and JDK 17 installed, run:
 ```bash
 gradle --no-daemon build
 python -m unittest discover -s tests -v
-python scripts/validate_mod.py build/libs/MetalCore-0.1.0.jar --source-root src/main
+python scripts/validate_mod.py build/libs/Arcon-0.3.6.jar --source-root src/main
 ```
 
 Expected distributable:
 ```
-build/libs/MetalCore-0.1.0.jar
+build/libs/Arcon-0.3.6.jar
 ```
 
 GitHub Actions workflow: `.github/workflows/build.yml`.
@@ -102,3 +102,16 @@ Before claiming completion:
 - Expected output: 1,360 item models, 480 block models, 480 blockstates, 480 loot tables, 1,800 metal-processing recipes, 880 item textures, and 280 ore textures.
 - Ore world generation remains out of scope; ores are registered and available in Creative for initial in-game verification.
 - CI build/package validation is not an in-game test.
+
+
+## Arcon 0.3.6 — world generation and mining progression
+- Preserve the 200 metallic materials and expand both independent mineral families to exactly 100 entries: 100 dust ores and 100 crystal ores.
+- Every resource retains its dedicated ore block, drop item, EN/RU names, generated 16x16 texture, model, blockstate, and loot table.
+- World generation is configured individually for 277 natural ore types: 77 non-synthetic elemental metal ores, 100 dust ores, and 100 crystal ores. Named alloys and synthetic elements do not generate as geological deposits.
+- Each generated ore has its own configured feature, placed feature, and Forge biome modifier. Features target both stone and deepslate ore-replaceable blocks and are added to all Overworld biomes at the underground-ores step.
+- Per-resource height, vein size, and attempts are explicit in the catalogue. Common resources use broader height ranges and larger/more frequent veins; rare resources use narrow/deep ranges, smaller veins, and fewer attempts.
+- Tool progression: 20 early resources require iron-tier tools; the other 257 natural worldgen ores require diamond-tier tools. All remaining registered metal ore blocks are also diamond-tier. Netherite tools satisfy diamond-tier requirements. No unsupported netherite-only tier is claimed.
+- Ore hardness and mining speed copy vanilla iron ore properties; no custom slowdown is added.
+- Dust and crystal drops roll 1–3 items. Fortune is applied and then clamped to a hard maximum of 3. Silk Touch still returns the ore block.
+- Expected generated content: 1,600 item models, 600 block models, 600 blockstates, 600 loot tables, 1,800 metal-processing recipes, 1,000 item textures, 400 ore textures, and 831 worldgen JSON files (277 configured features, 277 placed features, 277 biome modifiers).
+- Build and packaged-JAR validation do not prove an in-game Minecraft test. Verify world generation, mining tiers, and drops in a client/world before calling them gameplay-tested.
