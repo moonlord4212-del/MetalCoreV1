@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Arcon 4.0 catalogue, registrations, JSON data and 16x16 textures."""
+"""Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
 import json, colorsys, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
