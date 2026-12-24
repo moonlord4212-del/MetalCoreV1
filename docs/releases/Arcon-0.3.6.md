@@ -9,7 +9,11 @@
 ## World generation
 Every generated ore receives a separate configured feature, placed feature, and Forge biome modifier. The features target stone and deepslate ore-replaceable blocks and are added to all Overworld biomes in the underground-ores generation step.
 
-The catalogue stores the exact Y range, vein size, attempts per chunk, and minimum tool tier for every generated ore.
+The catalogue stores the exact Y range, vein size, attempts per chunk, chunk rarity chance, and minimum tool tier for every generated ore.
+
+- Metal ores: 1-in-1 chunk chance for the eight early metals; 1-in-10 for the remaining natural metal ores.
+- Dust ores: 1-in-2 for the common group, 1-in-6 for the middle group, and 1-in-16 for rare minerals.
+- Crystal ores: 1-in-3 for the common group, 1-in-8 for the middle group, and 1-in-24 for rare crystals.
 
 - Early resources: broader height ranges and larger, more frequent veins.
 - Mid-tier resources: narrower ranges, smaller veins, and fewer attempts.
