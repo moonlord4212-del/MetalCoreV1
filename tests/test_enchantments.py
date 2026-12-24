@@ -66,13 +66,17 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("new BoltItem", items)
         self.assertIn("ARCON_BOLT", entities)
         self.assertTrue((ROOT / "src/main/java/com/metalcore/ArconBoltEntity.java").exists())
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn("models/item/bolt.json", generator)
+        self.assertIn("item.metalcore.bolt", generator)
 
     def test_shrapnel_spawns_physical_bolts_with_half_damage(self):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
-        self.assertIn("ARCON_BOLT", events)
+        self.assertIn("instanceof ArconBoltEntity", events)
         self.assertIn("arcon_shrapnel_child", events)
         self.assertIn("arrow.getBaseDamage() * 0.5D", events)
         self.assertIn("server.addFreshEntity", events)
+        self.assertIn("event.setCanceled(true)", events)
 
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
