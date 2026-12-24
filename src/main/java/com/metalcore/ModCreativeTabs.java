@@ -1,35 +1,74 @@
 package com.metalcore;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
+
 public final class ModCreativeTabs {
- public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,MetalCore.MOD_ID);
- public static final RegistryObject<CreativeModeTab> ORES=CREATIVE_TABS.register("ores",()->CreativeModeTab.builder()
-  .title(Component.translatable("itemGroup.metalcore.ores"))
-  .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0)+"_ore").get()))
-  .displayItems((p,o)->{for(GeneratedCatalog.Ore ore:GeneratedCatalog.ORES)o.accept(ModItems.get(ore.blockId()).get());for(String m:GeneratedCatalog.METALS)o.accept(ModItems.get("raw_"+m+"_chunk").get());}).build());
- public static final RegistryObject<CreativeModeTab> INGOTS=CREATIVE_TABS.register("ingots",()->CreativeModeTab.builder()
-  .title(Component.translatable("itemGroup.metalcore.ingots"))
-  .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0)+"_ingot").get()))
-  .displayItems((p,o)->{for(String m:GeneratedCatalog.METALS){o.accept(ModItems.get(m+"_ingot").get());o.accept(ModItems.get(m+"_nugget").get());o.accept(ModItems.get(m+"_plate").get());for(String part:java.util.List.of("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe"))o.accept(ModItems.get(m+"_"+part).get());}}).build());
- public static final RegistryObject<CreativeModeTab> ALLOYS=CREATIVE_TABS.register("alloys",()->CreativeModeTab.builder()
-  .title(Component.translatable("itemGroup.metalcore.alloys"))
-  .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.ALLOYS.get(0)+"_alloy").get()))
-  .displayItems((p,o)->GeneratedCatalog.ALLOYS.forEach(id->o.accept(ModItems.get(id+"_alloy").get()))).build());
- public static final RegistryObject<CreativeModeTab> BLOCKS=CREATIVE_TABS.register("blocks",()->CreativeModeTab.builder()
-  .title(Component.translatable("itemGroup.metalcore.blocks"))
-  .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0)+"_block").get()))
-  .displayItems((p,o)->GeneratedCatalog.METALS.forEach(id->o.accept(ModItems.get(id+"_block").get()))).build());
- public static final RegistryObject<CreativeModeTab> DUST=CREATIVE_TABS.register("dust",()->CreativeModeTab.builder()
-  .title(Component.translatable("itemGroup.metalcore.dust"))
-  .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.METAL_DUSTS.get(0)+"_dust").get()))
-  .displayItems((p,o)->{GeneratedCatalog.METAL_DUSTS.forEach(id->o.accept(ModItems.get(id+"_dust").get()));GeneratedCatalog.MINERAL_DUSTS.forEach(id->o.accept(ModItems.get(id+"_dust").get()));}).build());
- public static final RegistryObject<CreativeModeTab> CRYSTALS=CREATIVE_TABS.register("crystals",()->CreativeModeTab.builder()
-  .title(Component.translatable("itemGroup.metalcore.crystals"))
-  .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.CRYSTALS.get(0)+"_crystal").get()))
-  .displayItems((p,o)->GeneratedCatalog.CRYSTALS.forEach(id->o.accept(ModItems.get(id+"_crystal").get()))).build());
- private ModCreativeTabs(){}
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MetalCore.MOD_ID);
+
+    public static final RegistryObject<CreativeModeTab> ORES = CREATIVE_TABS.register("ores", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.ores"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ore").get()))
+            .displayItems((p, o) -> {
+                for (GeneratedCatalog.Ore ore : GeneratedCatalog.ORES) o.accept(ModItems.get(ore.blockId()).get());
+                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get("raw_" + m + "_chunk").get());
+            }).build());
+
+    public static final RegistryObject<CreativeModeTab> INGOTS = CREATIVE_TABS.register("ingots", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.ingots"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ingot").get()))
+            .displayItems((p, o) -> {
+                for (String m : GeneratedCatalog.METALS) {
+                    o.accept(ModItems.get(m + "_ingot").get());
+                    o.accept(ModItems.get(m + "_nugget").get());
+                    o.accept(ModItems.get(m + "_plate").get());
+                    for (String part : java.util.List.of("helmet", "chestplate", "leggings", "boots", "sword", "pickaxe", "axe", "shovel", "hoe"))
+                        o.accept(ModItems.get(m + "_" + part).get());
+                }
+            }).build());
+
+    public static final RegistryObject<CreativeModeTab> ALLOYS = CREATIVE_TABS.register("alloys", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.alloys"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.ALLOYS.get(0) + "_alloy").get()))
+            .displayItems((p, o) -> GeneratedCatalog.ALLOYS.forEach(id -> o.accept(ModItems.get(id + "_alloy").get()))).build());
+
+    public static final RegistryObject<CreativeModeTab> BLOCKS = CREATIVE_TABS.register("blocks", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.blocks"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_block").get()))
+            .displayItems((p, o) -> GeneratedCatalog.METALS.forEach(id -> o.accept(ModItems.get(id + "_block").get()))).build());
+
+    public static final RegistryObject<CreativeModeTab> DUST = CREATIVE_TABS.register("dust", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.dust"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METAL_DUSTS.get(0) + "_dust").get()))
+            .displayItems((p, o) -> {
+                GeneratedCatalog.METAL_DUSTS.forEach(id -> o.accept(ModItems.get(id + "_dust").get()));
+                GeneratedCatalog.MINERAL_DUSTS.forEach(id -> o.accept(ModItems.get(id + "_dust").get()));
+            }).build());
+
+    public static final RegistryObject<CreativeModeTab> CRYSTALS = CREATIVE_TABS.register("crystals", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.crystals"))
+            .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.CRYSTALS.get(0) + "_crystal").get()))
+            .displayItems((p, o) -> GeneratedCatalog.CRYSTALS.forEach(id -> o.accept(ModItems.get(id + "_crystal").get()))).build());
+
+    public static final RegistryObject<CreativeModeTab> ENCHANTMENT_BOOKS = CREATIVE_TABS.register("enchantment_books", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.enchantment_books"))
+            .icon(() -> enchantedBook(ModEnchantments.ALL.get(0).get(), 1))
+            .displayItems((p, o) -> ModEnchantments.ALL.forEach(enchantment -> o.accept(enchantedBook(enchantment.get(), 1))))
+            .build());
+
+    private static ItemStack enchantedBook(net.minecraft.world.item.enchantment.Enchantment enchantment, int level) {
+        ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
+        EnchantedBookItem.addEnchantment(stack, new EnchantmentInstance(enchantment, level));
+        return stack;
+    }
+
+    private ModCreativeTabs() {}
 }
