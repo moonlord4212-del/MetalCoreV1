@@ -33,6 +33,7 @@ public final class ModCreativeTabs {
                     for (String part : java.util.List.of("helmet", "chestplate", "leggings", "boots", "sword", "pickaxe", "axe", "shovel", "hoe"))
                         o.accept(ModItems.get(m + "_" + part).get());
                 }
+                o.accept(ModItems.get("bolt").get());
             }).build());
 
     public static final RegistryObject<CreativeModeTab> ALLOYS = CREATIVE_TABS.register("alloys", () -> CreativeModeTab.builder()
