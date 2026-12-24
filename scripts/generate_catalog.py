@@ -370,6 +370,32 @@ def gen_resources(data):
     write_json(OUT/"data/metalcore/tags/blocks/planet/end_host.json",{"replace":False,"values":["minecraft:end_stone"]})
     for tier,values in tool.items(): write_json(OUT/f"data/minecraft/tags/blocks/needs_{tier}_tool.json",{"replace":False,"values":values})
     write_json(OUT/"data/minecraft/tags/blocks/mineable/pickaxe.json",{"replace":False,"values":["metalcore:"+x for x in blocks]})
+    categories = {
+        "armor": ("Armor", "Броня"),
+        "shield": ("Shields", "Щиты"),
+        "bow": ("Bows", "Луки"),
+        "crossbow": ("Crossbows", "Арбалеты"),
+        "melee": ("Melee weapons", "Оружие ближнего боя"),
+        "pickaxe": ("Pickaxes", "Кирки"),
+        "axe": ("Axes", "Топоры"),
+        "shovel": ("Shovels", "Лопаты"),
+        "hoe": ("Hoes", "Мотыги"),
+        "shears": ("Shears", "Ножницы"),
+        "fishing_rod": ("Fishing rods", "Удочки"),
+    }
+    en["tooltip.metalcore.enchantment.category"] = "Applies to: %s"
+    ru["tooltip.metalcore.enchantment.category"] = "Подходит для: %s"
+    en["tooltip.metalcore.enchantment.polarity"] = "Group: %s"
+    ru["tooltip.metalcore.enchantment.polarity"] = "Группа: %s"
+    en["tooltip.metalcore.enchantment.positive"] = "Positive"
+    ru["tooltip.metalcore.enchantment.positive"] = "Положительное"
+    en["tooltip.metalcore.enchantment.negative"] = "Negative"
+    ru["tooltip.metalcore.enchantment.negative"] = "Отрицательное"
+    en["tooltip.metalcore.enchantment.value"] = "Effect value at this level: %s"
+    ru["tooltip.metalcore.enchantment.value"] = "Значение эффекта на этом уровне: %s"
+    for category, (english, russian) in categories.items():
+        en["tooltip.metalcore.category." + category] = english
+        ru["tooltip.metalcore.category." + category] = russian
     write_json(OUT/"assets/metalcore/lang/en_us.json",en); write_json(OUT/"assets/metalcore/lang/ru_ru.json",ru)
     write_json(OUT/"data/metalcore/catalog/resources.json",data)
     make_java(data)
