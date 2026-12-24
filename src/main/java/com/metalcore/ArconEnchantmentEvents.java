@@ -43,6 +43,7 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -428,6 +429,10 @@ public final class ArconEnchantmentEvents {
                     if (axeHit) axeDisablePenaltyTicks = Math.max(axeDisablePenaltyTicks,
                             100 + (int) (value * 2.0D));
                 }
+                case "shield_axe_disable_penalty" -> {
+                    if (axeHit) axeDisablePenaltyTicks = Math.max(axeDisablePenaltyTicks,
+                            100 + (int) (value * 2.0D));
+                }
                 case "shield_recovery" -> {
                     recoveryTicks -= (int) value;
                     recoveryModified = true;
@@ -509,19 +514,23 @@ public final class ArconEnchantmentEvents {
                 sourcePosition.z - defender.getZ()).normalize();
         Vec3 facing = new Vec3(defender.getLookAngle().x, 0.0D, defender.getLookAngle().z).normalize();
         double facingDot = facing.dot(towardAttacker);
+        double minimumFacingDot = 0.0D;
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
+            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
+            double value = arcon.spec().value(entry.getValue());
+            if (arcon.spec().effect().equals("shield_angle_penalty"))
+                minimumFacingDot = Math.max(minimumFacingDot, Math.sin(Math.toRadians(value)));
+            if (arcon.spec().effect().equals("shield_side_angle_penalty"))
+                minimumFacingDot = Math.min(1.0D, minimumFacingDot + Math.sin(Math.toRadians(value)));
+        }
         // Vanilla blocks the front-facing half-plane. Wide Guard extends it by its level value.
         double outerDot = -Math.sin(Math.toRadians(Math.min(45.0D, extensionDegrees)));
-        if (facingDot <= 0.0D && facingDot >= outerDot) {
+        if (facingDot <= 0.0D && facingDot >= outerDot && facingDot >= minimumFacingDot) {
             event.setCanceled(true);
-            damageShield(shield, defender, Math.max(1, (int) Math.ceil(event.getAmount())));
-            if (defender instanceof Player player) {
-                for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
-                    if (entry.getKey() instanceof ArconEnchantment arcon
-                            && arcon.spec().effect().equals("shield_counterblow")) {
-                        player.getPersistentData().putInt("arcon_counterblow",
-                                Math.max(1, (int) arcon.spec().value(entry.getValue())));
-                    }
-                }
+            ShieldBlockEvent syntheticBlock = new ShieldBlockEvent(defender, event.getSource(), event.getAmount());
+            MinecraftForge.EVENT_BUS.post(syntheticBlock);
+            if (syntheticBlock.shieldTakesDamage() && syntheticBlock.getBlockedDamage() > 0.0F) {
+                damageShield(shield, defender, Math.max(1, (int) Math.ceil(syntheticBlock.getBlockedDamage())));
             }
         }
     }
