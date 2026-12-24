@@ -324,6 +324,34 @@ def gen_resources(data):
             item_model(drop); block_model(block); loot(block,drop); worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
+    # Complete vanilla-shaped equipment sets for all 90 base metals.
+    equipment = {
+        "helmet": ["III","I I"],
+        "chestplate": ["I I","III","III"],
+        "leggings": ["III","I I","I I"],
+        "boots": ["I I","I I"],
+        "sword": ["I","I","S"],
+        "pickaxe": ["III"," S "," S "],
+        "axe": ["II","IS"," S "],
+        "shovel": ["I","S","S"],
+        "hoe": ["II"," S"," S"]
+    }
+    ru_parts={"helmet":"шлем","chestplate":"нагрудник","leggings":"поножи","boots":"ботинки",
+              "sword":"меч","pickaxe":"кирка","axe":"топор","shovel":"лопата","hoe":"мотыга"}
+    for metal in data["metals"]:
+        ident=metal["id"]
+        for suffix,pattern in equipment.items():
+            item_id=ident+"_"+suffix
+            if suffix in ("sword","pickaxe","axe","shovel","hoe"):
+                write_json(OUT/f"assets/metalcore/models/item/{item_id}.json",{
+                    "parent":"minecraft:item/handheld","textures":{"layer0":f"metalcore:item/{item_id}"}})
+            else:
+                item_model(item_id)
+            en["item.metalcore."+item_id]=metal["en"]+" "+suffix.title()
+            ru["item.metalcore."+item_id]=metal["ru"]+" "+ru_parts[suffix]
+            key={"I":item_ref(ident+"_ingot")}
+            if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
+            write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
     for a in data["alloys"]:
         i=a["id"]; item_model(i+"_alloy"); en["item.metalcore."+i+"_alloy"]=a["en"]; ru["item.metalcore."+i+"_alloy"]=a["ru"]
     for planet in ("moon","mars","venus","mercury"):
