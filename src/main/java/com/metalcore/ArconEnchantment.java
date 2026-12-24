@@ -24,16 +24,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Data-driven Arcon enchantment. The catalogue is the single source for names, categories and level curves. */
 public final class ArconEnchantment extends Enchantment {
     public record Spec(String id, String ru, String en, String category, String effect,
-                       List<Double> values, int maxLevel) {
+                       List<Double> values, int maxLevel, boolean negative) {
         public double value(int level) {
             if (values.isEmpty()) return 0.0D;
             return values.get(Math.max(0, Math.min(values.size() - 1, level - 1)));
-        }
-        public boolean negative() {
-            return effect.contains("penalty") || effect.contains("curse") || effect.startsWith("self_")
-                    || effect.equals("bleed_on_hit") || effect.equals("fall_damage")
-                    || effect.equals("incoming_damage_penalty") || effect.equals("outgoing_damage_penalty")
-                    || effect.equals("max_health_penalty") || effect.equals("hearing_penalty");
         }
     }
 
@@ -50,7 +44,7 @@ public final class ArconEnchantment extends Enchantment {
 
     // Low, overlapping cost bands allow level X to be rolled by a fully powered table.
     @Override public int getMinCost(int level) { return 1 + Math.max(0, level - 1) * 2; }
-    @Override public int getMaxCost(int level) { return getMinCost(level) + 5; }
+    @Override public int getMaxCost(int level) { return getMinCost(level) + 15; }
 
     @Override public boolean isTreasureOnly() { return false; }
     @Override public boolean isCurse() { return spec.negative(); }
