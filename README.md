@@ -16,9 +16,9 @@ python scripts/validate_mod.py build/libs/Arcon-0.4.0.jar
 
 The catalogue generator creates Java registrations, recipes, loot tables, models, blockstates, translations, worldgen data and 16x16 PNG textures from the reference shapes in `assets/reference/`.
 
-## Initial 4.0 catalogue
+## Initial 0.4.0 catalogue
 
-The initial catalogue contains 90 base metals, 75 metal dusts, 120 mineral-dust ores, 120 crystal ores, and 1,000 named alloy materials (400 first-stage + 600 second-stage). These are starting contents, not hard limits. New entries are added in `scripts/generate_catalog.py`; every ore receives its own world, host tag, vertical range, vein size, attempts, rarity, and mining tier.
+The initial catalogue contains 90 base metals, 74 metal dusts, 120 mineral-dust ores, 120 crystal ores, and 1,000 named alloy materials (400 first-stage + 600 second-stage). These are starting contents, not hard limits. New entries are added in `scripts/generate_catalog.py`; every ore receives its own world, host tag, vertical range, vein size, attempts, rarity, and mining tier.
 
 The six Creative tabs are exactly: `Руда`, `Слитки`, `Сплавы`, `Блоки`, `Пыль`, and `Кристаллы`.
 
