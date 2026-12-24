@@ -156,7 +156,7 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_bad_balance_book_description_states_the_one_second_duration(self):
         entry = self.by_id["bad_balance"]
-        self.assertIn("1 секунду", entry["description_ru"])
+        self.assertIn("1 секунды", entry["description_ru"])
         self.assertIn("1 second", entry["description_en"])
         self.assertNotIn("требует отдельной", entry["description_ru"].lower())
 
