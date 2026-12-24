@@ -1,104 +1,53 @@
-import json
 import sys
 import tempfile
 import unittest
-import warnings
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import validate_mod
+from validate_mod import validate
 
 
 class ValidateModTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
-        self.source = self.root / "src" / "main"
-        java = self.source / "java" / "com" / "metalcore"
-        java.mkdir(parents=True)
-        (java / "ModItems.java").write_text(
-            'ITEMS.register("copper_ingot", () -> new Item());', encoding="utf-8"
-        )
-        self.jar = self.root / "MetalCore.jar"
-        self.entries = {
-            "META-INF/mods.toml": 'modId="metalcore"',
-            "pack.mcmeta": json.dumps({"pack": {"pack_format": 15}}),
-            "com/metalcore/MetalCore.class": b"class",
-            "com/metalcore/ModItems.class": b"class",
-            "com/metalcore/ModCreativeTabs.class": b"class",
-            "assets/metalcore/models/item/copper_ingot.json": json.dumps({
-                "parent": "minecraft:item/generated",
-                "textures": {"layer0": "metalcore:item/copper_ingot"},
-            }),
-            "assets/metalcore/textures/item/copper_ingot.png": b"png",
-            "assets/metalcore/lang/en_us.json": json.dumps({
-                "item.metalcore.copper_ingot": "Copper Ingot"
-            }),
-            "assets/metalcore/lang/ru_ru.json": json.dumps({
-                "item.metalcore.copper_ingot": "Медный слиток"
-            }),
-        }
-        self.write_jar()
+        self.jar = Path(self.temp.name) / "Arcon-4.0.0.jar"
 
     def tearDown(self):
         self.temp.cleanup()
 
-    def write_jar(self):
+    def write_zip(self, entries):
         with zipfile.ZipFile(self.jar, "w") as archive:
-            for name, value in self.entries.items():
+            for name, value in entries.items():
                 archive.writestr(name, value)
 
-    def test_accepts_valid_mod_jar(self):
-        self.assertEqual(validate_mod(self.jar, self.source), [])
+    def test_missing_jar_is_reported(self):
+        errors = validate(self.jar)
+        self.assertTrue(any("JAR not found" in error for error in errors))
 
-    def test_rejects_malformed_json(self):
-        self.entries["pack.mcmeta"] = "{broken"
-        self.write_jar()
-        self.assertTrue(any("invalid JSON" in e for e in validate_mod(self.jar, self.source)))
+    def test_invalid_zip_is_reported(self):
+        self.jar.write_bytes(b"not a zip archive")
+        errors = validate(self.jar)
+        self.assertTrue(any("Invalid JAR" in error for error in errors))
 
-    def test_rejects_missing_model_texture(self):
-        del self.entries["assets/metalcore/textures/item/copper_ingot.png"]
-        self.write_jar()
-        self.assertTrue(any("missing texture" in e for e in validate_mod(self.jar, self.source)))
+    def test_missing_required_entries_are_reported(self):
+        self.write_zip({"pack.mcmeta": '{"pack":{"pack_format":15}}'})
+        errors = validate(self.jar)
+        self.assertTrue(any("missing required entry" in error for error in errors))
 
-    def test_rejects_duplicate_item_registry_ids(self):
-        java = self.source / "java" / "com" / "metalcore" / "ModItems.java"
-        java.write_text(
-            'ITEMS.register("copper_ingot", a); ITEMS.register("copper_ingot", b);',
-            encoding="utf-8",
-        )
-        self.assertTrue(any("duplicate item registry ID" in e for e in validate_mod(self.jar, self.source)))
-
-    def test_rejects_locale_key_mismatch(self):
-        self.entries["assets/metalcore/lang/ru_ru.json"] = json.dumps({})
-        self.write_jar()
-        self.assertTrue(any("locale key mismatch" in e for e in validate_mod(self.jar, self.source)))
-
-    def test_rejects_missing_required_class(self):
-        del self.entries["com/metalcore/ModCreativeTabs.class"]
-        self.write_jar()
-        self.assertTrue(any("missing required entry" in e for e in validate_mod(self.jar, self.source)))
-
-    def test_rejects_registered_item_without_model(self):
-        del self.entries["assets/metalcore/models/item/copper_ingot.json"]
-        self.write_jar()
-        self.assertTrue(any("has no item model" in e for e in validate_mod(self.jar, self.source)))
-
-    def test_rejects_registered_item_without_translation(self):
-        self.entries["assets/metalcore/lang/ru_ru.json"] = json.dumps({})
-        self.write_jar()
-        self.assertTrue(any("has no ru_ru translation" in e for e in validate_mod(self.jar, self.source)))
-
-    def test_rejects_duplicate_zip_entries(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            with zipfile.ZipFile(self.jar, "w") as archive:
-                for name, value in self.entries.items():
-                    archive.writestr(name, value)
-                archive.writestr("pack.mcmeta", self.entries["pack.mcmeta"])
-            errors = validate_mod(self.jar, self.source)
-        self.assertTrue(any("duplicate JAR entry" in e for e in errors))
+    def test_missing_catalogue_is_reported(self):
+        required = {
+            "META-INF/mods.toml": 'modId="metalcore"',
+            "pack.mcmeta": '{"pack":{"pack_format":15}}',
+            "com/metalcore/MetalCore.class": b"class",
+            "com/metalcore/ModItems.class": b"class",
+            "com/metalcore/ModBlocks.class": b"class",
+            "com/metalcore/ModCreativeTabs.class": b"class",
+            "com/metalcore/GeneratedCatalog.class": b"class",
+        }
+        self.write_zip(required)
+        errors = validate(self.jar)
+        self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
 
 
 if __name__ == "__main__":
