@@ -25,7 +25,12 @@ class Arcon041EquipmentTests(unittest.TestCase):
         java = (Path(__file__).resolve().parents[1] /
                 "src/main/java/com/metalcore/MetalEquipment.java").read_text(encoding="utf-8")
         for metal in generate_catalog.STONE_TOOL_METALS | generate_catalog.DIAMOND_TOOL_METALS:
-            self.assertIn(f'metal.equals("{metal}")', java, metal)
+            self.assertIn(f'"{metal}"', java, metal)
+        level_method = java.split("public int getLevel()", 1)[1].split("}", 1)[0]
+        self.assertIn("return s.harvestLevel;", level_method)
+        self.assertNotIn("metal.equals", level_method)
+        self.assertIn("STONE_TOOL_METALS.contains(metal)", java)
+        self.assertIn("DIAMOND_TOOL_METALS.contains(metal)", java)
 
     def test_all_90_metals_generate_nine_equipment_items(self):
         catalogue = generate_catalog.make_catalog()
