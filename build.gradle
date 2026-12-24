@@ -135,10 +135,11 @@ tasks.register('generateCatalogueJava') {
         if (entries.size() != 200) throw new GradleException("MetalCore catalogue must contain exactly 200 entries; found ${entries.size()}")
         def ids = entries.collect { it.id }
         if (ids.toSet().size() != ids.size()) throw new GradleException("Duplicate IDs in MetalCore catalogue")
-        def escape = { value -> value.toString().replace('\\\\', '\\\\\\\\').replace('"', '\\\"') }
         def rows = entries.collect { entry ->
-            "        new Entry(\"${escape(entry.id)}\", \"${escape(entry.en)}\", \"${escape(entry.ru)}\", \"${escape(entry.kind)}\")"
-        }.join(',\n')
+            "        new Entry(\"${entry.id}\", \"${entry.en}\", \"${entry.ru}\", \"${entry.kind}\")"
+        }.join(',\\n')
+        def dustRows = catalogue.dust_ores.collect { "\"${it}\"" }.join(', ')
+        def crystalRows = catalogue.crystals.collect { "\"${it}\"" }.join(', ')
         def target = layout.buildDirectory.file('generated/sources/metalcore/java/com/metalcore/MetalCatalogue.java').get().asFile
         target.parentFile.mkdirs()
         target.text = """package com.metalcore;
@@ -148,6 +149,8 @@ public final class MetalCatalogue {
     public static final List<Entry> ENTRIES = List.of(
 ${rows}
     );
+    public static final List<String> DUST_ORE_IDS = List.of(${dustRows});
+    public static final List<String> CRYSTAL_IDS = List.of(${crystalRows});
     private MetalCatalogue() {}
 }
 """

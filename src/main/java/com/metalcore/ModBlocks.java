@@ -19,14 +19,7 @@ public final class ModBlocks {
     public static final Map<String, RegistryObject<Block>> DUST_ORES = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Block>> CRYSTAL_ORES = new LinkedHashMap<>();
 
-    public static final List<String> DUST_ORE_IDS = List.of(
-        "sulfur", "saltpeter", "apatite", "borax", "graphite",
-        "quartzite", "fluorite", "phosphorite", "cinnabar", "gypsum"
-    );
-    public static final List<String> CRYSTAL_IDS = List.of(
-        "amethyst", "ruby", "sapphire", "emerald", "topaz",
-        "onyx", "opal", "garnet", "jade", "tourmaline"
-    );
+
 
     static {
         for (MetalCatalogue.Entry metal : MetalCatalogue.ENTRIES) {
@@ -39,13 +32,13 @@ public final class ModBlocks {
                 () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK))
             ));
         }
-        for (String id : DUST_ORE_IDS) {
+        for (String id : MetalCatalogue.DUST_ORE_IDS) {
             DUST_ORES.put(id, BLOCKS.register(
                 id + "_ore",
                 () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE))
             ));
         }
-        for (String id : CRYSTAL_IDS) {
+        for (String id : MetalCatalogue.CRYSTAL_IDS) {
             CRYSTAL_ORES.put(id, BLOCKS.register(
                 id + "_ore",
                 () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE))
