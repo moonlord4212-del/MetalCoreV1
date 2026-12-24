@@ -1,79 +1,68 @@
-name: Build MetalCore
-# Patch 3.1 release build: clean transparent ingot sprites and publish the validated JAR.
+name: Build Arcon 0.4.1
+
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main, feature/arcon-0.4.0-catalogue-correction]
     paths:
-      - '**.gradle'
-      - 'gradle.properties'
       - 'src/**'
+      - 'assets/reference/**'
       - 'scripts/**'
       - 'tests/**'
-      - 'docs/superpowers/**'
+      - 'docs/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'requirements-build.txt'
       - 'AGENTS.md'
-      - '.github/**'
+      - '.github/workflows/build.yml'
   pull_request:
     paths:
-      - '**.gradle'
-      - 'gradle.properties'
       - 'src/**'
+      - 'assets/reference/**'
       - 'scripts/**'
       - 'tests/**'
-      - 'docs/superpowers/**'
+      - 'docs/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'requirements-build.txt'
       - 'AGENTS.md'
-      - '.github/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: metalcore-build-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Install catalogue generator dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate and validate catalogue resources
+        run: python scripts/generate_catalog.py
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.1.1'
-
-      - name: Run validator unit tests
-        run: python -m unittest discover -s tests -v
-
       - name: Build Forge mod
         run: gradle --no-daemon build
-
-      - name: Validate packaged mod
-        run: python scripts/validate_mod.py build/libs/MetalCore-0.1.0.jar --source-root src/main
-
-      - name: Create patch3.1 deliverables
-        run: |
-          cp build/libs/MetalCore-0.1.0.jar build/libs/MetalCore-0.1.0-patch3.1.jar
-          sha256sum build/libs/MetalCore-0.1.0-patch3.1.jar > build/libs/MetalCore-0.1.0-patch3.1.jar.sha256
-
-      - name: Upload mod JAR and checksum
-        uses: actions/upload-artifact@v4
+      - name: Validate packaged JAR
+        run: python scripts/validate_mod.py build/libs/Arcon-0.4.1.jar
+      - name: Create SHA-256 checksum
+        run: sha256sum build/libs/Arcon-0.4.1.jar > build/libs/Arcon-0.4.1.jar.sha256
+      - uses: actions/upload-artifact@v4
         with:
-          name: MetalCore-0.1.0-patch3.1
+          name: Arcon-0.4.1
           path: |
-            build/libs/MetalCore-0.1.0-patch3.1.jar
-            build/libs/MetalCore-0.1.0-patch3.1.jar.sha256
+            build/libs/Arcon-0.4.1.jar
+            build/libs/Arcon-0.4.1.jar.sha256
           if-no-files-found: error
           retention-days: 30
