@@ -12,6 +12,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'docs/superpowers/**'
+      - 'docs/releases/**'
       - 'AGENTS.md'
       - '.github/**'
   pull_request:
@@ -22,6 +23,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'docs/superpowers/**'
+      - 'docs/releases/**'
       - 'AGENTS.md'
       - '.github/**'
 
