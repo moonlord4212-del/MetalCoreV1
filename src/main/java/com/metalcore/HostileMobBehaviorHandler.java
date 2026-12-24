@@ -35,7 +35,7 @@ public final class HostileMobBehaviorHandler {
         if (entity instanceof Zombie zombie && !zombie.getPersistentData().getBoolean(RUNNER) && zombie.getRandom().nextFloat() < 0.20F) {
             zombie.getPersistentData().putBoolean(RUNNER, true);
             AttributeInstance speed = zombie.getAttribute(Attributes.MOVEMENT_SPEED);
-            if (speed != null && !speed.hasModifier(SLOW_ID)) speed.addTransientModifier(SLOW);
+            if (speed != null && !speed.hasModifier(SLOW)) speed.addTransientModifier(SLOW);
         }
         if (entity instanceof AbstractSkeleton skeleton) skeleton.goalSelector.addGoal(2, new KickGoal(skeleton));
     }
@@ -51,16 +51,16 @@ public final class HostileMobBehaviorHandler {
             int ticks = zombie.getPersistentData().getInt(PURSUIT) + 1;
             zombie.getPersistentData().putInt(PURSUIT, ticks);
             if (ticks >= 50) {
-                if (speed.hasModifier(SLOW_ID)) speed.removeModifier(SLOW_ID);
-                if (!speed.hasModifier(FAST_ID)) speed.addTransientModifier(FAST);
-                if (zombie.horizontalCollision && zombie.isOnGround()) {
+                if (speed.hasModifier(SLOW_ID)) speed.removeModifier(SLOW);
+                if (!speed.hasModifier(FAST)) speed.addTransientModifier(FAST);
+                if (zombie.horizontalCollision && zombie.onGround) {
                     zombie.setDeltaMovement(zombie.getDeltaMovement().x, 0.92D, zombie.getDeltaMovement().z);
                     zombie.hasImpulse = true;
                 }
             }
         } else {
             zombie.getPersistentData().putInt(PURSUIT, 0);
-            if (speed.hasModifier(FAST_ID)) speed.removeModifier(FAST_ID);
+            if (speed.hasModifier(FAST_ID)) speed.removeModifier(FAST);
             if (!speed.hasModifier(SLOW_ID)) speed.addTransientModifier(SLOW);
         }
     }
