@@ -115,7 +115,7 @@ tasks.register('generateItemTextures') {
         def paletteFor = { String id, int index ->
             if (legacyPalettes.containsKey(id)) return legacyPalettes[id]
             int hueIndex = Math.floorMod(index * 137, 360)
-            int rgb = java.awt.Color.HSBtoRGB(hueIndex / 360.0f, 0.48f, 0.86f)
+            int rgb = java.awt.Color.HSBtoRGB((float)(hueIndex / 360.0), 0.48f, 0.86f)
             [((rgb >>> 16) & 255), ((rgb >>> 8) & 255), (rgb & 255)]
         }
         def recolor = { source, tint, boolean oreMode=false, boolean ingotMode=false ->
@@ -209,7 +209,7 @@ tasks.register('generateCatalogueJava') {
         paletteIds.eachWithIndex { id, index ->
             def rgb = legacy.containsKey(id) ? legacy[id] : {
                 int h = Math.floorMod(index * 137, 360)
-                int value = java.awt.Color.HSBtoRGB(h / 360.0f, 0.48f, 0.86f)
+                int value = java.awt.Color.HSBtoRGB((float)(h / 360.0), 0.48f, 0.86f)
                 [((value >>> 16)&255),((value >>> 8)&255),(value&255)]
             }()
             int packed=(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]
