@@ -20,7 +20,6 @@ public final class ModCreativeTabs {
                 acceptAll(output, ModItems.METAL_ORE_ITEMS);
                 acceptAll(output, ModItems.DUST_ORE_ITEMS);
                 acceptAll(output, ModItems.CRYSTAL_ORE_ITEMS);
-                acceptAll(output, ModItems.METAL_RAW);
             }).build()
     );
 
@@ -28,10 +27,24 @@ public final class ModCreativeTabs {
         CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metalcore.ingots"))
             .icon(() -> new ItemStack(ModItems.METAL_INGOTS.values().iterator().next().get()))
-            .displayItems((parameters, output) -> {
-                acceptAll(output, ModItems.METAL_INGOTS);
-                acceptAll(output, ModItems.METAL_NUGGETS);
-            }).build()
+            .displayItems((parameters, output) -> acceptAll(output, ModItems.METAL_INGOTS))
+            .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> RAW_METALS = CREATIVE_TABS.register("raw_metals", () ->
+        CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.raw_metals"))
+            .icon(() -> new ItemStack(ModItems.METAL_RAW.values().iterator().next().get()))
+            .displayItems((parameters, output) -> acceptAll(output, ModItems.METAL_RAW))
+            .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> NUGGETS = CREATIVE_TABS.register("nuggets", () ->
+        CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.nuggets"))
+            .icon(() -> new ItemStack(ModItems.METAL_NUGGETS.values().iterator().next().get()))
+            .displayItems((parameters, output) -> acceptAll(output, ModItems.METAL_NUGGETS))
+            .build()
     );
 
     public static final RegistryObject<CreativeModeTab> BLOCKS = CREATIVE_TABS.register("blocks", () ->
