@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 group = 'com.metalcore'
-version = '0.3.5'
+version = '0.3.6'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft {
@@ -161,8 +161,8 @@ tasks.register('generateCatalogueJava') {
         def catalogue = new groovy.json.JsonSlurper().parse(file('src/main/resources/data/metalcore/metal_catalogue.json'))
         def entries = catalogue.entries
         if (entries.size()!=200 || entries.collect{it.id}.toSet().size()!=200) throw new GradleException("Arcon catalogue must contain exactly 200 unique metallic materials")
-        if (catalogue.dust_ores.size()!=40 || catalogue.dust_ores.toSet().size()!=40) throw new GradleException("Arcon requires exactly 40 unique dust ores")
-        if (catalogue.crystals.size()!=40 || catalogue.crystals.toSet().size()!=40) throw new GradleException("Arcon requires exactly 40 unique crystals")
+        if (catalogue.dust_ores.size()!=100 || catalogue.dust_ores.toSet().size()!=100) throw new GradleException("Arcon requires exactly 100 unique dust ores")
+        if (catalogue.crystals.size()!=100 || catalogue.crystals.toSet().size()!=100) throw new GradleException("Arcon requires exactly 100 unique crystals")
         def paletteIds = entries.collect{it.id} + catalogue.dust_ores + catalogue.crystals
         def legacy = [
             tin:[165,174,183], zinc:[184,193,202], silver:[211,218,229],
@@ -276,6 +276,19 @@ tasks.register('generateCatalogueResources') {
             def lootEntries
             if (storage) {
                 lootEntries = [[type:'minecraft:item',name:"metalcore:${drop}"]]
+            } else if (dustOreIds.contains(id) || crystalOreIds.contains(id)) {
+                // Dust and crystal drops are always capped at three, including Fortune.
+                lootEntries = [[type:'minecraft:alternatives',children:[
+                    [type:'minecraft:item',name:"metalcore:${id}",conditions:[[
+                        condition:'minecraft:match_tool',
+                        predicate:[enchantments:[[enchantment:'minecraft:silk_touch',levels:[min:1]]]]
+                    ]]],
+                    [type:'minecraft:item',name:"metalcore:${drop}",functions:[
+                        [function:'minecraft:set_count',count:[type:'minecraft:uniform',min:1.0,max:3.0]],
+                        [function:'minecraft:apply_bonus',enchantment:'minecraft:fortune',formula:'minecraft:ore_drops'],
+                        [function:'minecraft:limit_count',limit:[min:1,max:3]]
+                    ]]
+                ]]]
             } else {
                 lootEntries = [[type:'minecraft:alternatives',children:[
                     [type:'minecraft:item',name:"metalcore:${id}",conditions:[[
@@ -380,7 +393,59 @@ tasks.register('generateCatalogueResources') {
         writeJson(new File(root,'data/forge/tags/blocks/ores.json'),[replace:false,values:oreIds.collect{"metalcore:${it}"}])
         writeJson(new File(root,'data/forge/tags/blocks/storage_blocks.json'),[replace:false,values:storageIds.collect{"metalcore:${it}"}])
         writeJson(new File(root,'data/minecraft/tags/blocks/mineable/pickaxe.json'),[replace:false,values:allBlocks.collect{"metalcore:${it}"}])
-        writeJson(new File(root,'data/minecraft/tags/blocks/needs_iron_tool.json'),[replace:false,values:oreIds.collect{"metalcore:${it}"}])
+        def worldgenEntries = catalogue.worldgen ?: []
+        if (worldgenEntries.size()!=277 || worldgenEntries.collect{it.id}.toSet().size()!=277) {
+            throw new GradleException("Expected 277 unique configured natural ore generation entries")
+        }
+        def generatedWorldgenIds = worldgenEntries.collect{it.id}.toSet()
+        def ironToolIds = worldgenEntries.findAll{it.min_tool=='iron'}.collect{it.id}
+        def diamondToolIds = oreIds.findAll{id ->
+            def baseId = id.endsWith('_ore') ? id.substring(0,id.length()-4) : id
+            !ironToolIds.contains(baseId)
+        }
+        writeJson(new File(root,'data/minecraft/tags/blocks/needs_iron_tool.json'),[
+            replace:false,values:ironToolIds.collect{"metalcore:${it}_ore"}
+        ])
+        writeJson(new File(root,'data/minecraft/tags/blocks/needs_diamond_tool.json'),[
+            replace:false,values:diamondToolIds.collect{"metalcore:${it}"}
+        ])
+
+        // Generate a dedicated configured feature, placed feature, and Forge biome modifier per natural ore.
+        worldgenEntries.each { ore ->
+            def oreBlock = "metalcore:${ore.id}_ore"
+            def configured = [
+                type:'minecraft:ore',
+                config:[
+                    size:ore.vein_size,
+                    discard_chance_on_air_exposure:0.0,
+                    targets:[
+                        [target:[predicate_type:'minecraft:tag_match',tag:'minecraft:stone_ore_replaceables'],state:[Name:oreBlock]],
+                        [target:[predicate_type:'minecraft:tag_match',tag:'minecraft:deepslate_ore_replaceables'],state:[Name:oreBlock]]
+                    ]
+                ]
+            ]
+            writeJson(new File(root,"data/metalcore/worldgen/configured_feature/${ore.id}_ore.json"),configured)
+            def placed = [
+                feature:"metalcore:${ore.id}_ore",
+                placement:[
+                    [type:'minecraft:count',count:ore.attempts],
+                    [type:'minecraft:in_square'],
+                    [type:'minecraft:height_range',height:[
+                        type:'minecraft:uniform',
+                        min_inclusive:[absolute:ore.min_y],
+                        max_inclusive:[absolute:ore.max_y]
+                    ]],
+                    [type:'minecraft:biome']
+                ]
+            ]
+            writeJson(new File(root,"data/metalcore/worldgen/placed_feature/${ore.id}_ore.json"),placed)
+            writeJson(new File(root,"data/metalcore/forge/biome_modifier/${ore.id}_ore.json"),[
+                type:'forge:add_features',
+                biomes:'#minecraft:is_overworld',
+                features:"metalcore:${ore.id}_ore",
+                step:'underground_ores'
+            ])
+        }
     }
 }
 tasks.named('generateCatalogueResources').configure { dependsOn tasks.named('generateItemTextures') }
