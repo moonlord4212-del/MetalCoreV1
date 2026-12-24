@@ -182,12 +182,20 @@ public final class ArconEnchantmentEvents {
 
     @SubscribeEvent
     public static void onProjectileJoin(EntityJoinLevelEvent event) {
-        if (!(event.getEntity() instanceof AbstractArrow arrow) || arrow.level().isClientSide || !(arrow.getOwner() instanceof Player player)) return;
+        if (!(event.getEntity() instanceof AbstractArrow arrow) || arrow.level().isClientSide
+                || !(arrow.getOwner() instanceof Player player)) return;
+
+        // Child bolts already carry a copy of the fired crossbow's enchantment payload.
+        if (arrow.getPersistentData().getBoolean("arcon_shrapnel_child")) return;
+
         ItemStack weapon = player.getMainHandItem();
         if (!(weapon.getItem() instanceof BowItem) && !(weapon.getItem() instanceof CrossbowItem)) {
             weapon = player.getOffhandItem();
         }
-        if (!(weapon.getItem() instanceof BowItem) && !(weapon.getItem() instanceof CrossbowItem)) return;
+        boolean crossbowShot = weapon.getItem() instanceof CrossbowItem;
+        if (!(weapon.getItem() instanceof BowItem) && !crossbowShot) return;
+
+        int shrapnelLevel = 0;
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
             if (entry.getKey() instanceof ArconEnchantment arcon) {
                 int level = entry.getValue();
@@ -195,6 +203,43 @@ public final class ArconEnchantmentEvents {
                 if (arcon.spec().effect().equals("damage_bonus")) {
                     arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
                 }
+                if (crossbowShot && arcon.spec().id().equals("shrapnel")) shrapnelLevel = level;
+            }
+        }
+
+        // Shrapnel replaces the one loaded bolt with a physical volley of independent bolts.
+        if (crossbowShot && arrow instanceof ArconBoltEntity && shrapnelLevel > 0
+                && arrow.level() instanceof ServerLevel server) {
+            Vec3 velocity = arrow.getDeltaMovement();
+            if (velocity.lengthSqr() < 1.0E-6D) return;
+
+            int boltCount = (int) ModEnchantments.ALL.stream()
+                    .filter(holder -> holder.get() instanceof ArconEnchantment enchantment
+                            && enchantment.spec().id().equals("shrapnel"))
+                    .map(holder -> ((ArconEnchantment) holder.get()).spec().value(shrapnelLevel))
+                    .findFirst().orElse(0.0D);
+            if (boltCount < 3 || boltCount > 12) return;
+
+            event.setCanceled(true);
+            Vec3 forward = velocity.normalize();
+            Vec3 side = new Vec3(-forward.z, 0.0D, forward.x);
+            if (side.lengthSqr() < 1.0E-6D) side = new Vec3(1.0D, 0.0D, 0.0D);
+            else side = side.normalize();
+
+            for (int i = 0; i < boltCount; i++) {
+                ArconBoltEntity fragment = new ArconBoltEntity(server, player);
+                fragment.setPos(arrow.getX(), arrow.getY(), arrow.getZ());
+                fragment.setBaseDamage(arrow.getBaseDamage() * 0.5D);
+                fragment.setCritArrow(arrow.isCritArrow());
+                fragment.setKnockback(arrow.getKnockback());
+                fragment.setPierceLevel(arrow.getPierceLevel());
+                fragment.getPersistentData().merge(arrow.getPersistentData().copy());
+                fragment.getPersistentData().putBoolean("arcon_shrapnel_child", true);
+
+                double spread = (i - (boltCount - 1) / 2.0D) * 0.07D;
+                Vec3 direction = forward.add(side.scale(spread)).normalize();
+                fragment.shoot(direction.x, direction.y, direction.z, (float) velocity.length(), 0.0F);
+                server.addFreshEntity(fragment);
             }
         }
     }
