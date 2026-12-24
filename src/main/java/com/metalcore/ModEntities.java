@@ -11,6 +11,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+@Mod.EventBusSubscriber(modid = MetalCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MetalCore.MOD_ID);
@@ -24,14 +25,9 @@ public final class ModEntities {
 
     private ModEntities() {}
 
-    @Mod.EventBusSubscriber(modid = MetalCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Attributes {
-        private Attributes() {}
-
-        @SubscribeEvent
-        public static void registerAttributes(EntityAttributeCreationEvent event) {
-            AttributeSupplier attributes = Zombie.createAttributes().build();
-            event.put(RUNNER_ZOMBIE.get(), attributes);
-        }
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        AttributeSupplier attributes = Zombie.createAttributes().build();
+        event.put(RUNNER_ZOMBIE.get(), attributes);
     }
 }
