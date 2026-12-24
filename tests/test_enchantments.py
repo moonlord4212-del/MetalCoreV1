@@ -78,6 +78,12 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("server.addFreshEntity", events)
         self.assertIn("event.setCanceled(true)", events)
 
+    def test_anvil_allows_repeated_arcon_book_to_book_combinations(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertNotIn("|| left.getItem() == Items.ENCHANTED_BOOK) return;", events)
+        self.assertIn("leftIsBook && !rightIsBook", events)
+        self.assertIn("!leftIsBook && !arcon.canEnchant(left)", events)
+
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
 
