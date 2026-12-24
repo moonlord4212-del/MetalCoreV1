@@ -1,6 +1,6 @@
 # Arcon 0.4.3 — unified enchantment system
 
-Status: implementation target. This release continues the verified 0.4.2 source line. It does not use the abandoned 4.0.0 line.
+Status: **0.4.3 test build created; gameplay implementation is partial.** This release continues the verified 0.4.2 source line. It does not use the abandoned 4.0.0 line.
 
 ## Release baseline
 
@@ -107,3 +107,13 @@ Before registration, reconcile overlaps (e.g. duplicate damage/speed/knockback e
 - Do not change `main` directly.
 - Open a draft PR for review when implementation and automated verification are ready.
 - Do not merge the PR or publish a release without explicit user approval.
+
+
+## Verified test-build status — 2026-12-24
+
+- GitHub Actions run [51600315102](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/51600315102) succeeded on commit `5821a41a67e0ff59d17ff18330d0f727b9d25457`.
+- Automated checks passed: 27 Python tests, resource generation, Forge compilation, packaged-JAR validation, and dedicated-server startup reaching the Forge `Done` state.
+- Artifact: `Arcon-0.4.3.zip`, containing `Arcon-0.4.3.jar` and its SHA-256 file. JAR size: 3,869,544 bytes. SHA-256: `525b833cca84f27e5f7635c1b820d6967b37e79aa6f3d2f0c2387eff1b933ccb`.
+- The packaged catalogue has 295 unique enchantment registrations and 295 Russian plus 295 English localization entries across all 11 categories.
+- **Important limitation:** registration, book-tab display, table-level handling, custom anvil merging, vein mining, projectile tagging, and a core subset of hit/armor/shield effects are implemented. The full behavior of all 295 entries is not yet complete; many tool, shield, bow/crossbow and melee effects remain data-only or partial. Do not call this a finished gameplay release.
+- In-game client testing, table roll behavior, repeated anvil combinations, effect stacking, and OBS review remain outstanding. Use this JAR as an initial test build only, not as final 0.4.3 release approval.
