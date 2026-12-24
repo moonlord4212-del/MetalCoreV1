@@ -429,10 +429,6 @@ public final class ArconEnchantmentEvents {
                     if (axeHit) axeDisablePenaltyTicks = Math.max(axeDisablePenaltyTicks,
                             100 + (int) (value * 2.0D));
                 }
-                case "shield_axe_disable_penalty" -> {
-                    if (axeHit) axeDisablePenaltyTicks = Math.max(axeDisablePenaltyTicks,
-                            100 + (int) (value * 2.0D));
-                }
                 case "shield_recovery" -> {
                     recoveryTicks -= (int) value;
                     recoveryModified = true;
