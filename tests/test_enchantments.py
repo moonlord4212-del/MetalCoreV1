@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -92,6 +93,14 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
         self.assertIn("boolean projectileKnockback", events)
         self.assertIn("&& projectileKnockback", events)
+
+    def test_shield_block_switch_has_no_duplicate_effect_cases(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        handler = events.split("public static void onShieldBlock", 1)[1].split(
+            "private static void damageShield", 1
+        )[0]
+        labels = re.findall(r'case "([^"]+)" ->', handler)
+        self.assertEqual(len(labels), len(set(labels)), "duplicate shield effect case")
 
     def test_wide_guard_has_an_extended_angle_hurt_hook(self):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
