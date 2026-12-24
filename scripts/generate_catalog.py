@@ -371,7 +371,7 @@ def make_textures(data):
         dust(m["color"]).save(item_dir/f"{m['id']}_dust.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
     for m in data["crystals"]:
         tint(crystal,m["color"]).save(item_dir/f"{m['id']}_crystal.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
-    for a in data["alloys"]: tint(ingot,a["color"]).save(item_dir/f"{a['id']}_alloy.png")
+    for a in data["alloys"]: plate(a["color"]).save(item_dir/f"{a['id']}_alloy.png")
 
 
 # Arcon 0.4.0 catalogue correction: larger planetary catalogue and two-tier alloys.
