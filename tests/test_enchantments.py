@@ -83,6 +83,16 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
             with self.subTest(effect=effect):
                 self.assertIn('"' + effect + '"', events)
 
+    def test_shield_cracks_only_adds_wear_after_a_heavy_block(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('case "shield_cracks" -> {', events)
+        self.assertIn("event.getOriginalBlockedDamage() >= 6.0F", events)
+
+    def test_solid_body_resists_projectile_knockback_only(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("boolean projectileKnockback", events)
+        self.assertIn("&& projectileKnockback", events)
+
     def test_wide_guard_has_an_extended_angle_hurt_hook(self):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
         self.assertIn("onWideShieldGuard", events)
