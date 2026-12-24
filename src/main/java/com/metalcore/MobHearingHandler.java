@@ -8,14 +8,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.level.PlayLevelSoundEvent;
+import net.minecraftforge.event.PlayLevelSoundEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Server-side hearing response for hostile mobs.
- * Sound stimuli are bounded by volume, radius and a per-mob cooldown.
- */
+/** Server-side hearing response for hostile mobs, with bounded radius and throttling. */
 @Mod.EventBusSubscriber(modid = MetalCore.MOD_ID)
 public final class MobHearingHandler {
     private static final double MAX_HEARING_RADIUS = 32.0D;
@@ -30,7 +27,7 @@ public final class MobHearingHandler {
     public static void onEntitySound(PlayLevelSoundEvent.AtEntity event) {
         if (!(event.getEntity() instanceof Player player)) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        if (player.isSpectator() || player.isCreative() && player.isInvulnerable()) return;
+        if (player.isSpectator() || (player.isCreative() && player.isInvulnerable())) return;
 
         double volume = Math.max(0.0D, event.getOriginalVolume());
         if (volume < 0.05D) return;
@@ -46,7 +43,6 @@ public final class MobHearingHandler {
             if (mob.distanceToSqr(player) > radius * radius) continue;
             Long last = LAST_STIMULUS.get(mob.getUUID());
             if (last != null && now - last < MOB_STIMULUS_COOLDOWN_TICKS) continue;
-
             LAST_STIMULUS.put(mob.getUUID(), now);
             mob.setTarget(player);
         }
