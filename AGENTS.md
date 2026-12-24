@@ -1,31 +1,32 @@
-# MetalCore — Agent and Contributor Instructions
+# Arcon — agent and contributor instructions
 
 ## Source of truth
-- This repository is authoritative for source code, assets, Gradle configuration, build workflows, and release artifacts.
-- Keep durable project context and decisions in the private Notion page linked below; do not copy source files or full chat transcripts into Notion.
-- Project context: [MetalCore — Engineering Home](https://app.notion.com/p/43fe1977555e8103be78dc853c8ace26).
+- This repository is authoritative for code, assets, Gradle configuration, build workflows, and release artifacts.
+- Durable project decisions are maintained in the private Notion Engineering Home. Do not copy source code or full chat transcripts into Notion.
+- Project context: https://app.notion.com/p/43fe1977555e8103be78dc853c8ace26
 
 ## Fixed technical target
-- Minecraft: 1.20.1
-- Forge: 47.2.0
-- Java: 17
-- Gradle in CI: 8.1.1
-- Mod ID: `metalcore`
-- Java package: `com.metalcore`
-- Artifact: `build/libs/MetalCore-0.1.0.jar` (update this reference when project version changes).
+- Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
+- Mod ID: `metalcore`; Java package: `com.metalcore`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.0.jar`.
+- There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-There is currently no Gradle Wrapper in the repository. CI installs Gradle 8.1.1 explicitly. Do not assume `./gradlew` or `gradlew.bat` exists.
+## Arcon 0.4.0 is a fresh design
+- Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Older releases are historical references only.
+- Exactly six Creative tabs: Руда, Слитки, Сплавы, Блоки, Пыль, Кристаллы.
+- Base-metal ore drops a raw chunk only; chunks smelt to their matching ingots.
+- Each base metal has ingot, nugget, plate, and storage block. Nine nuggets make an ingot; nine ingots make a storage block; two identical ingots make that metal's plate.
+- Mineral-dust ores drop mineral dust. Crystal ores drop crystals. No raw-chunk-to-dust or dust-to-ingot recipe.
+- Metal dusts are made only by dedicated recipes from selected base-metal ingots.
+- Every ore has a specific world/planet, host tag, Y range, vein size, attempts, rarity, and mining tier.
+- Planet-exclusive ores use dedicated biome tags. Addon datapacks must add biome IDs unique to that dimension and host blocks to the matching planet tags.
+- Alloys are Creative-only material entries with explicit composition ratios. No alloy recipes, press, UI, production, or alloy use in recipes in 0.4.0.
+- Catalogues are extensible. Counts are current starting content, not immutable targets.
+- Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current baseline
-The current small test build registers tin, zinc, and silver ingots and a MetalCore creative tab. This is only a smoke-test baseline, not the intended full mod.
-
-A successful CI build proves compilation and packaging only. It does not prove that Minecraft launches, the mod loads, items appear in-game, or textures render correctly. Report these verification levels separately.
-
-## Product constraints
-Preserve these established decisions unless the user explicitly changes them:
-- The long-term direction is industrialization, automation, tactical combat, vehicles, and endgame systems.
+## Preserved broader gameplay constraints
 - No raider system.
-- No jewelry/rings/amulets as a gameplay equipment system.
+- No jewelry/rings/amulets as an equipment system.
 - No fuel or durability-wear system for vehicles.
 - No chunk-loaded effects while no player is present.
 - Machine status colors: gray = off; green = active; white = missing energy/materials; red = error.
@@ -33,44 +34,27 @@ Preserve these established decisions unless the user explicitly changes them:
 - Storage cell capacity: 2,000,000.
 - Chunk anchor radii: 1 / 3 / 5 chunks.
 - Mob perception prioritizes hearing over vision.
-- A future resource-catalogue target of at least 120 distinct ores was requested. Do not implement duplicates; verify registry IDs and resource names for uniqueness before generating content. This target is not yet implemented in the current baseline.
 
-## Development workflow
-1. Inspect the current code, assets, build configuration, and repository history before changing anything.
-2. For non-trivial features, establish the design and implementation plan before coding. Preserve accepted decisions and identify unresolved product choices rather than guessing.
-3. Prefer test-first implementation. Add focused automated checks for registries, generated data, and resource consistency as the project grows.
-4. Diagnose the first real failure before changing code. Do not hide or bypass errors.
-5. Keep changes small and coherent. Avoid duplicate item/block registrations, translation keys, model files, textures, and data definitions.
-6. Use official Forge/Minecraft documentation for version-specific APIs; do not assume APIs from other Minecraft or Forge versions.
-7. Do not add dependencies or change Forge/Gradle versions without checking compatibility and documenting the reason.
-8. Never commit credentials, tokens, passwords, private keys, or local machine data.
+## Development and verification
+1. Inspect current source, build configuration, assets, and repository history before changing code.
+2. Keep the catalogue generator as the single source for generated registrations/resources. Do not hand-maintain duplicate JSON.
+3. Add tests for catalogue integrity, generated resource completeness, and recipe/worldgen constraints.
+4. Use APIs for Minecraft 1.20.1 / Forge 47.2.0 only; verify version-specific assumptions.
+5. Diagnose the first real failure. Do not suppress or bypass errors.
+6. Never commit credentials, tokens, passwords, private keys, or local machine data.
 
-## Build and verification
-With Gradle 8.1.1 and JDK 17 installed, run:
-
+Run:
 ```bash
-gradle --no-daemon build
+python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
-python scripts/validate_mod.py build/libs/MetalCore-0.1.0.jar --source-root src/main
+python scripts/generate_catalog.py
+gradle --no-daemon build
+python scripts/validate_mod.py build/libs/Arcon-0.4.0.jar
 ```
 
-Expected distributable:
-```
-build/libs/MetalCore-0.1.0.jar
-```
-
-GitHub Actions workflow: `.github/workflows/build.yml`.
-CI runs validator unit tests, builds the mod, validates the packaged JAR, and creates a SHA-256 checksum. Push/manual builds upload the JAR and checksum as an artifact; pull-request builds do not upload distributables.
-
-Before claiming completion:
-- inspect the actual Gradle/CI result;
-- confirm the expected JAR exists;
-- inspect the JAR contents when resources or registrations changed;
-- state whether a Minecraft client/server launch was tested separately;
-- never call a compile-only result an in-game test.
+A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
 
 ## Git and review
-- Work on a feature branch; do not make unreviewed changes directly on `main`.
-- Open a pull request with a concise summary and verification evidence.
-- Merge only after required checks pass. If checks cannot be run or are unavailable, leave the PR open and explain the exact blocker.
-- Do not change repository visibility, permissions, collaborators, secrets, or billing settings without explicit user approval.
+- Work on feature branches; do not change main directly.
+- Keep pull requests open for review. Never merge without explicit user approval.
+- Do not change repository visibility, permissions, collaborators, secrets, or billing settings without explicit approval.

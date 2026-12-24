@@ -1,168 +1,133 @@
 #!/usr/bin/env python3
-"""Validate the contents and resource references of a built MetalCore JAR."""
-
-from __future__ import annotations
-
-import argparse
-import json
-import re
-import sys
-import zipfile
-from collections import Counter
+"""Validate the packaged Arcon 0.4.0 JAR against its embedded catalogue."""
+import argparse,json,struct,sys,zipfile
 from pathlib import Path
-from typing import Any
 
-MOD_ID = "metalcore"
-REQUIRED_ENTRIES = (
-    "META-INF/mods.toml",
-    "pack.mcmeta",
-    "com/metalcore/MetalCore.class",
-    "com/metalcore/ModItems.class",
-    "com/metalcore/ModCreativeTabs.class",
-)
-ITEM_REGISTER = re.compile(r'\bITEMS\.register\(\s*["\']([^"\']+)["\']')
+def validate(jar):
+    jar=Path(jar); errors=[]
+    if not jar.is_file(): return [f"JAR not found: {jar}"]
+    try: z=zipfile.ZipFile(jar)
+    except zipfile.BadZipFile as e: return [f"Invalid JAR: {e}"]
+    with z:
+        names=[x.filename for x in z.infolist()]; have=set(names)
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/GeneratedCatalog.class"):
+            if n not in have: errors.append("missing required entry: "+n)
+        for n in names:
+            if n.endswith(".json") or n=="pack.mcmeta":
+                try: json.loads(z.read(n).decode("utf-8"))
+                except Exception as e: errors.append(f"invalid JSON {n}: {e}")
+        try: data=json.loads(z.read("data/metalcore/catalog/resources.json").decode("utf-8"))
+        except Exception as e:
+            errors.append("missing or invalid packaged catalogue: "+str(e)); return errors
+        metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
+        if len(metals)<90 or len(minerals)<100 or len(crystals)<100:
+            errors.append("Arcon 0.4.0 resource catalogue is below required scale")
+        if len(alloys)<900: errors.append("Arcon 0.4.0 alloy catalogue is below ~1000 entries")
+        if len({x["id"] for x in metals+minerals+crystals+alloys}) != len(metals)+len(minerals)+len(crystals)+len(alloys):
+            errors.append("duplicate resource catalogue IDs")
+        tier1={x["id"] for x in alloys if x.get("tier")==1}
+        tier2=[x for x in alloys if x.get("tier")==2]
+        if len(tier1)!=400 or len(tier2)!=600:
+            errors.append(f"alloy tier counts mismatch: tier1={len(tier1)}, tier2={len(tier2)}")
+        for a in alloys:
+            comp=a.get("composition",[])
+            if a.get("tier")==1 and (len(comp)!=2 or any(x.get("metal") not in {m["id"] for m in metals} or x.get("parts",0)<1 for x in comp)):
+                errors.append("invalid first-stage alloy composition: "+a["id"])
+            if a.get("tier")==2 and (len(comp)!=2 or any(x.get("alloy") not in tier1 or x.get("parts",0)<1 for x in comp) or len({x.get("alloy") for x in comp})!=2):
+                errors.append("invalid second-stage alloy composition: "+a["id"])
 
-
-def _read_json(archive: zipfile.ZipFile, name: str, errors: list[str]) -> Any | None:
-    try:
-        return json.loads(archive.read(name).decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError, KeyError) as exc:
-        errors.append(f"invalid JSON in {name}: {exc}")
-        return None
-
-
-def _registered_item_ids(source_root: Path, errors: list[str]) -> list[str]:
-    java_root = source_root / "java"
-    if not java_root.is_dir():
-        errors.append(f"Java source directory not found: {java_root}")
-        return []
-
-    found: list[str] = []
-    for java_file in sorted(java_root.rglob("*.java")):
-        try:
-            source = java_file.read_text(encoding="utf-8")
-        except UnicodeDecodeError as exc:
-            errors.append(f"cannot decode Java source {java_file}: {exc}")
-            continue
-        found.extend(ITEM_REGISTER.findall(source))
-
-    counts = Counter(found)
-    for item_id, count in sorted(counts.items()):
-        if count > 1:
-            errors.append(f"duplicate item registry ID '{item_id}' ({count} registrations)")
-    return sorted(counts)
-
-
-def validate_mod(jar_path: Path | str, source_root: Path | str) -> list[str]:
-    """Return validation errors; an empty list means all checks passed."""
-    jar_path = Path(jar_path)
-    source_root = Path(source_root)
-    errors: list[str] = []
-
-    if not jar_path.is_file():
-        return [f"JAR file not found: {jar_path}"]
-
-    try:
-        archive = zipfile.ZipFile(jar_path)
-    except (zipfile.BadZipFile, OSError) as exc:
-        return [f"cannot open JAR {jar_path}: {exc}"]
-
-    with archive:
-        names = [entry.filename for entry in archive.infolist()]
-        name_set = set(names)
-        for name, count in sorted(Counter(names).items()):
-            if count > 1:
-                errors.append(f"duplicate JAR entry '{name}' ({count} copies)")
-
-        for required in REQUIRED_ENTRIES:
-            if required not in name_set:
-                errors.append(f"missing required entry: {required}")
-
-        parsed: dict[str, Any] = {}
-        for name in sorted(name_set):
-            if name.endswith(".json") or name == "pack.mcmeta":
-                value = _read_json(archive, name, errors)
-                if value is not None:
-                    parsed[name] = value
-
-        mods_toml = "META-INF/mods.toml"
-        if mods_toml in name_set:
-            try:
-                metadata = archive.read(mods_toml).decode("utf-8")
-                if not re.search(r'\bmodId\s*=\s*["\']metalcore["\']', metadata):
-                    errors.append("META-INF/mods.toml does not declare modId='metalcore'")
-            except UnicodeDecodeError as exc:
-                errors.append(f"cannot decode {mods_toml}: {exc}")
-
-        for model_path, model in parsed.items():
-            if "/models/" not in model_path or not isinstance(model, dict):
-                continue
-            textures = model.get("textures", {})
-            if not isinstance(textures, dict):
-                errors.append(f"textures must be an object in {model_path}")
-                continue
-            for texture_name, resource in textures.items():
-                if not isinstance(resource, str) or resource.startswith("#"):
-                    continue
-                if ":" in resource:
-                    namespace, texture_path = resource.split(":", 1)
-                else:
-                    namespace, texture_path = "minecraft", resource
-                texture_entry = f"assets/{namespace}/textures/{texture_path}.png"
-                if texture_entry not in name_set:
-                    errors.append(
-                        f"missing texture '{resource}' referenced by {model_path} ({texture_name})"
-                    )
-
-        en_path = f"assets/{MOD_ID}/lang/en_us.json"
-        ru_path = f"assets/{MOD_ID}/lang/ru_ru.json"
-        en = parsed.get(en_path)
-        ru = parsed.get(ru_path)
-        for locale_path, locale in ((en_path, en), (ru_path, ru)):
-            if locale_path not in name_set:
-                errors.append(f"missing required locale file: {locale_path}")
-            elif not isinstance(locale, dict):
-                errors.append(f"locale file must contain a JSON object: {locale_path}")
-
-        if isinstance(en, dict) and isinstance(ru, dict):
-            missing_ru = sorted(set(en) - set(ru))
-            missing_en = sorted(set(ru) - set(en))
-            if missing_ru or missing_en:
-                errors.append(
-                    "locale key mismatch: "
-                    f"missing in ru_ru={missing_ru}; missing in en_us={missing_en}"
-                )
-
-        item_ids = _registered_item_ids(source_root, errors)
-        for item_id in item_ids:
-            model_path = f"assets/{MOD_ID}/models/item/{item_id}.json"
-            if model_path not in name_set:
-                errors.append(f"registered item '{item_id}' has no item model: {model_path}")
-            translation_key = f"item.{MOD_ID}.{item_id}"
-            if isinstance(en, dict) and translation_key not in en:
-                errors.append(f"registered item '{item_id}' has no en_us translation: {translation_key}")
-            if isinstance(ru, dict) and translation_key not in ru:
-                errors.append(f"registered item '{item_id}' has no ru_ru translation: {translation_key}")
-
+        metal_ids=[m["id"] for m in metals]; mineral_ids=[m["id"] for m in minerals]; crystal_ids=[m["id"] for m in crystals]; alloy_ids=[m["id"] for m in alloys]
+        ore_ids=metal_ids+mineral_ids+crystal_ids
+        ore_blocks=[x+"_ore" for x in ore_ids]; storage=[x+"_block" for x in metal_ids]
+        ordinary=[]
+        for m in metal_ids: ordinary += ["raw_"+m+"_chunk",m+"_ingot",m+"_nugget",m+"_plate"]
+        ordinary += [m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"]]
+        ordinary += [m+"_dust" for m in mineral_ids]+[m+"_crystal" for m in crystal_ids]+[m+"_alloy" for m in alloy_ids]
+        block_ids=ore_blocks+storage
+        for ident in ordinary+block_ids:
+            p=f"assets/metalcore/models/item/{ident}.json"
+            if p not in have: errors.append("missing item model: "+p)
+            if ident not in block_ids and f"assets/metalcore/textures/item/{ident}.png" not in have: errors.append("missing item texture: "+ident)
+        for ident in block_ids:
+            for p in (f"assets/metalcore/blockstates/{ident}.json",f"assets/metalcore/models/block/{ident}.json",f"assets/metalcore/textures/block/{ident}.png",f"data/metalcore/loot_tables/blocks/{ident}.json"):
+                if p not in have: errors.append("missing block resource: "+p)
+        # Model texture references must resolve.
+        for n in names:
+            if "/models/" not in n or not n.endswith(".json"): continue
+            try: model=json.loads(z.read(n))
+            except Exception: continue
+            for value in model.get("textures",{}).values():
+                if isinstance(value,str) and not value.startswith("#"):
+                    ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
+                    if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
+        tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
+        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals"):
+            if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
+        en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
+        ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
+        if not isinstance(en,dict) or not isinstance(ru,dict): errors.append("missing EN/RU locale files")
+        elif set(en)!=set(ru): errors.append("EN/RU translation keys differ")
+        # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
+        recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
+        expected=set()
+        for m in metal_ids:
+            expected.update({f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
+        expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
+        if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
+        for m in metal_ids:
+            for suffix in ("raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
+                name=f"data/metalcore/recipes/{m}_{suffix}.json"
+                if name not in have: continue
+                try: r=json.loads(z.read(name))
+                except Exception: continue
+                if suffix in ("raw_chunk_smelting","raw_chunk_blasting"):
+                    if r.get("ingredient",{}).get("item")!="metalcore:raw_"+m+"_chunk" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect smelting recipe: "+name)
+                elif suffix=="plate":
+                    if r.get("pattern")!=["II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect plate recipe: "+name)
+                elif suffix=="ingot_to_nuggets":
+                    if r.get("pattern")!=["III","III","III"] or r.get("result",{}).get("item")!="metalcore:"+m+"_nugget" or r.get("result",{}).get("count")!=9: errors.append("incorrect nugget recipe: "+name)
+                elif suffix=="nuggets_to_ingot":
+                    if r.get("pattern")!=["NNN","NNN","NNN"] or r.get("result",{}).get("item")!="metalcore:"+m+"_ingot": errors.append("incorrect reverse nugget recipe: "+name)
+                elif suffix=="ingots_to_block":
+                    if r.get("result",{}).get("item")!="metalcore:"+m+"_block": errors.append("incorrect storage block recipe: "+name)
+                elif suffix=="block_to_ingots":
+                    if r.get("ingredients",[{}])[0].get("item")!="metalcore:"+m+"_block" or r.get("result",{}).get("count")!=9: errors.append("incorrect reverse storage recipe: "+name)
+        # One configured feature, placed feature, modifier and loot drop per ore.
+        drops={m["id"]+"_ore":"raw_"+m["id"]+"_chunk" for m in metals}
+        drops.update({m["id"]+"_ore":m["id"]+"_dust" for m in minerals})
+        drops.update({m["id"]+"_ore":m["id"]+"_crystal" for m in crystals})
+        for ore in metals+minerals+crystals:
+            ident=ore["id"]; block=ident+"_ore"
+            for p in (f"data/metalcore/worldgen/configured_feature/ore_{ident}.json",f"data/metalcore/worldgen/placed_feature/ore_{ident}.json",f"data/metalcore/forge/biome_modifier/ore_{ident}.json"):
+                if p not in have: errors.append("missing worldgen resource: "+p)
+            loot_path=f"data/metalcore/loot_tables/blocks/{block}.json"
+            if loot_path in have:
+                try:
+                    loot=json.loads(z.read(loot_path))
+                    if "metalcore:"+drops[block] not in json.dumps(loot): errors.append("incorrect ore drop: "+block)
+                except Exception: pass
+        for planet in ("moon","mars","venus","mercury"):
+            for p in (f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",f"data/metalcore/tags/blocks/planet/{planet}_host.json"):
+                if p not in have: errors.append("missing planet tag: "+p)
+        # All generated textures must be valid 16x16 PNG files.
+        for n in names:
+            if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
+                try:
+                    h=z.read(n)[:24]
+                    if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=(16,16): errors.append("texture is not 16x16 PNG: "+n)
+                except Exception: errors.append("invalid texture: "+n)
+        # Alloy records are metadata only: no recipes and no natural ore blocks.
+        for a in alloys:
+            if any(a["id"] in r for r in recipes): errors.append("alloy recipe is forbidden: "+a["id"])
+            if a["id"]+"_ore" in ore_blocks: errors.append("alloy cannot be a natural ore: "+a["id"])
     return errors
 
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("jar", type=Path, help="built MetalCore JAR")
-    parser.add_argument("--source-root", type=Path, default=Path("src/main"))
-    args = parser.parse_args(argv)
-
-    errors = validate_mod(args.jar, args.source_root)
+def main():
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument("jar",type=Path); args=p.parse_args()
+    errors=validate(args.jar)
     if errors:
-        print("MetalCore validation FAILED:", file=sys.stderr)
-        for error in errors:
-            print(f" - {error}", file=sys.stderr)
+        print("Arcon validation FAILED:",file=sys.stderr)
+        for e in errors: print(" - "+e,file=sys.stderr)
         return 1
-
-    print(f"MetalCore validation PASSED: {args.jar}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    print("Arcon validation PASSED:",args.jar); return 0
+if __name__=="__main__": raise SystemExit(main())
