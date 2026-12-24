@@ -1,0 +1,135 @@
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOGUE = ROOT / "src/main/resources/data/metalcore/catalog/enchantments.json"
+
+
+class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+        cls.entries = cls.data["enchantments"]
+        cls.by_id = {entry["id"]: entry for entry in cls.entries}
+
+    def test_release_catalogue_has_unique_complete_entries(self):
+        self.assertEqual(self.data["release"], "0.4.3")
+        self.assertEqual(len(self.entries), 295)
+        self.assertEqual(len(self.by_id), len(self.entries))
+        for entry in self.entries:
+            self.assertTrue(entry["ru"], entry["id"])
+            self.assertTrue(entry["en"], entry["id"])
+            self.assertTrue(entry["effect"], entry["id"])
+            self.assertEqual(len(entry["values"]), entry["max_level"], entry["id"])
+            self.assertIn(entry["max_level"], (1, 10), entry["id"])
+
+    def test_every_requested_item_category_is_represented(self):
+        categories = {entry["category"] for entry in self.entries}
+        self.assertEqual(categories, {
+            "armor", "shield", "bow", "crossbow", "melee",
+            "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod"
+        })
+
+    def test_shield_catalogue_has_27_entries(self):
+        self.assertEqual(sum(e["category"] == "shield" for e in self.entries), 27)
+
+    def test_bow_catalogue_has_32_entries(self):
+        self.assertEqual(sum(e["category"] == "bow" for e in self.entries), 32)
+
+    def test_crossbow_catalogue_has_37_entries(self):
+        self.assertEqual(sum(e["category"] == "crossbow" for e in self.entries), 37)
+
+    def test_melee_catalogue_has_50_beneficial_and_50_harmful_candidates(self):
+        self.assertEqual(sum(e["category"] == "melee" for e in self.entries), 100)
+
+    def test_smelter_is_level_one_only(self):
+        self.assertEqual(self.by_id["smelter"]["max_level"], 1)
+
+    def test_multi_bobber_progression_matches_approved_values(self):
+        self.assertEqual(self.by_id["multi_bobber_rig"]["values"], [2, 3, 4, 5, 6, 7, 8, 9, 10, 14])
+
+    def test_shrapnel_progression_is_three_to_twelve_projectiles(self):
+        self.assertEqual(self.by_id["shrapnel"]["values"], list(range(3, 13)))
+
+    def test_shrapnel_is_a_crossbow_enchantment_with_approved_progression(self):
+        shrapnel = self.by_id["shrapnel"]
+        self.assertEqual(shrapnel["category"], "crossbow")
+        self.assertEqual(shrapnel["effect"], "shrapnel")
+        self.assertEqual(shrapnel["values"], list(range(3, 13)))
+
+    def test_bolt_item_and_physical_projectile_are_present(self):
+        items = (ROOT / "src/main/java/com/metalcore/ModItems.java").read_text(encoding="utf-8")
+        entities = (ROOT / "src/main/java/com/metalcore/ModEntities.java").read_text(encoding="utf-8")
+        self.assertIn('register("bolt"', items)
+        self.assertIn("new BoltItem", items)
+        self.assertIn("ARCON_BOLT", entities)
+        self.assertTrue((ROOT / "src/main/java/com/metalcore/ArconBoltEntity.java").exists())
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn("models/item/bolt.json", generator)
+        self.assertIn("item.metalcore.bolt", generator)
+
+    def test_shrapnel_spawns_physical_bolts_with_half_damage(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("instanceof ArconBoltEntity", events)
+        self.assertIn("arcon_shrapnel_child", events)
+        self.assertIn("arrow.getBaseDamage() * 0.5D", events)
+        self.assertIn("server.addFreshEntity", events)
+        self.assertIn("event.setCanceled(true)", events)
+
+    def test_anvil_allows_repeated_arcon_book_to_book_combinations(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertNotIn("|| left.getItem() == Items.ENCHANTED_BOOK) return;", events)
+        self.assertIn("leftIsBook && !rightIsBook", events)
+        self.assertIn("!leftIsBook && !arcon.canEnchant(left)", events)
+
+    def test_approved_bow_power_progression(self):
+        self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
+
+    def test_packaged_jar_validator_checks_bolt_localizations(self):
+        validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
+        self.assertIn('"item.metalcore.bolt"', validator)
+        self.assertIn('"Crossbow Bolt"', validator)
+        self.assertIn('"Арбалетный болт"', validator)
+
+    def test_silk_touch_smelter_pair_is_the_only_explicit_tool_exclusion(self):
+        # The vanilla Silk Touch enchantment is deliberately not duplicated in this mod catalogue.
+        self.assertNotIn("silk_touch", self.by_id)
+        self.assertEqual(self.by_id["smelter"]["category"], "pickaxe")
+
+    def test_enchantment_book_tab_offers_level_one_and_max_level_books(self):
+        tabs = (ROOT / "src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
+        self.assertIn("enchantment.getMaxLevel()", tabs)
+        self.assertIn("ENCHANTMENT_CATEGORY_ORDER", tabs)
+        self.assertIn("ArconEnchantment.Spec::negative", tabs)
+
+    def test_every_enchantment_has_localized_natural_language_descriptions(self):
+        for entry in self.entries:
+            self.assertTrue(entry.get("description_ru", "").strip(), entry["id"])
+            self.assertTrue(entry.get("description_en", "").strip(), entry["id"])
+            self.assertNotEqual(entry["description_ru"], entry["ru"], entry["id"])
+            self.assertNotEqual(entry["description_en"], entry["en"], entry["id"])
+
+    def test_tooltip_generator_emits_each_book_description(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("description_key=\"tooltip.metalcore.enchantment.description.\"", generator)
+        self.assertIn("enchantment[\"description_ru\"]", generator)
+        self.assertIn("enchantment[\"description_en\"]", generator)
+        self.assertIn("\"tooltip.metalcore.enchantment.description.\" + spec.id()", events)
+
+    def test_enchantment_book_tooltips_expose_category_polarity_and_value(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn("onEnchantmentBookTooltip", events)
+        self.assertIn("tooltip.metalcore.enchantment.category", events)
+        self.assertIn("tooltip.metalcore.enchantment.polarity", events)
+        self.assertIn("tooltip.metalcore.enchantment.value", events)
+        self.assertIn('"tooltip.metalcore.enchantment.category"', generator)
+        self.assertIn('"tooltip.metalcore.enchantment.negative"', generator)
+        self.assertIn('"fishing_rod": ("Fishing rods", "Удочки")', generator)
+
+
+if __name__ == "__main__":
+    unittest.main()

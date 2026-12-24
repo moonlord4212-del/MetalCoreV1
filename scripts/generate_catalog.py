@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Arcon 4.0 catalogue, registrations, JSON data and 16x16 textures."""
+"""Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
 import json, colorsys, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -300,8 +300,17 @@ public final class GeneratedCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals"}
-    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы"}
+    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt"}
+    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт"}
+    write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
+    enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
+    for enchantment in enchantment_catalog["enchantments"]:
+        key="enchantment.metalcore."+enchantment["id"]
+        en[key]=enchantment["en"]
+        ru[key]=enchantment["ru"]
+        description_key="tooltip.metalcore.enchantment.description."+enchantment["id"]
+        en[description_key]=enchantment["description_en"]
+        ru[description_key]=enchantment["description_ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
@@ -364,6 +373,32 @@ def gen_resources(data):
     write_json(OUT/"data/metalcore/tags/blocks/planet/end_host.json",{"replace":False,"values":["minecraft:end_stone"]})
     for tier,values in tool.items(): write_json(OUT/f"data/minecraft/tags/blocks/needs_{tier}_tool.json",{"replace":False,"values":values})
     write_json(OUT/"data/minecraft/tags/blocks/mineable/pickaxe.json",{"replace":False,"values":["metalcore:"+x for x in blocks]})
+    categories = {
+        "armor": ("Armor", "Броня"),
+        "shield": ("Shields", "Щиты"),
+        "bow": ("Bows", "Луки"),
+        "crossbow": ("Crossbows", "Арбалеты"),
+        "melee": ("Melee weapons", "Оружие ближнего боя"),
+        "pickaxe": ("Pickaxes", "Кирки"),
+        "axe": ("Axes", "Топоры"),
+        "shovel": ("Shovels", "Лопаты"),
+        "hoe": ("Hoes", "Мотыги"),
+        "shears": ("Shears", "Ножницы"),
+        "fishing_rod": ("Fishing rods", "Удочки"),
+    }
+    en["tooltip.metalcore.enchantment.category"] = "Applies to: %s"
+    ru["tooltip.metalcore.enchantment.category"] = "Подходит для: %s"
+    en["tooltip.metalcore.enchantment.polarity"] = "Group: %s"
+    ru["tooltip.metalcore.enchantment.polarity"] = "Группа: %s"
+    en["tooltip.metalcore.enchantment.positive"] = "Positive"
+    ru["tooltip.metalcore.enchantment.positive"] = "Положительное"
+    en["tooltip.metalcore.enchantment.negative"] = "Negative"
+    ru["tooltip.metalcore.enchantment.negative"] = "Отрицательное"
+    en["tooltip.metalcore.enchantment.value"] = "Effect value at this level: %s"
+    ru["tooltip.metalcore.enchantment.value"] = "Значение эффекта на этом уровне: %s"
+    for category, (english, russian) in categories.items():
+        en["tooltip.metalcore.category." + category] = english
+        ru["tooltip.metalcore.category." + category] = russian
     write_json(OUT/"assets/metalcore/lang/en_us.json",en); write_json(OUT/"assets/metalcore/lang/ru_ru.json",ru)
     write_json(OUT/"data/metalcore/catalog/resources.json",data)
     make_java(data)
@@ -378,6 +413,15 @@ def make_textures(data):
         if im.size!=(16,16): raise ValueError("Reference texture must be 16x16: "+str(p))
         return im
     ingot=load("ingot_16x16.png"); nugget=load("nugget_16x16.png"); raw=load("raw_chunk_16x16.png"); ore=load("ore_16x16.png"); crystal=load("crystal_16x16.png")
+    # A dedicated 16x16 inventory sprite: short shaft, metal head and rear fletching.
+    bolt=Image.new("RGBA",(16,16),(0,0,0,0)); bd=ImageDraw.Draw(bolt)
+    bd.line((4,12,11,5),fill=(83,61,42,255),width=2)
+    bd.line((5,11,11,5),fill=(157,119,76,255),width=1)
+    bd.polygon([(9,7),(12,2),(14,3),(12,8)],fill=(190,199,207,255),outline=(67,76,84,255))
+    bd.line((12,3,14,2),fill=(224,230,234,255),width=1)
+    bd.polygon([(3,11),(2,14),(6,13)],fill=(126,137,145,255),outline=(65,73,80,255))
+    bd.polygon([(5,13),(7,15),(8,11)],fill=(163,171,177,255),outline=(65,73,80,255))
+    bolt.save(item_dir/"bolt.png")
     def tint(src,hexcol):
         c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
         for y in range(16):

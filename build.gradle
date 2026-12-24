@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.metalcore'
-version = '0.4.2'
+version = '0.4.3'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -40,6 +40,7 @@ tasks.register('generateCatalog', Exec) {
     description = 'Validates the Arcon catalogue and generates Java registries, data resources and textures.'
     commandLine 'python3', 'scripts/generate_catalog.py'
     inputs.file 'scripts/generate_catalog.py'
+    inputs.file 'src/main/resources/data/metalcore/catalog/enchantments.json'
     inputs.dir 'assets/reference'
     outputs.dir "$buildDir/generated/sources/catalog/java"
     outputs.dir "$buildDir/generated/resources/catalog"

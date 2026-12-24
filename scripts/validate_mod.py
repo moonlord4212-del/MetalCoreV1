@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.4.2 JAR against its embedded catalogue."""
+"""Validate the packaged Arcon 0.4.3 JAR against its embedded catalogue."""
 import argparse,json,struct,sys,zipfile
 from pathlib import Path
 
@@ -10,7 +10,11 @@ def validate(jar):
     except zipfile.BadZipFile as e: return [f"Invalid JAR: {e}"]
     with z:
         names=[x.filename for x in z.infolist()]; have=set(names)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","data/metalcore/loot_tables/entities/runner_zombie.json"):
+        seen=set()
+        for name in names:
+            if name in seen: errors.append("duplicate ZIP entry: "+name)
+            seen.add(name)
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -19,6 +23,19 @@ def validate(jar):
         try: data=json.loads(z.read("data/metalcore/catalog/resources.json").decode("utf-8"))
         except Exception as e:
             errors.append("missing or invalid packaged catalogue: "+str(e)); return errors
+        try: enchant_data=json.loads(z.read("data/metalcore/catalog/enchantments.json").decode("utf-8"))
+        except Exception as e:
+            errors.append("missing or invalid Arcon enchantment catalogue: "+str(e)); return errors
+        enchantments=enchant_data.get("enchantments",[])
+        if len(enchantments)!=295: errors.append(f"expected 295 Arcon enchantments, found {len(enchantments)}")
+        enchant_ids=[x.get("id") for x in enchantments]
+        if len(enchant_ids)!=len(set(enchant_ids)): errors.append("duplicate Arcon enchantment IDs")
+        allowed_categories={"armor","shield","bow","crossbow","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"}
+        for enchantment in enchantments:
+            if enchantment.get("category") not in allowed_categories: errors.append("invalid enchantment category: "+str(enchantment.get("id")))
+            if not enchantment.get("effect") or not enchantment.get("ru") or not enchantment.get("en") or "negative" not in enchantment: errors.append("incomplete enchantment definition: "+str(enchantment.get("id")))
+            if enchantment.get("max_level") not in (1,10): errors.append("invalid enchantment max level: "+str(enchantment.get("id")))
+            if len(enchantment.get("values",[]))!=enchantment.get("max_level"): errors.append("incorrect level progression length: "+str(enchantment.get("id")))
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
         if len(metals)<90 or len(minerals)<100 or len(crystals)<100:
             errors.append("Arcon 0.4.0 resource catalogue is below required scale")
@@ -76,12 +93,19 @@ def validate(jar):
                     ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
                     if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
         tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
-        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals"):
+        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"enchantment_books"):
             if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
         if not isinstance(en,dict) or not isinstance(ru,dict): errors.append("missing EN/RU locale files")
         elif set(en)!=set(ru): errors.append("EN/RU translation keys differ")
+        elif any("enchantment.metalcore."+ident not in en for ident in enchant_ids): errors.append("missing enchantment localization keys")
+        elif en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
+            errors.append("missing or incorrect bolt localization")
+        elif any(key not in en or not en[key] or not ru[key] for key in (
+                "itemGroup.metalcore.melee_weapons", "itemGroup.metalcore.armor",
+                "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition")):
+            errors.append("missing equipment Creative tab localization")
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()

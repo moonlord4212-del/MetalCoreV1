@@ -12,6 +12,23 @@ import net.minecraft.world.item.crafting.Ingredient;
 public final class MetalEquipment {
     private MetalEquipment() {}
 
+    private static final java.util.Set<String> STONE_TOOL_METALS = java.util.Set.of(
+            "iron", "copper", "tin", "zinc", "aluminum", "lead", "lithium", "magnesium",
+            "potassium", "sodium", "calcium", "bismuth", "gallium", "indium", "silicon", "boron");
+    private static final java.util.Set<String> DIAMOND_TOOL_METALS = java.util.Set.of(
+            "titanium", "cobalt", "chromium", "vanadium", "zirconium", "niobium", "tungsten",
+            "iridium", "osmium", "platinum", "rhenium", "tantalum", "ruthenium", "rhodium",
+            "hafnium", "scandium", "yttrium", "uranium", "thorium", "neptunium", "plutonium",
+            "americium", "curium", "berkelium", "californium", "einsteinium", "fermium",
+            "mendelevium", "nobelium", "lawrencium", "actinium", "protactinium", "polonium",
+            "rutherfordium", "dubnium", "seaborgium", "bohrium", "hassium");
+
+    private static int harvestLevel(String metal) {
+        if (STONE_TOOL_METALS.contains(metal)) return 1;
+        if (DIAMOND_TOOL_METALS.contains(metal)) return 3;
+        return 2;
+    }
+
     public static ArmorMaterial armor(String metal) {
         final Stats s = stats(metal);
         return new ArmorMaterial() {
@@ -49,28 +66,7 @@ public final class MetalEquipment {
             @Override public int getUses() { return s.durability * 2; }
             @Override public float getSpeed() { return s.miningSpeed; }
             @Override public float getAttackDamageBonus() { return s.attackBonus; }
-            @Override public int getLevel() {
-                if (metal.equals("iron") || metal.equals("copper") || metal.equals("tin")
-                        || metal.equals("zinc") || metal.equals("aluminum") || metal.equals("lead")
-                        || metal.equals("lithium") || metal.equals("magnesium") || metal.equals("potassium")
-                        || metal.equals("sodium") || metal.equals("calcium") || metal.equals("bismuth")
-                        || metal.equals("gallium") || metal.equals("indium") || metal.equals("silicon")
-                        || metal.equals("boron")) return 1;
-                if (metal.equals("titanium") || metal.equals("cobalt") || metal.equals("chromium")
-                        || metal.equals("vanadium") || metal.equals("zirconium") || metal.equals("niobium")
-                        || metal.equals("tungsten") || metal.equals("iridium") || metal.equals("osmium")
-                        || metal.equals("platinum") || metal.equals("rhenium") || metal.equals("tantalum")
-                        || metal.equals("ruthenium") || metal.equals("rhodium") || metal.equals("hafnium")
-                        || metal.equals("scandium") || metal.equals("yttrium") || metal.equals("uranium")
-                        || metal.equals("thorium") || metal.equals("neptunium") || metal.equals("plutonium")
-                        || metal.equals("americium") || metal.equals("curium") || metal.equals("berkelium")
-                        || metal.equals("californium") || metal.equals("einsteinium") || metal.equals("fermium")
-                        || metal.equals("mendelevium") || metal.equals("nobelium") || metal.equals("lawrencium")
-                        || metal.equals("actinium") || metal.equals("protactinium") || metal.equals("polonium")
-                        || metal.equals("rutherfordium") || metal.equals("dubnium") || metal.equals("seaborgium")
-                        || metal.equals("bohrium") || metal.equals("hassium")) return 3;
-                return 2;
-            }
+            @Override public int getLevel() { return s.harvestLevel; }
             @Override public int getEnchantmentValue() { return s.enchantability; }
             @Override public Ingredient getRepairIngredient() {
                 return Ingredient.of(ModItems.get(metal + "_ingot").get());
@@ -80,24 +76,24 @@ public final class MetalEquipment {
 
     private static Stats stats(String metal) {
         if (metal.equals("aluminum")) {
-            return new Stats(2, 14, 10, 160, 6.0F, 0.8F, 0.0F, 0.0F,
+            return new Stats(harvestLevel(metal), 14, 10, 160, 6.0F, 0.8F, 0.0F, 0.0F,
                     new int[]{1, 5, 4, 1});
         }
         // Common materials cluster around iron. Named advanced metals move into
         // diamond/netherite territory without making every catalogue entry equal.
         if (metal.equals("titanium") || metal.equals("cobalt") || metal.equals("chromium")
                 || metal.equals("vanadium") || metal.equals("zirconium") || metal.equals("niobium")) {
-            return new Stats(3, 19, 30, 900, 8.0F, 2.5F, 1.5F, 0.05F,
+            return new Stats(harvestLevel(metal), 19, 30, 900, 8.0F, 2.5F, 1.5F, 0.05F,
                     new int[]{3, 8, 5, 4});
         }
         if (metal.equals("tungsten") || metal.equals("iridium") || metal.equals("osmium")
                 || metal.equals("platinum") || metal.equals("rhenium") || metal.equals("tantalum")) {
-            return new Stats(4, 22, 38, 1500, 9.0F, 3.5F, 2.5F, 0.10F,
+            return new Stats(harvestLevel(metal), 22, 38, 1500, 9.0F, 3.5F, 2.5F, 0.10F,
                     new int[]{3, 8, 6, 4});
         }
         int h = Math.abs(metal.hashCode());
         int variation = h % 3 - 1;
-        return new Stats(2, 10 + (h % 4), 13 + (h % 3), 250 + (h % 3) * 80,
+        return new Stats(harvestLevel(metal), 10 + (h % 4), 13 + (h % 3), 250 + (h % 3) * 80,
                 5.5F + (h % 4) * 0.35F, 1.0F + (h % 3) * 0.2F,
                 0.0F, 0.0F,
                 new int[]{Math.max(1, 2 + variation), 6, 5, 2});

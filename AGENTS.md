@@ -8,12 +8,12 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.0.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.3.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Arcon 0.4.0 is a fresh design
-- Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Older releases are historical references only.
-- Exactly six Creative tabs: Руда, Слитки, Сплавы, Блоки, Пыль, Кристаллы.
+## Preserved Arcon resource foundation (0.4.0–0.4.2)
+- Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Arcon 0.4.3 must continue from the verified 0.4.2 baseline and preserve its accepted resource catalogues, recipes, tabs, and world generation.
+- Preserve the six material Creative tabs: Руда, Слитки, Сплавы, Блоки, Пыль, Кристаллы. Arcon 0.4.3 adds one separate Книги зачарований tab; do not create per-category enchantment tabs.
 - Base-metal ore drops a raw chunk only; chunks smelt to their matching ingots.
 - Each base metal has ingot, nugget, plate, and storage block. Nine nuggets make an ingot; nine ingots make a storage block; two identical ingots make that metal's plate.
 - Mineral-dust ores drop mineral dust. Crystal ores drop crystals. No raw-chunk-to-dust or dust-to-ingot recipe.
@@ -23,6 +23,15 @@
 - Alloys are Creative-only material entries with explicit composition ratios. No alloy recipes, press, UI, production, or alloy use in recipes in 0.4.0.
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
+
+## Current release line — Arcon 0.4.3
+
+- Active branch: `feature/arcon-0.4.3-enchantment-system`.
+- Draft PR: [#14](https://github.com/moonlord4212-del/MetalCoreV1/pull/14), based on `fix/arcon-0.4.2-gameplay-qa` at `b24de5daa066771fe96562df77fde337b5388a3b`.
+- Continue from 0.4.2. Do not use the abandoned `feature/arcon-4.0.0-foundation` line.
+- The catalogue contains 295 unique enchantment registrations across 11 item categories. Registration, localization, Creative book display, anvil handling, enchanting-level handling and a subset of gameplay hooks exist; many of the 295 effects remain data-only or partial. Never describe all entries as fully functional.
+- The physical crossbow bolt uses `BoltItem` and `ArconBoltEntity`; shrapnel creates separate bolt entities. The in-flight renderer and actual client gameplay behavior require separate visual/in-game verification.
+- Keep the PR draft and do not merge or publish a release without explicit user approval.
 
 ## Preserved broader gameplay constraints
 - No raider system.
