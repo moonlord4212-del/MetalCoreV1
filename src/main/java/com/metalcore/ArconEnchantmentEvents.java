@@ -397,13 +397,17 @@ public final class ArconEnchantmentEvents {
                     if (attacker instanceof LivingEntity living && living.isSprinting()
                             && defender.getRandom().nextDouble() < value / 100.0D) living.setSprinting(false);
                 }
-                case "shield_sprint_lock" -> defender.setSprinting(false);
+                case "shield_sprint_lock" -> {
+                    defender.setSprinting(false);
+                    defender.getPersistentData().putInt("arcon_shield_sprint_lock_ticks",
+                            Math.max(0, 100 - (int) (value * 20.0D)));
+                }
                 case "shield_counterblow" -> defender.getPersistentData().putInt("arcon_counterblow",
                         Math.max(1, (int) value));
                 case "shield_angle_penalty" -> minimumFacingDot = Math.max(minimumFacingDot,
                         Math.sin(Math.toRadians(value)));
-                case "shield_side_angle_penalty" -> minimumFacingDot = Math.max(minimumFacingDot,
-                        Math.sin(Math.toRadians(value)));
+                case "shield_side_angle_penalty" -> minimumFacingDot = Math.min(1.0D,
+                        minimumFacingDot + Math.sin(Math.toRadians(value)));
                 case "shield_projectile_durability" -> {
                     if (projectile && defender.getRandom().nextDouble() < value / 100.0D)
                         event.setShieldTakesDamage(false);
@@ -514,6 +518,12 @@ public final class ArconEnchantmentEvents {
     public static void onShieldMovementAndRecovery(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide) return;
+
+        int sprintLock = entity.getPersistentData().getInt("arcon_shield_sprint_lock_ticks");
+        if (sprintLock > 0) {
+            entity.setSprinting(false);
+            entity.getPersistentData().putInt("arcon_shield_sprint_lock_ticks", sprintLock - 1);
+        }
 
         AttributeInstance movement = entity.getAttribute(Attributes.MOVEMENT_SPEED);
         if (movement != null) {
