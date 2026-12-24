@@ -6,7 +6,7 @@ Status: **0.4.3 test build created; gameplay implementation is partial.** This r
 
 - Base: `fix/arcon-0.4.2-gameplay-qa`, commit `b24de5daa066771fe96562df77fde337b5388a3b`.
 - 0.4.0 catalogue correction is an ancestor of 0.4.1; 0.4.1 is an ancestor of 0.4.2. Therefore 0.4.2 already contains the intended 0.4.0 and 0.4.1 work.
-- Preserve the 90-metal resource catalogue, mineral/crystal catalogues, alloys, six Creative tabs, world generation, volumetric ingots, equipment, mob hearing, runner zombie, skeleton close-range behavior, harvest-tier corrections, tests and QA checklist.
+- Preserve the 90-metal resource catalogue, mineral/crystal catalogues, alloys, six material Creative tabs plus the separate Arcon enchantment-books tab, world generation, volumetric ingots, equipment, mob hearing, runner zombie, skeleton close-range behavior, harvest-tier corrections, tests and QA checklist.
 - Minecraft 1.20.1, Forge 47.2.0, Java 17, mod ID `metalcore`, package `com.metalcore`.
 - Output: `Arcon-0.4.3.jar`.
 - Do not use the separate `feature/arcon-4.0.0-foundation` branch or migrate its proof-of-concept catalogue.
@@ -63,7 +63,7 @@ Do not enchant firearms, powered drills, mechanized equipment or throwable weapo
 - Permit repeated book/item combinations without an arbitrary cumulative-work penalty cap.
 - Preserve valid enchantment-level combination rules and max level X.
 - Reject only genuinely invalid operations, such as incompatible item applicability or the explicit Silk Touch/Smelter incompatibility.
-- Test both left/right input order and repeated combinations.
+- Test the supported item + enchanted-book flow and enchanted-book + enchanted-book merging, including repeated equal-level upgrades. Do not claim reverse-slot item/book insertion is supported unless output and input consumption are explicitly implemented and tested.
 
 ## Creative inventory
 
@@ -100,6 +100,21 @@ Before registration, reconcile overlaps (e.g. duplicate damage/speed/knockback e
 5. Client/world test checklist covers table rolls at I, III, V, VIII and X; item applicability; book appearance; anvil repeated combinations; no Too Expensive cap; negative effect stacking; all category-specific effects; save/reload.
 6. Record artifact byte size and SHA-256. Report compile, package, server startup and real client/world testing separately.
 7. Do not claim a finished or verified JAR until all automated gates pass. CI does not replace actual in-game tests.
+
+## Client test checklist — bolt and shrapnel
+
+Run in Minecraft Java 1.20.1 with Forge 47.2.0 and Java 17. Remove older Arcon JARs before installing the test build; only one JAR with mod ID `metalcore` should be present.
+
+1. Launch a client world and confirm there is no mod-loading error or missing registry entry.
+2. Open the Arcon Creative tabs. Confirm the enchantment-books tab loads and the registered crossbow bolt item is visible.
+3. Put an Arcon bolt in the player's ammunition inventory, load a crossbow, fire it, and confirm the fired projectile is the Arcon bolt rather than a vanilla arrow.
+4. Fire into a safe open area and let a bolt land. Confirm the projectile can be picked up and returns an Arcon bolt item.
+5. Apply Shrapnel I to a crossbow through the anvil. Fire once and confirm the original projectile is replaced by three independent bolts.
+6. Repeat with higher Shrapnel levels, including X. Confirm the count follows the catalogue progression (I = 3; X = 12), the fragments spread rather than overlap perfectly, and fragments do not recursively split.
+7. Confirm fragments retain the crossbow's projectile-enchantment data and deal the intended half-base-damage per fragment. Compare against an otherwise identical crossbow without Shrapnel.
+8. Save, leave the world, reload it, and repeat one firing/pickup test. Check the client log for errors.
+
+Record video of the crossbow loading, firing, fragment spread, impact and pickup. A dedicated-server startup does not replace these client checks. If any step fails, keep the JAR classified as a test build and report the exact step and log.
 
 ## Release policy
 
