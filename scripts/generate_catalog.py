@@ -300,8 +300,13 @@ public final class GeneratedCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals"}
-    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы"}
+    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books"}
+    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований"}
+    enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
+    for enchantment in enchantment_catalog["enchantments"]:
+        key="enchantment.metalcore."+enchantment["id"]
+        en[key]=enchantment["en"]
+        ru[key]=enchantment["ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
