@@ -53,6 +53,16 @@ Add a second zombie subtype using the vanilla zombie appearance:
 - Reuse and tune vanilla sun-avoidance goals where they already exist; do not duplicate them blindly.
 - Confirm that mobs leave direct sunlight rather than idling and burning.
 
+## Current implementation status — 2026-12-24
+
+Implemented in source, pending Forge compilation and in-game validation:
+- Server-side player sound stimuli are handled in `MobHearingHandler`; hostile mobs in range acquire the player target without line of sight. Candidate search is bounded by a 24-block maximum and each mob is throttled for 30 ticks.
+- A naturally spawned zombie has a 20% chance to receive the persistent `ArconRunner` marker. It retains the vanilla zombie model, starts 20% slower, accelerates after 50 ticks of continuous player pursuit, and attempts a high vault when blocked by an obstacle while grounded. This is a gameplay subtype, not a separately registered EntityType.
+- Skeletons receive a priority-2 close-range goal. Under 4 blocks it pre-empts the bow goal, approaches and performs melee damage on a 20-tick cooldown. The attack currently uses vanilla skeleton animation; a literal leg-kick animation is not implemented.
+- Daylight shelter continues to rely on the vanilla zombie/skeleton sun-avoidance goals; no duplicate shelter goal was added.
+
+Not yet implemented: 810 armour/tool items, their recipes and textures, per-metal equipment stats, and individual ore hardness/harvest tiers. The mob source has not yet passed Forge compilation; do not describe it as build-verified.
+
 ## Implementation and verification
 
 - Inspect the actual 0.4.0 source and Forge 47.2.0 APIs before coding.
