@@ -10,7 +10,11 @@ def validate(jar):
     except zipfile.BadZipFile as e: return [f"Invalid JAR: {e}"]
     with z:
         names=[x.filename for x in z.infolist()]; have=set(names)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","data/metalcore/loot_tables/entities/runner_zombie.json"):
+        seen=set()
+        for name in names:
+            if name in seen: errors.append("duplicate ZIP entry: "+name)
+            seen.add(name)
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -96,6 +100,8 @@ def validate(jar):
         if not isinstance(en,dict) or not isinstance(ru,dict): errors.append("missing EN/RU locale files")
         elif set(en)!=set(ru): errors.append("EN/RU translation keys differ")
         elif any("enchantment.metalcore."+ident not in en for ident in enchant_ids): errors.append("missing enchantment localization keys")
+        elif en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
+            errors.append("missing or incorrect bolt localization")
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
