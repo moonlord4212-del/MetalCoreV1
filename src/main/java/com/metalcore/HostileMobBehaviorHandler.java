@@ -78,7 +78,7 @@ public final class HostileMobBehaviorHandler {
         }
         @Override public boolean canContinueToUse() {
             LivingEntity target = mob.getTarget();
-            return target != null && target.isAlive() && mob.distanceToSqr(target) < 25.0D;
+            return target != null && target.isAlive() && mob.distanceToSqr(target) < 16.0D;
         }
         @Override public void start() { cooldown = 0; }
         @Override public void tick() {
