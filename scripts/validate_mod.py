@@ -89,6 +89,101 @@ def _registered_item_ids(source_root: Path, errors: list[str]) -> list[str]:
             errors.append(f"duplicate item registry ID '{item_id}' ({count} registrations)")
     return sorted(counts)
 
+def _png_dimensions(payload: bytes) -> tuple[int, int] | None:
+    if len(payload) < 24 or payload[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or payload[12:16] != b"IHDR":
+        return None
+    import struct
+    return struct.unpack(">II", payload[16:24])
+
+
+def _validate_generated_catalogue_resources(
+    archive: zipfile.ZipFile,
+    names: set[str],
+    source_root: Path,
+    item_ids: list[str],
+    errors: list[str],
+) -> None:
+    catalogue_path = source_root / "resources" / "data" / MOD_ID / "metal_catalogue.json"
+    if not catalogue_path.is_file():
+        return
+    try:
+        catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return
+    metals = catalogue.get("entries", [])
+    dust_ores = catalogue.get("dust_ores", [])
+    crystals = catalogue.get("crystals", [])
+    metal_ids = [entry.get("id") for entry in metals if isinstance(entry, dict)]
+    ore_ids = [f"{item_id}_ore" for item_id in metal_ids] + [f"{item_id}_ore" for item_id in dust_ores] + [f"{item_id}_ore" for item_id in crystals]
+    storage_ids = [f"{item_id}_block" for item_id in metal_ids]
+    block_ids = ore_ids + storage_ids
+
+    for block_id in block_ids:
+        for path in (
+            f"assets/{MOD_ID}/blockstates/{block_id}.json",
+            f"assets/{MOD_ID}/models/block/{block_id}.json",
+            f"data/{MOD_ID}/loot_tables/blocks/{block_id}.json",
+        ):
+            if path not in names:
+                errors.append(f"generated block '{block_id}' is missing resource: {path}")
+
+    for ore_id in ore_ids:
+        texture_path = f"assets/{MOD_ID}/textures/block/{ore_id}.png"
+        if texture_path not in names:
+            errors.append(f"ore block '{ore_id}' is missing texture: {texture_path}")
+        else:
+            try:
+                dimensions = _png_dimensions(archive.read(texture_path))
+            except KeyError:
+                dimensions = None
+            if dimensions != (16, 16):
+                errors.append(f"ore texture must be 16x16 PNG: {texture_path}")
+
+    block_item_suffixes = ("_ore", "_block")
+    for item_id in item_ids:
+        if item_id.endswith(block_item_suffixes):
+            continue
+        texture_path = f"assets/{MOD_ID}/textures/item/{item_id}.png"
+        if texture_path not in names:
+            errors.append(f"item '{item_id}' is missing texture: {texture_path}")
+        else:
+            try:
+                dimensions = _png_dimensions(archive.read(texture_path))
+            except KeyError:
+                dimensions = None
+            if dimensions != (16, 16):
+                errors.append(f"item texture must be 16x16 PNG: {texture_path}")
+
+    expected_counts = {
+        f"assets/{MOD_ID}/models/item/": 1240,
+        f"assets/{MOD_ID}/models/block/": 420,
+        f"assets/{MOD_ID}/blockstates/": 420,
+        f"data/{MOD_ID}/loot_tables/blocks/": 420,
+        f"data/{MOD_ID}/recipes/": 1600,
+        f"assets/{MOD_ID}/textures/item/": 820,
+        f"assets/{MOD_ID}/textures/block/": 220,
+    }
+    for prefix, expected in expected_counts.items():
+        actual = sum(name.startswith(prefix) and name.endswith(".json" if "/models/" in prefix or "/blockstates/" in prefix or "/loot_tables/" in prefix or "/recipes/" in prefix else ".png") for name in names)
+        if actual != expected:
+            errors.append(f"expected {expected} generated resources under {prefix}, found {actual}")
+
+    required_tags = (
+        "data/forge/tags/items/ingots.json",
+        "data/forge/tags/items/nuggets.json",
+        "data/forge/tags/items/raw_materials.json",
+        "data/forge/tags/items/dusts.json",
+        "data/forge/tags/items/ores.json",
+        "data/forge/tags/items/storage_blocks.json",
+        "data/forge/tags/items/gems.json",
+        "data/forge/tags/blocks/ores.json",
+        "data/forge/tags/blocks/storage_blocks.json",
+    )
+    for path in required_tags:
+        if path not in names:
+            errors.append(f"missing generated Forge tag: {path}")
+
+
 def validate_mod(jar_path: Path | str, source_root: Path | str) -> list[str]:
     """Return validation errors; an empty list means all checks passed."""
     jar_path = Path(jar_path)
@@ -174,6 +269,8 @@ def validate_mod(jar_path: Path | str, source_root: Path | str) -> list[str]:
                 )
 
         item_ids = _registered_item_ids(source_root, errors)
+        _validate_generated_catalogue_resources(archive, name_set, source_root, item_ids, errors)
+
         for item_id in item_ids:
             model_path = f"assets/{MOD_ID}/models/item/{item_id}.json"
             if model_path not in name_set:
