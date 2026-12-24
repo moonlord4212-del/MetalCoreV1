@@ -155,13 +155,13 @@ def _validate_generated_catalogue_resources(
                 errors.append(f"item texture must be 16x16 PNG: {texture_path}")
 
     expected_counts = {
-        f"assets/{MOD_ID}/models/item/": 1240,
-        f"assets/{MOD_ID}/models/block/": 420,
-        f"assets/{MOD_ID}/blockstates/": 420,
-        f"data/{MOD_ID}/loot_tables/blocks/": 420,
+        f"assets/{MOD_ID}/models/item/": 1260,
+        f"assets/{MOD_ID}/models/block/": 430,
+        f"assets/{MOD_ID}/blockstates/": 430,
+        f"data/{MOD_ID}/loot_tables/blocks/": 430,
         f"data/{MOD_ID}/recipes/": 1800,
-        f"assets/{MOD_ID}/textures/item/": 820,
-        f"assets/{MOD_ID}/textures/block/": 220,
+        f"assets/{MOD_ID}/textures/item/": 830,
+        f"assets/{MOD_ID}/textures/block/": 230,
     }
     for prefix, expected in expected_counts.items():
         actual = sum(name.startswith(prefix) and name.endswith(".json" if "/models/" in prefix or "/blockstates/" in prefix or "/loot_tables/" in prefix or "/recipes/" in prefix else ".png") for name in names)
