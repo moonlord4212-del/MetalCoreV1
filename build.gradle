@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.metalcore'
-version = '0.4.0'
+version = '0.4.1'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -60,7 +60,7 @@ tasks.withType(ProcessResources).configureEach {
         mod_license: 'All Rights Reserved',
         mod_version: project.version,
         mod_authors: 'Arcon Team',
-        mod_description: 'Expanded planetary resource, metal and alloy catalogue'
+        mod_description: 'Expanded resources, volumetric ingots and equipment progression'
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties + [project: project] }
