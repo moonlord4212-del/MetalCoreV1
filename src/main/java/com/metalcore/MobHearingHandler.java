@@ -54,12 +54,9 @@ public final class MobHearingHandler {
 
     private static void recordSound(ServerLevel level, Vec3 position, double volume) {
         if (volume < 0.05D) return;
-        double radius = Math.min(MAX_HEARING_RADIUS, MAX_HEARING_RADIUS * Math.min(1.0D, volume));
-        if (radius < 1.0D) return;
-
         long now = level.getGameTime();
         BlockPos soundPos = BlockPos.containing(position);
-        AABB search = new AABB(position, position).inflate(radius);
+        AABB search = new AABB(position, position).inflate(MAX_HEARING_RADIUS);
         for (Monster mob : level.getEntitiesOfClass(Monster.class, search,
                 candidate -> candidate.isAlive() && candidate.getTarget() == null)) {
             double visualRange = mob.getAttributeValue(Attributes.FOLLOW_RANGE);
@@ -83,6 +80,7 @@ public final class MobHearingHandler {
 
     private static final class InvestigateSoundGoal extends Goal {
         private final Monster mob;
+        private int repathCooldown;
 
         private InvestigateSoundGoal(Monster mob) {
             this.mob = mob;
@@ -108,8 +106,12 @@ public final class MobHearingHandler {
                 mob.getNavigation().stop();
                 return;
             }
-            mob.getNavigation().moveTo(stimulus.position().getX() + 0.5D,
-                    stimulus.position().getY(), stimulus.position().getZ() + 0.5D, 1.0D);
+            if (repathCooldown > 0) repathCooldown--;
+            if (repathCooldown == 0 || mob.getNavigation().isDone()) {
+                mob.getNavigation().moveTo(stimulus.position().getX() + 0.5D,
+                        stimulus.position().getY(), stimulus.position().getZ() + 0.5D, 1.0D);
+                repathCooldown = 10;
+            }
             if (mob.distanceToSqr(Vec3.atCenterOf(stimulus.position())) <= 2.25D
                     || stimulus.expiresAt() < mob.level().getGameTime()) {
                 STIMULI.remove(mob.getUUID());
