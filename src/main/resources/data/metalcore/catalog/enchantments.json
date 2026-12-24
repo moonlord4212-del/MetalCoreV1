@@ -408,8 +408,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает время восстановления после действия.",
-      "description_en": "Reduces recovery time after an action."
+      "description_ru": "Увеличивает время восстановления после действия.",
+      "description_en": "Increases recovery time after an action."
     },
     {
       "id": "exhaustion",
@@ -960,8 +960,8 @@
         10
       ],
       "negative": true,
-      "description_ru": "Снижает время восстановления щита.",
-      "description_en": "Reduces shield recovery time."
+      "description_ru": "Увеличивает время восстановления щита.",
+      "description_en": "Increases shield recovery time."
     },
     {
       "id": "poor_stance",
@@ -3408,8 +3408,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Снижает скорость восстановления после промаха.",
-      "description_en": "Reduces recovery speed after a missed attack."
+      "description_ru": "Увеличивает скорость восстановления после промаха.",
+      "description_en": "Increases recovery speed after a missed attack."
     },
     {
       "id": "relentless",
@@ -4440,8 +4440,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает задержка после промаха.",
-      "description_en": "Reduces delay after a missed attack."
+      "description_ru": "Увеличивает задержка после промаха.",
+      "description_en": "Increases delay after a missed attack."
     },
     {
       "id": "unstable_strike",
@@ -4584,8 +4584,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает время восстановления после действия.",
-      "description_en": "Reduces recovery time after an action."
+      "description_ru": "Увеличивает время восстановления после действия.",
+      "description_en": "Increases recovery time after an action."
     },
     {
       "id": "tight_grip",
@@ -4728,8 +4728,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "Снижает время восстановления после получения урона.",
-      "description_en": "Reduces recovery time after taking damage."
+      "description_ru": "Увеличивает время восстановления после получения урона.",
+      "description_en": "Increases recovery time after taking damage."
     },
     {
       "id": "recoil",
