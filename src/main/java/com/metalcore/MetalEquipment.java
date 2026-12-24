@@ -88,7 +88,7 @@ public final class MetalEquipment {
         }
         if (metal.equals("tungsten") || metal.equals("iridium") || metal.equals("osmium")
                 || metal.equals("platinum") || metal.equals("rhenium") || metal.equals("tantalum")) {
-            return new Stats(4, 22, 38, 1500, 9.0F, 3.5F, 2.5F, 0.10F,
+            return new Stats(harvestLevel(metal), 22, 38, 1500, 9.0F, 3.5F, 2.5F, 0.10F,
                     new int[]{3, 8, 6, 4});
         }
         int h = Math.abs(metal.hashCode());
