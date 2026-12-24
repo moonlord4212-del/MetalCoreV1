@@ -7,7 +7,7 @@ Turn the 200-entry metallic catalogue into a coherent, visually differentiated r
 - 200 metallic materials (89 elemental entries + 111 named alloys), preserving all established IDs.
 - Per material: ingot, crafting nugget, raw chunk, dust, ore block, and storage block.
 - Preserve the 10 separate dust-ore resources and expand the crystal catalogue from 10 to 20 types with 10 additional gemstone ores/crystals.
-- Generate native 16×16 transparent item sprites from the approved ingot, raw-chunk, nugget, dust, and crystal masters. Recolor only; preserve silhouette, pixel placement, alpha and shading. Remove the pale/white outline from ingot preparation.
+- Generate native 16×16 transparent item sprites from the approved ingot, raw-chunk, nugget, dust, and crystal masters. Recolor only; preserve silhouette, pixel placement, alpha and shading. Tint pale/white ingot edge pixels into the material palette without deleting pixels or changing the approved silhouette.
 - Generate all 230 ore-block textures from the approved 1.20.1 lapis-ore master, recoloring only mineral pixels and preserving the stone base and fleck geometry.
 - Storage blocks use the approved vanilla iron-block visual language; the original approved rendered reference is retained under docs/references. Tint the vanilla iron-block texture with the material palette so all six faces retain the vanilla block texture.
 - Use one deterministic palette per material across ore flecks, raw chunks, ingots, nuggets, dust and storage blocks.
