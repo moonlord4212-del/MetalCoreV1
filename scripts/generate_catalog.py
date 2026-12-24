@@ -2,7 +2,7 @@
 """Build Arcon 4.0 catalogue, registrations, JSON data and 16x16 textures."""
 import json, colorsys, shutil
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
@@ -420,6 +420,48 @@ def make_textures(data):
         tint(raw,c).save(item_dir/f"raw_{i}_chunk.png"); tint(ingot,c).save(item_dir/f"{i}_ingot.png"); tint(nugget,c).save(item_dir/f"{i}_nugget.png")
         plate(c).save(item_dir/f"{i}_plate.png"); block(c).save(block_dir/f"{i}_block.png"); ore_tint(c).save(block_dir/f"{i}_ore.png")
         if m["dust"]: dust(c).save(item_dir/f"{i}_dust.png")
+        # Small clean 16x16 inventory icons; working surfaces are metal, handles stay wood.
+        base=tuple(int(c[j:j+2],16) for j in (1,3,5))
+        def icon(kind):
+            im=Image.new("RGBA",(16,16),(0,0,0,0)); d=ImageDraw.Draw(im)
+            hi=tuple(min(255,int(v*1.22)) for v in base); lo=tuple(int(v*.55) for v in base)
+            if kind=="helmet":
+                d.rectangle((4,3,11,5),fill=hi+(255,)); d.rectangle((3,5,12,10),fill=base+(255,)); d.rectangle((5,10,10,11),fill=lo+(255,))
+            elif kind=="chestplate":
+                d.polygon([(5,2),(7,3),(9,3),(11,2),(14,5),(12,8),(12,13),(4,13),(4,8),(2,5)],fill=base+(255,),outline=hi+(255,))
+                d.rectangle((7,4,8,11),fill=hi+(255,))
+            elif kind=="leggings":
+                d.rectangle((3,2,12,6),fill=hi+(255,)); d.polygon([(3,6),(7,6),(7,14),(4,14)],fill=base+(255,)); d.polygon([(8,6),(12,6),(11,14),(8,14)],fill=base+(255,))
+            elif kind=="boots":
+                d.rectangle((3,4,7,10),fill=base+(255,)); d.rectangle((9,4,13,10),fill=base+(255,)); d.rectangle((2,10,7,13),fill=hi+(255,)); d.rectangle((8,10,14,13),fill=hi+(255,))
+            elif kind=="sword":
+                d.line((4,13,12,3),fill=hi+(255,),width=3); d.line((3,12,7,15),fill=(115,78,43,255),width=2); d.line((6,10,10,13),fill=lo+(255,),width=2)
+            elif kind=="pickaxe":
+                d.line((7,5,10,14),fill=(125,85,48,255),width=2); d.line((2,5,13,3),fill=hi+(255,),width=3); d.line((2,5,4,8),fill=base+(255,),width=2)
+            elif kind=="axe":
+                d.line((7,5,10,14),fill=(125,85,48,255),width=2); d.polygon([(4,2),(12,2),(14,5),(11,8),(7,6)],fill=base+(255,),outline=hi+(255,))
+            elif kind=="shovel":
+                d.line((7,4,10,14),fill=(125,85,48,255),width=2); d.polygon([(4,2),(11,2),(12,6),(8,8),(4,6)],fill=base+(255,),outline=hi+(255,))
+            else:
+                d.line((7,6,10,14),fill=(125,85,48,255),width=2); d.line((3,3,12,3),fill=hi+(255,),width=3); d.line((5,3,5,7),fill=base+(255,),width=2)
+            return im
+        for kind in ("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe"):
+            icon(kind).save(item_dir/f"{i}_{kind}.png")
+        # Standard 64x32 armor layer textures for the vanilla humanoid armor renderer.
+        from PIL import ImageDraw
+        for layer in (1,2):
+            armor=Image.new("RGBA",(64,32),(0,0,0,0)); ad=ImageDraw.Draw(armor)
+            hi=tuple(min(255,int(v*1.18)) for v in base); shade=tuple(int(v*.58) for v in base)
+            ad.rectangle((20,0,27,7),fill=hi+(255,))
+            ad.rectangle((16,8,31,19),fill=base+(255,))
+            ad.rectangle((32,8,47,19),fill=shade+(255,))
+            ad.rectangle((0,8,15,19),fill=base+(255,))
+            ad.rectangle((48,8,63,19),fill=shade+(255,))
+            if layer==1:
+                ad.rectangle((20,20,27,31),fill=base+(255,)); ad.rectangle((28,20,35,31),fill=shade+(255,))
+            else:
+                ad.rectangle((4,20,11,31),fill=base+(255,)); ad.rectangle((12,20,19,31),fill=shade+(255,))
+            armor.save(OUT/f"assets/metalcore/textures/models/armor/{i}_layer_{layer}.png")
     for m in data["mineral_dusts"]:
         dust(m["color"]).save(item_dir/f"{m['id']}_dust.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
     for m in data["crystals"]:
