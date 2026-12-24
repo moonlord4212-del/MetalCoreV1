@@ -59,16 +59,27 @@ jobs:
       - name: Smoke-test dedicated Forge server startup
         run: |
           mkdir -p run
-          printf 'eula=true\n' > run/eula.txt
-          set +e
-          timeout 180s gradle --no-daemon runServer > run/server-smoke.log 2>&1
-          server_status=$?
-          set -e
-          if ! grep -q 'Done (' run/server-smoke.log; then
-            cat run/server-smoke.log
-            exit 1
-          fi
-          echo "Forge dedicated server reached the Done state (timeout exit: $server_status)."
+          printf 'eula=true\\n' > run/eula.txt
+          setsid gradle --no-daemon runServer > run/server-smoke.log 2>&1 &
+          server_pid=$!
+          for attempt in $(seq 1 90); do
+            if grep -q 'Done (' run/server-smoke.log; then
+              kill -- -"$server_pid" 2>/dev/null || true
+              wait "$server_pid" 2>/dev/null || true
+              echo "Forge dedicated server reached the Done state."
+              exit 0
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat run/server-smoke.log
+              exit 1
+            fi
+            sleep 2
+          done
+          cat run/server-smoke.log
+          kill -- -"$server_pid" 2>/dev/null || true
+          wait "$server_pid" 2>/dev/null || true
+          echo "Forge dedicated server did not reach the Done state within 180 seconds."
+          exit 1
       - name: Create SHA-256 checksum
         run: sha256sum build/libs/Arcon-0.4.3.jar > build/libs/Arcon-0.4.3.jar.sha256
       - uses: actions/upload-artifact@v4
