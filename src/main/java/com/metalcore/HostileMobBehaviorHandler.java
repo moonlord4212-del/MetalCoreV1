@@ -48,7 +48,7 @@ public final class HostileMobBehaviorHandler {
         if (zombie.hasCustomName()) runner.setCustomName(zombie.getCustomName());
         runner.setCustomNameVisible(zombie.isCustomNameVisible());
         if (zombie.isPersistenceRequired()) runner.setPersistenceRequired();
-        runner.setNoAi(!zombie.isNoAi());
+        runner.setNoAi(zombie.isNoAi());
         runner.setSilent(zombie.isSilent());
         runner.setInvulnerable(zombie.isInvulnerable());
         for (EquipmentSlot slot : EquipmentSlot.values()) {
