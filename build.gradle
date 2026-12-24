@@ -73,11 +73,15 @@ tasks.register('generateItemTextures') {
                 alpha > 8 && Math.min(red, Math.min(green, blue)) >= 218 &&
                     (Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue))) <= 24
             }
-            for (int x = 0; x < 16; x++) {
-                [[x,0],[x,15]].each { p -> if (pale(p[0],p[1]) && !seen[p[0]][p[1]]) { seen[p[0]][p[1]]=true; queue.add(p as int[]) } }
-            }
-            for (int y = 0; y < 16; y++) {
-                [[0,y],[15,y]].each { p -> if (pale(p[0],p[1]) && !seen[p[0]][p[1]]) { seen[p[0]][p[1]]=true; queue.add(p as int[]) } }
+            for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                if (!pale(x,y) || seen[x][y]) continue
+                boolean touchesTransparent = false
+                for (int dx=-1; dx<=1; dx++) for (int dy=-1; dy<=1; dy++) {
+                    int nx=x+dx, ny=y+dy
+                    if (nx<0 || nx>=16 || ny<0 || ny>=16) { touchesTransparent=true; continue }
+                    if (((image.getRGB(nx,ny) >>> 24) & 255) == 0) touchesTransparent=true
+                }
+                if (touchesTransparent) { seen[x][y]=true; queue.add([x,y] as int[]) }
             }
             while (!queue.isEmpty()) {
                 int[] p = queue.remove()
