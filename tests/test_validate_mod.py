@@ -34,6 +34,11 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip({"pack.mcmeta": '{"pack":{"pack_format":15}}'})
         errors = validate(self.jar)
         self.assertTrue(any("missing required entry" in error for error in errors))
+        self.assertTrue(any("ArconBoltEntity.class" in error for error in errors))
+        self.assertTrue(any("BoltItem.class" in error for error in errors))
+        self.assertTrue(any("ArconBoltRenderer.class" in error for error in errors))
+        self.assertTrue(any("models/item/bolt.json" in error for error in errors))
+        self.assertTrue(any("textures/item/bolt.png" in error for error in errors))
 
     def test_missing_catalogue_is_reported(self):
         required = {
