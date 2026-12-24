@@ -24,7 +24,13 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.3
+## Current release line — Arcon 0.4.4
+
+- Active branch: `feature/arcon-0.4.4-shields`.
+- 0.4.4 is the incremental shield-enchantment implementation update. The 0.4.3 catalogue and all unrelated categories remain unchanged.
+- Implemented shield hooks must be distinguished from effects still requiring client/mixin support; do not describe the shield category as complete until every one of its 27 entries has an observed gameplay effect.
+
+## Historical release line — Arcon 0.4.3
 
 - Active branch: `feature/arcon-0.4.3-enchantment-system`.
 - Draft PR: [#14](https://github.com/moonlord4212-del/MetalCoreV1/pull/14), based on `fix/arcon-0.4.2-gameplay-qa` at `b24de5daa066771fe96562df77fde337b5388a3b`.
