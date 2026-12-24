@@ -23,7 +23,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает максимальный запас здоровья.",
+      "description_en": "Improves maximum health."
     },
     {
       "id": "regeneration",
@@ -45,7 +47,9 @@
         0.9,
         1
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость восстановления здоровья.",
+      "description_en": "Improves health regeneration."
     },
     {
       "id": "resilience",
@@ -67,7 +71,9 @@
         22.5,
         25
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает получаемый урон.",
+      "description_en": "Improves incoming damage."
     },
     {
       "id": "resistance",
@@ -89,7 +95,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает длительность и сила негативных эффектов.",
+      "description_en": "Improves duration and strength of negative status effects."
     },
     {
       "id": "vampiric_protection",
@@ -111,7 +119,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает ответный урон нападающему.",
+      "description_en": "Improves damage returned to an attacker."
     },
     {
       "id": "unyielding",
@@ -133,7 +143,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сопротивление отбрасыванию.",
+      "description_en": "Improves knockback resistance."
     },
     {
       "id": "swiftness_armor",
@@ -155,7 +167,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость передвижения.",
+      "description_en": "Improves movement speed."
     },
     {
       "id": "saturation",
@@ -177,7 +191,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает расход сытости.",
+      "description_en": "Improves hunger consumption."
     },
     {
       "id": "stealth",
@@ -199,7 +215,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает заметность для противников.",
+      "description_en": "Improves visibility to hostile creatures."
     },
     {
       "id": "agility",
@@ -221,7 +239,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает высота прыжка.",
+      "description_en": "Improves jump height."
     },
     {
       "id": "exhaustion_protection",
@@ -243,7 +263,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает накопление усталости.",
+      "description_en": "Improves exhaustion accumulation."
     },
     {
       "id": "counterstrike",
@@ -265,7 +287,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает ответный толчок атакующего.",
+      "description_en": "Improves counter-force against an attacker."
     },
     {
       "id": "evasion",
@@ -287,7 +311,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс избежать удара.",
+      "description_en": "Improves chance to evade an attack."
     },
     {
       "id": "guardian_pulse",
@@ -309,7 +335,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает защитный импульс вокруг владельца.",
+      "description_en": "Improves protective pulse around the wearer."
     },
     {
       "id": "experience_collection",
@@ -331,7 +359,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает радиус притяжения опыта.",
+      "description_en": "Improves experience pickup radius."
     },
     {
       "id": "tenacity",
@@ -353,7 +383,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает защита при низком здоровье.",
+      "description_en": "Improves defence at low health."
     },
     {
       "id": "helplessness",
@@ -375,7 +407,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость восстановления после действия.",
+      "description_en": "Worsens recovery speed after an action."
     },
     {
       "id": "exhaustion",
@@ -397,7 +431,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает естественное восстановление здоровья.",
+      "description_en": "Worsens natural health regeneration."
     },
     {
       "id": "brittle_bones",
@@ -419,7 +455,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает урон от падения.",
+      "description_en": "Worsens fall damage."
     },
     {
       "id": "stun_susceptibility",
@@ -441,7 +479,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает уязвимость к оглушению.",
+      "description_en": "Worsens susceptibility to stun."
     },
     {
       "id": "vulnerable_back",
@@ -463,7 +503,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает урон от атак со спины.",
+      "description_en": "Worsens damage from attacks from behind."
     },
     {
       "id": "weak_heart",
@@ -485,7 +527,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает максимальный запас здоровья.",
+      "description_en": "Worsens maximum health."
     },
     {
       "id": "ringing_armor",
@@ -507,7 +551,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает слышимость шагов и действий.",
+      "description_en": "Worsens audibility of footsteps and actions."
     },
     {
       "id": "heaviness",
@@ -529,7 +575,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость передвижения.",
+      "description_en": "Worsens movement speed."
     },
     {
       "id": "fragility",
@@ -551,7 +599,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает расход прочности предмета.",
+      "description_en": "Worsens item durability loss."
     },
     {
       "id": "vulnerability",
@@ -573,7 +623,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает получаемый урон.",
+      "description_en": "Worsens incoming damage."
     },
     {
       "id": "insatiability",
@@ -595,7 +647,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает расход сытости.",
+      "description_en": "Worsens hunger consumption."
     },
     {
       "id": "weakness_armor",
@@ -617,7 +671,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает наносимый урон.",
+      "description_en": "Worsens outgoing damage."
     },
     {
       "id": "constriction",
@@ -639,7 +695,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость атаки.",
+      "description_en": "Worsens attack speed."
     },
     {
       "id": "bleeding_armor",
@@ -661,7 +719,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает кровотечение при получении удара.",
+      "description_en": "Worsens bleeding when struck."
     },
     {
       "id": "curse_of_pain",
@@ -683,7 +743,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает получаемый критический урон.",
+      "description_en": "Worsens critical damage received."
     },
     {
       "id": "repulse",
@@ -705,7 +767,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает отбрасывание противника при блокировании.",
+      "description_en": "Improves knockback dealt when blocking."
     },
     {
       "id": "wide_guard",
@@ -727,7 +791,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает угол защиты щитом.",
+      "description_en": "Improves shield protection angle."
     },
     {
       "id": "stance",
@@ -749,7 +815,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сопротивление отбрасыванию при блокировании.",
+      "description_en": "Improves knockback resistance while blocking."
     },
     {
       "id": "quick_grip",
@@ -771,7 +839,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость восстановления щита после блока.",
+      "description_en": "Improves shield recovery speed after a block."
     },
     {
       "id": "interception",
@@ -793,7 +863,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сохранение прочности при блокировании снарядов.",
+      "description_en": "Improves durability preservation when blocking projectiles."
     },
     {
       "id": "heaviness_shield",
@@ -815,7 +887,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает замедление при использовании щита.",
+      "description_en": "Worsens movement slowdown while using a shield."
     },
     {
       "id": "fragility_shield",
@@ -837,7 +911,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает потеря прочности щита.",
+      "description_en": "Worsens shield durability loss."
     },
     {
       "id": "narrow_guard",
@@ -859,7 +935,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает угол защиты щитом.",
+      "description_en": "Worsens shield protection angle."
     },
     {
       "id": "weak_grip",
@@ -881,7 +959,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает время восстановления щита.",
+      "description_en": "Worsens shield recovery time."
     },
     {
       "id": "poor_stance",
@@ -903,7 +983,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает устойчивость владельца при блокировании.",
+      "description_en": "Worsens stability while blocking."
     },
     {
       "id": "hardened_edge",
@@ -925,7 +1007,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сохранение прочности при блокировании ударов.",
+      "description_en": "Improves durability preservation when blocking melee attacks."
     },
     {
       "id": "shockwave",
@@ -947,7 +1031,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "После успешного блока создаёт вокруг владельца ответную ударную волну.",
+      "description_en": "A successful block creates a retaliatory shockwave around the wielder."
     },
     {
       "id": "shield_overload",
@@ -969,7 +1055,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость поворота при поднятом щите.",
+      "description_en": "Worsens turning speed with the shield raised."
     },
     {
       "id": "shield_cracks",
@@ -991,7 +1079,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает прочность щита при блокировании.",
+      "description_en": "Worsens shield durability under block pressure."
     },
     {
       "id": "imbalance",
@@ -1013,7 +1103,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает задержка поднятия щита после сильного удара.",
+      "description_en": "Worsens shield raise delay after a heavy hit."
     },
     {
       "id": "slippery_grip",
@@ -1035,7 +1127,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает риск выронить щит.",
+      "description_en": "Worsens chance to drop the shield."
     },
     {
       "id": "weak_coating",
@@ -1057,7 +1151,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает прочность щита при блокировании снарядов.",
+      "description_en": "Worsens shield durability when blocking projectiles."
     },
     {
       "id": "counterblow",
@@ -1079,7 +1175,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает ответный удар после успешного блока.",
+      "description_en": "Improves counterattack after a successful block."
     },
     {
       "id": "firm_grip",
@@ -1101,7 +1199,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает защита от отключения щита топором.",
+      "description_en": "Improves resistance to axe disabling."
     },
     {
       "id": "light_grip",
@@ -1123,7 +1223,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сохранение скорости при поднятом щите.",
+      "description_en": "Improves movement speed while the shield is raised."
     },
     {
       "id": "overbalance",
@@ -1145,7 +1247,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сохранение возможности бежать после блока.",
+      "description_en": "Improves ability to keep sprinting after a block."
     },
     {
       "id": "solid_body",
@@ -1167,7 +1271,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сопротивление отбрасыванию от снарядов при блоке.",
+      "description_en": "Improves knockback resistance from blocked projectiles."
     },
     {
       "id": "clumsiness_shield",
@@ -1189,7 +1295,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость атаки после блокирования.",
+      "description_en": "Worsens attack speed after blocking."
     },
     {
       "id": "short_breath",
@@ -1211,7 +1319,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает возможность бега после блокирования.",
+      "description_en": "Improves ability to sprint after blocking."
     },
     {
       "id": "weakened_handle",
@@ -1233,7 +1343,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает уязвимость щита к ударам топором.",
+      "description_en": "Worsens shield vulnerability to axe hits."
     },
     {
       "id": "open_side",
@@ -1255,7 +1367,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает защита от атак сбоку.",
+      "description_en": "Worsens protection against side attacks."
     },
     {
       "id": "bad_balance",
@@ -1277,7 +1391,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость поворота после блокирования.",
+      "description_en": "Worsens turning speed after blocking."
     },
     {
       "id": "power",
@@ -1299,7 +1415,9 @@
         5,
         5.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон от попадания.",
+      "description_en": "Improves hit damage."
     },
     {
       "id": "piercing",
@@ -1321,7 +1439,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает пробитие брони цели.",
+      "description_en": "Improves target armour penetration."
     },
     {
       "id": "demolisher",
@@ -1343,7 +1463,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по бронированным целям.",
+      "description_en": "Improves damage against armoured targets."
     },
     {
       "id": "crushing",
@@ -1365,7 +1487,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по целям с полным здоровьем.",
+      "description_en": "Improves damage against targets at full health."
     },
     {
       "id": "accuracy",
@@ -1387,7 +1511,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает точность попадания.",
+      "description_en": "Improves hit accuracy."
     },
     {
       "id": "impaler",
@@ -1409,7 +1535,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает число целей, пробиваемых одним снарядом.",
+      "description_en": "Improves number of targets pierced by one projectile."
     },
     {
       "id": "distant_target",
@@ -1431,7 +1559,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по удалённым целям.",
+      "description_en": "Improves damage against distant targets."
     },
     {
       "id": "long_range",
@@ -1453,7 +1583,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает дальность полёта снаряда.",
+      "description_en": "Improves projectile range."
     },
     {
       "id": "distance_damage",
@@ -1475,7 +1607,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон на дальней дистанции.",
+      "description_en": "Improves long-range damage."
     },
     {
       "id": "quick_draw",
@@ -1497,7 +1631,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость натяжения тетивы.",
+      "description_en": "Improves bow draw speed."
     },
     {
       "id": "light_hand",
@@ -1519,7 +1655,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замедление при натяжении тетивы.",
+      "description_en": "Improves movement slowdown while drawing."
     },
     {
       "id": "rapid_fire",
@@ -1541,7 +1679,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает задержка между выстрелами.",
+      "description_en": "Improves delay between shots."
     },
     {
       "id": "reaction",
@@ -1563,7 +1703,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость подготовки к следующему выстрелу.",
+      "description_en": "Improves recovery before the next shot."
     },
     {
       "id": "steady_hand",
@@ -1585,7 +1727,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает точность при движении.",
+      "description_en": "Improves accuracy while moving."
     },
     {
       "id": "preservation",
@@ -1607,7 +1751,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "lucky_shot",
@@ -1629,7 +1775,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс усиленного выстрела.",
+      "description_en": "Improves chance of a powerful shot."
     },
     {
       "id": "experienced",
@@ -1651,7 +1799,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает получение опыта за попадания.",
+      "description_en": "Improves experience gained from hits."
     },
     {
       "id": "infinity_arcon",
@@ -1673,7 +1823,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает расход боеприпасов.",
+      "description_en": "Improves ammunition consumption."
     },
     {
       "id": "knockback_arcon",
@@ -1695,7 +1847,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сила отбрасывания цели.",
+      "description_en": "Improves target knockback."
     },
     {
       "id": "stun",
@@ -1717,7 +1871,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает оглушение цели.",
+      "description_en": "Improves target stun."
     },
     {
       "id": "dash_break",
@@ -1739,7 +1895,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает прерывание рывка цели.",
+      "description_en": "Improves interrupting a target's dash."
     },
     {
       "id": "restraint",
@@ -1761,7 +1919,9 @@
         50,
         55
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замедление цели.",
+      "description_en": "Improves target movement speed."
     },
     {
       "id": "stabilization",
@@ -1783,7 +1943,9 @@
         90,
         95
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает влияние гравитации на полёт.",
+      "description_en": "Improves gravity affecting projectile flight."
     },
     {
       "id": "weightlessness",
@@ -1805,7 +1967,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает гравитация снаряда.",
+      "description_en": "Improves projectile gravity."
     },
     {
       "id": "flame_shot",
@@ -1827,7 +1991,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает поджигание цели.",
+      "description_en": "Improves setting targets on fire."
     },
     {
       "id": "ice_arrow",
@@ -1849,7 +2015,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замораживание цели.",
+      "description_en": "Improves freezing targets."
     },
     {
       "id": "zeus_arrow",
@@ -1871,7 +2039,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс вызвать удар молнии.",
+      "description_en": "Improves chance to summon lightning."
     },
     {
       "id": "acid_arrow",
@@ -1893,7 +2063,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кислотное воздействие на цель.",
+      "description_en": "Improves acid effect on the target."
     },
     {
       "id": "poisoning",
@@ -1915,7 +2087,9 @@
         6,
         6.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает отравление цели.",
+      "description_en": "Improves target poisoning."
     },
     {
       "id": "wither",
@@ -1937,7 +2111,9 @@
         5,
         5.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает иссушение цели.",
+      "description_en": "Improves target withering."
     },
     {
       "id": "lacerations",
@@ -1959,7 +2135,9 @@
         5,
         5.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кровотечение цели.",
+      "description_en": "Improves target bleeding."
     },
     {
       "id": "black_microhole",
@@ -1981,7 +2159,9 @@
         2.6,
         3
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает притягивание целей к точке попадания.",
+      "description_en": "Improves pulling targets toward the impact point."
     },
     {
       "id": "crossbow_power",
@@ -2003,7 +2183,9 @@
         5,
         5.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон от попадания.",
+      "description_en": "Improves hit damage."
     },
     {
       "id": "crossbow_piercing",
@@ -2025,7 +2207,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает пробитие брони цели.",
+      "description_en": "Improves target armour penetration."
     },
     {
       "id": "crossbow_demolisher",
@@ -2047,7 +2231,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по бронированным целям.",
+      "description_en": "Improves damage against armoured targets."
     },
     {
       "id": "crossbow_crushing",
@@ -2069,7 +2255,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по целям с полным здоровьем.",
+      "description_en": "Improves damage against targets at full health."
     },
     {
       "id": "crossbow_accuracy",
@@ -2091,7 +2279,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает точность попадания.",
+      "description_en": "Improves hit accuracy."
     },
     {
       "id": "crossbow_distant_target",
@@ -2113,7 +2303,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по удалённым целям.",
+      "description_en": "Improves damage against distant targets."
     },
     {
       "id": "crossbow_long_range",
@@ -2135,7 +2327,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает дальность полёта снаряда.",
+      "description_en": "Improves projectile range."
     },
     {
       "id": "crossbow_distance_damage",
@@ -2157,7 +2351,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон на дальней дистанции.",
+      "description_en": "Improves long-range damage."
     },
     {
       "id": "heavy_bolt",
@@ -2179,7 +2375,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает масса и отбрасывающая сила болта.",
+      "description_en": "Improves bolt mass and knockback."
     },
     {
       "id": "quick_reload",
@@ -2201,7 +2399,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость перезарядки арбалета.",
+      "description_en": "Improves crossbow reload speed."
     },
     {
       "id": "crossbow_light_hand",
@@ -2223,7 +2423,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замедление при перезарядке.",
+      "description_en": "Improves movement slowdown while reloading."
     },
     {
       "id": "crossbow_rapid_fire",
@@ -2245,7 +2447,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает задержка между выстрелами.",
+      "description_en": "Improves delay between shots."
     },
     {
       "id": "crossbow_reaction",
@@ -2267,7 +2471,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость подготовки к следующему выстрелу.",
+      "description_en": "Improves recovery before the next shot."
     },
     {
       "id": "crossbow_steady_hand",
@@ -2289,7 +2495,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает точность при движении.",
+      "description_en": "Improves accuracy while moving."
     },
     {
       "id": "brace",
@@ -2311,7 +2519,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает точность при стрельбе без движения.",
+      "description_en": "Improves accuracy while stationary."
     },
     {
       "id": "siege_stance",
@@ -2333,7 +2543,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон при стрельбе без движения.",
+      "description_en": "Improves damage while stationary."
     },
     {
       "id": "crossbow_preservation",
@@ -2355,7 +2567,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "crossbow_lucky_shot",
@@ -2377,7 +2591,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс усиленного выстрела.",
+      "description_en": "Improves chance of a powerful shot."
     },
     {
       "id": "crossbow_experienced",
@@ -2399,7 +2615,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает получение опыта за попадания.",
+      "description_en": "Improves experience gained from hits."
     },
     {
       "id": "crossbow_infinity",
@@ -2421,7 +2639,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает расход боеприпасов.",
+      "description_en": "Improves ammunition consumption."
     },
     {
       "id": "shrapnel",
@@ -2443,7 +2663,9 @@
         11,
         12
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "При попадании болт разделяется на несколько отдельных осколочных болтов.",
+      "description_en": "On impact, the bolt splits into several separate shrapnel bolts."
     },
     {
       "id": "explosive_bolt",
@@ -2465,7 +2687,9 @@
         2.6,
         3
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает взрыв при попадании болта.",
+      "description_en": "Improves explosion on bolt impact."
     },
     {
       "id": "shockwave_bolt",
@@ -2487,7 +2711,9 @@
         3.6,
         4
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает ударная волна при попадании болта.",
+      "description_en": "Improves shockwave on bolt impact."
     },
     {
       "id": "piercing_volley",
@@ -2509,7 +2735,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает число целей, пробиваемых одним снарядом.",
+      "description_en": "Improves number of targets pierced by one projectile."
     },
     {
       "id": "crossbow_stun",
@@ -2531,7 +2759,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает оглушение цели.",
+      "description_en": "Improves target stun."
     },
     {
       "id": "crossbow_dash_break",
@@ -2553,7 +2783,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает прерывание рывка цели.",
+      "description_en": "Improves interrupting a target's dash."
     },
     {
       "id": "crossbow_restraint",
@@ -2575,7 +2807,9 @@
         50,
         55
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замедление цели.",
+      "description_en": "Improves target movement speed."
     },
     {
       "id": "crossbow_stabilization",
@@ -2597,7 +2831,9 @@
         90,
         95
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает влияние гравитации на полёт.",
+      "description_en": "Improves gravity affecting projectile flight."
     },
     {
       "id": "crossbow_weightlessness",
@@ -2619,7 +2855,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает гравитация снаряда.",
+      "description_en": "Improves projectile gravity."
     },
     {
       "id": "crossbow_flame",
@@ -2641,7 +2879,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает поджигание цели.",
+      "description_en": "Improves setting targets on fire."
     },
     {
       "id": "ice_bolt",
@@ -2663,7 +2903,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замораживание цели.",
+      "description_en": "Improves freezing targets."
     },
     {
       "id": "crossbow_zeus",
@@ -2685,7 +2927,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс вызвать удар молнии.",
+      "description_en": "Improves chance to summon lightning."
     },
     {
       "id": "acid_bolt",
@@ -2707,7 +2951,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кислотное воздействие на цель.",
+      "description_en": "Improves acid effect on the target."
     },
     {
       "id": "crossbow_poison",
@@ -2729,7 +2975,9 @@
         6,
         6.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает отравление цели.",
+      "description_en": "Improves target poisoning."
     },
     {
       "id": "crossbow_wither",
@@ -2751,7 +2999,9 @@
         5,
         5.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает иссушение цели.",
+      "description_en": "Improves target withering."
     },
     {
       "id": "crossbow_lacerations",
@@ -2773,7 +3023,9 @@
         5,
         5.5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кровотечение цели.",
+      "description_en": "Improves target bleeding."
     },
     {
       "id": "crossbow_black_microhole",
@@ -2795,7 +3047,9 @@
         2.6,
         3
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает притягивание целей к точке попадания.",
+      "description_en": "Improves pulling targets toward the impact point."
     },
     {
       "id": "crusher",
@@ -2817,7 +3071,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по целям с полным здоровьем.",
+      "description_en": "Improves damage against targets at full health."
     },
     {
       "id": "executioner",
@@ -2839,7 +3095,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по целям с низким здоровьем.",
+      "description_en": "Improves damage against low-health targets."
     },
     {
       "id": "armor_piercer",
@@ -2861,7 +3119,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает пробитие брони цели.",
+      "description_en": "Improves target armour penetration."
     },
     {
       "id": "armor_breaker",
@@ -2883,7 +3143,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по бронированным целям.",
+      "description_en": "Improves damage against armoured targets."
     },
     {
       "id": "bloodletter",
@@ -2905,7 +3167,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кровотечение цели.",
+      "description_en": "Improves target bleeding."
     },
     {
       "id": "splitter",
@@ -2927,7 +3191,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по защищённым целям.",
+      "description_en": "Improves damage against protected targets."
     },
     {
       "id": "large_enemy_slayer",
@@ -2949,7 +3215,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по крупным противникам.",
+      "description_en": "Improves damage against large enemies."
     },
     {
       "id": "butcher",
@@ -2971,7 +3239,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по существам.",
+      "description_en": "Improves damage against creatures."
     },
     {
       "id": "weak_point",
@@ -2993,7 +3263,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс критического удара.",
+      "description_en": "Improves critical hit chance."
     },
     {
       "id": "combo_strike",
@@ -3015,7 +3287,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон последовательных ударов.",
+      "description_en": "Improves damage of consecutive strikes."
     },
     {
       "id": "quick_blade",
@@ -3037,7 +3311,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость атаки.",
+      "description_en": "Improves attack speed."
     },
     {
       "id": "lightning_speed",
@@ -3059,7 +3335,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает восстановление после атаки.",
+      "description_en": "Improves recovery after an attack."
     },
     {
       "id": "battle_rhythm",
@@ -3081,7 +3359,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость серии ударов.",
+      "description_en": "Improves combo speed."
     },
     {
       "id": "light_hand_melee",
@@ -3103,7 +3383,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замедление при замахе.",
+      "description_en": "Improves movement slowdown while swinging."
     },
     {
       "id": "reflex",
@@ -3125,7 +3407,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает восстановление после промаха.",
+      "description_en": "Improves recovery after a missed attack."
     },
     {
       "id": "relentless",
@@ -3147,7 +3431,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость движения во время натиска.",
+      "description_en": "Improves movement speed during a charge."
     },
     {
       "id": "dancing_blade",
@@ -3169,7 +3455,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость поворота во время атаки.",
+      "description_en": "Improves turning speed during an attack."
     },
     {
       "id": "combat_readiness",
@@ -3191,7 +3479,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает скорость первого удара.",
+      "description_en": "Improves speed of the first strike."
     },
     {
       "id": "series",
@@ -3213,7 +3503,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс продолжить серию ударов.",
+      "description_en": "Improves chance to continue a combo."
     },
     {
       "id": "counterattack",
@@ -3235,7 +3527,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает ответная атака после уклонения.",
+      "description_en": "Improves counterattack after dodging."
     },
     {
       "id": "stunning_blow",
@@ -3257,7 +3551,9 @@
         27,
         30
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает оглушение цели.",
+      "description_en": "Improves target stun."
     },
     {
       "id": "interruption",
@@ -3279,7 +3575,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает прерывание рывка цели.",
+      "description_en": "Improves interrupting a target's dash."
     },
     {
       "id": "trip",
@@ -3301,7 +3599,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сбивание противника с ног.",
+      "description_en": "Improves knocking an opponent down."
     },
     {
       "id": "disarm",
@@ -3323,7 +3623,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Может выбить удерживаемый предмет из рук противника.",
+      "description_en": "Can knock the item held by an opponent out of their hand."
     },
     {
       "id": "melee_restraint",
@@ -3345,7 +3647,9 @@
         49.5,
         55
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замедление цели.",
+      "description_en": "Improves target movement speed."
     },
     {
       "id": "disarming_strike",
@@ -3367,7 +3671,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость атаки.",
+      "description_en": "Improves attack speed."
     },
     {
       "id": "knockback_strike",
@@ -3389,7 +3695,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сила отбрасывания цели.",
+      "description_en": "Improves target knockback."
     },
     {
       "id": "distance_break",
@@ -3411,7 +3719,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сила отбрасывания цели.",
+      "description_en": "Improves target knockback."
     },
     {
       "id": "heavy_strike",
@@ -3433,7 +3743,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает эффективность ударов по поднятому щиту.",
+      "description_en": "Improves effectiveness against a raised shield."
     },
     {
       "id": "charge_interrupt",
@@ -3455,7 +3767,9 @@
         90,
         100
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает прерывание рывка цели.",
+      "description_en": "Improves interrupting a target's dash."
     },
     {
       "id": "flame_blade",
@@ -3477,7 +3791,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает поджигание цели.",
+      "description_en": "Improves setting targets on fire."
     },
     {
       "id": "ice_blade",
@@ -3499,7 +3815,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает замораживание цели.",
+      "description_en": "Improves freezing targets."
     },
     {
       "id": "storm_blade",
@@ -3521,7 +3839,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает шанс вызвать удар молнии.",
+      "description_en": "Improves chance to summon lightning."
     },
     {
       "id": "poison_blade",
@@ -3543,7 +3863,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает отравление цели.",
+      "description_en": "Improves target poisoning."
     },
     {
       "id": "wither_strike",
@@ -3565,7 +3887,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает иссушение цели.",
+      "description_en": "Improves target withering."
     },
     {
       "id": "acid_trail",
@@ -3587,7 +3911,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кислотное воздействие на цель.",
+      "description_en": "Improves acid effect on the target."
     },
     {
       "id": "melee_lacerations",
@@ -3609,7 +3935,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает кровотечение цели.",
+      "description_en": "Improves target bleeding."
     },
     {
       "id": "dark_strike",
@@ -3631,7 +3959,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает дополнительный магический урон.",
+      "description_en": "Improves additional magic damage."
     },
     {
       "id": "devourer",
@@ -3653,7 +3983,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает восстановление здоровья за нанесённый урон.",
+      "description_en": "Improves health restored from damage dealt."
     },
     {
       "id": "energy_discharge",
@@ -3675,7 +4007,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает энергетический урон по цели.",
+      "description_en": "Improves energy damage to a target."
     },
     {
       "id": "vampirism",
@@ -3697,7 +4031,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает восстановление здоровья за нанесённый урон.",
+      "description_en": "Improves health restored from damage dealt."
     },
     {
       "id": "absorption",
@@ -3719,7 +4055,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "После убийства поглощает часть силы поверженного существа.",
+      "description_en": "Absorbs part of a defeated creature's strength after a kill."
     },
     {
       "id": "tireless_fighter",
@@ -3741,7 +4079,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает расход выносливости в бою.",
+      "description_en": "Improves stamina consumption in combat."
     },
     {
       "id": "melee_experienced",
@@ -3763,7 +4103,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает получение опыта за попадания.",
+      "description_en": "Improves experience gained from hits."
     },
     {
       "id": "melee_preservation",
@@ -3785,7 +4127,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "finisher",
@@ -3807,7 +4151,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по целям с низким здоровьем.",
+      "description_en": "Improves damage against low-health targets."
     },
     {
       "id": "hunter",
@@ -3829,7 +4175,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон по враждебным существам.",
+      "description_en": "Improves damage against hostile creatures."
     },
     {
       "id": "blade_master",
@@ -3851,7 +4199,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон от попадания.",
+      "description_en": "Improves hit damage."
     },
     {
       "id": "whirlwind",
@@ -3873,7 +4223,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Один взмах может задеть несколько находящихся рядом противников.",
+      "description_en": "One swing can hit several nearby opponents."
     },
     {
       "id": "last_onslaught",
@@ -3895,7 +4247,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает урон при низком здоровье владельца.",
+      "description_en": "Improves damage while the wielder is at low health."
     },
     {
       "id": "dull_blade",
@@ -3917,7 +4271,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет наносимый урон.",
+      "description_en": "Reduces outgoing damage."
     },
     {
       "id": "weak_strike",
@@ -3939,7 +4295,9 @@
         27,
         30
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет наносимый урон.",
+      "description_en": "Reduces outgoing damage."
     },
     {
       "id": "melee_cracks",
@@ -3961,7 +4319,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет стабильность наносимого урона.",
+      "description_en": "Reduces damage consistency."
     },
     {
       "id": "crooked_blade",
@@ -3983,7 +4343,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет точность ударов.",
+      "description_en": "Reduces strike accuracy."
     },
     {
       "id": "poor_sharpening",
@@ -4005,7 +4367,9 @@
         27,
         30
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет эффективность повреждения брони.",
+      "description_en": "Reduces armour damage effectiveness."
     },
     {
       "id": "brittle_edge",
@@ -4027,7 +4391,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает расход прочности предмета.",
+      "description_en": "Worsens item durability loss."
     },
     {
       "id": "weak_tip",
@@ -4049,7 +4415,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет пробитие брони.",
+      "description_en": "Reduces armour penetration."
     },
     {
       "id": "heavy_miss",
@@ -4071,7 +4439,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет задержка после промаха.",
+      "description_en": "Reduces delay after a missed attack."
     },
     {
       "id": "unstable_strike",
@@ -4093,7 +4463,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет стабильность наносимого урона.",
+      "description_en": "Reduces damage consistency."
     },
     {
       "id": "reverse_blade",
@@ -4115,7 +4487,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет урон владельцу при атаке.",
+      "description_en": "Reduces damage to the wielder on attack."
     },
     {
       "id": "slow_blade",
@@ -4137,7 +4511,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость атаки.",
+      "description_en": "Worsens attack speed."
     },
     {
       "id": "heavy_handle",
@@ -4159,7 +4535,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость передвижения.",
+      "description_en": "Worsens movement speed."
     },
     {
       "id": "melee_poor_balance",
@@ -4181,7 +4559,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость поворота в бою.",
+      "description_en": "Reduces turning speed in combat."
     },
     {
       "id": "long_recovery",
@@ -4203,7 +4583,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость восстановления после действия.",
+      "description_en": "Worsens recovery speed after an action."
     },
     {
       "id": "tight_grip",
@@ -4225,7 +4607,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость начала атаки.",
+      "description_en": "Reduces attack start-up speed."
     },
     {
       "id": "clumsy",
@@ -4247,7 +4631,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость передвижения.",
+      "description_en": "Worsens movement speed."
     },
     {
       "id": "broken_rhythm",
@@ -4269,7 +4655,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет предсказуемость интервалов между ударами.",
+      "description_en": "Reduces consistency of intervals between strikes."
     },
     {
       "id": "melee_overload",
@@ -4291,7 +4679,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость серии ударов.",
+      "description_en": "Reduces combo speed."
     },
     {
       "id": "weak_handle",
@@ -4313,7 +4703,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость передвижения владельца.",
+      "description_en": "Reduces wielder movement speed."
     },
     {
       "id": "late_reaction",
@@ -4335,7 +4727,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет восстановление после получения урона.",
+      "description_en": "Reduces recovery after taking damage."
     },
     {
       "id": "recoil",
@@ -4357,7 +4751,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет отбрасывание владельца.",
+      "description_en": "Reduces knockback applied to the wielder."
     },
     {
       "id": "self_trip",
@@ -4379,7 +4775,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость передвижения владельца.",
+      "description_en": "Reduces wielder movement speed."
     },
     {
       "id": "open_stance",
@@ -4401,7 +4799,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает получаемый урон.",
+      "description_en": "Worsens incoming damage."
     },
     {
       "id": "loss_balance",
@@ -4423,7 +4823,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость передвижения владельца.",
+      "description_en": "Reduces wielder movement speed."
     },
     {
       "id": "weak_guard",
@@ -4445,7 +4847,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет эффективность защиты.",
+      "description_en": "Reduces defensive effectiveness."
     },
     {
       "id": "poor_counter",
@@ -4467,7 +4871,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет эффективность контратаки.",
+      "description_en": "Reduces counterattack effectiveness."
     },
     {
       "id": "unstable_grip",
@@ -4489,7 +4895,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет риск срыва атаки.",
+      "description_en": "Reduces chance of an interrupted attack."
     },
     {
       "id": "blind_swing",
@@ -4511,7 +4919,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет точность при движении.",
+      "description_en": "Reduces accuracy while moving."
     },
     {
       "id": "weak_swing",
@@ -4533,7 +4943,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет сила отбрасывания цели.",
+      "description_en": "Reduces target knockback."
     },
     {
       "id": "open_hand",
@@ -4555,7 +4967,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает получаемый урон.",
+      "description_en": "Worsens incoming damage."
     },
     {
       "id": "bleeding_handle",
@@ -4577,7 +4991,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет кровотечение владельца.",
+      "description_en": "Reduces wielder bleeding."
     },
     {
       "id": "poison_handle",
@@ -4599,7 +5015,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет отравление владельца.",
+      "description_en": "Reduces wielder poisoning."
     },
     {
       "id": "frostbite",
@@ -4621,7 +5039,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет скорость передвижения владельца.",
+      "description_en": "Reduces wielder movement speed."
     },
     {
       "id": "overheat",
@@ -4643,7 +5063,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость атаки.",
+      "description_en": "Worsens attack speed."
     },
     {
       "id": "owner_wither",
@@ -4665,7 +5087,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет иссушение владельца.",
+      "description_en": "Reduces wielder withering."
     },
     {
       "id": "fatigue",
@@ -4687,7 +5111,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость атаки.",
+      "description_en": "Worsens attack speed."
     },
     {
       "id": "weakness_melee",
@@ -4709,7 +5135,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает наносимый урон.",
+      "description_en": "Worsens outgoing damage."
     },
     {
       "id": "dizziness",
@@ -4731,7 +5159,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет дезориентация владельца.",
+      "description_en": "Reduces wielder disorientation."
     },
     {
       "id": "heavy_breathing",
@@ -4753,7 +5183,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет возможность бега владельца.",
+      "description_en": "Reduces wielder sprinting ability."
     },
     {
       "id": "cursed_bond",
@@ -4775,7 +5207,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет ответный урон владельцу при получении удара.",
+      "description_en": "Reduces damage to the wielder when struck."
     },
     {
       "id": "durability_eater",
@@ -4797,7 +5231,9 @@
         90,
         100
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает расход прочности предмета.",
+      "description_en": "Worsens item durability loss."
     },
     {
       "id": "rust",
@@ -4819,7 +5255,9 @@
         9,
         10
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет сохранение силы оружия в бою.",
+      "description_en": "Reduces weapon power retention in combat."
     },
     {
       "id": "slippery_handle",
@@ -4841,7 +5279,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет риск выронить оружие.",
+      "description_en": "Reduces chance to drop the weapon."
     },
     {
       "id": "brittle_metal",
@@ -4863,7 +5303,9 @@
         90,
         100
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает расход прочности предмета.",
+      "description_en": "Worsens item durability loss."
     },
     {
       "id": "unstable_power",
@@ -4885,7 +5327,9 @@
         27,
         30
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет стабильность наносимого урона.",
+      "description_en": "Reduces damage consistency."
     },
     {
       "id": "heavy_tip",
@@ -4907,7 +5351,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ухудшает скорость атаки.",
+      "description_en": "Worsens attack speed."
     },
     {
       "id": "bad_geometry",
@@ -4929,7 +5375,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет точность против движущихся целей.",
+      "description_en": "Reduces accuracy against moving targets."
     },
     {
       "id": "reverse_impulse",
@@ -4951,7 +5399,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет отбрасывание владельца.",
+      "description_en": "Reduces knockback applied to the wielder."
     },
     {
       "id": "miss_curse",
@@ -4973,7 +5423,9 @@
         45,
         50
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет штраф к урону после промаха.",
+      "description_en": "Reduces damage penalty after a miss."
     },
     {
       "id": "unreliable_weapon",
@@ -4995,7 +5447,9 @@
         18,
         20
       ],
-      "negative": true
+      "negative": true,
+      "description_ru": "Ослабляет риск временной потери возможности атаковать.",
+      "description_en": "Reduces chance to temporarily disable attacks."
     },
     {
       "id": "vein_miner",
@@ -5017,7 +5471,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает добыча всей связанной жилы одинаковой руды.",
+      "description_en": "Improves mining an entire connected vein of the same ore."
     },
     {
       "id": "deep_mining",
@@ -5039,7 +5495,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает добыча руды на большей глубине.",
+      "description_en": "Improves mining ore at greater depth."
     },
     {
       "id": "reinforced_tip",
@@ -5061,7 +5519,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "crusher_tool",
@@ -5083,7 +5543,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает дополнительный выход руды.",
+      "description_en": "Improves additional ore yield."
     },
     {
       "id": "smelter",
@@ -5096,7 +5558,9 @@
       "values": [
         1
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Сразу переплавляет подходящую добычу в готовый предмет вместо сырого ресурса.",
+      "description_en": "Immediately smelts eligible drops into the finished item instead of the raw resource."
     },
     {
       "id": "mountain_master",
@@ -5118,7 +5582,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость добычи камня.",
+      "description_en": "Improves stone mining speed."
     },
     {
       "id": "rockbreaker",
@@ -5140,7 +5606,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает эффективность разрушения каменных блоков.",
+      "description_en": "Improves effectiveness against stone blocks."
     },
     {
       "id": "mineralogist",
@@ -5162,7 +5630,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает выход минералов при добыче.",
+      "description_en": "Improves mineral yield while mining."
     },
     {
       "id": "enricher",
@@ -5184,7 +5654,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает дополнительный выход руды.",
+      "description_en": "Improves additional ore yield."
     },
     {
       "id": "pure_ore",
@@ -5206,7 +5678,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает дополнительный выход руды.",
+      "description_en": "Improves additional ore yield."
     },
     {
       "id": "lumberjack",
@@ -5228,7 +5702,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "При рубке срубает связанный ствол дерева, а не только один блок.",
+      "description_en": "Chops the connected tree trunk rather than only one block."
     },
     {
       "id": "cutting_plan",
@@ -5250,7 +5726,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество древесины при рубке.",
+      "description_en": "Improves wood yield from chopping."
     },
     {
       "id": "clearance",
@@ -5272,7 +5750,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает удаление листвы.",
+      "description_en": "Improves clearing leaves."
     },
     {
       "id": "sharp_edge",
@@ -5294,7 +5774,9 @@
         4.5,
         5
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает урон от попадания.",
+      "description_en": "Improves hit damage."
     },
     {
       "id": "bark_collector",
@@ -5316,7 +5798,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает получение коры при рубке.",
+      "description_en": "Improves bark yield from chopping."
     },
     {
       "id": "precise_chop",
@@ -5338,7 +5822,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "earthmover",
@@ -5360,7 +5846,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Позволяет копать область блоков за одно действие.",
+      "description_en": "Allows an area of blocks to be dug in one action."
     },
     {
       "id": "quick_dig",
@@ -5382,7 +5870,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость копания.",
+      "description_en": "Improves digging speed."
     },
     {
       "id": "archaeologist",
@@ -5404,7 +5894,9 @@
         18,
         20
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс найти редкую находку при раскопках.",
+      "description_en": "Improves chance to find a rare find while excavating."
     },
     {
       "id": "sifting",
@@ -5426,7 +5918,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает выход ресурсов при просеивании гравия.",
+      "description_en": "Improves resource yield from sifting gravel."
     },
     {
       "id": "careful_excavation",
@@ -5448,7 +5942,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "harvest",
@@ -5470,7 +5966,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Собирает созревшие культуры в области вокруг выбранного блока.",
+      "description_en": "Harvests mature crops in an area around the selected block."
     },
     {
       "id": "fertility",
@@ -5492,7 +5990,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество урожая.",
+      "description_en": "Improves crop yield."
     },
     {
       "id": "transplant",
@@ -5514,7 +6014,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "После сбора автоматически высаживает культуру на освободившемся месте.",
+      "description_en": "Automatically replants a crop in the cleared spot after harvesting."
     },
     {
       "id": "wide_tilling",
@@ -5536,7 +6038,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает размер области вспашки.",
+      "description_en": "Improves tilled area size."
     },
     {
       "id": "gentle_harvest",
@@ -5558,7 +6062,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество семян при сборе.",
+      "description_en": "Improves seed yield."
     },
     {
       "id": "green_thumb",
@@ -5580,7 +6086,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость роста культур.",
+      "description_en": "Improves crop growth speed."
     },
     {
       "id": "abundant_shearing",
@@ -5602,7 +6110,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество ресурсов при стрижке.",
+      "description_en": "Improves yield from shearing."
     },
     {
       "id": "quick_shearing",
@@ -5624,7 +6134,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость стрижки.",
+      "description_en": "Improves shearing speed."
     },
     {
       "id": "foliage_collector",
@@ -5646,7 +6158,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество листвы при сборе.",
+      "description_en": "Improves leaf yield."
     },
     {
       "id": "gentle_cut",
@@ -5668,7 +6182,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает бережное снятие блока или покрова без разрушения.",
+      "description_en": "Improves careful removal without destroying the block or covering."
     },
     {
       "id": "careful_scissors",
@@ -5690,7 +6206,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "shearing_master",
@@ -5712,7 +6230,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество ресурсов при стрижке.",
+      "description_en": "Improves yield from shearing."
     },
     {
       "id": "thick_wool",
@@ -5734,7 +6254,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество шерсти.",
+      "description_en": "Improves wool yield."
     },
     {
       "id": "vine_collector",
@@ -5756,7 +6278,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество лоз.",
+      "description_en": "Improves vine yield."
     },
     {
       "id": "florist",
@@ -5778,7 +6302,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество цветов.",
+      "description_en": "Improves flower yield."
     },
     {
       "id": "herbalist",
@@ -5800,7 +6326,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество растений.",
+      "description_en": "Improves plant yield."
     },
     {
       "id": "bush_cutter",
@@ -5822,7 +6350,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает удаление листвы.",
+      "description_en": "Improves clearing leaves."
     },
     {
       "id": "mushroom_collector",
@@ -5844,7 +6374,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество грибов.",
+      "description_en": "Improves mushroom yield."
     },
     {
       "id": "carpet_cutter",
@@ -5866,7 +6398,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество ковровых блоков.",
+      "description_en": "Improves carpet yield."
     },
     {
       "id": "careful_shear",
@@ -5888,7 +6422,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает бережное снятие блока или покрова без разрушения.",
+      "description_en": "Improves careful removal without destroying the block or covering."
     },
     {
       "id": "green_gatherer",
@@ -5910,7 +6446,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает количество растений.",
+      "description_en": "Improves plant yield."
     },
     {
       "id": "lure_arcon",
@@ -5932,7 +6470,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость привлечения рыбы.",
+      "description_en": "Improves fish attraction speed."
     },
     {
       "id": "sea_luck",
@@ -5954,7 +6494,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс выловить сокровище.",
+      "description_en": "Improves chance to catch treasure."
     },
     {
       "id": "strong_line",
@@ -5976,7 +6518,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает сохранение прочности оружия.",
+      "description_en": "Improves weapon durability preservation."
     },
     {
       "id": "experienced_fisher",
@@ -5998,7 +6542,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Усиливает получение опыта за попадания.",
+      "description_en": "Improves experience gained from hits."
     },
     {
       "id": "deep_catch",
@@ -6020,7 +6566,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс поймать рыбу на глубине.",
+      "description_en": "Improves chance to catch fish at depth."
     },
     {
       "id": "quick_hook",
@@ -6042,7 +6590,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость появления поклёвки.",
+      "description_en": "Improves time until a bite."
     },
     {
       "id": "reliable_hook",
@@ -6064,7 +6614,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс удержать пойманную рыбу.",
+      "description_en": "Improves chance to keep hooked fish."
     },
     {
       "id": "heavy_weight",
@@ -6086,7 +6638,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает размер пойманной рыбы.",
+      "description_en": "Improves size of caught fish."
     },
     {
       "id": "long_cast",
@@ -6108,7 +6662,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает дальность заброса.",
+      "description_en": "Improves casting range."
     },
     {
       "id": "live_bait",
@@ -6130,7 +6686,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс поймать редкую рыбу.",
+      "description_en": "Improves chance to catch rare fish."
     },
     {
       "id": "predator",
@@ -6152,7 +6710,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс привлечь опасную добычу.",
+      "description_en": "Improves chance to attract dangerous prey."
     },
     {
       "id": "school_fishing",
@@ -6174,7 +6734,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс получить несколько рыб за один улов.",
+      "description_en": "Improves chance to catch multiple fish at once."
     },
     {
       "id": "night_fishing",
@@ -6196,7 +6758,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает эффективность рыбалки ночью.",
+      "description_en": "Improves fishing effectiveness at night."
     },
     {
       "id": "frost_line",
@@ -6218,7 +6782,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает эффективность рыбалки в холодной воде.",
+      "description_en": "Improves fishing effectiveness in cold water."
     },
     {
       "id": "warm_water",
@@ -6240,7 +6806,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает эффективность рыбалки в тёплой воде.",
+      "description_en": "Improves fishing effectiveness in warm water."
     },
     {
       "id": "river_fisher",
@@ -6262,7 +6830,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает эффективность рыбалки в реках.",
+      "description_en": "Improves fishing effectiveness in rivers."
     },
     {
       "id": "sea_fisher",
@@ -6284,7 +6854,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает эффективность рыбалки в океане.",
+      "description_en": "Improves fishing effectiveness in oceans."
     },
     {
       "id": "treasure_collector",
@@ -6306,7 +6878,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс выловить сокровище.",
+      "description_en": "Improves chance to catch treasure."
     },
     {
       "id": "scavenger",
@@ -6328,7 +6902,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс выловить мусор.",
+      "description_en": "Improves chance to catch junk."
     },
     {
       "id": "double_hook",
@@ -6350,7 +6926,9 @@
         9,
         10
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс получить дополнительный улов.",
+      "description_en": "Improves chance for an additional catch."
     },
     {
       "id": "master_reeler",
@@ -6372,7 +6950,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает скорость вываживания.",
+      "description_en": "Improves reeling speed."
     },
     {
       "id": "sensitive_float",
@@ -6394,7 +6974,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает обнаружение поклёвки.",
+      "description_en": "Improves bite detection."
     },
     {
       "id": "lucky_cast",
@@ -6416,7 +6998,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс поймать редкую рыбу.",
+      "description_en": "Improves chance to catch rare fish."
     },
     {
       "id": "bait_preservation",
@@ -6438,7 +7022,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает сохранение наживки.",
+      "description_en": "Improves bait preservation."
     },
     {
       "id": "underwater_hunter",
@@ -6460,7 +7046,9 @@
         45,
         50
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Улучшает шанс поймать подводную добычу.",
+      "description_en": "Improves chance to catch underwater prey."
     },
     {
       "id": "multi_bobber_rig",
@@ -6482,7 +7070,9 @@
         10,
         14
       ],
-      "negative": false
+      "negative": false,
+      "description_ru": "Позволяет забрасывать несколько поплавков одновременно; все поплавки одной оснастки поклёвывают синхронно.",
+      "description_en": "Casts several bobbers at once; all bobbers in one rig share synchronized bite timing."
     }
   ]
 }
