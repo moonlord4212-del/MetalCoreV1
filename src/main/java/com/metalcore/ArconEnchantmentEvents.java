@@ -477,9 +477,10 @@ public final class ArconEnchantmentEvents {
             }
         }
 
-        if (attacker instanceof LivingEntity living && minimumFacingDot > 0.0D) {
-            Vec3 towardAttacker = new Vec3(living.getX() - defender.getX(), 0.0D,
-                    living.getZ() - defender.getZ()).normalize();
+        Vec3 sourcePosition = event.getDamageSource().getSourcePosition();
+        if (sourcePosition != null && minimumFacingDot > 0.0D) {
+            Vec3 towardAttacker = new Vec3(sourcePosition.x - defender.getX(), 0.0D,
+                    sourcePosition.z - defender.getZ()).normalize();
             Vec3 facing = new Vec3(defender.getLookAngle().x, 0.0D, defender.getLookAngle().z).normalize();
             if (facing.dot(towardAttacker) < minimumFacingDot) {
                 event.setBlockedDamage(0.0F);
