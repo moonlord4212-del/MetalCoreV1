@@ -90,7 +90,7 @@ def _registered_item_ids(source_root: Path, errors: list[str]) -> list[str]:
     return sorted(counts)
 
 def _png_dimensions(payload: bytes) -> tuple[int, int] | None:
-    if len(payload) < 24 or payload[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or payload[12:16] != b"IHDR":
+    if len(payload) < 24 or payload[:8] != b"\x89PNG\r\n\x1a\n" or payload[12:16] != b"IHDR":
         return None
     import struct
     return struct.unpack(">II", payload[16:24])
