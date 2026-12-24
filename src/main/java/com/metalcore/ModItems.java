@@ -1,6 +1,15 @@
 package com.metalcore;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -11,7 +20,19 @@ public final class ModItems {
  public static final DeferredRegister<Item> ITEMS=DeferredRegister.create(ForgeRegistries.ITEMS,MetalCore.MOD_ID);
  private static final Map<String,RegistryObject<Item>> BY_ID=new LinkedHashMap<>();
  static {
-  for(String m:GeneratedCatalog.METALS){register("raw_"+m+"_chunk");register(m+"_ingot");register(m+"_nugget");register(m+"_plate");}
+  for(String m:GeneratedCatalog.METALS){
+   register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); register(m+"_plate");
+   ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);
+   register(m+"_helmet",()->new ArmorItem(armor,ArmorItem.Type.HELMET,new Item.Properties()));
+   register(m+"_chestplate",()->new ArmorItem(armor,ArmorItem.Type.CHESTPLATE,new Item.Properties()));
+   register(m+"_leggings",()->new ArmorItem(armor,ArmorItem.Type.LEGGINGS,new Item.Properties()));
+   register(m+"_boots",()->new ArmorItem(armor,ArmorItem.Type.BOOTS,new Item.Properties()));
+   register(m+"_sword",()->new SwordItem(tier,3,-2.4F,new Item.Properties()));
+   register(m+"_pickaxe",()->new PickaxeItem(tier,1,-2.8F,new Item.Properties()));
+   register(m+"_axe",()->new AxeItem(tier,5.0F,-3.0F,new Item.Properties()));
+   register(m+"_shovel",()->new ShovelItem(tier,1.5F,-3.0F,new Item.Properties()));
+   register(m+"_hoe",()->new HoeItem(tier,-2,-1.0F,new Item.Properties()));
+  }
   for(String m:GeneratedCatalog.METAL_DUSTS) register(m+"_dust");
   for(String m:GeneratedCatalog.MINERAL_DUSTS) register(m+"_dust");
   for(String m:GeneratedCatalog.CRYSTALS) register(m+"_crystal");
