@@ -58,6 +58,10 @@ public final class MetalEquipment {
     }
 
     private static Stats stats(String metal) {
+        if (metal.equals("aluminum")) {
+            return new Stats(2, 14, 10, 160, 6.0F, 0.8F, 0.0F, 0.0F,
+                    new int[]{1, 5, 4, 1});
+        }
         // Common materials cluster around iron. Named advanced metals move into
         // diamond/netherite territory without making every catalogue entry equal.
         if (metal.equals("titanium") || metal.equals("cobalt") || metal.equals("chromium")
