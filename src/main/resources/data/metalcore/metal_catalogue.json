@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "200 distinct elemental metals and named commercial alloys. Elemental entries include some synthetic elements for catalogue completeness; alloy entries are named alloy families or grades.",
+  "description": "200 distinct catalogue entries: metallic elements and named commercial alloys. Pure elemental copper, iron, and gold are intentionally excluded to preserve the project's established rule against duplicating vanilla metals; copper- and iron-bearing alloy families remain separate alloy entries. Synthetic elements are included for catalogue completeness.",
   "entries": [
     {
       "id": "lithium",
@@ -195,12 +195,6 @@
       "kind": "element"
     },
     {
-      "id": "iron",
-      "en": "Iron",
-      "ru": "Железо",
-      "kind": "element"
-    },
-    {
       "id": "ruthenium",
       "en": "Ruthenium",
       "ru": "Рутений",
@@ -267,21 +261,9 @@
       "kind": "element"
     },
     {
-      "id": "copper",
-      "en": "Copper",
-      "ru": "Медь",
-      "kind": "element"
-    },
-    {
       "id": "silver",
       "en": "Silver",
       "ru": "Серебро",
-      "kind": "element"
-    },
-    {
-      "id": "gold",
-      "en": "Gold",
-      "ru": "Золото",
       "kind": "element"
     },
     {
@@ -1200,6 +1182,24 @@
       "id": "kanthal_a1",
       "en": "Kanthal A-1",
       "ru": "Кантал A-1",
+      "kind": "alloy"
+    },
+    {
+      "id": "stellite_6",
+      "en": "Stellite 6",
+      "ru": "Стеллит 6",
+      "kind": "alloy"
+    },
+    {
+      "id": "sac305",
+      "en": "SAC305 Lead-Free Solder",
+      "ru": "Бессвинцовый припой SAC305",
+      "kind": "alloy"
+    },
+    {
+      "id": "woods_metal",
+      "en": "Wood's Metal",
+      "ru": "Сплав Вуда",
       "kind": "alloy"
     }
   ],
