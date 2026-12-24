@@ -133,7 +133,9 @@ def validate(jar):
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=(16,16): errors.append("texture is not 16x16 PNG: "+n)
+                    expected_size=(64,32) if "/textures/models/armor/" in n else (16,16)
+                    if h[:8]!=b"\\x89PNG\\r\\n\\x1a\\n" or struct.unpack(">II",h[16:24])!=expected_size:
+                        errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
                 except Exception: errors.append("invalid texture: "+n)
         # Alloy records are metadata only: no recipes and no natural ore blocks.
         for a in alloys:
