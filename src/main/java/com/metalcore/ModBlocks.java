@@ -2,7 +2,6 @@ package com.metalcore;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -18,26 +17,14 @@ public final class ModBlocks {
 
     static {
         for (GeneratedCatalog.Ore ore : GeneratedCatalog.ORES) {
-            register(ore.blockId(), false, oreHardness(ore.blockId()));
+            register(ore.blockId(), false, ore.hardness(), ore.resistance());
         }
         for (String metal : GeneratedCatalog.METALS) {
-            register(metal + "_block", true, 5.0F);
+            register(metal + "_block", true, 5.0F, 6.0F);
         }
     }
 
-    private static float oreHardness(String blockId) {
-        String name = blockId.substring(0, blockId.length() - 4);
-        if (Set.of("iron", "copper", "tin", "zinc", "aluminum", "lead", "silver", "gold",
-                "bauxite", "hematite", "magnetite", "graphite", "sulfur", "calcite").contains(name)) return 2.2F;
-        if (Set.of("cobalt", "nickel", "chromium", "titanium", "vanadium", "manganese",
-                "apatite", "fluorite").contains(name)) return 3.6F;
-        if (name.contains("crystal") || Set.of("amethyst", "ruby", "sapphire", "topaz", "opal", "garnet").contains(name)) return 5.0F;
-        if (name.contains("planetary") || name.contains("deep") || name.contains("void")) return 6.0F;
-        return 4.2F;
-    }
-
-    private static RegistryObject<Block> register(String id, boolean storage, float hardness) {
-        float resistance = storage ? 6.0F : Math.max(3.0F, hardness * 1.6F);
+    private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
                 .strength(hardness, resistance)
                 .requiresCorrectToolForDrops()
