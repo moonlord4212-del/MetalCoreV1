@@ -131,6 +131,10 @@ def _validate_generated_catalogue_resources(
     dust_ores = catalogue.get("dust_ores", [])
     crystals = catalogue.get("crystals", [])
     metal_ids = [entry.get("id") for entry in metals if isinstance(entry, dict)]
+    if len(dust_ores) != 100 or len(set(dust_ores)) != 100:
+        errors.append(f"catalogue must contain exactly 100 unique dust ores; found {len(dust_ores)}")
+    if len(crystals) != 100 or len(set(crystals)) != 100:
+        errors.append(f"catalogue must contain exactly 100 unique crystals; found {len(crystals)}")
     ore_ids = [f"{item_id}_ore" for item_id in metal_ids] + [f"{item_id}_ore" for item_id in dust_ores] + [f"{item_id}_ore" for item_id in crystals]
     storage_ids = [f"{item_id}_block" for item_id in metal_ids]
     block_ids = ore_ids + storage_ids
@@ -200,9 +204,51 @@ def _validate_generated_catalogue_resources(
         "data/forge/tags/blocks/ores.json",
         "data/forge/tags/blocks/storage_blocks.json",
     )
+    required_tags += (
+        "data/minecraft/tags/blocks/mineable/pickaxe.json",
+        "data/minecraft/tags/blocks/needs_iron_tool.json",
+        "data/minecraft/tags/blocks/needs_diamond_tool.json",
+    )
     for path in required_tags:
         if path not in names:
-            errors.append(f"missing generated Forge tag: {path}")
+            errors.append(f"missing generated tool/Forge tag: {path}")
+
+    worldgen = catalogue.get("worldgen", [])
+    if len(worldgen) != 277 or len({entry.get("id") for entry in worldgen if isinstance(entry, dict)}) != 277:
+        errors.append(f"catalogue must define 277 unique worldgen ores; found {len(worldgen)}")
+    for ore in worldgen:
+        if not isinstance(ore, dict) or not isinstance(ore.get("id"), str):
+            errors.append("worldgen entries must contain an ore id")
+            continue
+        ore_id = ore["id"]
+        for path in (
+            f"data/{MOD_ID}/worldgen/configured_feature/{ore_id}_ore.json",
+            f"data/{MOD_ID}/worldgen/placed_feature/{ore_id}_ore.json",
+            f"data/{MOD_ID}/forge/biome_modifier/{ore_id}_ore.json",
+        ):
+            if path not in names:
+                errors.append(f"worldgen ore '{ore_id}' is missing generated resource: {path}")
+        if ore.get("min_y", 1) > ore.get("max_y", 0):
+            errors.append(f"worldgen ore '{ore_id}' has an invalid height range")
+        if ore.get("min_tool") not in {"iron", "diamond"}:
+            errors.append(f"worldgen ore '{ore_id}' has unsupported mining tier")
+
+    # Mineral drops are rolled from 1 to 3, then hard-capped after Fortune.
+    for ore_id in [*dust_ores, *crystals]:
+        loot_path = f"data/{MOD_ID}/loot_tables/blocks/{ore_id}_ore.json"
+        if loot_path not in names:
+            continue
+        try:
+            loot = json.loads(archive.read(loot_path).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError, KeyError):
+            continue
+        serialized = json.dumps(loot, ensure_ascii=False)
+        if '"minecraft:limit_count"' not in serialized and '"limit_count"' not in serialized:
+            errors.append(f"mineral ore '{ore_id}' has no maximum drop-count cap")
+        if '"minecraft:set_count"' not in serialized and '"set_count"' not in serialized:
+            errors.append(f"mineral ore '{ore_id}' has no 1-3 base drop count")
+        if '"max": 3' not in serialized and '"max":3' not in serialized:
+            errors.append(f"mineral ore '{ore_id}' does not cap drops at 3")
 
 
 def validate_mod(jar_path: Path | str, source_root: Path | str) -> list[str]:
