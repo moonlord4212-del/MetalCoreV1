@@ -31,6 +31,7 @@ import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -122,6 +123,35 @@ public final class ArconEnchantmentEvents {
                         Math.max(0, Math.min(3, (int) (strength / 25.0D)))));
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onEnchantmentBookTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItem();
+        if (!stack.is(Items.ENCHANTED_BOOK)) return;
+
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(stack).entrySet()) {
+            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
+            ArconEnchantment.Spec spec = arcon.spec();
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.metalcore.enchantment.category",
+                    Component.translatable("tooltip.metalcore.category." + spec.category())));
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.metalcore.enchantment.polarity",
+                    Component.translatable(spec.negative()
+                            ? "tooltip.metalcore.enchantment.negative"
+                            : "tooltip.metalcore.enchantment.positive")));
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.metalcore.enchantment.value",
+                    formatEnchantmentValue(spec.value(entry.getValue()))));
+        }
+    }
+
+    private static String formatEnchantmentValue(double value) {
+        String formatted = String.format(java.util.Locale.ROOT, "%.2f", value);
+        while (formatted.endsWith("0")) formatted = formatted.substring(0, formatted.length() - 1);
+        if (formatted.endsWith(".")) formatted = formatted.substring(0, formatted.length() - 1);
+        return formatted;
     }
 
     @SubscribeEvent
