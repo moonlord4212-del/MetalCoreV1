@@ -1080,8 +1080,8 @@
         50
       ],
       "negative": true,
-      "description_ru": "При блокировании даёт шанс получить дополнительный износ прочности щита.",
-      "description_en": "Each block has a chance to cause one additional point of shield durability loss."
+      "description_ru": "После блокирования сильного удара даёт шанс получить дополнительный износ прочности щита.",
+      "description_en": "After blocking a heavy hit, has a chance to cause one additional point of shield durability loss."
     },
     {
       "id": "imbalance",
@@ -1272,8 +1272,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Уменьшает силу отбрасывания владельца при блокировании.",
-      "description_en": "Reduces knockback received by the wielder while blocking."
+      "description_ru": "Уменьшает силу отбрасывания владельца при блокировании снарядов.",
+      "description_en": "Reduces knockback received by the wielder when blocking projectiles."
     },
     {
       "id": "clumsiness_shield",
