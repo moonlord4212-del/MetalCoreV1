@@ -298,7 +298,7 @@ def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
     en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals"}
     ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы"}
-    blocks=[]; tool={"iron":[],"diamond":[]}
+    blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
         for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Наггет "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
@@ -491,7 +491,7 @@ def make_catalog():
         metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
             dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,
             y_min=y0,y_max=y1,vein_size=6+i%7,attempts=2+i%6,rarity=3+i%19,
-            tool_tier="iron" if i<24 else "diamond"))
+            tool_tier="stone" if i<12 else ("iron" if i<36 else "diamond"),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
     planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
         "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
     mineral_src=rows(MINERAL_ROWS); crystal_src=rows(CRYSTAL_ROWS)
@@ -500,14 +500,14 @@ def make_catalog():
         biome,host,y0,y1=WORLD[world]
         minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
             world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size=4+i%6,attempts=2+i%5,rarity=5+i%23,tool_tier="diamond"))
+            vein_size=4+i%6,attempts=2+i%5,rarity=5+i%23,tool_tier=("stone" if world=="overworld" and i<6 else ("iron" if world=="overworld" else "diamond")),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(mineral_src):
             minerals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+300,0.5,0.82),world=p,biome_tag=biome,host_tag=host,
                 y_min=y0,y_max=y1,vein_size=4+i%5,attempts=1+i%4,
-                rarity=7+i%21,tool_tier="diamond"))
+                rarity=7+i%21,tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),hardness=3.5+(i%5)*0.55,resistance=5.0+(i%5)*0.8))
     for i,(ident,ru,en,world) in enumerate(crystal_src):
         biome,host,y0,y1=WORLD[world]
         crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+230,0.55,0.9),
