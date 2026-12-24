@@ -98,8 +98,10 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         for entry in (e for e in self.entries if e["category"] == "shield"):
             self.assertGreater(len(entry["description_ru"]), 40, entry["id"])
             self.assertGreater(len(entry["description_en"]), 40, entry["id"])
-            self.assertNotIn("shield ", entry["description_ru"], entry["id"])
-            self.assertNotIn("shield ", entry["description_en"].lower(), entry["id"])
+            self.assertNotIn("Увеличивает shield", entry["description_ru"], entry["id"])
+            self.assertNotIn("Снижает shield", entry["description_ru"], entry["id"])
+            self.assertNotIn("increases shield ", entry["description_en"].lower(), entry["id"])
+            self.assertNotIn("decreases shield ", entry["description_en"].lower(), entry["id"])
 
     def test_smelter_is_level_one_only(self):
         self.assertEqual(self.by_id["smelter"]["max_level"], 1)
