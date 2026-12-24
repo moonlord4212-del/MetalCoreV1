@@ -376,6 +376,10 @@ public final class ArconEnchantmentEvents {
         boolean projectile = event.getDamageSource().getDirectEntity() instanceof AbstractArrow;
         boolean axeHit = attacker instanceof LivingEntity living
                 && living.getMainHandItem().getItem() instanceof AxeItem;
+        boolean axeDisableSaved = false;
+        int axeDisablePenaltyTicks = 0;
+        int recoveryTicks = 20;
+        boolean recoveryModified = false;
 
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
             if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
@@ -417,20 +421,26 @@ public final class ArconEnchantmentEvents {
                         event.setShieldTakesDamage(false);
                 }
                 case "shield_axe_disable_save" -> {
-                    if (axeHit && defender.getRandom().nextDouble() < value / 100.0D
-                            && defender instanceof Player player) player.getCooldowns().removeCooldown(Items.SHIELD);
+                    if (axeHit && defender.getRandom().nextDouble() < value / 100.0D)
+                        axeDisableSaved = true;
+                }
+                case "shield_axe_disable_penalty" -> {
+                    if (axeHit) axeDisablePenaltyTicks = Math.max(axeDisablePenaltyTicks,
+                            100 + (int) (value * 2.0D));
                 }
                 case "shield_recovery" -> {
-                    if (defender instanceof Player player)
-                        player.getCooldowns().addCooldown(Items.SHIELD, Math.max(0, 20 - (int) value));
+                    recoveryTicks -= (int) value;
+                    recoveryModified = true;
                 }
                 case "shield_recovery_penalty" -> {
-                    if (defender instanceof Player player)
-                        player.getCooldowns().addCooldown(Items.SHIELD, 20 + (int) value);
+                    recoveryTicks += (int) value;
+                    recoveryModified = true;
                 }
                 case "shield_strong_hit_delay" -> {
-                    if (event.getOriginalBlockedDamage() >= 6.0F && defender instanceof Player player)
-                        player.getCooldowns().addCooldown(Items.SHIELD, 10 + (int) value);
+                    if (event.getOriginalBlockedDamage() >= 6.0F) {
+                        recoveryTicks += 10 + (int) value;
+                        recoveryModified = true;
+                    }
                 }
                 case "shield_drop" -> {
                     if (defender instanceof Player player && defender.getRandom().nextDouble() < value / 100.0D) {
@@ -450,10 +460,6 @@ public final class ArconEnchantmentEvents {
                     if (projectile && defender.getRandom().nextDouble() < value / 100.0D)
                         damageShield(shield, defender, 1);
                 }
-                case "shield_axe_disable_penalty" -> {
-                    if (axeHit && defender instanceof Player player)
-                        player.getCooldowns().addCooldown(Items.SHIELD, 100 + (int) (value * 2.0D));
-                }
                 case "shield_attack_speed_penalty" -> {
                     defender.getPersistentData().putInt("arcon_shield_attack_slow_ticks", 20);
                     defender.getPersistentData().putDouble("arcon_shield_attack_slow_amount", value / 100.0D);
@@ -463,11 +469,21 @@ public final class ArconEnchantmentEvents {
         }
 
         if (attacker instanceof LivingEntity living && minimumFacingDot > 0.0D) {
-            Vec3 towardAttacker = living.position().subtract(defender.position()).normalize();
-            if (defender.getLookAngle().dot(towardAttacker) < minimumFacingDot) {
+            Vec3 towardAttacker = new Vec3(living.getX() - defender.getX(), 0.0D,
+                    living.getZ() - defender.getZ()).normalize();
+            Vec3 facing = new Vec3(defender.getLookAngle().x, 0.0D, defender.getLookAngle().z).normalize();
+            if (facing.dot(towardAttacker) < minimumFacingDot) {
                 event.setBlockedDamage(0.0F);
                 event.setShieldTakesDamage(false);
             }
+        }
+        if (defender instanceof Player player) {
+            if (axeHit) {
+                if (axeDisableSaved) player.getCooldowns().removeCooldown(Items.SHIELD);
+                else if (axeDisablePenaltyTicks > 0)
+                    player.getCooldowns().addCooldown(Items.SHIELD, axeDisablePenaltyTicks);
+            }
+            if (recoveryModified) player.getCooldowns().addCooldown(Items.SHIELD, Math.max(0, recoveryTicks));
         }
     }
 
@@ -477,8 +493,8 @@ public final class ArconEnchantmentEvents {
         if (defender.level().isClientSide || !defender.isBlocking()) return;
         ItemStack shield = getBlockingShield(defender);
         if (shield.isEmpty()) return;
-        Entity source = event.getSource().getEntity();
-        if (!(source instanceof LivingEntity attacker)) return;
+        Vec3 sourcePosition = event.getSource().getSourcePosition();
+        if (sourcePosition == null) return;
 
         double extensionDegrees = 0.0D;
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
@@ -489,8 +505,10 @@ public final class ArconEnchantmentEvents {
         }
         if (extensionDegrees <= 0.0D) return;
 
-        Vec3 towardAttacker = attacker.position().subtract(defender.position()).normalize();
-        double facingDot = defender.getLookAngle().dot(towardAttacker);
+        Vec3 towardAttacker = new Vec3(sourcePosition.x - defender.getX(), 0.0D,
+                sourcePosition.z - defender.getZ()).normalize();
+        Vec3 facing = new Vec3(defender.getLookAngle().x, 0.0D, defender.getLookAngle().z).normalize();
+        double facingDot = facing.dot(towardAttacker);
         // Vanilla blocks the front-facing half-plane. Wide Guard extends it by its level value.
         double outerDot = -Math.sin(Math.toRadians(Math.min(45.0D, extensionDegrees)));
         if (facingDot <= 0.0D && facingDot >= outerDot) {
