@@ -302,7 +302,7 @@ def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
     en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt"}
     ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт"}
-    write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/arrow"}})
+    write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
     enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
     for enchantment in enchantment_catalog["enchantments"]:
         key="enchantment.metalcore."+enchantment["id"]
@@ -384,6 +384,15 @@ def make_textures(data):
         if im.size!=(16,16): raise ValueError("Reference texture must be 16x16: "+str(p))
         return im
     ingot=load("ingot_16x16.png"); nugget=load("nugget_16x16.png"); raw=load("raw_chunk_16x16.png"); ore=load("ore_16x16.png"); crystal=load("crystal_16x16.png")
+    # A dedicated 16x16 inventory sprite: short shaft, metal head and rear fletching.
+    bolt=Image.new("RGBA",(16,16),(0,0,0,0)); bd=ImageDraw.Draw(bolt)
+    bd.line((4,12,11,5),fill=(83,61,42,255),width=2)
+    bd.line((5,11,11,5),fill=(157,119,76,255),width=1)
+    bd.polygon([(9,7),(12,2),(14,3),(12,8)],fill=(190,199,207,255),outline=(67,76,84,255))
+    bd.line((12,3,14,2),fill=(224,230,234,255),width=1)
+    bd.polygon([(3,11),(2,14),(6,13)],fill=(126,137,145,255),outline=(65,73,80,255))
+    bd.polygon([(5,13),(7,15),(8,11)],fill=(163,171,177,255),outline=(65,73,80,255))
+    bolt.save(item_dir/"bolt.png")
     def tint(src,hexcol):
         c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
         for y in range(16):
