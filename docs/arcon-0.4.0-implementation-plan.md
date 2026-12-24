@@ -10,7 +10,7 @@ Status: implementation in progress. This document replaces the earlier incomplet
 ## Corrected catalogue scope
 - 90 base metals, each with a dedicated ore, raw chunk, ingot, nugget, base-metal plate, and storage block.
 - 120 mineral-dust ores and 120 crystal ores, including planetary variants.
-- 75 metal dusts generated only from eligible ingots; mineral dusts only from their dedicated ores.
+- 74 metal dusts generated only from eligible ingots; mineral dusts only from their dedicated ores.
 - 330 natural ore blocks in total: 90 metal + 120 mineral-dust + 120 crystal.
 - 1,000 named alloy material items: 400 first-stage alloys from explicit base-metal plate compositions and 600 second-stage synergistic alloys combining two different first-stage alloy plates. Every entry stores a defined composition and ratio.
 - Exactly six Creative tabs: Руда, Слитки, Сплавы, Блоки, Пыль, Кристаллы.
