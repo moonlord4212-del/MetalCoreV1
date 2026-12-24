@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "200 distinct catalogue entries: metallic elements and named commercial alloys. Pure elemental copper, iron, and gold are intentionally excluded to preserve the project's established rule against duplicating vanilla metals; copper- and iron-bearing alloy families remain separate alloy entries. Synthetic elements are included for catalogue completeness.",
+  "description": "200 metallic catalogue entries, 100 dust ore resources, and 100 crystal resources. Natural world generation is configured per resource; named alloys remain craftable materials and do not generate as geological ore.",
   "entries": [
     {
       "id": "lithium",
@@ -1243,7 +1243,67 @@
     "pyrite",
     "arsenopyrite",
     "realgar",
-    "orpiment"
+    "orpiment",
+    "bauxite",
+    "bornite",
+    "chalcopyrite",
+    "chalcocite",
+    "covellite",
+    "enargite",
+    "tetrahedrite",
+    "stibnite",
+    "molybdenite",
+    "powellite",
+    "columbite",
+    "tantalite",
+    "pyrolusite",
+    "manganite",
+    "hausmannite",
+    "rhodochrosite",
+    "pentlandite",
+    "millerite",
+    "niccolite",
+    "cobaltite",
+    "skutterudite",
+    "uraninite",
+    "carnotite",
+    "autunite",
+    "torbernite",
+    "xenotime",
+    "allanite",
+    "euxenite",
+    "gadolinite",
+    "anglesite",
+    "cerussite",
+    "smithsonite",
+    "hemimorphite",
+    "willemite",
+    "franklinite",
+    "magnetite",
+    "hematite",
+    "goethite",
+    "limonite",
+    "siderite",
+    "ankerite",
+    "anatase",
+    "brookite",
+    "perovskite",
+    "vanadinite",
+    "lepidolite",
+    "spodumene",
+    "petalite",
+    "amblygonite",
+    "pollucite",
+    "garnierite",
+    "chrysotile",
+    "antigorite",
+    "serpentine",
+    "magnesiochromite",
+    "braunite",
+    "bournonite",
+    "jamesonite",
+    "lazulite",
+    "dumortierite"
   ],
   "crystals": [
     "amethyst",
@@ -1285,7 +1345,67 @@
     "morganite",
     "heliodor",
     "phenakite",
-    "danburite"
+    "danburite",
+    "benitoite",
+    "painite",
+    "grandidierite",
+    "jeremejevite",
+    "taaffeite",
+    "musgravite",
+    "poudretteite",
+    "serendibite",
+    "eudialyte",
+    "scapolite",
+    "vesuvianite",
+    "prehnite",
+    "datolite",
+    "apophyllite",
+    "stilbite",
+    "heulandite",
+    "scolecite",
+    "natrolite",
+    "analcime",
+    "leucite",
+    "nepheline",
+    "lazurite",
+    "hackmanite",
+    "sodalite",
+    "hauyne",
+    "fluorapatite",
+    "moissanite",
+    "danalite",
+    "goshenite",
+    "red_beryl",
+    "milarite",
+    "cordierite",
+    "thulite",
+    "zoisite",
+    "epidote",
+    "clinozoisite",
+    "titanite",
+    "axinite",
+    "staurolite",
+    "andalusite",
+    "sillimanite",
+    "variscite",
+    "wardite",
+    "wulfenite",
+    "crocoite",
+    "fluorite_blue",
+    "fluorite_green",
+    "fluorite_purple",
+    "quartz_rose",
+    "smoky_quartz",
+    "rutilated_quartz",
+    "mookaite",
+    "unakite",
+    "rhodonite",
+    "rhodochrosite_gem",
+    "charoite_gem",
+    "sugilite_gem",
+    "variscite_gem",
+    "apatite_gem",
+    "iolite_gem"
   ],
   "sources": [
     {
@@ -1465,6 +1585,246 @@
     "orpiment": {
       "en": "Orpiment",
       "ru": "Аурипигмент"
+    },
+    "bauxite": {
+      "en": "Bauxite",
+      "ru": "Боксит"
+    },
+    "bornite": {
+      "en": "Bornite",
+      "ru": "Борнит"
+    },
+    "chalcopyrite": {
+      "en": "Chalcopyrite",
+      "ru": "Халькопирит"
+    },
+    "chalcocite": {
+      "en": "Chalcocite",
+      "ru": "Халькозин"
+    },
+    "covellite": {
+      "en": "Covellite",
+      "ru": "Ковеллин"
+    },
+    "enargite": {
+      "en": "Enargite",
+      "ru": "Энаргит"
+    },
+    "tetrahedrite": {
+      "en": "Tetrahedrite",
+      "ru": "Тетраэдрит"
+    },
+    "stibnite": {
+      "en": "Stibnite",
+      "ru": "Стибнит"
+    },
+    "molybdenite": {
+      "en": "Molybdenite",
+      "ru": "Молибденит"
+    },
+    "powellite": {
+      "en": "Powellite",
+      "ru": "Повеллит"
+    },
+    "columbite": {
+      "en": "Columbite",
+      "ru": "Колумбит"
+    },
+    "tantalite": {
+      "en": "Tantalite",
+      "ru": "Танталит"
+    },
+    "pyrolusite": {
+      "en": "Pyrolusite",
+      "ru": "Пиролюзит"
+    },
+    "manganite": {
+      "en": "Manganite",
+      "ru": "Манганит"
+    },
+    "hausmannite": {
+      "en": "Hausmannite",
+      "ru": "Гаусманит"
+    },
+    "rhodochrosite": {
+      "en": "Rhodochrosite",
+      "ru": "Родохрозит"
+    },
+    "pentlandite": {
+      "en": "Pentlandite",
+      "ru": "Пентландит"
+    },
+    "millerite": {
+      "en": "Millerite",
+      "ru": "Миллерит"
+    },
+    "niccolite": {
+      "en": "Niccolite",
+      "ru": "Никколит"
+    },
+    "cobaltite": {
+      "en": "Cobaltite",
+      "ru": "Кобальтин"
+    },
+    "skutterudite": {
+      "en": "Skutterudite",
+      "ru": "Скуттерудит"
+    },
+    "uraninite": {
+      "en": "Uraninite",
+      "ru": "Уранинит"
+    },
+    "carnotite": {
+      "en": "Carnotite",
+      "ru": "Карнотит"
+    },
+    "autunite": {
+      "en": "Autunite",
+      "ru": "Аунинит"
+    },
+    "torbernite": {
+      "en": "Torbernite",
+      "ru": "Торбернит"
+    },
+    "xenotime": {
+      "en": "Xenotime",
+      "ru": "Ксенотим"
+    },
+    "allanite": {
+      "en": "Allanite",
+      "ru": "Алланит"
+    },
+    "euxenite": {
+      "en": "Euxenite",
+      "ru": "Эуксенит"
+    },
+    "gadolinite": {
+      "en": "Gadolinite",
+      "ru": "Гадолинит"
+    },
+    "anglesite": {
+      "en": "Anglesite",
+      "ru": "Англезит"
+    },
+    "cerussite": {
+      "en": "Cerussite",
+      "ru": "Церуссит"
+    },
+    "smithsonite": {
+      "en": "Smithsonite",
+      "ru": "Смитсонит"
+    },
+    "hemimorphite": {
+      "en": "Hemimorphite",
+      "ru": "Гемиморфит"
+    },
+    "willemite": {
+      "en": "Willemite",
+      "ru": "Виллемит"
+    },
+    "franklinite": {
+      "en": "Franklinite",
+      "ru": "Франклинит"
+    },
+    "magnetite": {
+      "en": "Magnetite",
+      "ru": "Магнетит"
+    },
+    "hematite": {
+      "en": "Hematite",
+      "ru": "Гематит"
+    },
+    "goethite": {
+      "en": "Goethite",
+      "ru": "Гётит"
+    },
+    "limonite": {
+      "en": "Limonite",
+      "ru": "Лимонит"
+    },
+    "siderite": {
+      "en": "Siderite",
+      "ru": "Сидерит"
+    },
+    "ankerite": {
+      "en": "Ankerite",
+      "ru": "Анкерит"
+    },
+    "anatase": {
+      "en": "Anatase",
+      "ru": "Анатаз"
+    },
+    "brookite": {
+      "en": "Brookite",
+      "ru": "Брукит"
+    },
+    "perovskite": {
+      "en": "Perovskite",
+      "ru": "Перовскит"
+    },
+    "vanadinite": {
+      "en": "Vanadinite",
+      "ru": "Ванадинит"
+    },
+    "lepidolite": {
+      "en": "Lepidolite",
+      "ru": "Лепидолит"
+    },
+    "spodumene": {
+      "en": "Spodumene",
+      "ru": "Сподумен"
+    },
+    "petalite": {
+      "en": "Petalite",
+      "ru": "Петалит"
+    },
+    "amblygonite": {
+      "en": "Amblygonite",
+      "ru": "Амблигонит"
+    },
+    "pollucite": {
+      "en": "Pollucite",
+      "ru": "Поллуцит"
+    },
+    "garnierite": {
+      "en": "Garnierite",
+      "ru": "Гарниерит"
+    },
+    "chrysotile": {
+      "en": "Chrysotile",
+      "ru": "Хризотил"
+    },
+    "antigorite": {
+      "en": "Antigorite",
+      "ru": "Антигорит"
+    },
+    "serpentine": {
+      "en": "Serpentine",
+      "ru": "Серпентин"
+    },
+    "magnesiochromite": {
+      "en": "Magnesiochromite",
+      "ru": "Магнезиохромит"
+    },
+    "braunite": {
+      "en": "Braunite",
+      "ru": "Браунит"
+    },
+    "bournonite": {
+      "en": "Bournonite",
+      "ru": "Бурнонит"
+    },
+    "jamesonite": {
+      "en": "Jamesonite",
+      "ru": "Джемсонит"
+    },
+    "lazulite": {
+      "en": "Lazulite",
+      "ru": "Лазулит"
+    },
+    "dumortierite": {
+      "en": "Dumortierite",
+      "ru": "Дюмортьерит"
     }
   },
   "crystal_names": {
@@ -1627,6 +1987,2741 @@
     "danburite": {
       "en": "Danburite",
       "ru": "Данбурит"
+    },
+    "benitoite": {
+      "en": "Benitoite",
+      "ru": "Бенитоит"
+    },
+    "painite": {
+      "en": "Painite",
+      "ru": "Пейнит"
+    },
+    "grandidierite": {
+      "en": "Grandidierite",
+      "ru": "Гранди́дьерит"
+    },
+    "jeremejevite": {
+      "en": "Jeremejevite",
+      "ru": "Еремеевит"
+    },
+    "taaffeite": {
+      "en": "Taaffeite",
+      "ru": "Тааффеит"
+    },
+    "musgravite": {
+      "en": "Musgravite",
+      "ru": "Мусгравит"
+    },
+    "poudretteite": {
+      "en": "Poudretteite",
+      "ru": "Пудреттеит"
+    },
+    "serendibite": {
+      "en": "Serendibite",
+      "ru": "Серендибит"
+    },
+    "eudialyte": {
+      "en": "Eudialyte",
+      "ru": "Эвдиалит"
+    },
+    "scapolite": {
+      "en": "Scapolite",
+      "ru": "Скаполит"
+    },
+    "vesuvianite": {
+      "en": "Vesuvianite",
+      "ru": "Везувиан"
+    },
+    "prehnite": {
+      "en": "Prehnite",
+      "ru": "Пренит"
+    },
+    "datolite": {
+      "en": "Datolite",
+      "ru": "Датолит"
+    },
+    "apophyllite": {
+      "en": "Apophyllite",
+      "ru": "Апофиллит"
+    },
+    "stilbite": {
+      "en": "Stilbite",
+      "ru": "Стильбит"
+    },
+    "heulandite": {
+      "en": "Heulandite",
+      "ru": "Гейландит"
+    },
+    "scolecite": {
+      "en": "Scolecite",
+      "ru": "Сколецит"
+    },
+    "natrolite": {
+      "en": "Natrolite",
+      "ru": "Натролит"
+    },
+    "analcime": {
+      "en": "Analcime",
+      "ru": "Анальцим"
+    },
+    "leucite": {
+      "en": "Leucite",
+      "ru": "Лейцит"
+    },
+    "nepheline": {
+      "en": "Nepheline",
+      "ru": "Нефелин"
+    },
+    "lazurite": {
+      "en": "Lazurite",
+      "ru": "Лазурит"
+    },
+    "hackmanite": {
+      "en": "Hackmanite",
+      "ru": "Гакманит"
+    },
+    "sodalite": {
+      "en": "Sodalite",
+      "ru": "Содалит"
+    },
+    "hauyne": {
+      "en": "Hauyne",
+      "ru": "Ауин"
+    },
+    "fluorapatite": {
+      "en": "Fluorapatite",
+      "ru": "Фторапатит"
+    },
+    "moissanite": {
+      "en": "Moissanite",
+      "ru": "Муассанит"
+    },
+    "danalite": {
+      "en": "Danalite",
+      "ru": "Даналит"
+    },
+    "goshenite": {
+      "en": "Goshenite",
+      "ru": "Гошенит"
+    },
+    "red_beryl": {
+      "en": "Red Beryl",
+      "ru": "Красный берилл"
+    },
+    "milarite": {
+      "en": "Milarite",
+      "ru": "Миларит"
+    },
+    "cordierite": {
+      "en": "Cordierite",
+      "ru": "Кордиерит"
+    },
+    "thulite": {
+      "en": "Thulite",
+      "ru": "Тулит"
+    },
+    "zoisite": {
+      "en": "Zoisite",
+      "ru": "Цоизит"
+    },
+    "epidote": {
+      "en": "Epidote",
+      "ru": "Эпидот"
+    },
+    "clinozoisite": {
+      "en": "Clinozoisite",
+      "ru": "Клиноцоизит"
+    },
+    "titanite": {
+      "en": "Titanite",
+      "ru": "Титанит"
+    },
+    "axinite": {
+      "en": "Axinite",
+      "ru": "Аксинит"
+    },
+    "staurolite": {
+      "en": "Staurolite",
+      "ru": "Ставролит"
+    },
+    "andalusite": {
+      "en": "Andalusite",
+      "ru": "Андалузит"
+    },
+    "sillimanite": {
+      "en": "Sillimanite",
+      "ru": "Силлиманит"
+    },
+    "variscite": {
+      "en": "Variscite",
+      "ru": "Варисцит"
+    },
+    "wardite": {
+      "en": "Wardite",
+      "ru": "Вардит"
+    },
+    "wulfenite": {
+      "en": "Wulfenite",
+      "ru": "Вульфенит"
+    },
+    "crocoite": {
+      "en": "Crocoite",
+      "ru": "Крокоит"
+    },
+    "fluorite_blue": {
+      "en": "Blue Fluorite",
+      "ru": "Голубой флюорит"
+    },
+    "fluorite_green": {
+      "en": "Green Fluorite",
+      "ru": "Зелёный флюорит"
+    },
+    "fluorite_purple": {
+      "en": "Purple Fluorite",
+      "ru": "Фиолетовый флюорит"
+    },
+    "quartz_rose": {
+      "en": "Rose Quartz",
+      "ru": "Розовый кварц"
+    },
+    "smoky_quartz": {
+      "en": "Smoky Quartz",
+      "ru": "Дымчатый кварц"
+    },
+    "rutilated_quartz": {
+      "en": "Rutilated Quartz",
+      "ru": "Волосатик"
+    },
+    "mookaite": {
+      "en": "Mookaite",
+      "ru": "Мукаит"
+    },
+    "unakite": {
+      "en": "Unakite",
+      "ru": "Унакит"
+    },
+    "rhodonite": {
+      "en": "Rhodonite",
+      "ru": "Родонит"
+    },
+    "rhodochrosite_gem": {
+      "en": "Rhodochrosite Gem",
+      "ru": "Родохрозит-самоцвет"
+    },
+    "charoite_gem": {
+      "en": "Charoite Gem",
+      "ru": "Чароит-самоцвет"
+    },
+    "sugilite_gem": {
+      "en": "Sugilite Gem",
+      "ru": "Сугилит-самоцвет"
+    },
+    "variscite_gem": {
+      "en": "Variscite Gem",
+      "ru": "Варисцит-самоцвет"
+    },
+    "apatite_gem": {
+      "en": "Apatite Gem",
+      "ru": "Апатит-самоцвет"
+    },
+    "iolite_gem": {
+      "en": "Iolite Gem",
+      "ru": "Иолит-самоцвет"
     }
-  }
+  },
+  "worldgen": [
+    {
+      "id": "lithium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "sodium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "potassium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "rubidium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "cesium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "francium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "beryllium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "magnesium",
+      "family": "metal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "calcium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "strontium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "barium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "radium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "scandium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "yttrium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lanthanum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "actinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "titanium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "zirconium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hafnium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "vanadium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "niobium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tantalum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chromium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "molybdenum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tungsten",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "manganese",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "technetium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rhenium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "ruthenium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "osmium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hassium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cobalt",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rhodium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "iridium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "nickel",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "palladium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "platinum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "silver",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "zinc",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cadmium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "mercury",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "aluminum",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "gallium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "indium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "thallium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tin",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lead",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "bismuth",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "polonium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cerium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "praseodymium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "neodymium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "promethium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "samarium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "europium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "gadolinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "terbium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "dysprosium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "holmium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "erbium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "thulium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "ytterbium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lutetium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "thorium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "protactinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "uranium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "neptunium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "plutonium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "americium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "curium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "berkelium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "californium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "einsteinium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "fermium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "mendelevium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "nobelium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lawrencium",
+      "family": "metal",
+      "min_y": -56,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sulfur",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "saltpeter",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "apatite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "borax",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "graphite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "quartzite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "fluorite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "phosphorite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "iron"
+    },
+    {
+      "id": "cinnabar",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "gypsum",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "calcite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "dolomite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "magnesite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "kaolinite",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "talc",
+      "family": "dust",
+      "min_y": -16,
+      "max_y": 96,
+      "vein_size": 7,
+      "attempts": 8,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "barite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "celestite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "scheelite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "wolframite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cassiterite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "galena",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sphalerite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chromite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "ilmenite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rutile",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "monazite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "bastnasite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cryolite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "alunite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sylvite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "halite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "carnallite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "langbeinite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "kieserite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "epsomite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "anhydrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "pyrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "arsenopyrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "realgar",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "orpiment",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "bauxite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "bornite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chalcopyrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chalcocite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "covellite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "enargite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tetrahedrite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "stibnite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "molybdenite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "powellite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "columbite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tantalite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "pyrolusite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "manganite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hausmannite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rhodochrosite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "pentlandite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "millerite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "niccolite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cobaltite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "skutterudite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "uraninite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "carnotite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "autunite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "torbernite",
+      "family": "dust",
+      "min_y": -40,
+      "max_y": 40,
+      "vein_size": 5,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "xenotime",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "allanite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "euxenite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "gadolinite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "anglesite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cerussite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "smithsonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hemimorphite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "willemite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "franklinite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "magnetite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hematite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "goethite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "limonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "siderite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "ankerite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "anatase",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "brookite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "perovskite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "vanadinite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lepidolite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "spodumene",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "petalite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "amblygonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "pollucite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "garnierite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chrysotile",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "antigorite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "serpentine",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "magnesiochromite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "braunite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "bournonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "jamesonite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lazulite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "dumortierite",
+      "family": "dust",
+      "min_y": -56,
+      "max_y": 8,
+      "vein_size": 3,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "amethyst",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "ruby",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "sapphire",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "emerald",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "iron"
+    },
+    {
+      "id": "topaz",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "onyx",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "opal",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "garnet",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "jade",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tourmaline",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "aquamarine",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "citrine",
+      "family": "crystal",
+      "min_y": -24,
+      "max_y": 64,
+      "vein_size": 4,
+      "attempts": 4,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "peridot",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "moonstone",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "alexandrite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "spinel",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "tanzanite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "zircon",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "iolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chrysoberyl",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "agate",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "carnelian",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chalcedony",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "chrysoprase",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "turquoise",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "malachite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "azurite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "obsidian",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "labradorite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sunstone",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "pietersite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sugilite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "charoite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "amazonite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "kyanite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "kunzite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "morganite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "heliodor",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "phenakite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "danburite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "benitoite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "painite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "grandidierite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "jeremejevite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "taaffeite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "musgravite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "poudretteite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "serendibite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "eudialyte",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "scapolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "vesuvianite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "prehnite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "datolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "apophyllite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "stilbite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "heulandite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "scolecite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "natrolite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "analcime",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "leucite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "nepheline",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "lazurite",
+      "family": "crystal",
+      "min_y": -48,
+      "max_y": 24,
+      "vein_size": 3,
+      "attempts": 2,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hackmanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sodalite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "hauyne",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "fluorapatite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "moissanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "danalite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "goshenite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "red_beryl",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "milarite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "cordierite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "thulite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "zoisite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "epidote",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "clinozoisite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "titanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "axinite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "staurolite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "andalusite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sillimanite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "variscite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "wardite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "wulfenite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "crocoite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "fluorite_blue",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "fluorite_green",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "fluorite_purple",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "quartz_rose",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "smoky_quartz",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rutilated_quartz",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "mookaite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "unakite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rhodonite",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "rhodochrosite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "charoite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "sugilite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "variscite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "apatite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    },
+    {
+      "id": "iolite_gem",
+      "family": "crystal",
+      "min_y": -56,
+      "max_y": -8,
+      "vein_size": 2,
+      "attempts": 1,
+      "min_tool": "diamond"
+    }
+  ]
 }
