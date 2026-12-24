@@ -104,6 +104,21 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("ENCHANTMENT_CATEGORY_ORDER", tabs)
         self.assertIn("ArconEnchantment.Spec::negative", tabs)
 
+    def test_every_enchantment_has_localized_natural_language_descriptions(self):
+        for entry in self.entries:
+            self.assertTrue(entry.get("description_ru", "").strip(), entry["id"])
+            self.assertTrue(entry.get("description_en", "").strip(), entry["id"])
+            self.assertNotEqual(entry["description_ru"], entry["ru"], entry["id"])
+            self.assertNotEqual(entry["description_en"], entry["en"], entry["id"])
+
+    def test_tooltip_generator_emits_each_book_description(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("description_key=\"tooltip.metalcore.enchantment.description.\"", generator)
+        self.assertIn("enchantment[\"description_ru\"]", generator)
+        self.assertIn("enchantment[\"description_en\"]", generator)
+        self.assertIn("\"tooltip.metalcore.enchantment.description.\" + spec.id()", events)
+
     def test_enchantment_book_tooltips_expose_category_polarity_and_value(self):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
         generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
