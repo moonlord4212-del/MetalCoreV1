@@ -21,6 +21,12 @@ class Arcon041EquipmentTests(unittest.TestCase):
                 {"stone": 1, "iron": 2, "diamond": 3}[expected],
             )
 
+    def test_java_pickaxe_tier_mapping_matches_catalogue_groups(self):
+        java = (Path(__file__).resolve().parents[1] /
+                "src/main/java/com/metalcore/MetalEquipment.java").read_text(encoding="utf-8")
+        for metal in generate_catalog.STONE_TOOL_METALS | generate_catalog.DIAMOND_TOOL_METALS:
+            self.assertIn(f'metal.equals("{metal}")', java, metal)
+
     def test_all_90_metals_generate_nine_equipment_items(self):
         catalogue = generate_catalog.make_catalog()
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
