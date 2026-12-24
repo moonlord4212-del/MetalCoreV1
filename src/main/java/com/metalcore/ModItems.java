@@ -39,7 +39,10 @@ public final class ModItems {
   for(String m:GeneratedCatalog.ALLOYS) register(m+"_alloy");
  }
  private static RegistryObject<Item> register(String id){
-  RegistryObject<Item> item=ITEMS.register(id,()->new Item(new Item.Properties())); BY_ID.put(id,item); return item;
+  return register(id,()->new Item(new Item.Properties()));
+ }
+ private static RegistryObject<Item> register(String id,Supplier<? extends Item> factory){
+  RegistryObject<Item> item=ITEMS.register(id,factory); BY_ID.put(id,item); return item;
  }
  static RegistryObject<Item> registerBlockItem(String id,RegistryObject<? extends Block> block){
   RegistryObject<Item> item=ITEMS.register(id,()->new BlockItem(block.get(),new Item.Properties())); BY_ID.put(id,item); return item;
