@@ -20,7 +20,8 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = MetalCore.MOD_ID)
 public final class HostileMobBehaviorHandler {
     private static final String RUNNER = "ArconRunner";
-    private static final String PURSUIT = "ArconRunnerPursuitTicks";\n    private static final String VAULT_COOLDOWN = "ArconRunnerVaultCooldown";
+    private static final String PURSUIT = "ArconRunnerPursuitTicks";
+    private static final String VAULT_COOLDOWN = "ArconRunnerVaultCooldown";
     private static final UUID SLOW_ID = UUID.fromString("6e06a3f2-4c44-4f2c-9c2a-0f65f17d01b1");
     private static final UUID FAST_ID = UUID.fromString("d3470f5c-c8d8-4d57-bfcb-31c29c06a30c");
     private static final AttributeModifier SLOW = new AttributeModifier(SLOW_ID, "Arcon runner slow start", -0.20D, AttributeModifier.Operation.MULTIPLY_TOTAL);
