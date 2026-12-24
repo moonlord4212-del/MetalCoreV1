@@ -373,6 +373,130 @@ def make_textures(data):
         tint(crystal,m["color"]).save(item_dir/f"{m['id']}_crystal.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
     for a in data["alloys"]: tint(ingot,a["color"]).save(item_dir/f"{a['id']}_alloy.png")
 
+
+# Arcon 0.4.0 catalogue correction: larger planetary catalogue and two-tier alloys.
+from itertools import combinations
+METAL_ROWS += """
+iron|Железо|Iron|overworld
+copper|Медь|Copper|overworld
+gold|Золото|Gold|overworld
+manganese|Марганец|Manganese|overworld
+mercury|Ртуть|Mercury|nether
+cadmium|Кадмий|Cadmium|overworld
+calcium|Кальций|Calcium|overworld
+sodium|Натрий|Sodium|nether
+rubidium|Рубидий|Rubidium|venus
+radium|Радий|Radium|mars
+polonium|Полоний|Polonium|mars
+"""
+def make_catalog():
+    metals=[]
+    for i,(ident,ru,en,world) in enumerate(rows(METAL_ROWS)):
+        biome,host,y0,y1=WORLD[world]
+        metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
+            dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,
+            y_min=y0,y_max=y1,vein_size=6+i%7,attempts=2+i%6,rarity=3+i%19,
+            tool_tier="iron" if i<24 else "diamond"))
+    planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
+        "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
+    mineral_src=rows(MINERAL_ROWS); crystal_src=rows(CRYSTAL_ROWS)
+    minerals=[]; crystals=[]
+    for i,(ident,ru,en,world) in enumerate(mineral_src):
+        biome,host,y0,y1=WORLD[world]
+        minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
+            world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
+            vein_size=4+i%6,attempts=2+i%5,rarity=5+i%23,tool_tier="diamond"))
+    for p,(pru,pen) in planets.items():
+        biome,host,y0,y1=WORLD[p]
+        for i,(ident,ru,en,_) in enumerate(mineral_src):
+            minerals.append(dict(id=f"{p}_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
+                color=colour(i+300,0.5,0.82),world=p,biome_tag=biome,host_tag=host,
+                y_min=y0,y_max=y1,vein_size=4+i%5,attempts=1+i%4,
+                rarity=7+i%21,tool_tier="diamond"))
+    for i,(ident,ru,en,world) in enumerate(crystal_src):
+        biome,host,y0,y1=WORLD[world]
+        crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+230,0.55,0.9),
+            world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
+            vein_size=3+i%5,attempts=1+i%4,rarity=8+i%25,tool_tier="diamond"))
+    for p,(pru,pen) in planets.items():
+        biome,host,y0,y1=WORLD[p]
+        for i,(ident,ru,en,_) in enumerate(crystal_src):
+            crystals.append(dict(id=f"{p}_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
+                color=colour(i+500,0.55,0.9),world=p,biome_tag=biome,host_tag=host,
+                y_min=y0,y_max=y1,vein_size=3+i%4,attempts=1+i%3,
+                rarity=10+i%23,tool_tier="diamond"))
+    families=[
+        ("structural","Конструкционный","Structural"),
+        ("corrosion_resistant","Коррозионностойкий","Corrosion-resistant"),
+        ("heat_resistant","Жаростойкий","Heat-resistant"),
+        ("lightweight","Лёгкий","Lightweight"),
+        ("conductive","Проводящий","Conductive"),
+        ("magnetic","Магнитный","Magnetic"),
+        ("refractory","Тугоплавкий","Refractory"),
+        ("wear_resistant","Износостойкий","Wear-resistant"),
+        ("aerospace","Аэрокосмический","Aerospace"),
+        ("precision","Прецизионный","Precision"),
+        ("spring","Пружинный","Spring"),
+        ("chemical_resistant","Химически стойкий","Chemical-resistant")]
+    alloys=[]
+    pairs=list(combinations(metals,2))
+    for i,(a,b) in enumerate(pairs[:400]):
+        fid,fru,fen=families[i%len(families)]
+        ratio=((1,1),(2,1),(1,2),(3,1),(1,3))[i%5]
+        alloys.append(dict(id=f"{fid}_{a['id']}_{b['id']}",
+            ru=f"{a['ru']}–{b['ru']} {fru.lower()} сплав",
+            en=f"{a['en']}-{b['en']} {fen} alloy",color=colour(i+350,0.34,0.88),
+            tier=1,family=fid,composition=[
+                dict(metal=a["id"],parts=ratio[0]),dict(metal=b["id"],parts=ratio[1])]))
+    used=set(); cursor=0
+    while len(used)<600:
+        ai=(cursor*37+11)%400
+        bi=(ai+1+(cursor*53+17)%399)%400
+        used.add(tuple(sorted((ai,bi))))
+        cursor+=1
+        if cursor>100000: raise ValueError("failed to create unique alloy pairs")
+    for i,(ai,bi) in enumerate(sorted(used)):
+        a,b=alloys[ai],alloys[bi]
+        fid,fru,fen=families[(i+5)%len(families)]
+        alloys.append(dict(id=f"synergy_{a['id']}_{b['id']}",
+            ru=f"{fru} композит «{a['ru']} + {b['ru']}»",
+            en=f"{fen} composite ({a['en']} + {b['en']})",
+            color=colour(i+900,0.3,0.9),tier=2,family=fid,
+            composition=[dict(alloy=a["id"],parts=1),dict(alloy=b["id"],parts=1)]))
+    return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys)
+
+def validate(data):
+    ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
+    if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
+    if len(data["metals"])<90 or len(data["mineral_dusts"])<100 or len(data["crystals"])<100:
+        raise ValueError("resource catalogue is below Arcon 0.4.0 minimum size")
+    if len(data["alloys"])<900: raise ValueError("alloy catalogue is below ~1000 entries")
+    metal_ids={x["id"] for x in data["metals"]}
+    tier1={x["id"] for x in data["alloys"] if x.get("tier")==1}
+    tier2=[x for x in data["alloys"] if x.get("tier")==2]
+    if len(tier1)<350 or len(tier2)<500: raise ValueError("two-stage alloy catalogue is incomplete")
+    for group in ("metals","mineral_dusts","crystals"):
+        for ore in data[group]:
+            if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or min(ore["vein_size"],ore["attempts"],ore["rarity"])<1:
+                raise ValueError("invalid ore worldgen: "+ore["id"])
+            if ore["biome_tag"]!=WORLD[ore["world"]][0] or ore["host_tag"]!=WORLD[ore["world"]][1]:
+                raise ValueError("ore world/host tag mismatch: "+ore["id"])
+    compositions=set()
+    for alloy in data["alloys"]:
+        comp=alloy.get("composition",[])
+        if alloy.get("tier")==1:
+            if len(comp)!=2 or any(x.get("metal") not in metal_ids or x.get("parts",0)<1 for x in comp):
+                raise ValueError("invalid first-stage composition: "+alloy["id"])
+        elif alloy.get("tier")==2:
+            if len(comp)!=2 or any(x.get("alloy") not in tier1 or x.get("parts",0)<1 for x in comp):
+                raise ValueError("invalid second-stage composition: "+alloy["id"])
+            if comp[0]["alloy"]==comp[1]["alloy"]: raise ValueError("second stage requires two different alloys")
+        else: raise ValueError("unknown alloy tier: "+alloy["id"])
+        key=(alloy["tier"],tuple(sorted((x.get("metal") or x.get("alloy"),x["parts"]) for x in comp)))
+        if key in compositions: raise ValueError("duplicate alloy composition: "+alloy["id"])
+        compositions.add(key)
+
+
 def main():
     data=make_catalog(); validate(data)
     if OUT.exists(): shutil.rmtree(OUT)
