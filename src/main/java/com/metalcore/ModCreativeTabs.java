@@ -14,7 +14,7 @@ public final class ModCreativeTabs {
  public static final RegistryObject<CreativeModeTab> INGOTS=CREATIVE_TABS.register("ingots",()->CreativeModeTab.builder()
   .title(Component.translatable("itemGroup.metalcore.ingots"))
   .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0)+"_ingot").get()))
-  .displayItems((p,o)->{for(String m:GeneratedCatalog.METALS){o.accept(ModItems.get(m+"_ingot").get());o.accept(ModItems.get(m+"_nugget").get());o.accept(ModItems.get(m+"_plate").get());}}).build());
+  .displayItems((p,o)->{for(String m:GeneratedCatalog.METALS){o.accept(ModItems.get(m+"_ingot").get());o.accept(ModItems.get(m+"_nugget").get());o.accept(ModItems.get(m+"_plate").get());for(String part:java.util.List.of("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe"))o.accept(ModItems.get(m+"_"+part).get());}}).build());
  public static final RegistryObject<CreativeModeTab> ALLOYS=CREATIVE_TABS.register("alloys",()->CreativeModeTab.builder()
   .title(Component.translatable("itemGroup.metalcore.alloys"))
   .icon(()->new ItemStack(ModItems.get(GeneratedCatalog.ALLOYS.get(0)+"_alloy").get()))
