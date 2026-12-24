@@ -85,7 +85,7 @@ Before claiming completion:
 - One deterministic palette per material is shared across its ore flecks, raw chunk, ingot, nugget, dust, and tinted storage block.
 - Seven creative tabs: Ores, Ingots, Raw Metals, Nuggets, Metal Blocks, Dust, Crystals.
 - Metal ores drop raw chunks; dust ores drop dust; crystal ores drop crystals. Silk Touch returns the ore block; Fortune affects normal ore drops.
-- Raw chunks and metal dust smelt/blast into their matching ingots. Each metal has the two storage-block conversions and two nugget conversions.
-- Expected generated content: 1,240 item models, 420 block models, 420 blockstates, 420 loot tables, 1,600 recipes, 820 item textures, and 220 ore textures.
+- Raw chunks can be crafted into matching dust; raw chunks and metal dust smelt/blast into their matching ingots. Each metal has the two storage-block conversions and two nugget conversions.
+- Expected generated content: 1,240 item models, 420 block models, 420 blockstates, 420 loot tables, 1,800 recipes, 820 item textures, and 220 ore textures.
 - World generation is deliberately excluded from patch 3.4; ore blocks are available from Creative for the initial full-resource test. Generic alloy ore/raw drops remain a gameplay abstraction, not a geological claim.
 - CI deliverable name for this patch: `MetalCore-0.1.0-patch3.4`. Do not merge the draft PR without the user's approval.
