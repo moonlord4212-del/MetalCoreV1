@@ -1,0 +1,358 @@
+package com.metalcore;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.event.AnvilUpdateEvent;
+import net.minecraftforge.event.entity.ProjectileLaunchEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
+import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
+
+@Mod.EventBusSubscriber(modid = MetalCore.MOD_ID)
+public final class ArconEnchantmentEvents {
+    private static final ThreadLocal<Boolean> VEIN_GUARD = ThreadLocal.withInitial(() -> false);
+    private static final String ARCON_ARROW_PREFIX = "arcon_enchantment_";
+
+    private ArconEnchantmentEvents() {}
+
+    public static void applyPostAttack(ArconEnchantment enchantment, LivingEntity user, Entity target, int level) {
+        if (!(target instanceof LivingEntity living) || !living.isAlive()) return;
+        applyHitEffect(enchantment.spec(), user, living, level);
+    }
+
+    public static void applyPostHurt(ArconEnchantment enchantment, LivingEntity wearer, Entity attacker, int level) {
+        String effect = enchantment.spec().effect();
+        double value = enchantment.spec().value(level);
+        if (!(attacker instanceof LivingEntity hostile) || !hostile.isAlive()) return;
+        switch (effect) {
+            case "reflect" -> hostile.hurt(wearer.damageSources().thorns(wearer), (float) (value / 100.0D * 4.0D));
+            case "counterstrike" -> hostile.knockback(value / 10.0D, wearer.getX() - hostile.getX(), wearer.getZ() - hostile.getZ());
+            case "guardian_pulse" -> slowNearby(wearer, value);
+            case "bleed_on_hit" -> wearer.addEffect(new MobEffectInstance(MobEffects.WITHER, 40 + level * 10, 0));
+            case "self_damage_on_hurt" -> wearer.hurt(wearer.damageSources().magic(), (float) value);
+            default -> { }
+        }
+    }
+
+    private static void applyHitEffect(ArconEnchantment.Spec spec, LivingEntity user, LivingEntity target, int level) {
+        double value = spec.value(level);
+        int seconds;
+        switch (spec.effect()) {
+            case "fire" -> target.setSecondsOnFire(Math.max(1, level));
+            case "poison" -> {
+                seconds = (int) Math.round(20.0D + value * 20.0D);
+                target.addEffect(new MobEffectInstance(MobEffects.POISON, seconds, 0));
+            }
+            case "wither" -> {
+                seconds = (int) Math.round(20.0D + value * 20.0D);
+                target.addEffect(new MobEffectInstance(MobEffects.WITHER, seconds, 0));
+            }
+            case "bleed" -> target.addEffect(new MobEffectInstance(MobEffects.WITHER, 20 + level * 10, 0));
+            case "slow", "stun" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                    spec.effect().equals("stun") ? 10 : 40, Math.max(0, Math.min(4, (int) Math.ceil(value / 20.0D)))));
+            case "lightning" -> {
+                if (user.level() instanceof ServerLevel server && server.random.nextDouble() < value / 100.0D) {
+                    LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(server);
+                    if (bolt != null) {
+                        bolt.moveTo(target.getX(), target.getY(), target.getZ());
+                        server.addFreshEntity(bolt);
+                    }
+                }
+            }
+            case "freeze" -> {
+                if (user.level().random.nextDouble() < value / 100.0D) {
+                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 4));
+                    target.setTicksFrozen(Math.max(target.getTicksFrozen(), 40));
+                }
+            }
+            case "knockback", "heavy_knockback", "shield_repulse" ->
+                    target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
+            case "lifesteal" -> user.heal((float) Math.max(0.5D, value / 10.0D));
+            case "magic_damage", "energy_wave" -> target.hurt(user.damageSources().magic(), (float) Math.max(0.5D, value / 5.0D));
+            case "self_damage" -> user.hurt(user.damageSources().magic(), (float) value);
+            case "self_poison" -> user.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
+            case "self_wither" -> user.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+            case "self_slow" -> user.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
+            case "self_confusion" -> user.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60, 0));
+            default -> { }
+        }
+    }
+
+    private static void slowNearby(LivingEntity center, double strength) {
+        for (LivingEntity nearby : center.level().getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(3.0D))) {
+            if (nearby != center && nearby.isAlive()) {
+                nearby.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40,
+                        Math.max(0, Math.min(3, (int) (strength / 25.0D)))));
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onEnchantLevelSet(EnchantmentLevelSetEvent event) {
+        // Rows 1/2/3 are allowed to reach higher power bands; custom enchantments
+        // use overlapping low cost ranges so level X is a real table outcome.
+        event.setEnchantLevel(Math.max(event.getEnchantLevel(), event.getEnchantRow() * 10));
+    }
+
+    @SubscribeEvent
+    public static void onAnvilUpdate(AnvilUpdateEvent event) {
+        ItemStack left = event.getLeft();
+        ItemStack right = event.getRight();
+        if (left.isEmpty() || right.isEmpty()) return;
+
+        Map<Enchantment, Integer> leftEnchantments = EnchantmentHelper.getEnchantments(left);
+        Map<Enchantment, Integer> rightEnchantments = EnchantmentHelper.getEnchantments(right);
+        boolean hasArcon = leftEnchantments.keySet().stream().anyMatch(ArconEnchantment.class::isInstance)
+                || rightEnchantments.keySet().stream().anyMatch(ArconEnchantment.class::isInstance);
+        if (!hasArcon || rightEnchantments.isEmpty() || left.getItem() == Items.ENCHANTED_BOOK) return;
+
+        ItemStack output = left.copy();
+        Map<Enchantment, Integer> combined = new HashMap<>(leftEnchantments);
+        int levelsAdded = 0;
+        for (Map.Entry<Enchantment, Integer> entry : rightEnchantments.entrySet()) {
+            Enchantment incoming = entry.getKey();
+            int incomingLevel = entry.getValue();
+            if (incoming instanceof ArconEnchantment arcon && !arcon.canEnchant(left)) return;
+            String incomingId = ForgeRegistries.ENCHANTMENTS.getKey(incoming) == null
+                    ? "" : ForgeRegistries.ENCHANTMENTS.getKey(incoming).getPath();
+            for (Enchantment existing : combined.keySet()) {
+                String existingId = ForgeRegistries.ENCHANTMENTS.getKey(existing) == null
+                        ? "" : ForgeRegistries.ENCHANTMENTS.getKey(existing).getPath();
+                if ((incomingId.equals("smelter") && existingId.equals("silk_touch"))
+                        || (incomingId.equals("silk_touch") && existingId.equals("smelter"))) return;
+            }
+            int oldLevel = combined.getOrDefault(incoming, 0);
+            int nextLevel = oldLevel == incomingLevel ? oldLevel + 1 : Math.max(oldLevel, incomingLevel);
+            int max = incoming.getMaxLevel();
+            if (incoming instanceof ArconEnchantment arcon) max = arcon.getMaxLevel();
+            nextLevel = Math.min(max, nextLevel);
+            if (nextLevel > oldLevel) {
+                combined.put(incoming, nextLevel);
+                levelsAdded += nextLevel;
+            }
+        }
+        if (combined.equals(leftEnchantments)) return;
+
+        EnchantmentHelper.setEnchantments(combined, output);
+        String rename = event.getName();
+        if (rename != null && !rename.isBlank()) output.setHoverName(Component.literal(rename));
+        // A fixed low XP cost avoids vanilla's cumulative prior-work rejection.
+        // Combining remains unlimited; the operation never reaches "Too Expensive!".
+        event.setOutput(output);
+        event.setCost(Math.max(1, Math.min(39, 1 + levelsAdded / 2)));
+        event.setMaterialCost(1);
+    }
+
+    @SubscribeEvent
+    public static void onProjectileLaunch(ProjectileLaunchEvent event) {
+        if (!(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.getOwner() instanceof Player player)) return;
+        ItemStack weapon = player.getMainHandItem();
+        if (!(weapon.getItem() instanceof BowItem) && !(weapon.getItem() instanceof CrossbowItem)) {
+            weapon = player.getOffhandItem();
+        }
+        if (!(weapon.getItem() instanceof BowItem) && !(weapon.getItem() instanceof CrossbowItem)) return;
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
+            if (entry.getKey() instanceof ArconEnchantment arcon) {
+                int level = entry.getValue();
+                arrow.getPersistentData().putInt(ARCON_ARROW_PREFIX + arcon.spec().id(), level);
+                if (arcon.spec().effect().equals("damage_bonus")) {
+                    arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onProjectileDamage(LivingHurtEvent event) {
+        Entity direct = event.getSource().getDirectEntity();
+        if (!(direct instanceof AbstractArrow arrow)) return;
+        LivingEntity target = event.getEntity();
+        float amount = event.getAmount();
+        for (RegistryObject<Enchantment> holder : ModEnchantments.ALL) {
+            if (!(holder.get() instanceof ArconEnchantment arcon)) continue;
+            int level = arrow.getPersistentData().getInt(ARCON_ARROW_PREFIX + arcon.spec().id());
+            if (level <= 0) continue;
+            String effect = arcon.spec().effect();
+            double value = arcon.spec().value(level);
+            if (effect.equals("damage_full_health") && target.getHealth() >= target.getMaxHealth()) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("damage_armored") && target.getArmorValue() > 0) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("damage_low_health") && target.getHealth() <= target.getMaxHealth() * 0.25F) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("armor_penetration")) amount *= (float) (1.0D + value / 200.0D);
+            if (effect.equals("damage_distance") && arrow.distanceTo(target) > 20.0D) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("heavy_bolt")) amount *= (float) (1.0D + value / 100.0D);
+            applyHitEffect(arcon.spec(), arrow.getOwner() instanceof LivingEntity owner ? owner : target, target, level);
+        }
+        event.setAmount(amount);
+    }
+
+    @SubscribeEvent
+    public static void onMeleeDamage(LivingHurtEvent event) {
+        Entity source = event.getSource().getEntity();
+        if (!(source instanceof LivingEntity attacker)) return;
+        ItemStack weapon = attacker.getMainHandItem();
+        if (weapon.isEmpty()) weapon = attacker.getOffhandItem();
+        if (weapon.isEmpty()) return;
+        float amount = event.getAmount();
+        LivingEntity target = event.getEntity();
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
+            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
+            String effect = arcon.spec().effect();
+            double value = arcon.spec().value(entry.getValue());
+            if (effect.equals("damage_full_health") && target.getHealth() >= target.getMaxHealth()) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("damage_low_health") && target.getHealth() <= target.getMaxHealth() * 0.25F) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("damage_armored") && target.getArmorValue() > 0) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("armor_penetration")) amount *= (float) (1.0D + value / 200.0D);
+            if (effect.equals("damage_penalty")) amount *= (float) Math.max(0.05D, 1.0D - value / 100.0D);
+            if (effect.equals("outgoing_damage_penalty")) amount *= (float) Math.max(0.05D, 1.0D - value / 100.0D);
+        }
+        event.setAmount(amount);
+    }
+
+    @SubscribeEvent
+    public static void onArmorDamage(LivingHurtEvent event) {
+        LivingEntity wearer = event.getEntity();
+        double reduction = 0.0D;
+        double increase = 0.0D;
+        for (ItemStack armor : wearer.getArmorSlots()) {
+            if (!(armor.getItem() instanceof ArmorItem)) continue;
+            for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(armor).entrySet()) {
+                if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
+                String effect = arcon.spec().effect();
+                double value = arcon.spec().value(entry.getValue());
+                if (effect.equals("damage_reduction")) reduction += value;
+                if (effect.equals("incoming_damage_penalty")) increase += value;
+                if (effect.equals("back_vulnerability") && event.getSource().getEntity() instanceof Entity attacker) {
+                    Vec3 toward = attacker.position().subtract(wearer.position()).normalize();
+                    Vec3 facing = wearer.getLookAngle();
+                    if (facing.dot(toward) < -0.5D) increase += value;
+                }
+                if (effect.equals("evasion") && wearer.getRandom().nextDouble() < value / 100.0D) {
+                    event.setAmount(0.0F);
+                    return;
+                }
+            }
+        }
+        double multiplier = Math.max(0.0D, 1.0D - reduction / 100.0D + increase / 100.0D);
+        event.setAmount((float) (event.getAmount() * multiplier));
+    }
+
+    @SubscribeEvent
+    public static void onShieldBlock(ShieldBlockEvent event) {
+        LivingEntity defender = event.getEntity();
+        ItemStack shield = defender.getUseItem();
+        if (!(shield.getItem() instanceof ShieldItem)) {
+            if (defender.getOffhandItem().getItem() instanceof ShieldItem) shield = defender.getOffhandItem();
+            else if (defender.getMainHandItem().getItem() instanceof ShieldItem) shield = defender.getMainHandItem();
+            else return;
+        }
+        Entity attacker = event.getDamageSource().getEntity();
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
+            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
+            int level = entry.getValue();
+            double value = arcon.spec().value(level);
+            switch (arcon.spec().effect()) {
+                case "shield_repulse" -> {
+                    if (attacker instanceof LivingEntity living) living.knockback(value / 100.0D,
+                            defender.getX() - living.getX(), defender.getZ() - living.getZ());
+                }
+                case "shield_shockwave" -> {
+                    for (LivingEntity nearby : defender.level().getEntitiesOfClass(LivingEntity.class,
+                            defender.getBoundingBox().inflate(2.5D))) {
+                        if (nearby != defender && nearby != attacker) nearby.knockback(value / 100.0D,
+                                defender.getX() - nearby.getX(), defender.getZ() - nearby.getZ());
+                    }
+                }
+                case "shield_stop_sprint" -> {
+                    if (attacker instanceof LivingEntity living && living.isSprinting()
+                            && defender.getRandom().nextDouble() < value / 100.0D) living.setSprinting(false);
+                }
+                case "shield_sprint_lock" -> defender.setSprinting(false);
+                case "shield_counterblow" -> defender.getPersistentData().putInt("arcon_counterblow",
+                        Math.max(1, (int) value));
+                default -> { }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
+        ItemStack tool = player.getMainHandItem();
+        int level = ModEnchantments.get("vein_miner") == null ? 0
+                : EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("vein_miner").get(), tool);
+        if (level <= 0) return;
+        BlockState origin = event.getState();
+        var key = ForgeRegistries.BLOCKS.getKey(origin.getBlock());
+        if (key == null || !key.getPath().endsWith("_ore")) return;
+
+        Queue<BlockPos> queue = new ArrayDeque<>();
+        Set<BlockPos> visited = new HashSet<>();
+        BlockPos start = event.getPos().immutable();
+        queue.add(start);
+        visited.add(start);
+        while (!queue.isEmpty()) {
+            BlockPos current = queue.remove();
+            for (Direction direction : Direction.values()) {
+                BlockPos next = current.relative(direction);
+                if (visited.contains(next) || !player.level().hasChunkAt(next)) continue;
+                if (player.level().getBlockState(next).getBlock() == origin.getBlock()) {
+                    visited.add(next.immutable());
+                    queue.add(next.immutable());
+                }
+            }
+        }
+        if (visited.size() <= 1) return;
+        VEIN_GUARD.set(true);
+        try {
+            for (BlockPos pos : visited) {
+                if (!pos.equals(start)) player.destroyBlock(pos, true);
+            }
+        } finally {
+            VEIN_GUARD.set(false);
+        }
+    }
+
+    private static boolean isArcon(Enchantment enchantment) {
+        return enchantment instanceof ArconEnchantment;
+    }
+
+    public static boolean hasArconEnchantment(ItemStack stack) {
+        return EnchantmentHelper.getEnchantments(stack).keySet().stream().anyMatch(ArconEnchantmentEvents::isArcon);
+    }
+}
