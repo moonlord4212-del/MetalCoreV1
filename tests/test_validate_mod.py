@@ -117,6 +117,21 @@ class ValidateModTests(unittest.TestCase):
         errors = validate_mod(self.jar, self.source)
         self.assertTrue(any("exactly 200 entries" in e for e in errors))
 
+    def test_catalogue_requires_exactly_100_dust_ores_and_crystals(self):
+        catalogue = self.source / "resources" / "data" / "metalcore" / "metal_catalogue.json"
+        catalogue.parent.mkdir(parents=True, exist_ok=True)
+        entries = [
+            {"id": f"metal_{i}", "en": f"Metal {i}", "ru": f"Металл {i}", "kind": "element"}
+            for i in range(200)
+        ]
+        catalogue.write_text(json.dumps({
+            "entries": entries,
+            "dust_ores": [f"dust_{i}" for i in range(99)],
+            "crystals": [f"crystal_{i}" for i in range(100)],
+        }), encoding="utf-8")
+        errors = validate_mod(self.jar, self.source)
+        self.assertTrue(any("exactly 100 unique dust ores" in error for error in errors))
+
     def test_catalogue_requires_explicit_names_for_dust_and_crystal_resources(self):
         catalogue = self.source / "resources" / "data" / "metalcore" / "metal_catalogue.json"
         catalogue.parent.mkdir(parents=True, exist_ok=True)
