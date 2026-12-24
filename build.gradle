@@ -333,11 +333,12 @@ tasks.register('generateCatalogueResources') {
                 ["${id}_smelting",[type:'minecraft:smelting',ingredient:[item:"metalcore:${id}_raw"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:200]],
                 ["${id}_blasting",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_raw"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]],
                 ["${id}_ingot_from_dust",[type:'minecraft:smelting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:200]],
-                ["${id}_blasting_from_dust",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]]
+                ["${id}_blasting_from_dust",[type:'minecraft:blasting',ingredient:[item:"metalcore:${id}_dust"],result:"metalcore:${id}_ingot",experience:0.1,cookingtime:100]],
+                ["${id}_dust_from_raw",[type:'minecraft:crafting_shapeless',ingredients:[[item:"metalcore:${id}_raw"]],result:[item:"metalcore:${id}_dust"]]]
             ]
             recipes.each { pair -> writeJson(new File(root,"data/metalcore/recipes/${pair[0]}.json"),pair[1]); recipeCount++ }
         }
-        if (recipeCount!=1600) throw new GradleException("Expected 1,600 recipes; generated ${recipeCount}")
+        if (recipeCount!=1800) throw new GradleException("Expected 1,800 recipes; generated ${recipeCount}")
         def en=[
             'itemGroup.metalcore.ores':'MetalCore | Ores',
             'itemGroup.metalcore.ingots':'MetalCore | Ingots',
