@@ -95,7 +95,7 @@ def validate(jar):
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
         if not isinstance(en,dict) or not isinstance(ru,dict): errors.append("missing EN/RU locale files")
         elif set(en)!=set(ru): errors.append("EN/RU translation keys differ")
-        elif any("enchantment.metalcore:"+ident not in en for ident in enchant_ids): errors.append("missing enchantment localization keys")
+        elif any("enchantment.metalcore."+ident not in en for ident in enchant_ids): errors.append("missing enchantment localization keys")
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
