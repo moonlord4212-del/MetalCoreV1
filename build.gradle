@@ -123,17 +123,17 @@ tasks.register('generateItemTextures') {
             ].each { suffix, config ->
                 javax.imageio.ImageIO.write(recolor(config,tint,false),'png',new File(itemDir,"${m.id}_${suffix}.png"))
             }
-            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${m.id}_ore.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${m.id}_ore.png"))
         }
         catalogue.dust_ores.each { id ->
             def tint=palettes[id]
-            javax.imageio.ImageIO.write(recolor(dustSource,tint,false,false),'png',new File(itemDir,"${id}_dust.png"))
-            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${id}_ore.png"))
+            javax.imageio.ImageIO.write(recolor(dustSource,tint,false),'png',new File(itemDir,"${id}_dust.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${id}_ore.png"))
         }
         catalogue.crystals.each { id ->
             def tint=palettes[id]
-            javax.imageio.ImageIO.write(recolor(crystalSource,tint,false,false),'png',new File(itemDir,"${id}_crystal.png"))
-            javax.imageio.ImageIO.write(recolor(oreSource,tint,true,false),'png',new File(blockDir,"${id}_ore.png"))
+            javax.imageio.ImageIO.write(recolor(crystalSource,tint,false),'png',new File(itemDir,"${id}_crystal.png"))
+            javax.imageio.ImageIO.write(recolor(oreSource,tint,true),'png',new File(blockDir,"${id}_ore.png"))
         }
         if (metals.size()!=200 || metals.collect{it.id}.toSet().size()!=200) throw new GradleException("Expected 200 unique catalogue materials")
         if (itemDir.listFiles().count{it.name.endsWith('.png')} != 830) throw new GradleException("Expected 830 item textures (800 metal forms, 10 extra dusts, 20 crystals)")
