@@ -75,3 +75,17 @@ Before claiming completion:
 - Open a pull request with a concise summary and verification evidence.
 - Merge only after required checks pass. If checks cannot be run or are unavailable, leave the PR open and explain the exact blocker.
 - Do not change repository visibility, permissions, collaborators, secrets, or billing settings without explicit user approval.
+
+
+## Patch 3.4 — full resource forms and visual masters
+- All 200 catalogue entries receive ingot, crafting nugget, raw chunk, dust, ore block, and storage block forms.
+- The separate 10 dust ores and 10 crystal ores remain; they have matching dust/crystal drops and distinct textures.
+- Approved source masters are immutable repository assets: lapis ore 1.20.1, redstone dust 1.20.1, iron ingot 1.20.1, raw gold-nugget form 1.16.5, crafting nugget form 1.12.2, and the approved 16×16 crystal cluster. The approved storage-block render is retained in `docs/superpowers/references/`.
+- Generated textures must preserve each reference silhouette and pixel layout. The ingot pass removes only pale border pixels connected to the outside edge. Ore generation recolors mineral pixels only and preserves the stone base.
+- One deterministic palette per material is shared across its ore flecks, raw chunk, ingot, nugget, dust, and tinted storage block.
+- Seven creative tabs: Ores, Ingots, Raw Metals, Nuggets, Metal Blocks, Dust, Crystals.
+- Metal ores drop raw chunks; dust ores drop dust; crystal ores drop crystals. Silk Touch returns the ore block; Fortune affects normal ore drops.
+- Raw chunks and metal dust smelt/blast into their matching ingots. Each metal has the two storage-block conversions and two nugget conversions.
+- Expected generated content: 1,240 item models, 420 block models, 420 blockstates, 420 loot tables, 1,600 recipes, 820 item textures, and 220 ore textures.
+- World generation is deliberately excluded from patch 3.4; ore blocks are available from Creative for the initial full-resource test. Generic alloy ore/raw drops remain a gameplay abstraction, not a geological claim.
+- CI deliverable name for this patch: `MetalCore-0.1.0-patch3.4`. Do not merge the draft PR without the user's approval.
