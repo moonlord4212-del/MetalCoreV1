@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.metalcore'
-version = '0.4.2'
+version = '0.4.3'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
