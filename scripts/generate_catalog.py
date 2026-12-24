@@ -300,8 +300,9 @@ public final class GeneratedCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books"}
-    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований"}
+    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt"}
+    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт"}
+    write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/arrow"}})
     enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
     for enchantment in enchantment_catalog["enchantments"]:
         key="enchantment.metalcore."+enchantment["id"]
