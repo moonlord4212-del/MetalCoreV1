@@ -408,7 +408,7 @@ def make_catalog():
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(mineral_src):
-            minerals.append(dict(id=f"{p}_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
+            minerals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+300,0.5,0.82),world=p,biome_tag=biome,host_tag=host,
                 y_min=y0,y_max=y1,vein_size=4+i%5,attempts=1+i%4,
                 rarity=7+i%21,tool_tier="diamond"))
@@ -420,7 +420,7 @@ def make_catalog():
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(crystal_src):
-            crystals.append(dict(id=f"{p}_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
+            crystals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+500,0.55,0.9),world=p,biome_tag=biome,host_tag=host,
                 y_min=y0,y_max=y1,vein_size=3+i%4,attempts=1+i%3,
                 rarity=10+i%23,tool_tier="diamond"))
