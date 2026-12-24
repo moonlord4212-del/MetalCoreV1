@@ -86,6 +86,7 @@ public final class MetalEquipment {
               float attackBonus, float toughness, float knockback, int[] defense) {
             this.harvestLevel = harvestLevel;
             this.enchantability = enchantability;
+            this.armorMultiplier = armorMultiplier;
             this.durability = durability;
             this.miningSpeed = miningSpeed;
             this.attackBonus = attackBonus;
