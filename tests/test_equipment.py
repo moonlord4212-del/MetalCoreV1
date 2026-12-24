@@ -1,0 +1,42 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import generate_catalog
+
+
+class Arcon041EquipmentTests(unittest.TestCase):
+    def test_all_90_metals_generate_nine_equipment_items(self):
+        catalogue = generate_catalog.make_catalog()
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(catalogue)
+                recipes = generate_catalog.OUT / "data/metalcore/recipes"
+                models = generate_catalog.OUT / "assets/metalcore/models/item"
+                parts = ("helmet", "chestplate", "leggings", "boots",
+                         "sword", "pickaxe", "axe", "shovel", "hoe")
+                for metal in catalogue["metals"]:
+                    for part in parts:
+                        item_id = f"{metal['id']}_{part}"
+                        recipe_path = recipes / f"{item_id}.json"
+                        model_path = models / f"{item_id}.json"
+                        self.assertTrue(recipe_path.is_file(), item_id)
+                        self.assertTrue(model_path.is_file(), item_id)
+                        recipe = json.loads(recipe_path.read_text(encoding="utf-8"))
+                        self.assertEqual(recipe["result"]["item"], f"metalcore:{item_id}")
+                        if part in ("sword", "pickaxe", "axe", "shovel", "hoe"):
+                            self.assertEqual(recipe["key"]["S"]["item"], "minecraft:stick")
+                self.assertEqual(len(catalogue["metals"]) * len(parts), 810)
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+
+if __name__ == "__main__":
+    unittest.main()
