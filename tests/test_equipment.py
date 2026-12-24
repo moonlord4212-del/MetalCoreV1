@@ -40,6 +40,9 @@ class Arcon041EquipmentTests(unittest.TestCase):
         diamond_ids = set(re.findall(r'"([a-z0-9_]+)"', diamond_match.group(1)))
         self.assertEqual(stone_ids, generate_catalog.STONE_TOOL_METALS)
         self.assertEqual(diamond_ids, generate_catalog.DIAMOND_TOOL_METALS)
+        stats_harvest_levels = re.findall(r"new Stats\\(([^,]+),", java)
+        self.assertTrue(stats_harvest_levels)
+        self.assertEqual(set(stats_harvest_levels), {"harvestLevel(metal)"})
 
     def test_all_90_metals_generate_nine_equipment_items(self):
         catalogue = generate_catalog.make_catalog()
