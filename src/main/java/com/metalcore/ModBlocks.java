@@ -1,0 +1,23 @@
+package com.metalcore;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+public final class ModBlocks {
+ public static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(ForgeRegistries.BLOCKS,MetalCore.MOD_ID);
+ private static final Map<String,RegistryObject<Block>> BY_ID=new LinkedHashMap<>();
+ static {
+  for(GeneratedCatalog.Ore ore:GeneratedCatalog.ORES) register(ore.blockId(),false);
+  for(String metal:GeneratedCatalog.METALS) register(metal+"_block",true);
+ }
+ private static RegistryObject<Block> register(String id,boolean storage){
+  BlockBehaviour.Properties properties=BlockBehaviour.Properties.of().strength(storage?5.0F:3.0F,storage?6.0F:3.0F).requiresCorrectToolForDrops().sound(storage?SoundType.METAL:SoundType.STONE);
+  RegistryObject<Block> block=BLOCKS.register(id,()->new Block(properties)); BY_ID.put(id,block); ModItems.registerBlockItem(id,block); return block;
+ }
+ public static RegistryObject<Block> get(String id){RegistryObject<Block> block=BY_ID.get(id);if(block==null)throw new IllegalArgumentException("Unknown Arcon block: "+id);return block;}
+ private ModBlocks(){}
+}
