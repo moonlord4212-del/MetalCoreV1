@@ -62,6 +62,45 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('getInt("arcon_counterblow")', events)
         self.assertIn('getPersistentData().remove("arcon_counterblow")', events)
 
+    def test_shield_effects_are_implemented_or_explicitly_deferred(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        shield = [entry for entry in self.entries if entry["category"] == "shield"]
+        self.assertEqual(len(shield), 27)
+        deferred_client_effects = {"shield_turn_penalty", "shield_turn_after_block"}
+        effects = {entry["effect"] for entry in shield}
+        self.assertEqual(effects - deferred_client_effects, {
+            "shield_repulse", "shield_angle", "shield_knockback_resist", "shield_recovery",
+            "shield_projectile_durability", "shield_slow_penalty", "shield_durability_penalty",
+            "shield_angle_penalty", "shield_recovery_penalty", "shield_knockback_penalty",
+            "shield_melee_durability_save", "shield_shockwave", "shield_cracks",
+            "shield_strong_hit_delay", "shield_drop", "shield_projectile_penalty",
+            "shield_counterblow", "shield_axe_disable_save", "shield_slow_save",
+            "shield_stop_sprint", "shield_projectile_knockback_save",
+            "shield_attack_speed_penalty", "shield_sprint_lock",
+            "shield_axe_disable_penalty", "shield_side_angle_penalty"
+        })
+        for effect in effects - deferred_client_effects:
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', events)
+
+    def test_wide_guard_has_an_extended_angle_hurt_hook(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("onWideShieldGuard", events)
+        self.assertIn("EventPriority.HIGHEST", events)
+        self.assertIn('event.setCanceled(true)', events)
+
+    def test_counterblow_is_consumed_on_the_next_melee_hit(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('getInt("arcon_counterblow")', events)
+        self.assertIn('getPersistentData().remove("arcon_counterblow")', events)
+
+    def test_shield_book_descriptions_are_specific_in_both_languages(self):
+        for entry in (e for e in self.entries if e["category"] == "shield"):
+            self.assertGreater(len(entry["description_ru"]), 40, entry["id"])
+            self.assertGreater(len(entry["description_en"]), 40, entry["id"])
+            self.assertNotIn("shield ", entry["description_ru"], entry["id"])
+            self.assertNotIn("shield ", entry["description_en"].lower(), entry["id"])
+
     def test_smelter_is_level_one_only(self):
         self.assertEqual(self.by_id["smelter"]["max_level"], 1)
 
