@@ -9,7 +9,7 @@
 ## Visual resources
 All generated sprites are derived from immutable, repository-stored approved PNG masters:
 - Ore blocks: Minecraft Java 1.20.1 lapis-ore texture; only mineral pixels are recolored.
-- Ingots: Minecraft Java 1.20.1 iron-ingot sprite; pale outline pixels adjacent to transparency are removed.
+- Ingots: Minecraft Java 1.20.1 iron-ingot sprite; pale outline pixels are tinted into the material palette without changing the sprite silhouette.
 - Raw chunks: Minecraft Java 1.16.5 gold-nugget sprite.
 - Crafting nuggets: Minecraft Java 1.12.2 gold-nugget sprite.
 - Metal dust: Minecraft Java 1.20.1 redstone-dust sprite.
