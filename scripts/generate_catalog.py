@@ -79,7 +79,6 @@ mendelevium|Менделевий|Mendelevium|mars
 nobelium|Нобелий|Nobelium|mars
 lawrencium|Лоуренсий|Lawrencium|mars
 francium|Франций|Francium|mars
-rubidium|Рубидий|Rubidium|venus
 potassium|Калий|Potassium|venus
 sodium|Натрий|Sodium|venus
 calcium|Кальций|Calcium|venus
@@ -383,11 +382,11 @@ gold|Золото|Gold|overworld
 manganese|Марганец|Manganese|overworld
 mercury|Ртуть|Mercury|nether
 cadmium|Кадмий|Cadmium|overworld
-calcium|Кальций|Calcium|overworld
-sodium|Натрий|Sodium|nether
 rubidium|Рубидий|Rubidium|venus
-radium|Радий|Radium|mars
 polonium|Полоний|Polonium|mars
+arsenic|Мышьяк|Arsenic|nether
+silicon|Кремний|Silicon|end
+boron|Бор|Boron|end
 """
 def make_catalog():
     metals=[]
