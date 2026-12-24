@@ -311,22 +311,22 @@ tasks.register('generateCatalogueResources') {
         def expectedRecipeCount = metals.size()*9
         if (recipeCount!=expectedRecipeCount) throw new GradleException("Expected ${expectedRecipeCount} recipes; generated ${recipeCount}")
         def en=[
-            'itemGroup.metalcore.ores':'MetalCore | Ores',
-            'itemGroup.metalcore.ingots':'MetalCore | Ingots',
-            'itemGroup.metalcore.raw_metals':'MetalCore | Raw Metals',
-            'itemGroup.metalcore.nuggets':'MetalCore | Nuggets',
-            'itemGroup.metalcore.blocks':'MetalCore | Metal Blocks',
-            'itemGroup.metalcore.dust':'MetalCore | Dust',
-            'itemGroup.metalcore.crystals':'MetalCore | Crystals'
+            'itemGroup.metalcore.ores':'Arcon | Ores',
+            'itemGroup.metalcore.ingots':'Arcon | Ingots',
+            'itemGroup.metalcore.raw_metals':'Arcon | Raw Metals',
+            'itemGroup.metalcore.nuggets':'Arcon | Nuggets',
+            'itemGroup.metalcore.blocks':'Arcon | Metal Blocks',
+            'itemGroup.metalcore.dust':'Arcon | Dust',
+            'itemGroup.metalcore.crystals':'Arcon | Crystals'
         ]
         def ru=[
-            'itemGroup.metalcore.ores':'MetalCore | Руды',
-            'itemGroup.metalcore.ingots':'MetalCore | Слитки',
-            'itemGroup.metalcore.raw_metals':'MetalCore | Сырьё',
-            'itemGroup.metalcore.nuggets':'MetalCore | Самородки',
-            'itemGroup.metalcore.blocks':'MetalCore | Металлические блоки',
-            'itemGroup.metalcore.dust':'MetalCore | Пыль',
-            'itemGroup.metalcore.crystals':'MetalCore | Кристаллы'
+            'itemGroup.metalcore.ores':'Arcon | Руды',
+            'itemGroup.metalcore.ingots':'Arcon | Слитки',
+            'itemGroup.metalcore.raw_metals':'Arcon | Сырьё',
+            'itemGroup.metalcore.nuggets':'Arcon | Самородки',
+            'itemGroup.metalcore.blocks':'Arcon | Металлические блоки',
+            'itemGroup.metalcore.dust':'Arcon | Пыль',
+            'itemGroup.metalcore.crystals':'Arcon | Кристаллы'
         ]
         metals.each { m ->
             ['ingot':'Ingot','nugget':'Nugget','raw':'Raw','dust':'Dust','ore':'Ore','block':'Block'].each { suffix,label ->
