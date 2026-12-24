@@ -308,6 +308,9 @@ def gen_resources(data):
         key="enchantment.metalcore."+enchantment["id"]
         en[key]=enchantment["en"]
         ru[key]=enchantment["ru"]
+        description_key="tooltip.metalcore.enchantment.description."+enchantment["id"]
+        en[description_key]=enchantment["description_en"]
+        ru[description_key]=enchantment["description_ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
