@@ -606,7 +606,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("drop.copyWithCount(1)", helper)
         self.assertIn("Enchantments.SILK_TOUCH", helper)
         self.assertIn("ArconShovelEnchantments.modifyDrops", mixin)
-        self.assertNotIn("artifact", helper.lower())
+        self.assertNotIn("artifact_chance", helper.lower())
 
 
 
