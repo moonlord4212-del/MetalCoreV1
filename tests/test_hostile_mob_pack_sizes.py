@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / "src/main/java/com/metalcore"
 MODIFIER = JAVA / "HostileMobPackSizeBiomeModifier.java"
 REGISTRATION = JAVA / "ModBiomeModifiers.java"
+MIXIN = JAVA / "mixin/MobSpawnGroupMixin.java"
+MIXIN_CONFIG = ROOT / "src/main/resources/metalcore.mixins.json"
 DATA = ROOT / "src/main/resources/data/metalcore/forge/biome_modifier/hostile_mob_pack_sizes.json"
 
 
@@ -29,6 +31,17 @@ class HostileMobPackSizeContractTests(unittest.TestCase):
         self.assertIn("MAX_PACK_SIZE = 7", source)
         self.assertIn("new SpawnerData(original.type, original.getWeight(), MIN_PACK_SIZE, MAX_PACK_SIZE)", source)
         self.assertIn("iterator.set(", source)
+
+    def test_vanilla_four_mob_cap_is_raised_only_for_natural_hostile_spawns(self):
+        source = MIXIN.read_text(encoding="utf-8")
+        config = json.loads(MIXIN_CONFIG.read_text(encoding="utf-8"))
+        self.assertIn('"getMaxSpawnClusterSize"', source)
+        self.assertIn('"isMaxGroupSizeReached"', source)
+        self.assertIn("cir.setReturnValue(7)", source)
+        self.assertIn("cir.setReturnValue(count >= 7)", source)
+        self.assertIn("MobCategory.MONSTER", source)
+        self.assertIn("MobSpawnType.NATURAL", source)
+        self.assertIn('"MobSpawnGroupMixin"', config["mixins"])
 
     def test_custom_biome_modifier_codec_is_registered_on_mod_event_bus(self):
         source = REGISTRATION.read_text(encoding="utf-8")
