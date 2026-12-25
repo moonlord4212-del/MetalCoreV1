@@ -777,6 +777,15 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
+    public static void onShovelBreakSpeed(PlayerEvent.BreakSpeed event) {
+        ItemStack tool = event.getEntity().getMainHandItem();
+        if (tool.getItem() instanceof net.minecraft.world.item.ShovelItem) {
+            event.setNewSpeed(ArconShovelEnchantments.modifyBreakSpeed(
+                    tool, event.getState(), event.getNewSpeed()));
+        }
+    }
+
+    @SubscribeEvent
     public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
         if (tool.getItem() instanceof net.minecraft.world.item.ShearsItem) {
