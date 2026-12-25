@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "0.4.4",
+  "release": "0.4.6",
   "max_level": 10,
   "enchantments": [
     {
@@ -1416,8 +1416,8 @@
         5.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage bonus.",
-      "description_en": "Increases damage bonus."
+      "description_ru": "Добавляет к базовому урону стрелы значение, заданное для уровня зачарования.",
+      "description_en": "Adds the value assigned to this enchantment level to the arrow's base damage."
     },
     {
       "id": "piercing",
@@ -1440,8 +1440,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает armor penetration.",
-      "description_en": "Increases armor penetration."
+      "description_ru": "Снижает эффективную броню цели на указанный процент при расчёте урона стрелы.",
+      "description_en": "Reduces the target's effective armor by the listed percentage when calculating arrow damage."
     },
     {
       "id": "demolisher",
@@ -1464,8 +1464,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage armored.",
-      "description_en": "Increases damage armored."
+      "description_ru": "Увеличивает урон стрелы по бронированным целям на указанный процент.",
+      "description_en": "Increases arrow damage against armored targets by the listed percentage."
     },
     {
       "id": "crushing",
@@ -1488,8 +1488,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage full health.",
-      "description_en": "Increases damage full health."
+      "description_ru": "Увеличивает урон стрелы по полностью здоровой цели на указанный процент.",
+      "description_en": "Increases arrow damage against targets at full health by the listed percentage."
     },
     {
       "id": "accuracy",
@@ -1536,8 +1536,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает pierce targets.",
-      "description_en": "Increases pierce targets."
+      "description_ru": "Позволяет стреле пронзить указанное число дополнительных целей, продолжая полёт после попадания.",
+      "description_en": "Allows an arrow to pierce the listed number of additional targets and continue flying after a hit."
     },
     {
       "id": "distant_target",
@@ -1560,8 +1560,8 @@
         20
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage distance.",
-      "description_en": "Increases damage distance."
+      "description_ru": "Увеличивает урон стрелы на указанный процент, если цель находится дальше 20 блоков от стрелка.",
+      "description_en": "Increases arrow damage by the listed percentage when the target is more than 20 blocks from the shooter."
     },
     {
       "id": "long_range",
@@ -1584,8 +1584,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает range.",
-      "description_en": "Increases range."
+      "description_ru": "Уменьшает потерю скорости стрелы в воздухе, увеличивая эффективную дальность полёта.",
+      "description_en": "Reduces arrow speed loss in air, increasing its effective flight range."
     },
     {
       "id": "distance_damage",
@@ -1608,8 +1608,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает distance damage.",
-      "description_en": "Increases distance damage."
+      "description_ru": "За каждые 10 блоков фактического полёта добавляет к урону стрелы указанный процент.",
+      "description_en": "Adds the listed percentage to arrow damage for every 10 blocks the arrow actually travels."
     },
     {
       "id": "quick_draw",
@@ -1632,8 +1632,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает draw speed.",
-      "description_en": "Increases draw speed."
+      "description_ru": "Уменьшает время натяжения тетивы на указанный процент, позволяя быстрее набирать полную силу выстрела.",
+      "description_en": "Reduces bow draw time by the listed percentage, reaching full shot power sooner."
     },
     {
       "id": "light_hand",
@@ -1656,8 +1656,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Снижает замедление при натяжении тетивы.",
-      "description_en": "Reduces movement slowdown while drawing."
+      "description_ru": "Уменьшает замедление передвижения во время натяжения тетивы на указанный процент.",
+      "description_en": "Reduces the movement slowdown while drawing the bow by the listed percentage."
     },
     {
       "id": "rapid_fire",
@@ -1680,8 +1680,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Снижает задержка между выстрелами.",
-      "description_en": "Reduces delay between shots."
+      "description_ru": "Сокращает базовую задержку перед следующим натяжением после выстрела на указанный процент.",
+      "description_en": "Reduces the base delay before the next draw after a shot by the listed percentage."
     },
     {
       "id": "reaction",
@@ -1704,8 +1704,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает recovery speed.",
-      "description_en": "Increases recovery speed."
+      "description_ru": "Дополнительно сокращает время восстановления после выстрела на указанный процент.",
+      "description_en": "Further reduces the recovery time after firing by the listed percentage."
     },
     {
       "id": "steady_hand",
@@ -1728,8 +1728,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает movement accuracy.",
-      "description_en": "Increases movement accuracy."
+      "description_ru": "Уменьшает боковое смещение стрелы, вызванное горизонтальным движением стрелка, на указанный процент.",
+      "description_en": "Reduces the arrow's lateral drift caused by the shooter's horizontal movement by the listed percentage."
     },
     {
       "id": "preservation",
@@ -1752,8 +1752,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "С указанной вероятностью выстрел не расходует одну единицу прочности лука.",
+      "description_en": "Gives the shot the listed chance to consume no bow durability."
     },
     {
       "id": "lucky_shot",
@@ -1776,8 +1776,8 @@
         20
       ],
       "negative": false,
-      "description_ru": "Увеличивает lucky shot.",
-      "description_en": "Increases lucky shot."
+      "description_ru": "С указанной вероятностью выстрел наносит на 25% больше обычного урона.",
+      "description_en": "Gives a shot the listed chance to deal 25% more damage."
     },
     {
       "id": "experienced",
@@ -1800,8 +1800,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает experience.",
-      "description_en": "Increases experience."
+      "description_ru": "Увеличивает количество опыта за убийство моба этой стрелой на указанный процент.",
+      "description_en": "Increases experience dropped for a mob killed by this arrow by the listed percentage."
     },
     {
       "id": "infinity_arcon",
@@ -1824,8 +1824,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает infinity.",
-      "description_en": "Increases infinity."
+      "description_ru": "Позволяет выпускать обычные стрелы без расхода боеприпасов и работает даже при пустом запасе стрел.",
+      "description_en": "Fires ordinary arrows without consuming ammunition and works even when the player has no arrows."
     },
     {
       "id": "knockback_arcon",
@@ -1848,8 +1848,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Увеличивает knockback.",
-      "description_en": "Increases knockback."
+      "description_ru": "Усиливает отбрасывание: уровни I и II соответствуют ванильным I и II, а уровни III–X повышают силу ещё на 10% за уровень.",
+      "description_en": "Increases knockback: levels I and II match vanilla I and II, while levels III–X add a further 10% force per level."
     },
     {
       "id": "stun",
@@ -1872,8 +1872,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Увеличивает stun.",
-      "description_en": "Increases stun."
+      "description_ru": "С указанной вероятностью оглушает моба на 0,5 секунды, временно отключая его искусственный интеллект.",
+      "description_en": "Has the listed chance to stun a mob for 0.5 seconds, temporarily disabling its AI."
     },
     {
       "id": "dash_break",
@@ -1896,8 +1896,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Увеличивает interrupt dash.",
-      "description_en": "Increases interrupt dash."
+      "description_ru": "С указанной вероятностью прерывает рывок моба, останавливая его движение и сбрасывая текущую цель.",
+      "description_en": "Has the listed chance to interrupt a mob's dash, stop its movement and clear its current target."
     },
     {
       "id": "restraint",
@@ -1920,8 +1920,8 @@
         55
       ],
       "negative": false,
-      "description_ru": "Увеличивает slow.",
-      "description_en": "Increases slow."
+      "description_ru": "Замедляет поражённую цель на указанный процент в течение 2 секунд.",
+      "description_en": "Slows the hit target by the listed percentage for 2 seconds."
     },
     {
       "id": "stabilization",
@@ -1944,8 +1944,8 @@
         95
       ],
       "negative": false,
-      "description_ru": "Снижает влияние гравитации на полёт.",
-      "description_en": "Reduces gravity affecting projectile flight."
+      "description_ru": "Уменьшает влияние гравитации на стрелу на указанный процент.",
+      "description_en": "Reduces the effect of gravity on the arrow by the listed percentage."
     },
     {
       "id": "weightlessness",
@@ -1968,8 +1968,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Уменьшает влияние гравитации на снаряд, делая его траекторию более пологой.",
-      "description_en": "Reduces gravity acting on the projectile, making its trajectory flatter."
+      "description_ru": "Уменьшает влияние гравитации на стрелу; на уровне X полностью устраняет её падение.",
+      "description_en": "Reduces gravity acting on the arrow; level X removes its downward drop entirely."
     },
     {
       "id": "flame_shot",
@@ -1992,8 +1992,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает fire.",
-      "description_en": "Increases fire."
+      "description_ru": "Поджигает поражённую цель на число секунд, соответствующее значению уровня.",
+      "description_en": "Sets the hit target on fire for the number of seconds specified by the level value."
     },
     {
       "id": "ice_arrow",
@@ -2016,8 +2016,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает freeze.",
-      "description_en": "Increases freeze."
+      "description_ru": "С указанной вероятностью замораживает и обездвиживает цель на 2 секунды.",
+      "description_en": "Has the listed chance to freeze and immobilize the target for 2 seconds."
     },
     {
       "id": "zeus_arrow",
@@ -2040,8 +2040,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает lightning.",
-      "description_en": "Increases lightning."
+      "description_ru": "С указанной вероятностью вызывает удар молнии по поражённой цели.",
+      "description_en": "Has the listed chance to call down a lightning strike on the hit target."
     },
     {
       "id": "acid_arrow",
@@ -2064,8 +2064,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает acid.",
-      "description_en": "Increases acid."
+      "description_ru": "Снижает броню цели на указанный процент в течение 5 секунд.",
+      "description_en": "Reduces the target's armor by the listed percentage for 5 seconds."
     },
     {
       "id": "poisoning",
@@ -2088,8 +2088,8 @@
         6.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает poison.",
-      "description_en": "Increases poison."
+      "description_ru": "Отравляет цель на 2–6,5 секунды, нанося 1 единицу здоровья урона каждую секунду.",
+      "description_en": "Poisons the target for 2–6.5 seconds, dealing 1 health point of damage each second."
     },
     {
       "id": "wither",
@@ -2112,8 +2112,8 @@
         5.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает wither.",
-      "description_en": "Increases wither."
+      "description_ru": "Накладывает иссушение на 1–5,5 секунды, нанося 1 единицу здоровья урона каждую секунду.",
+      "description_en": "Applies wither for 1–5.5 seconds, dealing 1 health point of damage each second."
     },
     {
       "id": "lacerations",
@@ -2136,8 +2136,8 @@
         5.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает bleed.",
-      "description_en": "Increases bleed."
+      "description_ru": "Вызывает кровотечение на 1–5,5 секунды, нанося 1 единицу здоровья урона каждую секунду.",
+      "description_en": "Causes bleeding for 1–5.5 seconds, dealing 1 health point of damage each second."
     },
     {
       "id": "black_microhole",
@@ -2160,8 +2160,8 @@
         3
       ],
       "negative": false,
-      "description_ru": "Увеличивает gravity pull.",
-      "description_en": "Increases gravity pull."
+      "description_ru": "При попадании создаёт гравитационную аномалию, притягивающую мобов к точке попадания в радиусе 1–3 блоков в течение 5 секунд.",
+      "description_en": "On impact, creates a gravity anomaly that pulls mobs toward the impact point within a 1–3 block radius for 5 seconds."
     },
     {
       "id": "crossbow_power",

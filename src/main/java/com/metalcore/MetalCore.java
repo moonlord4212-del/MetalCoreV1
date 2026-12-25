@@ -13,7 +13,8 @@ public final class MetalCore {
         ModEntities.ENTITY_TYPES.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
-        ModEnchantments.ENCHANTMENTS.register(modBus);\n        ArconMobEffects.EFFECTS.register(modBus);
+        ModEnchantments.ENCHANTMENTS.register(modBus);
+        ArconMobEffects.EFFECTS.register(modBus);
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
         ArconNetwork.register();
     }
