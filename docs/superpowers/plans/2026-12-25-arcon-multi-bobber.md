@@ -76,17 +76,17 @@
 - Modify: `src/main/java/com/metalcore/mixin/FishingRodItemMixin.java`
 - Modify: `tests/test_fishing_rod_enchantments.py`
 
-- [ ] Add failing tests that require one vanilla retrieve call per active hook, independent loot processing, summed rod damage, and rig cleanup.
-- [ ] Verify RED.
-- [ ] Redirect the vanilla FishingRodItem retrieval call to retrieve each hook separately and sum returned rod damage.
-- [ ] Preserve the rest of vanilla FishingRodItem.use behavior (sound, game event, and rod damage application).
-- [ ] Run the full Python suite and Forge CI build/server smoke test.
-- [ ] Commit this task.
+- [x] Add failing tests that require one vanilla retrieve call per active hook, independent loot processing, summed rod damage, and rig cleanup.
+- [x] Verify RED.
+- [x] Redirect the vanilla FishingRodItem retrieval call to retrieve each hook separately and sum returned rod damage.
+- [x] Preserve the rest of vanilla FishingRodItem.use behavior (sound, game event, and rod damage application).
+- [x] Run the full Python suite and Forge CI build/server smoke test.
+- [x] Commit this task.
 
 ### Task 4: Final review and draft PR
 
-- [ ] Review the complete branch diff against the design.
-- [ ] Run the full CI workflow: Python tests, Java helper test, catalogue generation, Forge compilation, JAR validation, dedicated-server startup, checksum, artifact upload.
-- [ ] Open a draft PR targeting the verified hoe branch.
-- [ ] Report any implementation rulings and all deferred gameplay QA.
-- [ ] Do not merge.
+- [x] Review the complete branch diff against the design.
+- [x] Run the full CI workflow: Python tests, Java helper test, catalogue generation, Forge compilation, JAR validation, dedicated-server startup, checksum, artifact upload.
+- [x] Open a draft PR targeting the verified hoe branch.
+- [x] Report any implementation rulings and all deferred gameplay QA.
+- [x] Do not merge.
