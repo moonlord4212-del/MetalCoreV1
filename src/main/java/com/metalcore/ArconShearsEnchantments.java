@@ -124,7 +124,7 @@ public final class ArconShearsEnchantments {
     }
 
     private static boolean isFlowers(ItemStack stack, BlockState state) {
-        return blockPath(state).contains("flower") || itemPath(stack).contains("flower")
+        return (state != null && state.is(BlockTags.FLOWERS)) || blockPath(state).contains("flower") || itemPath(stack).contains("flower")
                 || blockPath(state).equals("wither_rose") || itemPath(stack).equals("wither_rose");
     }
 
