@@ -23,16 +23,21 @@ class IngotModelSmokeTests(unittest.TestCase):
         path = Path(self.temp.name) / "assets/metalcore/models/item" / f"{item_id}.json"
         return json.loads(path.read_text(encoding="utf-8"))
 
-    def test_tin_ingot_uses_vanilla_generated_item_model(self):
-        self.assertEqual(self.model("tin_ingot"), {
-            "parent": "minecraft:item/generated",
-            "textures": {"layer0": "metalcore:item/tin_ingot"},
-        })
+    def test_every_catalogued_metal_ingot_uses_vanilla_generated_model(self):
+        metal_ids = [row[0] for row in generate_catalog.rows(generate_catalog.METAL_ROWS)]
+        for metal_id in metal_ids:
+            item_id = f"{metal_id}_ingot"
+            with self.subTest(item=item_id):
+                self.assertEqual(self.model(item_id), {
+                    "parent": "minecraft:item/generated",
+                    "textures": {"layer0": f"metalcore:item/{item_id}"},
+                })
 
-    def test_other_ingots_are_not_changed_before_tin_visual_approval(self):
-        zinc = self.model("zinc_ingot")
-        self.assertIn("elements", zinc)
-        self.assertIn("display", zinc)
+    def test_other_generated_items_keep_the_same_parent_and_texture_shape(self):
+        self.assertEqual(self.model("tin_nugget"), {
+            "parent": "minecraft:item/generated",
+            "textures": {"layer0": "metalcore:item/tin_nugget"},
+        })
 
 
 if __name__ == "__main__":
