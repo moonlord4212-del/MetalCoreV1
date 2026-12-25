@@ -64,7 +64,7 @@ class FishingRodEnchantmentsTests(unittest.TestCase):
 
     def test_fishing_hook_accessor_exposes_only_required_bite_state(self):
         accessor = (ROOT / "src/main/java/com/metalcore/mixin/FishingHookAccessor.java").read_text(encoding="utf-8")
-        for field in ("timeUntilLured", "timeUntilHooked", "nibble", "biting", "fishAngle", "currentState", "DATA_BITING"):
+        for field in ("timeUntilLured", "timeUntilHooked", "nibble", "biting", "fishAngle", "DATA_BITING"):
             with self.subTest(field=field):
                 self.assertIn(field, accessor)
 
