@@ -36,11 +36,6 @@ public abstract class BlockDropResourcesMixin {
             cir.setReturnValue(ArconAxeEnchantments.modifyDrops(cir.getReturnValue(), player, state));
             return;
         }
-        if (activeTool.getItem() instanceof net.minecraft.world.item.ShovelItem) {
-            cir.setReturnValue(ArconShovelEnchantments.modifyDrops(
-                    cir.getReturnValue(), activeTool, player, state));
-            return;
-        }
         if (!(activeTool.getItem() instanceof PickaxeItem)) return;
 
         boolean silkTouching = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, activeTool) > 0;
