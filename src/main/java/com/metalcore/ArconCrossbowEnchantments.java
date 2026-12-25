@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -30,28 +31,39 @@ public final class ArconCrossbowEnchantments {
 
     private ArconCrossbowEnchantments() {}
 
-    public static int level(ItemStack stack, String id) {
-        var holder = ModEnchantments.get(id);
-        return stack.isEmpty() || holder == null ? 0
-                : EnchantmentHelper.getItemEnchantmentLevel(holder.get(), stack);
+    private static double itemValue(ItemStack stack, String effect) {
+        double total = 0.0D;
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(stack).entrySet()) {
+            if (entry.getKey() instanceof ArconEnchantment arcon
+                    && arcon.spec().category().equals("crossbow")
+                    && arcon.spec().effect().equals(effect)) {
+                total += arcon.spec().value(entry.getValue());
+            }
+        }
+        return total;
     }
 
-    private static double itemValue(ItemStack stack, String id) {
-        int enchantmentLevel = level(stack, id);
-        var holder = ModEnchantments.get(id);
-        return enchantmentLevel <= 0 || holder == null || !(holder.get() instanceof ArconEnchantment arcon)
-                || !arcon.spec().category().equals("crossbow") ? 0.0D : arcon.spec().value(enchantmentLevel);
+    private static int arrowLevel(AbstractArrow arrow, String effect) {
+        int maximum = 0;
+        for (var registered : ModEnchantments.ALL) {
+            if (!(registered.get() instanceof ArconEnchantment arcon)
+                    || !arcon.spec().category().equals("crossbow")
+                    || !arcon.spec().effect().equals(effect)) continue;
+            maximum = Math.max(maximum, arrow.getPersistentData().getInt(ARROW_PREFIX + arcon.spec().id()));
+        }
+        return maximum;
     }
 
-    private static int arrowLevel(AbstractArrow arrow, String id) {
-        return arrow.getPersistentData().getInt(ARROW_PREFIX + id);
-    }
-
-    private static double arrowValue(AbstractArrow arrow, String id) {
-        int enchantmentLevel = arrowLevel(arrow, id);
-        var holder = ModEnchantments.get(id);
-        return enchantmentLevel <= 0 || holder == null || !(holder.get() instanceof ArconEnchantment arcon)
-                || !arcon.spec().category().equals("crossbow") ? 0.0D : arcon.spec().value(enchantmentLevel);
+    private static double arrowValue(AbstractArrow arrow, String effect) {
+        double total = 0.0D;
+        for (var registered : ModEnchantments.ALL) {
+            if (!(registered.get() instanceof ArconEnchantment arcon)
+                    || !arcon.spec().category().equals("crossbow")
+                    || !arcon.spec().effect().equals(effect)) continue;
+            int enchantmentLevel = arrow.getPersistentData().getInt(ARROW_PREFIX + arcon.spec().id());
+            if (enchantmentLevel > 0) total += arcon.spec().value(enchantmentLevel);
+        }
+        return total;
     }
 
     public static int modifyChargeDuration(ItemStack crossbow, int baseTicks) {
