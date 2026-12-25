@@ -28,7 +28,7 @@
 
 - Active review branch: `feature/arcon-0.4.4-bow-accuracy`; Draft PR #18 is the consolidated Arcon 0.4.6 bow-enchantment review.
 - Arcon 0.4.6 preserves the 295-entry catalogue and adds runtime hooks for all 32 bow enchantments. The implementation uses bow-only projectile tagging, Forge bow events, common BowItem/AbstractArrow mixins, and registered damage-over-time effects.
-- CI and packaged validation are pending for this change. Actual Minecraft client gameplay testing remains outstanding; do not equate CI/server startup with in-game QA.
+- At commit `82e85b9dc679d46a0312f27e9e27fa37a79818ad`, GitHub Actions runs #51746134211 (push) and #51746139510 (pull request) passed unit tests, catalogue generation, Forge compilation, packaged-JAR validation, and dedicated-server startup. Actual Minecraft client/world gameplay testing remains outstanding; do not equate CI/server startup with in-game QA.
 
 ## Historical release line — Arcon 0.4.3
 
