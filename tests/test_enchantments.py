@@ -595,6 +595,19 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("onShovelBreakSpeed", events)
         self.assertIn("ArconShovelEnchantments.modifyBreakSpeed", events)
 
+    def test_archaeologist_adds_only_one_real_ordinary_drop_and_respects_silk_touch(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
+        entry = self.by_id["archaeologist"]
+        self.assertEqual(entry["effect"], "bonus_drop_chance")
+        self.assertEqual(entry["values"], list(range(5, 51, 5)))
+        self.assertIn('value(tool, "bonus_drop_chance")', helper)
+        self.assertIn("BlockTags.MINEABLE_WITH_SHOVEL", helper)
+        self.assertIn("drop.copyWithCount(1)", helper)
+        self.assertIn("Enchantments.SILK_TOUCH", helper)
+        self.assertIn("ArconShovelEnchantments.modifyDrops", mixin)
+        self.assertNotIn("artifact", helper.lower())
+
 
 
 if __name__ == "__main__":
