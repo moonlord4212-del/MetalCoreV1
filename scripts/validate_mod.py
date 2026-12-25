@@ -17,11 +17,11 @@ def validate_localizations(en, ru, required_keys):
     for key in sorted(set(required_keys)):
         if key not in en or key not in ru:
             errors.append("missing required localization key: "+key)
-    placeholder_pattern=re.compile(r"%(?:[0-9]+\\$)?[a-zA-Z]")
+    placeholder_pattern=re.compile(r"%(?:[0-9]+\$)?[a-zA-Z]")
     for key in sorted(set(en).intersection(ru)):
         if isinstance(en[key],str) and isinstance(ru[key],str):
-            en_tokens=placeholder_pattern.findall(en[key])
-            ru_tokens=placeholder_pattern.findall(ru[key])
+            en_tokens=sorted(placeholder_pattern.findall(en[key]))
+            ru_tokens=sorted(placeholder_pattern.findall(ru[key]))
             if en_tokens!=ru_tokens:
                 errors.append("EN/RU format placeholders differ: "+key)
     return errors
