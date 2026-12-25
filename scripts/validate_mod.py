@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.4.6 JAR against its embedded catalogue."""
+"""Validate the packaged Arcon 0.4.7 JAR against its embedded catalogue."""
 import argparse,json,struct,sys,zipfile
 from pathlib import Path
 
@@ -26,7 +26,7 @@ def validate(jar):
         try: enchant_data=json.loads(z.read("data/metalcore/catalog/enchantments.json").decode("utf-8"))
         except Exception as e:
             errors.append("missing or invalid Arcon enchantment catalogue: "+str(e)); return errors
-        if enchant_data.get("release") != "0.4.6": errors.append("packaged enchantment catalogue release is not 0.4.6")
+        if enchant_data.get("release") != "0.4.7": errors.append("packaged enchantment catalogue release is not 0.4.7")
         enchantments=enchant_data.get("enchantments",[])
         if sum(x.get("category")=="bow" for x in enchantments)!=32: errors.append("expected 32 bow enchantments")
         if len(enchantments)!=295: errors.append(f"expected 295 Arcon enchantments, found {len(enchantments)}")

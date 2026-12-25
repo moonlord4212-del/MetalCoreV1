@@ -16,7 +16,7 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.6")
+        self.assertEqual(self.data["release"], "0.4.7")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -347,9 +347,57 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         build = (ROOT / "build.gradle").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
-        self.assertIn("version = '0.4.6'", build)
-        self.assertIn("Arcon-0.4.6.jar", workflow)
-        self.assertIn('enchant_data.get("release") != "0.4.6"', validator)
+        self.assertIn("version = '0.4.7'", build)
+        self.assertIn("Arcon-0.4.7.jar", workflow)
+        self.assertIn('enchant_data.get("release") != "0.4.7"', validator)
+
+
+    def test_enchanting_table_uses_the_explicit_arcon_item_allowlist(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        self.assertIn(
+            "public boolean canApplyAtEnchantingTable(ItemStack stack) {\n        return canEnchant(stack);",
+            source,
+        )
+        allowlist = source.split("public boolean canEnchant(ItemStack stack)", 1)[1].split(
+            "public boolean canApplyAtEnchantingTable", 1
+        )[0]
+        self.assertIn('case "shears" -> stack.getItem() instanceof ShearsItem;', allowlist)
+        self.assertIn('case "pickaxe" -> stack.getItem() instanceof PickaxeItem;', allowlist)
+        self.assertIn("default -> false;", allowlist)
+        self.assertNotIn("return true;", allowlist)
+
+    def test_enchanting_table_eligibility_does_not_globally_unlock_durable_items(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        self.assertIn("EnchantmentCategory.BREAKABLE", source)
+        self.assertIn("return canEnchant(stack);", source)
+        self.assertIn("case \"shears\" -> stack.getItem() instanceof ShearsItem;", source)
+        self.assertIn("default -> false;", source)
+
+
+    def test_shears_effects_have_runtime_hooks_and_specific_descriptions(self):
+        shears = [entry for entry in self.entries if entry["category"] == "shears"]
+        self.assertEqual(len(shears), 15)
+        source = (ROOT / "src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/ShearsItemMixin.java").read_text(encoding="utf-8")
+        for effect in {entry["effect"] for entry in shears}:
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', source)
+        self.assertIn('method = "interactLivingEntity"', mixin)
+        self.assertIn("onShearsBlockBreak", (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8"))
+        self.assertIn("modifyDrops", mixin)
+        self.assertIn("shouldDamageShears", mixin)
+        self.assertIn("modifyBreakSpeed", source)
+        for entry in shears:
+            with self.subTest(enchantment=entry["id"]):
+                self.assertGreater(len(entry["description_ru"]), 45)
+                self.assertGreater(len(entry["description_en"]), 45)
+
+    def test_shears_runtime_is_scoped_to_shears_and_server_side_drops(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
+        self.assertIn("tool.getItem() instanceof ShearsItem", source)
+        self.assertIn('arcon.spec().category().equals("shears")', source)
+        self.assertIn("if (level.isClientSide", source)
+        self.assertIn("BlockTags.LEAVES", source)
 
 
 if __name__ == "__main__":

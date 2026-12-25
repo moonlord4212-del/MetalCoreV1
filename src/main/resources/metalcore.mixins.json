@@ -6,7 +6,8 @@
   "refmap": "metalcore.refmap.json",
   "mixins": [
     "BowItemMixin",
-    "AbstractArrowMixin"
+    "AbstractArrowMixin",
+    "ShearsItemMixin"
   ],
   "client": [
     "MouseHandlerMixin"
