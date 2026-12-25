@@ -2,7 +2,7 @@ name: Build Arcon 0.4.6
 
 on:
   push:
-    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system, feature/arcon-0.4.4-shields, feature/arcon-0.4.4-bow-accuracy]
+    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system, feature/arcon-0.4.4-shields, feature/arcon-0.4.4-bow-accuracy, feature/arcon-0.4.7-shears]
     paths:
       - 'src/**'
       - 'assets/reference/**'
