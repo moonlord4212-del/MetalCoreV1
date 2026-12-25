@@ -14,7 +14,10 @@
     "SpawnEggItemMixin",
     "MobSpawnGroupMixin",
     "HoeItemMixin",
-    "CropBlockMixin"
+    "CropBlockMixin",
+    "FishingHookAccessor",
+    "FishingHookMixin",
+    "FishingRodItemMixin"
   ],
   "client": [
     "MouseHandlerMixin"
