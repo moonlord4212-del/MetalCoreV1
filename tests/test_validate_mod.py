@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import validate
+from validate_mod import validate, validate_localizations
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +60,41 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class LocalizationValidationTests(unittest.TestCase):
+    def test_registered_item_and_block_names_are_required(self):
+        en={"item.metalcore.tin_ingot":"Tin Ingot"}
+        ru={"item.metalcore.tin_ingot":"Оловянный слиток"}
+        errors=validate_localizations(en,ru,{"item.metalcore.tin_ingot","block.metalcore.tin_ore"})
+        self.assertTrue(any("block.metalcore.tin_ore" in error for error in errors))
+
+    def test_empty_translation_is_rejected(self):
+        errors=validate_localizations(
+            {"item.metalcore.tin_ingot":" "},
+            {"item.metalcore.tin_ingot":"Оловянный слиток"},
+            {"item.metalcore.tin_ingot"})
+        self.assertTrue(any("empty or not text" in error for error in errors))
+
+    def test_placeholder_mismatch_is_rejected(self):
+        errors=validate_localizations(
+            {"tooltip.metalcore.value":"Value: %s (%s)"},
+            {"tooltip.metalcore.value":"Значение: %s"},
+            {"tooltip.metalcore.value"})
+        self.assertTrue(any("format placeholders differ" in error for error in errors))
+
+    def test_locale_key_parity_is_required(self):
+        errors=validate_localizations(
+            {"item.metalcore.tin_ingot":"Tin Ingot"},
+            {},
+            {"item.metalcore.tin_ingot"})
+        self.assertTrue(any("keys differ" in error for error in errors))
+
+    def test_complete_locales_pass(self):
+        keys={"item.metalcore.tin_ingot","block.metalcore.tin_ore"}
+        en={"item.metalcore.tin_ingot":"Tin Ingot","block.metalcore.tin_ore":"Tin Ore"}
+        ru={"item.metalcore.tin_ingot":"Оловянный слиток","block.metalcore.tin_ore":"Оловянная руда"}
+        self.assertEqual(validate_localizations(en,ru,keys),[])
 
 
 if __name__ == "__main__":

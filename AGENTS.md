@@ -8,7 +8,7 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.9.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.0.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
 ## Preserved Arcon resource foundation (0.4.0–0.4.2)
@@ -24,7 +24,14 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.9 (pickaxe enchantments implemented)
+## Active milestone — Arcon 0.5.0 (Claude texture replacement first)
+
+- Active branch: feature/arcon-0.5.0, based on the verified 0.4.9 Claude-armor integration head.
+- First block: replace generated procedural resource/tool sprites with the two approved Claude texture archives; preserve all 89 material sets and source PNG bytes; keep archive-only IDs in the JAR and report catalogue gaps.
+- The generator must overlay Claude textures after procedural texture generation on every build. Verify the 979 packaged PNGs against per-file source hashes and pinned archive SHA-256 values.
+- Do not begin enchantments or other gameplay systems until the texture block is implemented, tested, built, and reported. Keep the PR draft/open; do not merge without explicit user approval.
+
+## Historical release line — Arcon 0.4.9 (pickaxe enchantments implemented)
 
 - Current branch: `feature/arcon-0.4.9-pickaxes`, based on `feature/arcon-0.4.8-crossbow`.
 - Draft PR #21: https://github.com/moonlord4212-del/MetalCoreV1/pull/21. Keep draft and unmerged; do not merge without explicit user approval.
@@ -72,7 +79,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.4.9.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.0.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
