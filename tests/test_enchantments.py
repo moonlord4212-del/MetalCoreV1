@@ -352,5 +352,27 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('enchant_data.get("release") != "0.4.6"', validator)
 
 
+    def test_enchanting_table_uses_the_explicit_arcon_item_allowlist(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        self.assertIn(
+            "public boolean canApplyAtEnchantingTable(ItemStack stack) {\\n        return canEnchant(stack);",
+            source,
+        )
+        allowlist = source.split("public boolean canEnchant(ItemStack stack)", 1)[1].split(
+            "public boolean canApplyAtEnchantingTable", 1
+        )[0]
+        self.assertIn('case "shears" -> stack.getItem() instanceof ShearsItem;', allowlist)
+        self.assertIn('case "pickaxe" -> stack.getItem() instanceof PickaxeItem;', allowlist)
+        self.assertIn("default -> false;", allowlist)
+        self.assertNotIn("return true;", allowlist)
+
+    def test_enchanting_table_eligibility_does_not_globally_unlock_durable_items(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        self.assertIn("EnchantmentCategory.BREAKABLE", source)
+        self.assertIn("return canEnchant(stack);", source)
+        self.assertIn("case \"shears\" -> stack.getItem() instanceof ShearsItem;", source)
+        self.assertIn("default -> false;", source)
+
+
 if __name__ == "__main__":
     unittest.main()

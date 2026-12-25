@@ -68,6 +68,16 @@ public final class ArconEnchantment extends Enchantment {
         };
     }
 
+    /**
+     * Forge calls this method while collecting enchanting-table offers.
+     * Keep table eligibility identical to the explicit Arcon item-category allowlist;
+     * BREAKABLE alone is intentionally not treated as permission for every durable item.
+     */
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack) {
+        return canEnchant(stack);
+    }
+
     @Override
     protected boolean checkCompatibility(Enchantment other) {
         String otherId = ForgeRegistries.ENCHANTMENTS.getKey(other) == null
