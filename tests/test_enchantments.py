@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "src/main/resources/data/metalcore/catalog/enchantments.json"
 
 
-class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
+class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(CATALOGUE.read_text(encoding="utf-8"))
@@ -16,7 +16,7 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.4")
+        self.assertEqual(self.data["release"], "0.4.6")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -216,6 +216,31 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("Math.min(10, Math.max(0, pierceLevel))", projectile_hook)
         self.assertIn("!crossbowShot", projectile_hook)
 
+    def test_bow_accuracy_reduces_random_arrow_deviation_without_changing_speed(self):
+        accuracy = self.by_id["accuracy"]
+        self.assertEqual(accuracy["category"], "bow")
+        self.assertEqual(accuracy["effect"], "accuracy")
+        self.assertEqual(accuracy["values"], list(range(5, 51, 5)))
+        self.assertIn("случайное угловое отклонение", accuracy["description_ru"])
+        self.assertIn("random angular deviation", accuracy["description_en"])
+
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        projectile_hook = events.split("public static void onProjectileJoin", 1)[1].split(
+            "@SubscribeEvent", 1
+        )[0]
+        self.assertIn('arcon.spec().category().equals("bow")', projectile_hook)
+        self.assertIn('arcon.spec().effect().equals("accuracy")', projectile_hook)
+        self.assertIn("!crossbowShot", projectile_hook)
+        self.assertIn("reduceArrowDeviation(arrow, player, arcon.spec().value(level))", projectile_hook)
+
+        helper = events.split("private static void reduceArrowDeviation", 1)[1].split(
+            "@SubscribeEvent", 1
+        )[0]
+        self.assertIn("Math.acos(dot)", helper)
+        self.assertIn("angle * (1.0D - reduction)", helper)
+        self.assertIn("Math.sqrt(speedSqr)", helper)
+        self.assertIn("arrow.setDeltaMovement", helper)
+
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
 
@@ -261,6 +286,70 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('"tooltip.metalcore.enchantment.category"', generator)
         self.assertIn('"tooltip.metalcore.enchantment.negative"', generator)
         self.assertIn('"fishing_rod": ("Fishing rods", "Удочки")', generator)
+
+    def test_all_32_bow_enchantments_have_specific_descriptions(self):
+        bow = [entry for entry in self.entries if entry["category"] == "bow"]
+        self.assertEqual(len(bow), 32)
+        for entry in bow:
+            with self.subTest(enchantment=entry["id"]):
+                self.assertGreater(len(entry["description_ru"]), 45)
+                self.assertGreater(len(entry["description_en"]), 45)
+                self.assertNotIn("Увеличивает " + entry["effect"] + ".", entry["description_ru"])
+                self.assertNotIn("Increases " + entry["effect"] + ".", entry["description_en"])
+
+    def test_bow_runtime_hooks_are_registered_and_bow_scoped(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        helper = (ROOT / "src/main/java/com/metalcore/ArconBowEnchantments.java").read_text(encoding="utf-8")
+        bow_mixin = (ROOT / "src/main/java/com/metalcore/mixin/BowItemMixin.java").read_text(encoding="utf-8")
+        arrow_mixin = (ROOT / "src/main/java/com/metalcore/mixin/AbstractArrowMixin.java").read_text(encoding="utf-8")
+        runtime = events + helper + bow_mixin + arrow_mixin
+        for mechanic in (
+            "quick_draw", "light_hand", "rapid_fire", "reaction", "steady_hand",
+            "preservation", "lucky_shot", "experienced", "infinity_arcon",
+            "knockback_arcon", "stun", "interrupt_dash", "long_range",
+            "distance_damage", "stabilization", "weightlessness", "black_microhole",
+            "armor_penetration", "damage_distance", "damage_bonus", "damage_armored",
+            "damage_full_health", "accuracy", "pierce_targets", "acid", "poison",
+            "wither", "bleed", "freeze", "lightning", "fire", "slow"
+        ):
+            with self.subTest(mechanic=mechanic):
+                self.assertIn(mechanic, runtime)
+        self.assertIn("arcon_bow_projectile", helper)
+        self.assertIn("motion.x * motion.x + motion.z * motion.z > 0.04D", helper)
+        self.assertIn("ArconBowEnchantments.applySlow(target, 100.0D)", events)
+        self.assertIn("arrow.setKnockback(Math.min(2,k))", helper)
+        self.assertIn("Math.pow(1.1D,k-2)", helper)
+        self.assertIn("arcon_bow_cooldown_fraction", helper)
+        self.assertIn('if (!spec.category().equals("bow"))', events)
+        self.assertIn("if (!crossbowShot) ArconBowEnchantments.onArrowSpawn", events)
+        self.assertIn("onBowProjectileImpact", events)
+        self.assertIn("onBowExperienceDrop", events)
+        self.assertIn("onBowKnockback", events)
+
+    def test_bow_common_mixins_are_registered(self):
+        config = json.loads((ROOT / "src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
+        self.assertIn("BowItemMixin", config["mixins"])
+        self.assertIn("AbstractArrowMixin", config["mixins"])
+        self.assertIn("MouseHandlerMixin", config["client"])
+
+    def test_bow_damage_over_time_effects_are_registered_and_generated(self):
+        effects = (ROOT / "src/main/java/com/metalcore/ArconMobEffects.java").read_text(encoding="utf-8")
+        damage = (ROOT / "src/main/java/com/metalcore/ArconDamageOverTimeEffect.java").read_text(encoding="utf-8")
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        for effect in ("BOW_POISON", "BOW_WITHER", "BOW_BLEEDING"):
+            self.assertIn(effect, effects)
+        self.assertIn("duration % 20 == 0", damage)
+        self.assertIn("1.0F", damage)
+        for asset in ('"bow_poison"', '"bow_wither"', '"bow_bleeding"'):
+            self.assertIn(asset, generator)
+
+    def test_arcon_046_build_and_validator_versions_match(self):
+        build = (ROOT / "build.gradle").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
+        validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
+        self.assertIn("version = '0.4.6'", build)
+        self.assertIn("Arcon-0.4.6.jar", workflow)
+        self.assertIn('enchant_data.get("release") != "0.4.6"', validator)
 
 
 if __name__ == "__main__":

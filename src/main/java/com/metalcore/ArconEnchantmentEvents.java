@@ -34,10 +34,14 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.entity.player.ArrowLooseEvent;
+import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -88,16 +92,42 @@ public final class ArconEnchantmentEvents {
         switch (spec.effect()) {
             case "fire" -> target.setSecondsOnFire(Math.max(1, level));
             case "poison" -> {
-                seconds = (int) Math.round(20.0D + value * 20.0D);
-                target.addEffect(new MobEffectInstance(MobEffects.POISON, seconds, 0));
+                if (spec.category().equals("bow")) target.addEffect(new MobEffectInstance(
+                        ArconMobEffects.BOW_POISON.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
+                else {
+                    seconds = (int) Math.round(20.0D + value * 20.0D);
+                    target.addEffect(new MobEffectInstance(MobEffects.POISON, seconds, 0));
+                }
             }
             case "wither" -> {
-                seconds = (int) Math.round(20.0D + value * 20.0D);
-                target.addEffect(new MobEffectInstance(MobEffects.WITHER, seconds, 0));
+                if (spec.category().equals("bow")) target.addEffect(new MobEffectInstance(
+                        ArconMobEffects.BOW_WITHER.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
+                else {
+                    seconds = (int) Math.round(20.0D + value * 20.0D);
+                    target.addEffect(new MobEffectInstance(MobEffects.WITHER, seconds, 0));
+                }
             }
-            case "bleed" -> target.addEffect(new MobEffectInstance(MobEffects.WITHER, 20 + level * 10, 0));
-            case "slow", "stun" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
-                    spec.effect().equals("stun") ? 10 : 40, Math.max(0, Math.min(4, (int) Math.ceil(value / 20.0D)))));
+            case "bleed" -> {
+                if (spec.category().equals("bow")) target.addEffect(new MobEffectInstance(
+                        ArconMobEffects.BOW_BLEEDING.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
+                else target.addEffect(new MobEffectInstance(MobEffects.WITHER, 20 + level * 10, 0));
+            }
+            case "acid" -> {
+                if (spec.category().equals("bow")) ArconBowEnchantments.applyAcid(target, value);
+            }
+            case "interrupt_dash" -> {
+                if (spec.category().equals("bow")) ArconBowEnchantments.interruptDash(target, value);
+            }
+            case "slow" -> {
+                if (spec.category().equals("bow")) ArconBowEnchantments.applySlow(target, value);
+                else target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40,
+                        Math.max(0, Math.min(4, (int) Math.ceil(value / 20.0D)))));
+            }
+            case "stun" -> {
+                if (spec.category().equals("bow")) ArconBowEnchantments.applyStun(target, value);
+                else target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10,
+                        Math.max(0, Math.min(4, (int) Math.ceil(value / 20.0D)))));
+            }
             case "lightning" -> {
                 if (user.level() instanceof ServerLevel server && server.random.nextDouble() < value / 100.0D) {
                     LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(server);
@@ -111,9 +141,14 @@ public final class ArconEnchantmentEvents {
                 if (user.level().random.nextDouble() < value / 100.0D) {
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 4));
                     target.setTicksFrozen(Math.max(target.getTicksFrozen(), 40));
+                    if (spec.category().equals("bow")) ArconBowEnchantments.applySlow(target, 100.0D);
                 }
             }
-            case "knockback", "heavy_knockback", "shield_repulse" ->
+            case "knockback" -> {
+                if (!spec.category().equals("bow"))
+                    target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
+            }
+            case "heavy_knockback", "shield_repulse" ->
                     target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
             case "lifesteal" -> user.heal((float) Math.max(0.5D, value / 10.0D));
             case "magic_damage", "energy_wave" -> target.hurt(user.damageSources().magic(), (float) Math.max(0.5D, value / 5.0D));
@@ -249,6 +284,11 @@ public final class ArconEnchantmentEvents {
                 if (arcon.spec().effect().equals("damage_bonus")) {
                     arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
                 }
+                // Accuracy reduces only the random angular deviation of bow-fired arrows.
+                if (!crossbowShot && arcon.spec().category().equals("bow")
+                        && arcon.spec().effect().equals("accuracy")) {
+                    reduceArrowDeviation(arrow, player, arcon.spec().value(level));
+                }
                 // Impaler is a bow-only enchantment: its level is the maximum
                 // number of additional entities the arrow can pierce.
                 if (!crossbowShot && arcon.spec().category().equals("bow")
@@ -260,6 +300,8 @@ public final class ArconEnchantmentEvents {
                 if (crossbowShot && arcon.spec().id().equals("shrapnel")) shrapnelBolts = (int) arcon.spec().value(level);
             }
         }
+
+        if (!crossbowShot) ArconBowEnchantments.onArrowSpawn(arrow, player);
 
         // Shrapnel replaces the one loaded bolt with a physical volley of independent bolts.
         if (crossbowShot && arrow instanceof ArconBoltEntity && shrapnelBolts > 0
@@ -294,6 +336,42 @@ public final class ArconEnchantmentEvents {
         }
     }
 
+    /**
+     * Rotates the fired arrow toward the shooter's aim by the requested fraction
+     * of its random angular deviation, without changing its launch speed.
+     */
+    private static void reduceArrowDeviation(AbstractArrow arrow, Player shooter, double reductionPercent) {
+        Vec3 velocity = arrow.getDeltaMovement();
+        double speedSqr = velocity.lengthSqr();
+        if (speedSqr < 1.0E-8D) return;
+
+        double reduction = Math.max(0.0D, Math.min(50.0D, reductionPercent)) / 100.0D;
+        if (reduction <= 0.0D) return;
+
+        Vec3 aim = shooter.getLookAngle().normalize();
+        Vec3 shot = velocity.normalize();
+        double dot = Math.max(-1.0D, Math.min(1.0D, aim.dot(shot)));
+        double angle = Math.acos(dot);
+        if (angle < 1.0E-7D) return;
+
+        Vec3 axis = aim.cross(shot);
+        if (axis.lengthSqr() < 1.0E-12D) {
+            if (dot > 0.0D) return;
+            Vec3 fallback = Math.abs(aim.y) < 0.99D
+                    ? new Vec3(0.0D, 1.0D, 0.0D)
+                    : new Vec3(1.0D, 0.0D, 0.0D);
+            axis = aim.cross(fallback).normalize();
+        } else {
+            axis = axis.normalize();
+        }
+
+        double correctedAngle = angle * (1.0D - reduction);
+        Vec3 correctedDirection = aim.scale(Math.cos(correctedAngle))
+                .add(axis.cross(aim).scale(Math.sin(correctedAngle)))
+                .normalize();
+        arrow.setDeltaMovement(correctedDirection.scale(Math.sqrt(speedSqr)));
+    }
+
     @SubscribeEvent
     public static void onProjectileDamage(LivingHurtEvent event) {
         Entity direct = event.getSource().getDirectEntity();
@@ -309,12 +387,47 @@ public final class ArconEnchantmentEvents {
             if (effect.equals("damage_full_health") && target.getHealth() >= target.getMaxHealth()) amount *= (float) (1.0D + value / 100.0D);
             if (effect.equals("damage_armored") && target.getArmorValue() > 0) amount *= (float) (1.0D + value / 100.0D);
             if (effect.equals("damage_low_health") && target.getHealth() <= target.getMaxHealth() * 0.25F) amount *= (float) (1.0D + value / 100.0D);
-            if (effect.equals("armor_penetration")) amount *= (float) (1.0D + value / 200.0D);
-            if (effect.equals("damage_distance") && arrow.distanceTo(target) > 20.0D) amount *= (float) (1.0D + value / 100.0D);
+            if (effect.equals("armor_penetration")) {
+                if (arcon.spec().category().equals("bow") && arrow.getPersistentData().getBoolean("arcon_bow_projectile"))
+                    amount = ArconBowEnchantments.applyArmorPenetration(arrow, target, amount, value);
+                else amount *= (float) (1.0D + value / 200.0D);
+            }
+            if (effect.equals("damage_distance")) {
+                boolean beyond = arcon.spec().category().equals("bow") && arrow.getPersistentData().getBoolean("arcon_bow_projectile")
+                        ? ArconBowEnchantments.isBeyondStartDistance(arrow, target, 20.0D)
+                        : arrow.distanceTo(target) > 20.0D;
+                if (beyond) amount *= (float) (1.0D + value / 100.0D);
+            }
             if (effect.equals("heavy_bolt")) amount *= (float) (1.0D + value / 100.0D);
             applyHitEffect(arcon.spec(), arrow.getOwner() instanceof LivingEntity owner ? owner : target, target, level);
         }
+        amount = ArconBowEnchantments.modifyArrowDamage(arrow, target, amount);
         event.setAmount(amount);
+    }
+
+    @SubscribeEvent
+    public static void onBowNock(ArrowNockEvent event) {
+        ArconBowEnchantments.onBowNock(event);
+    }
+
+    @SubscribeEvent
+    public static void onBowLoose(ArrowLooseEvent event) {
+        ArconBowEnchantments.onBowLoose(event);
+    }
+
+    @SubscribeEvent
+    public static void onBowProjectileImpact(ProjectileImpactEvent event) {
+        ArconBowEnchantments.onProjectileImpact(event);
+    }
+
+    @SubscribeEvent
+    public static void onBowExperienceDrop(LivingExperienceDropEvent event) {
+        ArconBowEnchantments.onExperienceDrop(event);
+    }
+
+    @SubscribeEvent
+    public static void onBowKnockback(LivingKnockBackEvent event) {
+        ArconBowEnchantments.onKnockback(event);
     }
 
     @SubscribeEvent
@@ -560,6 +673,8 @@ public final class ArconEnchantmentEvents {
     public static void onShieldMovementAndRecovery(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide) return;
+
+        ArconBowEnchantments.tickLiving(entity);
 
         int sprintLock = entity.getPersistentData().getInt("arcon_shield_sprint_lock_ticks");
         if (sprintLock > 0) {

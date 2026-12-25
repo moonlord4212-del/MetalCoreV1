@@ -1,4 +1,4 @@
-# Arcon 0.4.2
+# Arcon 0.4.6
 
 Arcon is a Minecraft Forge 1.20.1 resource and planetary-mining mod. The mod ID remains `metalcore`; Java package remains `com.metalcore`.
 
@@ -11,7 +11,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.4.2.jar
+python scripts/validate_mod.py build/libs/Arcon-0.4.6.jar
 ```
 
 The catalogue generator creates Java registrations, recipes, loot tables, models, blockstates, translations, worldgen data and 16x16 PNG textures from the reference shapes in `assets/reference/`.

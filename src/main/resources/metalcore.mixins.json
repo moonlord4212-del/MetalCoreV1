@@ -4,6 +4,10 @@
   "package": "com.metalcore.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "metalcore.refmap.json",
+  "mixins": [
+    "BowItemMixin",
+    "AbstractArrowMixin"
+  ],
   "client": [
     "MouseHandlerMixin"
   ],

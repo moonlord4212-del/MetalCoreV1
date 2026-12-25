@@ -16,7 +16,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Registers the complete Arcon 0.4.4 catalogue from the packaged JSON source. */
+/** Registers the complete Arcon 0.4.6 catalogue from the packaged JSON source. */
 public final class ModEnchantments {
     public static final DeferredRegister<Enchantment> ENCHANTMENTS =
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, MetalCore.MOD_ID);

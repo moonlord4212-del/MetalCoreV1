@@ -399,7 +399,30 @@ def gen_resources(data):
     for category, (english, russian) in categories.items():
         en["tooltip.metalcore.category." + category] = english
         ru["tooltip.metalcore.category." + category] = russian
+    en["effect.metalcore.bow_poison"] = "Poisoning"
+    ru["effect.metalcore.bow_poison"] = "Отравление"
+    en["effect.metalcore.bow_wither"] = "Bow Wither"
+    ru["effect.metalcore.bow_wither"] = "Иссушение"
+    en["effect.metalcore.bow_bleeding"] = "Bleeding"
+    ru["effect.metalcore.bow_bleeding"] = "Кровотечение"
     write_json(OUT/"assets/metalcore/lang/en_us.json",en); write_json(OUT/"assets/metalcore/lang/ru_ru.json",ru)
+    effect_dir=OUT/"assets/metalcore/textures/mob_effect"
+    effect_dir.mkdir(parents=True,exist_ok=True)
+    effect_icons={"bow_poison":((105,174,55),"poison"),"bow_wither":((92,73,108),"wither"),"bow_bleeding":((181,45,52),"bleeding")}
+    for ident,(colour,kind) in effect_icons.items():
+        icon=Image.new("RGBA",(18,18),(0,0,0,0)); draw=ImageDraw.Draw(icon)
+        if kind=="poison":
+            draw.ellipse((3,4,10,11),fill=colour,outline=(28,38,25,255))
+            draw.ellipse((9,8,16,15),fill=colour,outline=(28,38,25,255))
+            draw.point((6,6),fill=(205,235,150,255)); draw.point((12,10),fill=(205,235,150,255))
+        elif kind=="wither":
+            draw.rectangle((3,4,14,13),fill=colour,outline=(25,22,30,255))
+            draw.rectangle((5,7,7,9),fill=(210,205,215,255)); draw.rectangle((11,7,13,9),fill=(210,205,215,255))
+            draw.rectangle((7,11,10,13),fill=(30,25,35,255))
+        else:
+            draw.polygon([(9,1),(4,9),(4,12),(6,16),(9,17),(12,16),(14,12),(14,9)],fill=colour,outline=(50,20,20,255))
+            draw.ellipse((7,8,9,10),fill=(255,190,190,255))
+        icon.save(effect_dir/(ident+".png"))
     write_json(OUT/"data/metalcore/catalog/resources.json",data)
     make_java(data)
 

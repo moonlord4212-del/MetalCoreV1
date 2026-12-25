@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.4.3 JAR against its embedded catalogue."""
+"""Validate the packaged Arcon 0.4.6 JAR against its embedded catalogue."""
 import argparse,json,struct,sys,zipfile
 from pathlib import Path
 
@@ -14,7 +14,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -26,7 +26,9 @@ def validate(jar):
         try: enchant_data=json.loads(z.read("data/metalcore/catalog/enchantments.json").decode("utf-8"))
         except Exception as e:
             errors.append("missing or invalid Arcon enchantment catalogue: "+str(e)); return errors
+        if enchant_data.get("release") != "0.4.6": errors.append("packaged enchantment catalogue release is not 0.4.6")
         enchantments=enchant_data.get("enchantments",[])
+        if sum(x.get("category")=="bow" for x in enchantments)!=32: errors.append("expected 32 bow enchantments")
         if len(enchantments)!=295: errors.append(f"expected 295 Arcon enchantments, found {len(enchantments)}")
         enchant_ids=[x.get("id") for x in enchantments]
         if len(enchant_ids)!=len(set(enchant_ids)): errors.append("duplicate Arcon enchantment IDs")
@@ -97,15 +99,23 @@ def validate(jar):
             if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
-        if not isinstance(en,dict) or not isinstance(ru,dict): errors.append("missing EN/RU locale files")
-        elif set(en)!=set(ru): errors.append("EN/RU translation keys differ")
-        elif any("enchantment.metalcore."+ident not in en for ident in enchant_ids): errors.append("missing enchantment localization keys")
-        elif en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
-            errors.append("missing or incorrect bolt localization")
-        elif any(key not in en or not en[key] or not ru[key] for key in (
-                "itemGroup.metalcore.melee_weapons", "itemGroup.metalcore.armor",
-                "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition")):
-            errors.append("missing equipment Creative tab localization")
+        if not isinstance(en,dict) or not isinstance(ru,dict):
+            errors.append("missing EN/RU locale files")
+        else:
+            if set(en)!=set(ru): errors.append("EN/RU translation keys differ")
+            if any("enchantment.metalcore."+ident not in en for ident in enchant_ids):
+                errors.append("missing enchantment localization keys")
+            if en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
+                errors.append("missing or incorrect bolt localization")
+            if any(key not in en or not en[key] or not ru[key] for key in (
+                    "itemGroup.metalcore.melee_weapons", "itemGroup.metalcore.armor",
+                    "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition")):
+                errors.append("missing equipment Creative tab localization")
+            for ident in ("bow_poison","bow_wither","bow_bleeding"):
+                if "effect.metalcore."+ident not in en or "effect.metalcore."+ident not in ru:
+                    errors.append("missing bow status effect localization: "+ident)
+                if "assets/metalcore/textures/mob_effect/"+ident+".png" not in have:
+                    errors.append("missing bow status effect icon: "+ident)
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
@@ -172,7 +182,7 @@ def validate(jar):
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    expected_size=(64,32) if "/textures/models/armor/" in n else (16,16)
+                    expected_size=(64,32) if "/textures/models/armor/" in n else ((18,18) if "/textures/mob_effect/" in n else (16,16))
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
                 except Exception: errors.append("invalid texture: "+n)
