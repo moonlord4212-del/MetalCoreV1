@@ -36,6 +36,16 @@ class HostileMobSourceContractTests(unittest.TestCase):
         self.assertIn("getNavigation().moveTo", hearing)
         self.assertNotIn("setTarget(player)", hearing)
 
+    def test_mob_hearing_has_full_72_block_radius_without_visual_or_los_caps(self):
+        hearing = (JAVA / "MobHearingHandler.java").read_text(encoding="utf-8")
+        self.assertIn("MAX_HEARING_RADIUS = 72.0D", hearing)
+        self.assertIn("AABB search = new AABB(position, position).inflate(MAX_HEARING_RADIUS)", hearing)
+        self.assertIn("double hearingRange = MAX_HEARING_RADIUS;", hearing)
+        self.assertNotIn("Attributes.FOLLOW_RANGE", hearing)
+        self.assertNotIn("HEARING_MULTIPLIER", hearing)
+        self.assertNotIn(".clip(", hearing)
+        self.assertNotIn("hasLineOfSight", hearing)
+
     def test_spawn_egg_family_tags_are_disjoint_and_include_modded_runner(self):
         import json
 
