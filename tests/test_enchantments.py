@@ -477,7 +477,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("canSeeSky", helper)
         self.assertIn("BASE_STONE_OVERWORLD", helper)
         self.assertIn("onPickaxeBreakSpeed", events)
-        self.assertIn("event.getPosition().orElse(BlockPos.ZERO)", events)
+        self.assertIn("event.getPosition().orElse(null)", events)
 
     def test_pickaxe_drop_effects_are_server_side_and_smelter_uses_furnace_recipes(self):
         helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
