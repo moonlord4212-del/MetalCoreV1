@@ -17,7 +17,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_release_catalogue_has_unique_complete_entries(self):
         self.assertEqual(self.data["release"], "0.4.9")
-        self.assertEqual(len(self.entries), 293)
+        self.assertEqual(len(self.entries), 290)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
             self.assertTrue(entry["ru"], entry["id"])
@@ -30,7 +30,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         categories = {entry["category"] for entry in self.entries}
         self.assertEqual(categories, {
             "armor", "shield", "bow", "crossbow", "melee",
-            "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod"
+            "pickaxe", "axe", "hoe", "shears", "fishing_rod"
         })
 
     def test_shield_catalogue_has_27_entries(self):
@@ -570,43 +570,6 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('otherId.equals("silk_touch")', source)
         self.assertIn("return !silkSmelterPair;", source)
 
-
-    def test_shovel_catalogue_contains_only_the_three_approved_enchantments(self):
-        shovel = [entry for entry in self.entries if entry["category"] == "shovel"]
-        self.assertEqual({entry["id"] for entry in shovel}, {
-            "quick_dig", "archaeologist", "sifting"
-        })
-        self.assertNotIn("earthmover", self.by_id)
-        self.assertNotIn("careful_excavation", self.by_id)
-        self.assertEqual(self.by_id["quick_dig"]["values"], list(range(5, 51, 5)))
-        self.assertEqual(self.by_id["archaeologist"]["values"], list(range(5, 51, 5)))
-        self.assertEqual(self.by_id["sifting"]["values"], list(range(2, 21, 2)))
-
-    def test_shovel_quick_dig_only_bonuses_eligible_loose_blocks(self):
-        helper = (ROOT / "src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
-        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
-        self.assertIn("state.is(BlockTags.DIRT)", helper)
-        self.assertIn("state.is(BlockTags.SAND)", helper)
-        self.assertIn("state.is(BlockTags.SNOW)", helper)
-        self.assertIn("state.is(Blocks.GRAVEL)", helper)
-        self.assertIn('arcon.spec().category().equals("shovel")', helper)
-        self.assertIn('arcon.spec().effect().equals(effect)', helper)
-        self.assertIn("speed * (1.0D + Math.max(0.0D, bonus) / 100.0D)", helper)
-        self.assertIn("onShovelBreakSpeed", events)
-        self.assertIn("ArconShovelEnchantments.modifyBreakSpeed", events)
-
-    def test_archaeologist_adds_only_one_real_ordinary_drop_and_respects_silk_touch(self):
-        helper = (ROOT / "src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
-        mixin = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
-        entry = self.by_id["archaeologist"]
-        self.assertEqual(entry["effect"], "bonus_drop_chance")
-        self.assertEqual(entry["values"], list(range(5, 51, 5)))
-        self.assertIn('chanceValue(tool, "bonus_drop_chance")', helper)
-        self.assertIn("BlockTags.MINEABLE_WITH_SHOVEL", helper)
-        self.assertIn("drop.copyWithCount(1)", helper)
-        self.assertIn("Enchantments.SILK_TOUCH", helper)
-        self.assertIn("ArconShovelEnchantments.modifyDrops", mixin)
-        self.assertNotIn("artifact_chance", helper.lower())
 
 
 
