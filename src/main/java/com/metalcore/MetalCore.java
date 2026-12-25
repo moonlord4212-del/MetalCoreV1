@@ -16,6 +16,7 @@ public final class MetalCore {
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ArconMobEffects.EFFECTS.register(modBus);
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
+        ModBiomeModifiers.register(modBus);
         ArconNetwork.register();
     }
 }
