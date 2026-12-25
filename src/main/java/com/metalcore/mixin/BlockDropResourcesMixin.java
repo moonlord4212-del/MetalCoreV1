@@ -28,9 +28,12 @@ public abstract class BlockDropResourcesMixin {
             BlockState state, ServerLevel level, BlockPos pos, BlockEntity blockEntity,
             Entity entity, ItemStack tool) {
         List<ItemStack> drops = Block.getDrops(state, level, pos, blockEntity, entity, tool);
-        if (entity instanceof Player player && tool.getItem() instanceof PickaxeItem) {
-            boolean silkTouching = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0;
-            return ArconPickaxeEnchantments.modifyDrops(drops, player, state, pos, silkTouching);
+        if (entity instanceof Player player) {
+            ItemStack activeTool = tool.isEmpty() ? player.getMainHandItem() : tool;
+            if (activeTool.getItem() instanceof PickaxeItem) {
+                boolean silkTouching = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, activeTool) > 0;
+                return ArconPickaxeEnchantments.modifyDrops(drops, player, state, pos, silkTouching);
+            }
         }
         return drops;
     }
