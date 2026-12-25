@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
@@ -41,7 +40,7 @@ public final class MobFamilySpawnEggs {
                 new ResourceLocation(MetalCore.MOD_ID, "mob_families/" + id));
     }
 
-    public static Mob spawn(EntityType<?> originalType, ServerLevel level, ItemStack stack,
+    public static net.minecraft.world.entity.Entity spawn(EntityType<?> originalType, ServerLevel level, ItemStack stack,
                             Player player, BlockPos pos, MobSpawnType reason,
                             boolean alignPosition, boolean invertY) {
         EntityType<?> selectedType = choose(originalType, level);
