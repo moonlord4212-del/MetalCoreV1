@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "0.4.7",
+  "release": "0.4.8",
   "max_level": 10,
   "enchantments": [
     {
@@ -2184,8 +2184,8 @@
         5.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage bonus.",
-      "description_en": "Increases damage bonus."
+      "description_ru": "Увеличивает базовый урон арбалетного болта на 1–5,5 единицы за уровень.",
+      "description_en": "Increases the crossbow bolt's base damage by 1–5.5 points per level."
     },
     {
       "id": "crossbow_piercing",
@@ -2208,8 +2208,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает armor penetration.",
-      "description_en": "Increases armor penetration."
+      "description_ru": "Игнорирует 5–50% брони цели при попадании.",
+      "description_en": "Ignores 5–50% of the target's armor on hit."
     },
     {
       "id": "crossbow_demolisher",
@@ -2232,8 +2232,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage armored.",
-      "description_en": "Increases damage armored."
+      "description_ru": "Наносит на 5–50% больше урона бронированным целям.",
+      "description_en": "Deals 5–50% more damage to armored targets."
     },
     {
       "id": "crossbow_crushing",
@@ -2256,8 +2256,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage full health.",
-      "description_en": "Increases damage full health."
+      "description_ru": "Наносит на 5–50% больше урона целям с полным запасом здоровья.",
+      "description_en": "Deals 5–50% more damage to targets at full health."
     },
     {
       "id": "crossbow_accuracy",
@@ -2280,8 +2280,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает accuracy.",
-      "description_en": "Increases accuracy."
+      "description_ru": "Снижает случайное отклонение болта на 5–50%.",
+      "description_en": "Reduces the bolt's random flight deviation by 5–50%."
     },
     {
       "id": "crossbow_distant_target",
@@ -2304,8 +2304,8 @@
         20
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage distance.",
-      "description_en": "Increases damage distance."
+      "description_ru": "Увеличивает урон на 2–20%, если цель находится дальше 20 блоков от точки выстрела.",
+      "description_en": "Increases damage by 2–20% when the target is more than 20 blocks from the shot origin."
     },
     {
       "id": "crossbow_long_range",
@@ -2328,8 +2328,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает range.",
-      "description_en": "Increases range."
+      "description_ru": "Увеличивает эффективную дальность полёта болта на 5–50%, уменьшая потерю скорости в полёте.",
+      "description_en": "Increases effective bolt range by 5–50% by reducing in-flight drag."
     },
     {
       "id": "crossbow_distance_damage",
@@ -2352,8 +2352,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает distance damage.",
-      "description_en": "Increases distance damage."
+      "description_ru": "За каждые 10 блоков полёта болт получает дополнительно 1–10% урона.",
+      "description_en": "The bolt gains 1–10% damage for every 10 blocks travelled."
     },
     {
       "id": "heavy_bolt",
@@ -2376,8 +2376,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Увеличивает heavy bolt.",
-      "description_en": "Increases heavy bolt."
+      "description_ru": "Увеличивает урон и отбрасывание на 3–30%, но болт летит медленнее.",
+      "description_en": "Increases damage and knockback by 3–30%, but the bolt travels more slowly."
     },
     {
       "id": "quick_reload",
@@ -2400,8 +2400,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Увеличивает reload speed.",
-      "description_en": "Increases reload speed."
+      "description_ru": "Сокращает время натяжения и заряжания арбалета на 3–30%.",
+      "description_en": "Reduces crossbow charging and loading time by 3–30%."
     },
     {
       "id": "crossbow_light_hand",
@@ -2424,8 +2424,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Снижает замедление при перезарядке.",
-      "description_en": "Reduces movement slowdown while reloading."
+      "description_ru": "Уменьшает замедление движения во время перезарядки на 5–50%.",
+      "description_en": "Reduces the movement slowdown while reloading by 5–50%."
     },
     {
       "id": "crossbow_rapid_fire",
@@ -2448,8 +2448,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Снижает задержка между выстрелами.",
-      "description_en": "Reduces delay between shots."
+      "description_ru": "Сокращает задержку между завершением заряжания и следующим выстрелом на 3–30%.",
+      "description_en": "Reduces the delay between completing a load and the next shot by 3–30%."
     },
     {
       "id": "crossbow_reaction",
@@ -2472,8 +2472,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает recovery speed.",
-      "description_en": "Increases recovery speed."
+      "description_ru": "Сокращает послевыстрельную задержку подготовки арбалета на 5–50%.",
+      "description_en": "Reduces the crossbow's post-shot recovery delay by 5–50%."
     },
     {
       "id": "crossbow_steady_hand",
@@ -2496,8 +2496,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает movement accuracy.",
-      "description_en": "Increases movement accuracy."
+      "description_ru": "Снижает отклонение болта на 5–50% при выстреле после движения.",
+      "description_en": "Reduces bolt deviation by 5–50% when firing after movement."
     },
     {
       "id": "brace",
@@ -2520,8 +2520,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает stationary accuracy.",
-      "description_en": "Increases stationary accuracy."
+      "description_ru": "После 1,5 секунды неподвижности повышает точность выстрела на 5–50%.",
+      "description_en": "After 1.5 seconds without moving, increases shot accuracy by 5–50%."
     },
     {
       "id": "siege_stance",
@@ -2544,8 +2544,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Увеличивает stationary damage.",
-      "description_en": "Increases stationary damage."
+      "description_ru": "После 1,5 секунды неподвижности увеличивает урон болта на 3–30%.",
+      "description_en": "After 1.5 seconds without moving, increases bolt damage by 3–30%."
     },
     {
       "id": "crossbow_preservation",
@@ -2568,8 +2568,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "Даёт шанс 5–50% не потратить единицу прочности при выстреле.",
+      "description_en": "Grants a 5–50% chance to avoid durability loss when firing."
     },
     {
       "id": "crossbow_lucky_shot",
@@ -2592,8 +2592,8 @@
         20
       ],
       "negative": false,
-      "description_ru": "Увеличивает lucky shot.",
-      "description_en": "Increases lucky shot."
+      "description_ru": "С шансом 2–20% увеличивает урон попадания на 25%.",
+      "description_en": "Has a 2–20% chance to increase hit damage by 25%."
     },
     {
       "id": "crossbow_experienced",
@@ -2616,8 +2616,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает experience.",
-      "description_en": "Increases experience."
+      "description_ru": "Увеличивает получаемый опыт за убийство цели из арбалета на 5–50%.",
+      "description_en": "Increases experience gained for a crossbow kill by 5–50%."
     },
     {
       "id": "crossbow_infinity",
@@ -2640,8 +2640,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает infinity.",
-      "description_en": "Increases infinity."
+      "description_ru": "Позволяет заряжать арбалет бесконечными болтами без расхода боеприпасов. Все уровни дают одинаковый эффект.",
+      "description_en": "Allows the crossbow to load endless bolts without consuming ammunition. All levels have the same effect."
     },
     {
       "id": "shrapnel",
@@ -2664,8 +2664,8 @@
         12
       ],
       "negative": false,
-      "description_ru": "Увеличивает shrapnel.",
-      "description_en": "Increases shrapnel."
+      "description_ru": "Вместо одного болта выпускает веер из 3–12 отдельных болтов. Каждый наносит 50% обычного урона.",
+      "description_en": "Fires a spread of 3–12 separate bolts instead of one. Each deals 50% of normal damage."
     },
     {
       "id": "explosive_bolt",
@@ -2688,8 +2688,8 @@
         3
       ],
       "negative": false,
-      "description_ru": "Увеличивает explosion.",
-      "description_en": "Increases explosion."
+      "description_ru": "При попадании создаёт взрыв радиусом 1–3 блока. Взрыв наносит 10–55% обычного урона арбалета.",
+      "description_en": "Creates an explosion with a 1–3 block radius on impact. The blast deals 10–55% of normal crossbow damage."
     },
     {
       "id": "shockwave_bolt",
@@ -2712,8 +2712,8 @@
         4
       ],
       "negative": false,
-      "description_ru": "Увеличивает shockwave.",
-      "description_en": "Increases shockwave."
+      "description_ru": "При попадании отбрасывает существ в радиусе 2–4 блоков; сила отбрасывания растёт на 10% за уровень.",
+      "description_en": "On impact, knocks back entities within 2–4 blocks; knockback strength increases by 10% per level."
     },
     {
       "id": "piercing_volley",
@@ -2736,8 +2736,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает pierce targets.",
-      "description_en": "Increases pierce targets."
+      "description_ru": "Позволяет болту пронзить 1–10 существ. Каждая следующая цель получает на 10% меньше урона.",
+      "description_en": "Allows a bolt to pierce 1–10 entities. Each successive target takes 10% less damage."
     },
     {
       "id": "crossbow_stun",
@@ -2760,8 +2760,8 @@
         30
       ],
       "negative": false,
-      "description_ru": "Увеличивает stun.",
-      "description_en": "Increases stun."
+      "description_ru": "С шансом 3–30% оглушает моба на 0,5 секунды.",
+      "description_en": "Has a 3–30% chance to stun a mob for 0.5 seconds."
     },
     {
       "id": "crossbow_dash_break",
@@ -2784,8 +2784,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Увеличивает interrupt dash.",
-      "description_en": "Increases interrupt dash."
+      "description_ru": "С шансом 10–100% прерывает рывок или атаку с разбега моба.",
+      "description_en": "Has a 10–100% chance to interrupt a mob's dash or charge attack."
     },
     {
       "id": "crossbow_restraint",
@@ -2808,8 +2808,8 @@
         55
       ],
       "negative": false,
-      "description_ru": "Увеличивает slow.",
-      "description_en": "Increases slow."
+      "description_ru": "Замедляет цель на 10–55% в течение 2 секунд.",
+      "description_en": "Slows the target by 10–55% for 2 seconds."
     },
     {
       "id": "crossbow_stabilization",
@@ -2832,8 +2832,8 @@
         95
       ],
       "negative": false,
-      "description_ru": "Снижает влияние гравитации на полёт.",
-      "description_en": "Reduces gravity affecting projectile flight."
+      "description_ru": "Уменьшает влияние гравитации на болт на 10–95%.",
+      "description_en": "Reduces gravity's effect on the bolt by 10–95%."
     },
     {
       "id": "crossbow_weightlessness",
@@ -2856,8 +2856,8 @@
         100
       ],
       "negative": false,
-      "description_ru": "Уменьшает влияние гравитации на снаряд, делая его траекторию более пологой.",
-      "description_en": "Reduces gravity acting on the projectile, making its trajectory flatter."
+      "description_ru": "Уменьшает влияние гравитации на болт на 10–100%; при 100% гравитация отключается.",
+      "description_en": "Reduces gravity's effect on the bolt by 10–100%; at 100%, gravity is disabled."
     },
     {
       "id": "crossbow_flame",
@@ -2880,8 +2880,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает fire.",
-      "description_en": "Increases fire."
+      "description_ru": "Поджигает поражённую цель на 1–10 секунд после попадания.",
+      "description_en": "Sets the struck target on fire for 1–10 seconds after impact."
     },
     {
       "id": "ice_bolt",
@@ -2904,8 +2904,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает freeze.",
-      "description_en": "Increases freeze."
+      "description_ru": "С шансом 5–50% замораживает цель на 2 секунды.",
+      "description_en": "Has a 5–50% chance to freeze the target for 2 seconds."
     },
     {
       "id": "crossbow_zeus",
@@ -2928,8 +2928,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает lightning.",
-      "description_en": "Increases lightning."
+      "description_ru": "С шансом 5–50% вызывает удар молнии по цели.",
+      "description_en": "Has a 5–50% chance to call down lightning on the target."
     },
     {
       "id": "acid_bolt",
@@ -2952,8 +2952,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает acid.",
-      "description_en": "Increases acid."
+      "description_ru": "Снижает броню поражённой цели на 5–50% в течение 5 секунд.",
+      "description_en": "Reduces the struck target's armor by 5–50% for 5 seconds."
     },
     {
       "id": "crossbow_poison",
@@ -2976,8 +2976,8 @@
         6.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает poison.",
-      "description_en": "Increases poison."
+      "description_ru": "Отравляет цель на 2–6,5 секунды, нанося 1 единицу урона в секунду.",
+      "description_en": "Poisons the target for 2–6.5 seconds, dealing 1 damage per second."
     },
     {
       "id": "crossbow_wither",
@@ -3000,8 +3000,8 @@
         5.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает wither.",
-      "description_en": "Increases wither."
+      "description_ru": "Накладывает иссушение на 1–5,5 секунды, нанося 1 единицу урона в секунду.",
+      "description_en": "Applies wither for 1–5.5 seconds, dealing 1 damage per second."
     },
     {
       "id": "crossbow_lacerations",
@@ -3024,8 +3024,8 @@
         5.5
       ],
       "negative": false,
-      "description_ru": "Увеличивает bleed.",
-      "description_en": "Increases bleed."
+      "description_ru": "Вызывает кровотечение на 1–5,5 секунды, нанося 1 единицу урона в секунду.",
+      "description_en": "Causes bleeding for 1–5.5 seconds, dealing 1 damage per second."
     },
     {
       "id": "crossbow_black_microhole",
@@ -3048,8 +3048,8 @@
         3
       ],
       "negative": false,
-      "description_ru": "Увеличивает gravity pull.",
-      "description_en": "Increases gravity pull."
+      "description_ru": "Притягивает мобов в радиусе 1–3 блоков к месту попадания болта на 5 секунд.",
+      "description_en": "Pulls mobs within a 1–3 block radius toward the bolt's impact point for 5 seconds."
     },
     {
       "id": "crusher",

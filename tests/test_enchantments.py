@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "src/main/resources/data/metalcore/catalog/enchantments.json"
 
 
-class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
+class Arcon048EnchantmentCatalogueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(CATALOGUE.read_text(encoding="utf-8"))
@@ -16,7 +16,7 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.7")
+        self.assertEqual(self.data["release"], "0.4.8")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -321,7 +321,8 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("Math.pow(1.1D,k-2)", helper)
         self.assertIn("arcon_bow_cooldown_fraction", helper)
         self.assertIn('if (!spec.category().equals("bow"))', events)
-        self.assertIn("if (!crossbowShot) ArconBowEnchantments.onArrowSpawn", events)
+        self.assertIn("ArconCrossbowEnchantments.onBoltSpawn", events)
+        self.assertIn("if (!crossbowShot)", events)
         self.assertIn("onBowProjectileImpact", events)
         self.assertIn("onBowExperienceDrop", events)
         self.assertIn("onBowKnockback", events)
@@ -347,9 +348,9 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         build = (ROOT / "build.gradle").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
-        self.assertIn("version = '0.4.7'", build)
-        self.assertIn("Arcon-0.4.7.jar", workflow)
-        self.assertIn('enchant_data.get("release") != "0.4.7"', validator)
+        self.assertIn("version = '0.4.8'", build)
+        self.assertIn("Arcon-0.4.8.jar", workflow)
+        self.assertIn('enchant_data.get("release") != "0.4.8"', validator)
 
 
     def test_enchanting_table_uses_the_explicit_arcon_item_allowlist(self):
@@ -398,6 +399,39 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('arcon.spec().category().equals("shears")', source)
         self.assertIn("if (level.isClientSide", source)
         self.assertIn("BlockTags.LEAVES", source)
+
+
+    def test_crossbow_runtime_hooks_cover_all_37_catalogue_effects(self):
+        crossbow = [entry for entry in self.entries if entry["category"] == "crossbow"]
+        self.assertEqual(len(crossbow), 37)
+        runtime = (
+            (ROOT / "src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8")
+            + (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+            + (ROOT / "src/main/java/com/metalcore/mixin/CrossbowItemMixin.java").read_text(encoding="utf-8")
+        )
+        for effect in {entry["effect"] for entry in crossbow}:
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', runtime)
+        for entry in crossbow:
+            with self.subTest(enchantment=entry["id"]):
+                self.assertGreater(len(entry["description_ru"]), 40)
+                self.assertGreater(len(entry["description_en"]), 40)
+
+    def test_bolt_is_in_vanilla_arrow_ammunition_tag(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn('data/minecraft/tags/items/arrows.json', generator)
+        self.assertIn('"metalcore:bolt"', generator)
+
+    def test_crossbow_mixins_and_projectile_hooks_are_registered(self):
+        mixins = json.loads((ROOT / "src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
+        self.assertIn("CrossbowItemMixin", mixins["mixins"])
+        helper = (ROOT / "src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/CrossbowItemMixin.java").read_text(encoding="utf-8")
+        self.assertIn("modifyChargeDuration", helper)
+        self.assertIn('arcon.spec().effect().equals(effect)', helper)
+        self.assertIn('method = "getChargeDuration"', mixin)
+        self.assertIn('method = "tryLoadProjectiles"', mixin)
+        self.assertIn('method = "performShooting"', mixin)
 
 
 if __name__ == "__main__":
