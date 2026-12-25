@@ -3,6 +3,7 @@ package com.metalcore;
 import com.mojang.serialization.Codec;
 import java.util.List;
 import java.util.ListIterator;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
