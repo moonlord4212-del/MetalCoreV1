@@ -8,6 +8,8 @@
     "BowItemMixin",
     "AbstractArrowMixin",
     "ShearsItemMixin",
+    "DiggerItemMixin",
+    "BlockDropResourcesMixin",
     "CrossbowItemMixin"
   ],
   "client": [

@@ -1,11 +1,12 @@
-name: Build Arcon 0.4.8
+name: Build Arcon 0.4.9
 
 on:
   push:
-    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system, feature/arcon-0.4.4-shields, feature/arcon-0.4.4-bow-accuracy, feature/arcon-0.4.7-shears, feature/arcon-0.4.8-crossbow]
+    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system, feature/arcon-0.4.4-shields, feature/arcon-0.4.4-bow-accuracy, feature/arcon-0.4.7-shears, feature/arcon-0.4.8-crossbow, feature/arcon-0.4.9-pickaxes, feature/arcon-0.4.9-claude-armor-intake]
     paths:
       - 'src/**'
       - 'assets/reference/**'
+      - 'assets/claude_armor/**'
       - 'scripts/**'
       - 'tests/**'
       - 'docs/**'
@@ -45,6 +46,8 @@ jobs:
           python-version: '3.12'
       - name: Install catalogue generator dependencies
         run: python -m pip install -r requirements-build.txt
+      - name: Inspect Claude armor archive (read-only intake)
+        run: python scripts/inspect_armor_archive.py assets/claude_armor/Arcon-0.4.9-Claude-Armor-Overlay.zip
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate and validate catalogue resources
@@ -55,7 +58,7 @@ jobs:
       - name: Build Forge mod
         run: gradle --no-daemon build
       - name: Validate packaged JAR
-        run: python scripts/validate_mod.py build/libs/Arcon-0.4.8.jar
+        run: python scripts/validate_mod.py build/libs/Arcon-0.4.9.jar
       - name: Smoke-test dedicated Forge server startup
         run: |
           mkdir -p run
@@ -81,12 +84,12 @@ jobs:
           echo "Forge dedicated server did not reach the Done state within 180 seconds."
           exit 1
       - name: Create SHA-256 checksum
-        run: sha256sum build/libs/Arcon-0.4.8.jar > build/libs/Arcon-0.4.8.jar.sha256
+        run: sha256sum build/libs/Arcon-0.4.9.jar > build/libs/Arcon-0.4.9.jar.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Arcon-0.4.8
+          name: Arcon-0.4.9
           path: |
-            build/libs/Arcon-0.4.8.jar
-            build/libs/Arcon-0.4.8.jar.sha256
+            build/libs/Arcon-0.4.9.jar
+            build/libs/Arcon-0.4.9.jar.sha256
           if-no-files-found: error
           retention-days: 30

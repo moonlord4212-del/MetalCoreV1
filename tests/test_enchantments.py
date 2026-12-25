@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "src/main/resources/data/metalcore/catalog/enchantments.json"
 
 
-class Arcon048EnchantmentCatalogueTests(unittest.TestCase):
+class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(CATALOGUE.read_text(encoding="utf-8"))
@@ -16,7 +16,7 @@ class Arcon048EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.8")
+        self.assertEqual(self.data["release"], "0.4.9")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -344,13 +344,13 @@ class Arcon048EnchantmentCatalogueTests(unittest.TestCase):
         for asset in ('"bow_poison"', '"bow_wither"', '"bow_bleeding"'):
             self.assertIn(asset, generator)
 
-    def test_arcon_046_build_and_validator_versions_match(self):
+    def test_arcon_049_build_and_validator_versions_match(self):
         build = (ROOT / "build.gradle").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
-        self.assertIn("version = '0.4.8'", build)
-        self.assertIn("Arcon-0.4.8.jar", workflow)
-        self.assertIn('enchant_data.get("release") != "0.4.8"', validator)
+        self.assertIn("version = '0.4.9'", build)
+        self.assertIn("Arcon-0.4.9.jar", workflow)
+        self.assertIn('enchant_data.get("release") != "0.4.9"', validator)
 
 
     def test_enchanting_table_uses_the_explicit_arcon_item_allowlist(self):
@@ -432,6 +432,92 @@ class Arcon048EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('method = "getChargeDuration"', mixin)
         self.assertIn('method = "tryLoadProjectiles"', mixin)
         self.assertIn('method = "performShooting"', mixin)
+
+
+    def test_pickaxe_catalogue_has_exactly_ten_existing_entries(self):
+        pickaxes = [entry for entry in self.entries if entry["category"] == "pickaxe"]
+        self.assertEqual(len(pickaxes), 10)
+        self.assertEqual(
+            {entry["id"] for entry in pickaxes},
+            {
+                "vein_miner", "deep_mining", "reinforced_tip", "crusher_tool", "smelter",
+                "mountain_master", "rockbreaker", "mineralogist", "enricher", "pure_ore",
+            },
+        )
+
+    def test_pickaxe_descriptions_are_specific_russian_and_english(self):
+        pickaxes = [entry for entry in self.entries if entry["category"] == "pickaxe"]
+        for entry in pickaxes:
+            with self.subTest(enchantment=entry["id"]):
+                self.assertGreater(len(entry["description_ru"]), 45)
+                self.assertGreater(len(entry["description_en"]), 45)
+                self.assertNotIn("Увеличивает " + entry["effect"] + ".", entry["description_ru"])
+                self.assertNotIn("Increases " + entry["effect"] + ".", entry["description_en"])
+
+    def test_pickaxe_runtime_covers_every_catalogue_effect(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/DiggerItemMixin.java").read_text(encoding="utf-8")
+        runtime = helper + events + mixin
+        for effect in (
+            "vein_mine", "deep_mining", "durability_save", "crushed_ore", "auto_smelt",
+            "stone_speed", "stone_damage", "mineral_yield", "ore_enrichment",
+            "stone_mineral_byproduct",
+        ):
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', runtime)
+        self.assertIn("instanceof PickaxeItem", helper)
+        self.assertIn('arcon.spec().category().equals("pickaxe")', helper)
+
+    def test_pickaxe_speed_effects_are_position_and_block_scoped(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("modifyBreakSpeed", helper)
+        self.assertIn("pos.getY() <= 0", helper)
+        self.assertIn("canSeeSky", helper)
+        self.assertIn("BASE_STONE_OVERWORLD", helper)
+        self.assertIn("onPickaxeBreakSpeed", events)
+        self.assertIn("event.getPosition().orElse(null)", events)
+
+    def test_pickaxe_drop_effects_are_server_side_and_smelter_uses_furnace_recipes(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
+        self.assertIn("modifyDrops", helper)
+        self.assertIn("RecipeType.SMELTING", helper)
+        self.assertIn("getRecipeManager()", helper)
+        self.assertIn("getDrops(", mixin)
+        self.assertIn('method = "getDrops(', mixin)
+        self.assertIn("Enchantments.SILK_TOUCH", mixin)
+        self.assertIn("CallbackInfoReturnable<List<ItemStack>>", mixin)
+        self.assertIn("tool.isEmpty() ? player.getMainHandItem() : tool", mixin)
+
+    def test_pickaxe_durability_save_only_redirects_pickaxe_mining(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/DiggerItemMixin.java").read_text(encoding="utf-8")
+        self.assertIn("shouldDamagePickaxe", helper)
+        self.assertIn("tool.getItem() instanceof PickaxeItem", helper)
+        self.assertIn('method = "mineBlock"', mixin)
+        self.assertIn("shouldDamagePickaxe", mixin)
+        self.assertIn("stack.hurtAndBreak(amount, user, onBroken)", mixin)
+
+    def test_pickaxe_vein_miner_keeps_unlimited_connected_vein_behavior(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        vein = events.split("public static void onBlockBreak", 1)[1].split(
+            "private static boolean isArcon", 1
+        )[0]
+        self.assertIn("VEIN_GUARD", vein)
+        self.assertIn("Queue<BlockPos>", vein)
+        self.assertIn("Direction.values()", vein)
+        self.assertIn("hasChunkAt(next)", vein)
+        self.assertIn("player.gameMode.destroyBlock(pos)", vein)
+        self.assertNotIn("visited.size() > 11", vein)
+        self.assertNotIn("Math.min(11", vein)
+
+    def test_pickaxe_smelter_is_incompatible_with_silk_touch_at_enchantment_level(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        self.assertIn('spec.id().equals("smelter")', source)
+        self.assertIn('otherId.equals("silk_touch")', source)
+        self.assertIn("return !silkSmelterPair;", source)
 
 
 if __name__ == "__main__":

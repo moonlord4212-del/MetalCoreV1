@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "0.4.8",
+  "release": "0.4.9",
   "max_level": 10,
   "enchantments": [
     {
@@ -5472,8 +5472,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает vein mine.",
-      "description_en": "Increases vein mine."
+      "description_ru": "Позволяет добывать всю связанную жилу одинаковой руды за один раз. Ограничения по числу блоков нет.",
+      "description_en": "Mines every face-connected block of the same ore in one operation, with no artificial block-count limit."
     },
     {
       "id": "deep_mining",
@@ -5496,8 +5496,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает deep mining.",
-      "description_en": "Increases deep mining."
+      "description_ru": "Увеличивает скорость добычи рудных блоков на 5–50% при высоте Y 0 или ниже.",
+      "description_en": "Increases pickaxe mining speed against ore blocks by 5–50% at Y level 0 or below."
     },
     {
       "id": "reinforced_tip",
@@ -5520,15 +5520,15 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "Даёт шанс 5–50% не потратить единицу прочности кирки при добыче блока.",
+      "description_en": "Gives a 5–50% chance to prevent one point of pickaxe durability loss when mining a block."
     },
     {
       "id": "crusher_tool",
       "ru": "Дробитель",
       "en": "Crusher Tool",
       "category": "pickaxe",
-      "effect": "ore_yield",
+      "effect": "crushed_ore",
       "scale": 5,
       "max_level": 10,
       "values": [
@@ -5544,8 +5544,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает ore yield.",
-      "description_en": "Increases ore yield."
+      "description_ru": "Даёт шанс 5–50% получить дополнительный сырой кусок металла при добыче металлической руды.",
+      "description_en": "Gives a 5–50% chance to receive one extra raw metal chunk when mining MetalCore metal ore."
     },
     {
       "id": "smelter",
@@ -5559,8 +5559,8 @@
         1
       ],
       "negative": false,
-      "description_ru": "Увеличивает auto smelt.",
-      "description_en": "Increases auto smelt."
+      "description_ru": "Автоматически переплавляет добытые предметы по доступным рецептам печи. Несовместимо с Шёлковым касанием.",
+      "description_en": "Automatically smelts mined drops using available furnace recipes. Incompatible with Silk Touch."
     },
     {
       "id": "mountain_master",
@@ -5583,8 +5583,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает stone speed.",
-      "description_en": "Increases stone speed."
+      "description_ru": "Увеличивает скорость добычи на 5–50%, если над добываемым блоком нет прямого доступа к небу.",
+      "description_en": "Increases mining speed by 5–50% when the mined block cannot see the sky."
     },
     {
       "id": "rockbreaker",
@@ -5607,8 +5607,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает stone damage.",
-      "description_en": "Increases stone damage."
+      "description_ru": "Увеличивает скорость добычи базовых каменных блоков на 5–50%.",
+      "description_en": "Increases mining speed against base stone blocks by 5–50%."
     },
     {
       "id": "mineralogist",
@@ -5631,15 +5631,15 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает mineral yield.",
-      "description_en": "Increases mineral yield."
+      "description_ru": "Даёт шанс 5–50% получить дополнительную минеральную пыль при добыче минеральной руды MetalCore.",
+      "description_en": "Gives a 5–50% chance to receive one extra mineral dust when mining MetalCore mineral ore."
     },
     {
       "id": "enricher",
       "ru": "Обогатитель",
       "en": "Enricher",
       "category": "pickaxe",
-      "effect": "ore_yield",
+      "effect": "ore_enrichment",
       "scale": 5,
       "max_level": 10,
       "values": [
@@ -5655,15 +5655,15 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает ore yield.",
-      "description_en": "Increases ore yield."
+      "description_ru": "Даёт шанс 5–50% получить дополнительный самородок соответствующего металла при добыче металлической руды.",
+      "description_en": "Gives a 5–50% chance to receive one matching metal nugget when mining MetalCore metal ore."
     },
     {
       "id": "pure_ore",
       "ru": "Чистая порода",
       "en": "Pure Ore",
       "category": "pickaxe",
-      "effect": "ore_yield",
+      "effect": "stone_mineral_byproduct",
       "scale": 5,
       "max_level": 10,
       "values": [
@@ -5679,8 +5679,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает ore yield.",
-      "description_en": "Increases ore yield."
+      "description_ru": "Даёт шанс 5–50% получить случайную минеральную пыль при добыче базового камня.",
+      "description_en": "Gives a 5–50% chance to receive a random MetalCore mineral dust when mining base stone."
     },
     {
       "id": "lumberjack",
