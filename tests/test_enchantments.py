@@ -355,7 +355,7 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
     def test_enchanting_table_uses_the_explicit_arcon_item_allowlist(self):
         source = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
         self.assertIn(
-            "public boolean canApplyAtEnchantingTable(ItemStack stack) {\\n        return canEnchant(stack);",
+            "public boolean canApplyAtEnchantingTable(ItemStack stack) {\n        return canEnchant(stack);",
             source,
         )
         allowlist = source.split("public boolean canEnchant(ItemStack stack)", 1)[1].split(
