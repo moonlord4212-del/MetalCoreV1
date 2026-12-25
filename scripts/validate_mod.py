@@ -14,7 +14,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/textures/item/bolt.png","assets/metalcore/models/item/ak47.json","assets/metalcore/models/item/ak47.mtl","assets/metalcore/models/item/ak47.obj","assets/metalcore/textures/item/ak47.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -74,7 +74,7 @@ def validate(jar):
         ordinary += [m+"_dust" for m in mineral_ids]+[m+"_crystal" for m in crystal_ids]+[m+"_alloy" for m in alloy_ids]
         equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
         equipment_ids=[m["id"]+"_"+part for m in metals for part in equipment_parts]
-        ordinary += equipment_ids
+        ordinary += equipment_ids + ["ak47"]
         block_ids=ore_blocks+storage
         for ident in ordinary+block_ids:
             p=f"assets/metalcore/models/item/{ident}.json"
@@ -83,6 +83,19 @@ def validate(jar):
         for ident in block_ids:
             for p in (f"assets/metalcore/blockstates/{ident}.json",f"assets/metalcore/models/block/{ident}.json",f"assets/metalcore/textures/block/{ident}.png",f"data/metalcore/loot_tables/blocks/{ident}.json"):
                 if p not in have: errors.append("missing block resource: "+p)
+        # The AK-47 uses Forge's OBJ loader and a sibling material library.
+        try:
+            ak47_model=json.loads(z.read("assets/metalcore/models/item/ak47.json"))
+            if ak47_model.get("loader") != "forge:obj" or ak47_model.get("model") != "metalcore:models/item/ak47.obj":
+                errors.append("AK-47 item model does not point to the Forge OBJ loader/model")
+            ak47_obj=z.read("assets/metalcore/models/item/ak47.obj").decode("utf-8")
+            ak47_mtl=z.read("assets/metalcore/models/item/ak47.mtl").decode("utf-8")
+            if "mtllib ak47.mtl" not in ak47_obj or "usemtl ak47_material" not in ak47_obj:
+                errors.append("AK-47 OBJ is missing its material library/material assignment")
+            if "newmtl ak47_material" not in ak47_mtl or "map_Kd metalcore:item/ak47" not in ak47_mtl:
+                errors.append("AK-47 MTL has an invalid material or texture reference")
+        except Exception as e:
+            errors.append("invalid AK-47 OBJ model resources: " + str(e))
         # Model texture references must resolve.
         for n in names:
             if "/models/" not in n or not n.endswith(".json"): continue
@@ -93,7 +106,7 @@ def validate(jar):
                     ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
                     if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
         tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
-        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"enchantment_books"):
+        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"firearms",b"enchantment_books"):
             if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
@@ -104,7 +117,7 @@ def validate(jar):
             errors.append("missing or incorrect bolt localization")
         elif any(key not in en or not en[key] or not ru[key] for key in (
                 "itemGroup.metalcore.melee_weapons", "itemGroup.metalcore.armor",
-                "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition")):
+                "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition", "itemGroup.metalcore.firearms")):
             errors.append("missing equipment Creative tab localization")
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
@@ -172,7 +185,7 @@ def validate(jar):
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    expected_size=(64,32) if "/textures/models/armor/" in n else (16,16)
+                    expected_size=(64,32) if "/textures/models/armor/" in n else ((128,128) if n.endswith("/textures/item/ak47.png") else (16,16))
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
                 except Exception: errors.append("invalid texture: "+n)
