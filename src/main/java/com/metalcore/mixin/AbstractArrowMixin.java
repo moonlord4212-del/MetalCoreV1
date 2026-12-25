@@ -14,5 +14,6 @@ public abstract class AbstractArrowMixin {
     @Inject(method="tick",at=@At("TAIL"))
     private void arcon$applyBowTrajectory(CallbackInfo ci) {
         ArconBowEnchantments.tickArrow((AbstractArrow)(Object)this,this.inGround);
+        ArconCrossbowEnchantments.tickArrow((AbstractArrow)(Object)this,this.inGround);
     }
 }
