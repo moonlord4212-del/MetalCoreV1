@@ -11,7 +11,8 @@
     "DiggerItemMixin",
     "BlockDropResourcesMixin",
     "CrossbowItemMixin",
-    "SpawnEggItemMixin"
+    "SpawnEggItemMixin",
+    "MobSpawnGroupMixin"
   ],
   "client": [
     "MouseHandlerMixin"
