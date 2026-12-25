@@ -5855,8 +5855,8 @@
       "ru": "Археолог",
       "en": "Archaeologist",
       "category": "shovel",
-      "effect": "artifact_chance",
-      "scale": 2,
+      "effect": "bonus_drop_chance",
+      "scale": 5,
       "max_level": 10,
       "values": [
         5,
@@ -5871,8 +5871,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Даёт 5–50% шанс получить дополнительный обычный дроп при копании подходящих блоков, включая песок и гравий.",
-      "description_en": "Grants a 5–50% chance to receive an additional normal drop when digging eligible blocks, including sand and gravel."
+      "description_ru": "Даёт 5–50% шанс получить один дополнительный предмет из обычного дропа блока, добытого лопатой. Не создаёт отдельные артефакты и не срабатывает с «Шёлковым касанием».",
+      "description_en": "Grants a 5–50% chance to receive one additional item from the block's ordinary shovel loot. It does not create separate artifacts and does not trigger with Silk Touch."
     },
     {
       "id": "sifting",
