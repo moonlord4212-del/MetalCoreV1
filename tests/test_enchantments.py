@@ -486,7 +486,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("RecipeType.SMELTING", helper)
         self.assertIn("getRecipeManager()", helper)
         self.assertIn("getDrops(", mixin)
-        self.assertIn("Block.getDrops", mixin)
+        self.assertIn('method = "getDrops(', mixin)
         self.assertIn("Enchantments.SILK_TOUCH", mixin)
         self.assertIn("CallbackInfoReturnable<List<ItemStack>>", mixin)
         self.assertIn("tool.isEmpty() ? player.getMainHandItem() : tool", mixin)
