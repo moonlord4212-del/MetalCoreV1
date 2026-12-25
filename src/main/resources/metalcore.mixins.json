@@ -12,7 +12,12 @@
     "BlockDropResourcesMixin",
     "CrossbowItemMixin",
     "SpawnEggItemMixin",
-    "MobSpawnGroupMixin"
+    "MobSpawnGroupMixin",
+    "HoeItemMixin",
+    "CropBlockMixin",
+    "FishingHookAccessor",
+    "FishingHookMixin",
+    "FishingRodItemMixin"
   ],
   "client": [
     "MouseHandlerMixin"

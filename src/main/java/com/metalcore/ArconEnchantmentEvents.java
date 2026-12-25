@@ -27,6 +27,7 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -695,6 +696,7 @@ public final class ArconEnchantmentEvents {
 
         ArconBowEnchantments.tickLiving(entity);
         ArconCrossbowEnchantments.tickLiving(entity);
+        if (entity instanceof ServerPlayer player) ArconHoeEnchantments.processPendingReplants(player);
 
         int sprintLock = entity.getPersistentData().getInt("arcon_shield_sprint_lock_ticks");
         if (sprintLock > 0) {
@@ -806,6 +808,14 @@ public final class ArconEnchantmentEvents {
         for (int i = normalDrops.size(); i < modifiedDrops.size(); i++) {
             Block.popResource(level, pos, modifiedDrops.get(i));
         }
+    }
+
+    @SubscribeEvent
+    public static void onHoeBlockBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
+        ItemStack tool = player.getMainHandItem();
+        if (!(tool.getItem() instanceof HoeItem)) return;
+        ArconHoeEnchantments.applyHarvestArea(player, event.getPos(), event.getState());
     }
 
     @SubscribeEvent
