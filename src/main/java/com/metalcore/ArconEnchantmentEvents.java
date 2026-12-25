@@ -40,6 +40,7 @@ import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
@@ -744,6 +745,14 @@ public final class ArconEnchantmentEvents {
         }
         double multiplier = Math.max(0.0D, 1.0D - resistance / 100.0D + penalty / 100.0D);
         event.setStrength((float) (event.getStrength() * multiplier));
+    }
+
+    @SubscribeEvent
+    public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
+        ItemStack tool = event.getEntity().getMainHandItem();
+        if (tool.getItem() instanceof net.minecraft.world.item.ShearsItem) {
+            event.setNewSpeed(ArconShearsEnchantments.modifyBreakSpeed(tool, event.getNewSpeed()));
+        }
     }
 
     @SubscribeEvent

@@ -6111,8 +6111,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shear yield.",
-      "description_en": "Increases shear yield."
+      "description_ru": "Увеличивает количество предметов, получаемых при любой стрижке, на 5–50% за уровень зачарования.",
+      "description_en": "Increases drops from any shearing operation by 5–50% per enchantment level."
     },
     {
       "id": "quick_shearing",
@@ -6135,8 +6135,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shear speed.",
-      "description_en": "Increases shear speed."
+      "description_ru": "Увеличивает скорость разрушения блоков ножницами на 5–50% за уровень.",
+      "description_en": "Increases block-breaking speed with shears by 5–50% per level."
     },
     {
       "id": "foliage_collector",
@@ -6159,8 +6159,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает leaf yield.",
-      "description_en": "Increases leaf yield."
+      "description_ru": "Даёт шанс получить дополнительные блоки листвы при стрижке деревьев.",
+      "description_en": "Adds a chance to receive extra leaf blocks when shearing foliage."
     },
     {
       "id": "gentle_cut",
@@ -6183,8 +6183,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает silk shear.",
-      "description_en": "Increases silk shear."
+      "description_ru": "Даёт шанс до 100% дополнительно получить сам блок, который был срезан ножницами.",
+      "description_en": "Adds up to a 100% chance to receive an extra copy of the sheared block."
     },
     {
       "id": "careful_scissors",
@@ -6207,8 +6207,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "Даёт шанс до 50% не потратить единицу прочности ножниц при стрижке.",
+      "description_en": "Grants up to a 50% chance to avoid durability loss when shearing."
     },
     {
       "id": "shearing_master",
@@ -6231,8 +6231,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает shear yield.",
-      "description_en": "Increases shear yield."
+      "description_ru": "Увеличивает количество добычи при стрижке на 5–50% за уровень; эффект складывается с Обильной стрижкой.",
+      "description_en": "Increases shearing drops by 5–50% per level and stacks with Abundant Shearing."
     },
     {
       "id": "thick_wool",
@@ -6255,8 +6255,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает wool yield.",
-      "description_en": "Increases wool yield."
+      "description_ru": "Даёт шанс получить дополнительную шерсть при стрижке овец.",
+      "description_en": "Adds a chance to receive extra wool when shearing sheep."
     },
     {
       "id": "vine_collector",
@@ -6279,8 +6279,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает vine yield.",
-      "description_en": "Increases vine yield."
+      "description_ru": "Даёт шанс получить дополнительные лозы и лианы при стрижке.",
+      "description_en": "Adds a chance to receive extra vines when shearing them."
     },
     {
       "id": "florist",
@@ -6303,8 +6303,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает flower yield.",
-      "description_en": "Increases flower yield."
+      "description_ru": "Даёт шанс получить дополнительные цветы при стрижке цветочных блоков.",
+      "description_en": "Adds a chance to receive extra flowers when shearing flower blocks."
     },
     {
       "id": "herbalist",
@@ -6327,8 +6327,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает plant yield.",
-      "description_en": "Increases plant yield."
+      "description_ru": "Даёт шанс получить дополнительные растения и растительные материалы при стрижке.",
+      "description_en": "Adds a chance to receive extra plants and plant materials when shearing."
     },
     {
       "id": "bush_cutter",
@@ -6351,8 +6351,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает leaf clear.",
-      "description_en": "Increases leaf clear."
+      "description_ru": "При срезании листвы дополнительно уничтожает до трёх блоков листвы за уровень в небольшом радиусе без выпадения добычи.",
+      "description_en": "When shearing leaves, also clears up to three nearby leaf blocks per level without drops."
     },
     {
       "id": "mushroom_collector",
@@ -6375,8 +6375,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает mushroom yield.",
-      "description_en": "Increases mushroom yield."
+      "description_ru": "Даёт шанс получить дополнительные грибы при стрижке грибных блоков и растений.",
+      "description_en": "Adds a chance to receive extra mushrooms when shearing mushroom blocks and plants."
     },
     {
       "id": "carpet_cutter",
@@ -6399,8 +6399,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает carpet yield.",
-      "description_en": "Increases carpet yield."
+      "description_ru": "Даёт шанс получить дополнительные ковры при стрижке ковровых блоков.",
+      "description_en": "Adds a chance to receive extra carpets when shearing carpet blocks."
     },
     {
       "id": "careful_shear",
@@ -6423,8 +6423,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает silk shear.",
-      "description_en": "Increases silk shear."
+      "description_ru": "Даёт дополнительный шанс получить целый срезанный блок; складывается с Нежным срезом.",
+      "description_en": "Adds an extra chance to receive the intact sheared block and stacks with Gentle Cut."
     },
     {
       "id": "green_gatherer",
@@ -6447,8 +6447,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает plant yield.",
-      "description_en": "Increases plant yield."
+      "description_ru": "Даёт дополнительный шанс получить растения и растительные материалы; складывается с Травником.",
+      "description_en": "Adds an extra chance to receive plants and plant materials, stacking with Herbalist."
     },
     {
       "id": "lure_arcon",
