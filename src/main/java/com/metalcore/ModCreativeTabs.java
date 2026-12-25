@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
             .displayItems((p, o) -> {
                 for (GeneratedCatalog.Ore ore : GeneratedCatalog.ORES) o.accept(ModItems.get(ore.blockId()).get());
                 for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get("raw_" + m + "_chunk").get());
+                o.accept(ModItems.get("bark").get());
             }).build());
 
     public static final RegistryObject<CreativeModeTab> INGOTS = CREATIVE_TABS.register("ingots", () -> CreativeModeTab.builder()
