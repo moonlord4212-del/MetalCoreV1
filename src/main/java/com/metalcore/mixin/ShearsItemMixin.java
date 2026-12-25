@@ -25,20 +25,12 @@ public abstract class ShearsItemMixin {
         return ArconShearsEnchantments.modifyDrops(target, player, tool, level, pos, drops);
     }
 
-    @Redirect(method = "useOn", at = @At(value = "INVOKE",
+    @Redirect(method = {"useOn", "interactLivingEntity"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V"))
     private void arcon$saveShearsDurability(ItemStack stack, int amount, LivingEntity user,
             Consumer<LivingEntity> onBroken) {
         if (ArconShearsEnchantments.shouldDamageShears(stack, user)) {
             stack.hurtAndBreak(amount, user, onBroken);
-        }
-    }
-    @Redirect(method = "interactLivingEntity", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"))
-    private void arcon$saveEntityShearsDurability(ItemStack stack, int amount, LivingEntity user,
-            net.minecraft.world.entity.EquipmentSlot slot) {
-        if (ArconShearsEnchantments.shouldDamageShears(stack, user)) {
-            stack.hurtAndBreak(amount, user, slot);
         }
     }
 
