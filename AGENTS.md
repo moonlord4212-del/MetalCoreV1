@@ -8,38 +8,27 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.9.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.0.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
-
-## Preserved Arcon resource foundation (0.4.0–0.4.2)
-- Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Arcon 0.4.3 must continue from the verified 0.4.2 baseline and preserve its accepted resource catalogues, recipes, tabs, and world generation.
-- Preserve the six material Creative tabs: Руда, Слитки, Сплавы, Блоки, Пыль, Кристаллы. Arcon 0.4.3 adds one separate Книги зачарований tab; do not create per-category enchantment tabs.
-- Base-metal ore drops a raw chunk only; chunks smelt to their matching ingots.
-- Each base metal has ingot, nugget, plate, and storage block. Nine nuggets make an ingot; nine ingots make a storage block; two identical ingots make that metal's plate.
-- Mineral-dust ores drop mineral dust. Crystal ores drop crystals. No raw-chunk-to-dust or dust-to-ingot recipe.
-- Metal dusts are made only by dedicated recipes from selected base-metal ingots.
-- Every ore has a specific world/planet, host tag, Y range, vein size, attempts, rarity, and mining tier.
-- Planet-exclusive ores use dedicated biome tags. Addon datapacks must add biome IDs unique to that dimension and host blocks to the matching planet tags.
-- Alloys are Creative-only material entries with explicit composition ratios. No alloy recipes, press, UI, production, or alloy use in recipes in 0.4.0.
-- Catalogues are extensible. Counts are current starting content, not immutable targets.
-- Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
 ## Active milestone — Arcon 0.5.0 (Claude texture replacement first)
 
-- Active branch: feature/arcon-0.5.0, based on the verified 0.4.9 Claude-armor integration head.
+- Active branch: `feature/arcon-0.5.0`, based on the verified 0.4.9 Claude-armor integration head.
 - First block: replace generated procedural resource/tool sprites with the two approved Claude texture archives; preserve all 89 material sets and source PNG bytes; keep archive-only IDs in the JAR and report catalogue gaps.
 - The generator must overlay Claude textures after procedural texture generation on every build. Verify the 979 packaged PNGs against per-file source hashes and pinned archive SHA-256 values.
-- Do not begin enchantments or other gameplay systems until the texture block is implemented, tested, built, and reported. Keep the PR draft/open; do not merge without explicit user approval.
+- The texture replacement block is implemented and has passed automated tests, Forge build, packaged-JAR validation, and dedicated-server startup checks on the active branch. Client/in-game visual QA remains outstanding.
+- Do not begin enchantments in Arcon 0.5.0. Other gameplay systems remain outside the completed texture block and must be scoped as separate, independently verifiable work.
+- Keep the PR draft/open; do not merge without explicit user approval.
 
 ## Historical release line — Arcon 0.4.9 (pickaxe enchantments implemented)
 
-- Current branch: `feature/arcon-0.4.9-pickaxes`, based on `feature/arcon-0.4.8-crossbow`.
+- Historical branch: `feature/arcon-0.4.9-pickaxes`, based on `feature/arcon-0.4.8-crossbow`.
 - Draft PR #21: https://github.com/moonlord4212-del/MetalCoreV1/pull/21. Keep draft and unmerged; do not merge without explicit user approval.
 - Arcon 0.4.9 implements all ten existing pickaxe enchantments, with specific Russian and English descriptions. No new enchantment IDs were added; the catalogue remains 295 entries.
 - Pickaxe behavior: Жилоруб mines the full six-directionally connected same-block ore vein without an artificial block-count cap and only checks loaded chunks; Глубокая добыча adds 5–50% speed to ore blocks at Y <= 0; Крепкий наконечник gives a 5–50% chance to save one mining durability point; Дробитель gives a 5–50% chance for one extra raw metal chunk; Плавитель smelts drops through registered furnace recipes and is incompatible with Silk Touch; Горный мастер adds 5–50% speed where the block cannot see the sky; Камнелом adds 5–50% speed against base stone; Минералог gives a 5–50% chance for one extra mineral dust from MetalCore mineral ore; Обогатитель gives a 5–50% chance for one matching metal nugget from MetalCore metal ore; Чистая порода gives a 5–50% chance for a random MetalCore dust from base stone.
 - Deep Mining keeps the existing 1–10 catalogue curve and scales each level by 5 percentage points. All other existing pickaxe value arrays are preserved.
 - Runtime implementation is pickaxe-scoped: PlayerEvent.BreakSpeed handles speed effects; DiggerItemMixin redirects mining durability only for PickaxeItem; BlockDropResourcesMixin injects into the entity/tool-aware Block.getDrops result and transforms its list while preserving vanilla loot generation and post-break behavior. The explicit item allowlist remains mandatory; drills, bores, firearms, vehicles and unrelated tool categories remain excluded.
-- CI run #51764403498 passed 78 Python tests, catalogue/resource generation, Forge compilation, packaged-JAR validation, dedicated Forge server startup reaching `Done`, SHA-256 generation and artifact upload. Artifact `Arcon-0.4.9`, ID `17840521340`, expires 2027-01-24. Uploaded artifact ZIP SHA-256: `6b287af2e848beb0a61d154883ecdac9ab2ec9206ff08342907882981ede0952`.
+- CI run #51764403498 passed 78 Python tests, catalogue/resource generation, Forge compilation, packaged-JAR validation, dedicated Forge server startup reaching `Done`, SHA-256 generation and artifact upload. Artifact `Arcon-0.4.9`, ID `17840521340`, expires 2027-01-24.
 - Actual Minecraft client/world gameplay testing of the ten pickaxe effects remains outstanding. CI and dedicated-server startup do not prove in-world effect correctness.
 - Previously implemented categories remain: shields (27), bows (32), shears (15), crossbows (37). Arcon 0.4.7 is PR #19; Arcon 0.4.8 is PR #20. Both remain draft and unmerged.
 - Remaining tool catalogue categories: axes (6), shovels (5), hoes (6), fishing rods (26). Pickaxes are complete in 0.4.9. Do not begin another tool subtype until the user directs the next block.
@@ -47,9 +36,8 @@
 
 ## Historical release line — Arcon 0.4.3
 
-- Active branch: `feature/arcon-0.4.3-enchantment-system`.
-- Draft PR: [#14](https://github.com/moonlord4212-del/MetalCoreV1/pull/14), based on `fix/arcon-0.4.2-gameplay-qa` at `b24de5daa066771fe96562df77fde337b5388a3b`.
-- Continue from 0.4.2. Do not use the abandoned `feature/arcon-4.0.0-foundation` line.
+- Historical branch: `feature/arcon-0.4.3-enchantment-system`.
+- Draft PR: [#14](https://github.com/moonlord4212-del/MetalCoreV1/pull/14), based on 0.4.2.
 - The catalogue contains 295 unique enchantment registrations across 11 item categories. Registration, localization, Creative book display, anvil handling, enchanting-level handling and a subset of gameplay hooks exist; many of the 295 effects remain data-only or partial. Never describe all entries as fully functional.
 - The physical crossbow bolt uses `BoltItem` and `ArconBoltEntity`; shrapnel creates separate bolt entities. The in-flight renderer and actual client gameplay behavior require separate visual/in-game verification.
 - Keep the PR draft and do not merge or publish a release without explicit user approval.
@@ -79,7 +67,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.4.9.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.0.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
