@@ -27,6 +27,7 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -765,6 +766,25 @@ public final class ArconEnchantmentEvents {
         event.setStrength((float) (event.getStrength() * multiplier));
     }
 
+
+    @SubscribeEvent
+    public static void onPickaxeBreakSpeed(PlayerEvent.BreakSpeed event) {
+        ItemStack tool = event.getEntity().getMainHandItem();
+        if (!(tool.getItem() instanceof PickaxeItem)) return;
+        BlockPos pos = event.getPosition().orElse(null);
+        event.setNewSpeed(ArconPickaxeEnchantments.modifyBreakSpeed(
+                tool, event.getState(), event.getEntity().level(), pos, event.getNewSpeed()));
+    }
+
+    @SubscribeEvent
+    public static void onPickaxeHarvestDrops(BlockEvent.HarvestDropsEvent event) {
+        if (!(event.getHarvester() instanceof ServerPlayer player)) return;
+        ItemStack tool = player.getMainHandItem();
+        if (!(tool.getItem() instanceof PickaxeItem)) return;
+        ArconPickaxeEnchantments.modifyDrops(
+                event.getDrops(), player, event.getState(), event.getPos(), event.isSilkTouching());
+    }
+
     @SubscribeEvent
     public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
@@ -800,6 +820,7 @@ public final class ArconEnchantmentEvents {
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
         ItemStack tool = player.getMainHandItem();
+        if (!(tool.getItem() instanceof PickaxeItem)) return;
         int level = ModEnchantments.get("vein_miner") == null ? 0
                 : EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("vein_miner").get(), tool);
         if (level <= 0) return;
