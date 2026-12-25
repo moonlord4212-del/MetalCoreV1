@@ -200,6 +200,22 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("leftIsBook && !rightIsBook", events)
         self.assertIn("!leftIsBook && !arcon.canEnchant(left)", events)
 
+
+    def test_bow_impaler_applies_approved_pierce_target_level_to_arrows(self):
+        impaler = self.by_id["impaler"]
+        self.assertEqual(impaler["category"], "bow")
+        self.assertEqual(impaler["effect"], "pierce_targets")
+        self.assertEqual(impaler["values"], list(range(1, 11)))
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        projectile_hook = events.split("public static void onProjectileJoin", 1)[1].split(
+            "@SubscribeEvent", 1
+        )[0]
+        self.assertIn('arcon.spec().effect().equals("pierce_targets")', projectile_hook)
+        self.assertIn('arcon.spec().category().equals("bow")', projectile_hook)
+        self.assertIn("arrow.setPierceLevel", projectile_hook)
+        self.assertIn("Math.min(10, Math.max(0, pierceLevel))", projectile_hook)
+        self.assertIn("!crossbowShot", projectile_hook)
+
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
 

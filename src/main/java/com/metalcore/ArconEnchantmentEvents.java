@@ -249,6 +249,14 @@ public final class ArconEnchantmentEvents {
                 if (arcon.spec().effect().equals("damage_bonus")) {
                     arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
                 }
+                // Impaler is a bow-only enchantment: its level is the maximum
+                // number of additional entities the arrow can pierce.
+                if (!crossbowShot && arcon.spec().category().equals("bow")
+                        && arcon.spec().effect().equals("pierce_targets")) {
+                    int pierceLevel = (int) Math.round(arcon.spec().value(level));
+                    arrow.setPierceLevel((byte) Math.max(arrow.getPierceLevel(),
+                            Math.min(10, Math.max(0, pierceLevel))));
+                }
                 if (crossbowShot && arcon.spec().id().equals("shrapnel")) shrapnelBolts = (int) arcon.spec().value(level);
             }
         }
