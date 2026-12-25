@@ -573,5 +573,50 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
 
 
+    def test_hoe_catalogue_has_six_complete_level_curves(self):
+        hoes = {entry["id"]: entry for entry in self.entries if entry["category"] == "hoe"}
+        self.assertEqual(set(hoes), {
+            "harvest", "fertility", "transplant", "wide_tilling", "gentle_harvest", "green_thumb"
+        })
+        self.assertEqual(hoes["harvest"]["values"], list(range(1, 11)))
+        self.assertEqual(hoes["wide_tilling"]["values"], list(range(1, 11)))
+        self.assertEqual(hoes["fertility"]["values"], list(range(5, 51, 5)))
+        self.assertEqual(hoes["gentle_harvest"]["values"], list(range(5, 51, 5)))
+        self.assertEqual(hoes["transplant"]["values"], list(range(10, 101, 10)))
+        self.assertEqual(hoes["green_thumb"]["values"], list(range(2, 21, 2)))
+
+    def test_hoe_runtime_is_connected_to_harvest_tilling_drops_and_growth(self):
+        helper_path = ROOT / "src/main/java/com/metalcore/ArconHoeEnchantments.java"
+        self.assertTrue(helper_path.exists())
+        helper = helper_path.read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        drops = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
+        hoe_mixin = (ROOT / "src/main/java/com/metalcore/mixin/HoeItemMixin.java").read_text(encoding="utf-8")
+        crop_mixin = (ROOT / "src/main/java/com/metalcore/mixin/CropBlockMixin.java").read_text(encoding="utf-8")
+        mixins = json.loads((ROOT / "src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))["mixins"]
+        for effect in ("harvest_area", "crop_yield", "replant", "till_area", "seed_yield", "crop_growth"):
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', helper)
+        self.assertIn("applyHarvestArea", events)
+        self.assertIn("processPendingReplants", events)
+        self.assertIn("ArconHoeEnchantments.modifyDrops", drops)
+        self.assertIn("ToolActions.HOE_TILL", helper)
+        self.assertIn("CropBlock", crop_mixin)
+        self.assertIn("HoeItemMixin", mixins)
+        self.assertIn("CropBlockMixin", mixins)
+        self.assertIn("hasAreaTilling", hoe_mixin)
+
+    def test_hoe_area_operations_only_process_loaded_crop_or_tillable_blocks(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconHoeEnchantments.java").read_text(encoding="utf-8")
+        self.assertIn("level.hasChunkAt(pos)", helper)
+        self.assertIn("instanceof CropBlock", helper)
+        self.assertIn("getToolModifiedState", helper)
+        self.assertIn("player.gameMode.destroyBlock(pos)", helper)
+        self.assertIn("HARVEST_GUARD", helper)
+        self.assertIn("entry.cropState.canSurvive", helper)
+        self.assertIn("consumeSeed(player, entry.seed)", helper)
+
+
+
 if __name__ == "__main__":
     unittest.main()
