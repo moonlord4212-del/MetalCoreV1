@@ -3,6 +3,7 @@
 import json, colorsys, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
+from claude_armor import ARCHIVE_PATH, apply_claude_armor
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
@@ -703,5 +704,8 @@ def main():
     data=make_catalog(); validate(data)
     if OUT.exists(): shutil.rmtree(OUT)
     gen_resources(data); make_textures(data)
-    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"])},ensure_ascii=False))
+    armor_report=apply_claude_armor(ROOT/ARCHIVE_PATH, OUT, {m["id"] for m in data["metals"]})
+    if armor_report["incomplete_ids"]:
+        raise ValueError("incomplete Claude armor sets: "+", ".join(armor_report["incomplete_ids"]))
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_armor":armor_report},ensure_ascii=False))
 if __name__=="__main__": main()
