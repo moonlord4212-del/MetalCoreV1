@@ -508,7 +508,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("Queue<BlockPos>", vein)
         self.assertIn("Direction.values()", vein)
         self.assertIn("hasChunkAt(next)", vein)
-        self.assertIn("destroyBlock(pos, true, player)", vein)
+        self.assertIn("player.gameMode.destroyBlock(pos)", vein)
         self.assertNotIn("visited.size() > 11", vein)
         self.assertNotIn("Math.min(11", vein)
 
