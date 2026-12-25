@@ -40,12 +40,12 @@
 **Interfaces:**
 - Produces: `FishingBobberCount.clamp(int catalogueValue)` returning a count from 1 through 14.
 
-- [ ] Write the Java test first: values 0, 1, 2, 10, and 14 clamp to 1, 1, 2, 10, and 14; values above 14 clamp to 14.
-- [ ] Add Python catalogue assertions for `multi_bobber` values `[2,3,4,5,6,7,8,9,10,14]`.
-- [ ] Run the Java test and Python test to verify RED before production code.
-- [ ] Implement the pure Java clamp helper and add a CI step to compile/run the Java test with JDK 17.
-- [ ] Run both tests and the full Python suite.
-- [ ] Commit this task.
+- [x] Write the Java test first: values 0, 1, 2, 10, and 14 clamp to 1, 1, 2, 10, and 14; values above 14 clamp to 14.
+- [x] Add Python catalogue assertions for `multi_bobber` values `[2,3,4,5,6,7,8,9,10,14]`.
+- [x] Run the Java test and Python test to verify RED before production code.
+- [x] Implement the pure Java clamp helper and add a CI step to compile/run the Java test with JDK 17.
+- [x] Run both tests and the full Python suite.
+- [x] Commit this task.
 
 ### Task 2: Spawn and synchronize the rig
 
@@ -61,13 +61,13 @@
 - Consumes: `FishingBobberCount.clamp(int)`.
 - Produces: server-side rig creation, per-hook synchronized bite state, and `retrieveRig(FishingHook, ItemStack)`.
 
-- [ ] Add failing tests for mixin registration, FishingRodItem cast integration, FishingHook synchronization hooks, and cleanup paths.
-- [ ] Verify RED.
-- [ ] Implement actual additional FishingHook entities and a per-player rig registry.
-- [ ] Synchronize bite countdown/state from master to secondary hooks without sharing catch results.
-- [ ] Clean up secondary hooks when the master disappears and on player logout.
-- [ ] Run the full Python suite and Forge CI build/server smoke test.
-- [ ] Commit this task.
+- [x] Add failing tests for mixin registration, FishingRodItem cast integration, FishingHook synchronization hooks, and cleanup paths.
+- [x] Verify RED.
+- [x] Implement actual additional FishingHook entities and a per-player rig registry.
+- [x] Synchronize bite countdown/state from master to secondary hooks without sharing catch results.
+- [x] Clean up secondary hooks when the master disappears and on player logout.
+- [x] Run the full Python suite and Forge CI build/server smoke test.
+- [x] Commit this task.
 
 ### Task 3: Retrieve every bobber independently
 
