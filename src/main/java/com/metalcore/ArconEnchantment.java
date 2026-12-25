@@ -15,7 +15,6 @@ import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
@@ -60,7 +59,6 @@ public final class ArconEnchantment extends Enchantment {
             case "melee" -> stack.getItem() instanceof SwordItem;
             case "pickaxe" -> stack.getItem() instanceof PickaxeItem;
             case "axe" -> stack.getItem() instanceof AxeItem;
-            case "shovel" -> stack.getItem() instanceof ShovelItem;
             case "hoe" -> stack.getItem() instanceof HoeItem;
             case "shears" -> stack.getItem() instanceof ShearsItem;
             case "fishing_rod" -> stack.getItem() instanceof FishingRodItem;
