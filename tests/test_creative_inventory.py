@@ -54,9 +54,14 @@ class ArconCreativeInventoryTests(unittest.TestCase):
             self.assertIn('"' + part + '"', section)
 
     def test_bolts_have_a_dedicated_ammunition_tab(self):
-        section = self.section("AMMUNITION", "ENCHANTMENT_BOOKS")
+        section = self.section("AMMUNITION", "FIREARMS")
         self.assertIn('register("ammunition"', section)
         self.assertIn('get("bolt")', section)
+
+    def test_ak47_has_a_dedicated_firearms_tab(self):
+        section = self.section("FIREARMS", "ENCHANTMENT_BOOKS")
+        self.assertIn('register("firearms"', section)
+        self.assertIn('get("ak47")', section)
 
     def test_equipment_tab_names_are_generated_in_both_locales(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
@@ -73,11 +78,12 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                     "itemGroup.metalcore.armor",
                     "itemGroup.metalcore.tools",
                     "itemGroup.metalcore.ammunition",
+                    "itemGroup.metalcore.firearms",
                 }
                 self.assertTrue(keys.issubset(en.keys()))
                 self.assertTrue(keys.issubset(ru.keys()))
-                self.assertEqual(len({en[k] for k in keys}), 4)
-                self.assertEqual(len({ru[k] for k in keys}), 4)
+                self.assertEqual(len({en[k] for k in keys}), 5)
+                self.assertEqual(len({ru[k] for k in keys}), 5)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 

@@ -25,6 +25,22 @@ sourceSets {
     main {
         java.srcDir "$buildDir/generated/sources/catalog/java"
         resources.srcDir "$buildDir/generated/resources/catalog"
+        resources.srcDir "$buildDir/generated/resources/ak47"
+    }
+}
+
+tasks.register('prepareAk47Model') {
+    group = 'arcon'
+    description = 'Expands the compressed static AK-47 OBJ model into generated resources.'
+    def sourceModel = file('src/main/resources/assets/metalcore/models/item/ak47.obj.gz')
+    def generatedModel = file("$buildDir/generated/resources/ak47/assets/metalcore/models/item/ak47.obj")
+    inputs.file sourceModel
+    outputs.file generatedModel
+    doLast {
+        generatedModel.parentFile.mkdirs()
+        new java.util.zip.GZIPInputStream(new FileInputStream(sourceModel)).withCloseable { input ->
+            generatedModel.withOutputStream { output -> input.transferTo(output) }
+        }
     }
 }
 
@@ -67,7 +83,10 @@ tasks.register('generateCatalog', Exec) {
 }
 
 tasks.named('compileJava').configure { dependsOn tasks.named('generateCatalog') }
-tasks.named('processResources').configure { dependsOn tasks.named('generateCatalog') }
+tasks.named('processResources').configure {
+    dependsOn tasks.named('generateCatalog')
+    dependsOn tasks.named('prepareAk47Model')
+}
 
 tasks.withType(ProcessResources).configureEach {
     def replaceProperties = [

@@ -92,6 +92,12 @@ public final class ModCreativeTabs {
             .displayItems((p, o) -> o.accept(ModItems.get("bolt").get()))
             .build());
 
+    public static final RegistryObject<CreativeModeTab> FIREARMS = CREATIVE_TABS.register("firearms", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.firearms"))
+            .icon(() -> new ItemStack(ModItems.get("ak47").get()))
+            .displayItems((p, o) -> o.accept(ModItems.get("ak47").get()))
+            .build());
+
     // One tab, with positive books first and negative books last. Each enchantment
     // is represented by a level-I book and a max-level book for direct testing/use.
     private static final java.util.List<String> ENCHANTMENT_CATEGORY_ORDER = java.util.List.of(
