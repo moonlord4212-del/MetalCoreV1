@@ -33,4 +33,13 @@ public abstract class ShearsItemMixin {
             stack.hurtAndBreak(amount, user, onBroken);
         }
     }
+    @Redirect(method = "interactLivingEntity", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"))
+    private void arcon$saveEntityShearsDurability(ItemStack stack, int amount, LivingEntity user,
+            net.minecraft.world.entity.EquipmentSlot slot) {
+        if (ArconShearsEnchantments.shouldDamageShears(stack, user)) {
+            stack.hurtAndBreak(amount, user, slot);
+        }
+    }
+
 }
