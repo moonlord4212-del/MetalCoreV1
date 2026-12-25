@@ -24,14 +24,17 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.8 (crossbow in progress)
+## Current release line — Arcon 0.4.8 (crossbow implemented)
 
 - Base branch: `feature/arcon-0.4.7-shears`, Arcon 0.4.7 implementation commit `9bcddc7c1d265dddae2d35e35813945639cc6be3`.
 - Arcon 0.4.7 scissors are implemented in draft PR #19. CI run #51754590259 passed 67 tests, catalogue generation, Forge compilation, packaged-JAR validation and dedicated-server startup. Actual Minecraft client testing remains outstanding. Do not merge without explicit user approval.
-- Current branch: `feature/arcon-0.4.8-crossbow`. Crossbow catalogue has 37 entries; all 37 are the current source of truth. Implement each effect with explicit crossbow projectile tagging and keep bow hooks scoped to bows.
-- The custom `BoltItem` is an `ArrowItem` and must be included in the vanilla `minecraft:arrows` item tag so the vanilla `CrossbowItem` can load it. Keep the crossbow's vanilla charging/firing flow; custom infinity must provide a bolt when reloading without consuming ammunition, not skip the reload cycle.
-- User's explicit sequence on 2026-12-25: complete shears first, then proceed to crossbow. Keep crossbow work separate from PR #19. Do not merge any draft PR without explicit approval.
-- CI must cover the 37 crossbow effects, bolt ammunition tag, Forge compilation, packaged-JAR validation and dedicated-server startup. Actual client gameplay and visual behavior require separate testing.
+- Arcon 0.4.8 crossbow is implemented in draft PR #20, branch `feature/arcon-0.4.8-crossbow`, implementation commit `7bdf3ae0b25540199daabc5ff59c2f8c43530a3b`. Base: `feature/arcon-0.4.7-shears`.
+- All 37 crossbow catalogue entries have runtime hooks and specific Russian/English descriptions. The custom `BoltItem` is registered in the vanilla `minecraft:arrows` item tag. The vanilla crossbow charging/firing flow and vanilla enchanting-table interface are retained.
+- Custom infinity loads a bolt during the normal reload cycle without consuming inventory ammunition. It does not skip the reload cycle.
+- CI run #51757707939 passed 70 Python tests, catalogue/resource generation, Forge compilation, packaged-JAR validation, dedicated Forge server startup reaching `Done`, SHA-256 generation and artifact upload. Artifact `Arcon-0.4.8`, ID `17837379216`, expires 2027-01-24. Artifact archive SHA-256: `179fb3e69a7c15f0281193a341e842a30da9e5e8f29b4a9633b78c7e34b2d13f`.
+- Actual Minecraft client testing of enchanting-table offers, bolt loading and live enchantment effects remains outstanding for both scissors and crossbow.
+- Keep PR #19 and PR #20 separate, draft and unmerged. Do not merge either without explicit user approval. User's 2026-12-25 direction was to complete shears, then crossbow; that sequence is complete. Armor and melee are later planned categories; do not begin another category until the user directs it.
+- The explicit Arcon item-category allowlist remains mandatory. Drills, bores, vehicles and firearms must remain excluded from enchanting.
 
 ## Historical release line — Arcon 0.4.3
 
