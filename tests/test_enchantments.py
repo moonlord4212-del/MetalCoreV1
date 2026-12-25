@@ -315,6 +315,10 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
             with self.subTest(mechanic=mechanic):
                 self.assertIn(mechanic, runtime)
         self.assertIn("arcon_bow_projectile", helper)
+        self.assertIn("arrow.setKnockback(Math.min(2,k))", helper)
+        self.assertIn("Math.pow(1.1D,k-2)", helper)
+        self.assertIn("arcon_bow_cooldown_fraction", helper)
+        self.assertIn('if (!spec.category().equals("bow"))', events)
         self.assertIn("if (!crossbowShot) ArconBowEnchantments.onArrowSpawn", events)
         self.assertIn("onBowProjectileImpact", events)
         self.assertIn("onBowExperienceDrop", events)

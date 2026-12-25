@@ -64,8 +64,11 @@ public final class ArconBowEnchantments {
         double reaction=itemValue(event.getBow(),"reaction")/100.0D;
         if(!event.getLevel().isClientSide&&(rapid>0.0D||reaction>0.0D)) {
             double reduction=1.0D-(1.0D-rapid)*(1.0D-reaction);
-            event.getEntity().getCooldowns().addCooldown(event.getBow().getItem(),
-                    Math.max(1,(int)Math.ceil(10.0D*(1.0D-reduction))));
+            var playerData=event.getEntity().getPersistentData();
+            double accumulated=playerData.getDouble("arcon_bow_cooldown_fraction")+reduction*10.0D;
+            int savedTicks=(int)Math.floor(accumulated);
+            playerData.putDouble("arcon_bow_cooldown_fraction",accumulated-savedTicks);
+            event.getEntity().getCooldowns().addCooldown(event.getBow().getItem(),Math.max(1,10-savedTicks));
         }
     }
     public static boolean shouldSaveDurability(ItemStack bow,LivingEntity user) {
@@ -86,7 +89,8 @@ public final class ArconBowEnchantments {
         int k=arrowLevel(arrow,"knockback_arcon");
         if(k>0) {
             double force=k==1?1.0D:k==2?2.0D:2.0D*Math.pow(1.1D,k-2);
-            t.putDouble("arcon_bow_knockback_multiplier",force/2.0D);
+            arrow.setKnockback(Math.min(2,k));
+            t.putDouble("arcon_bow_knockback_multiplier",k==1?1.0D:force/2.0D);
         }
         double steady=arrowValue(arrow,"steady_hand")/100.0D;
         if(steady>0.0D) {
@@ -162,7 +166,7 @@ public final class ArconBowEnchantments {
         double travelled=arrow.getPersistentData().getDouble("arcon_bow_travel_distance");
         if(perTen>0.0D&&travelled>0.0D) amount*=(float)(1.0D+(travelled/10.0D)*perTen/100.0D);
         double lucky=arrowValue(arrow,"lucky_shot");
-        if(lucky>0.0D&&arrow.getRandom().nextDouble()<lucky/100.0D) amount*=1.25F;
+        if(lucky>0.0D&&target.getRandom().nextDouble()<lucky/100.0D) amount*=1.25F;
         return amount;
     }
 

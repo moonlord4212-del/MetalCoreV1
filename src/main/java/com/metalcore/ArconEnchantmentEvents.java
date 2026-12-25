@@ -143,7 +143,11 @@ public final class ArconEnchantmentEvents {
                     target.setTicksFrozen(Math.max(target.getTicksFrozen(), 40));
                 }
             }
-            case "knockback", "heavy_knockback", "shield_repulse" ->
+            case "knockback" -> {
+                if (!spec.category().equals("bow"))
+                    target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
+            }
+            case "heavy_knockback", "shield_repulse" ->
                     target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
             case "lifesteal" -> user.heal((float) Math.max(0.5D, value / 10.0D));
             case "magic_damage", "energy_wave" -> target.hurt(user.damageSources().magic(), (float) Math.max(0.5D, value / 5.0D));

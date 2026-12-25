@@ -422,7 +422,6 @@ def gen_resources(data):
         else:
             draw.polygon([(9,1),(4,9),(4,12),(6,16),(9,17),(12,16),(14,12),(14,9)],fill=colour,outline=(50,20,20,255))
             draw.ellipse((7,8,9,10),fill=(255,190,190,255))
-        icon.save(effect_dir/(ident+".png"))
     write_json(OUT/"data/metalcore/catalog/resources.json",data)
     make_java(data)
 
