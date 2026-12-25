@@ -382,8 +382,8 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         for effect in {entry["effect"] for entry in shears}:
             with self.subTest(effect=effect):
                 self.assertIn('"' + effect + '"', source)
-        self.assertIn('method = "useOn"', mixin)
         self.assertIn('method = "interactLivingEntity"', mixin)
+        self.assertIn("onShearsBlockBreak", (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8"))
         self.assertIn("modifyDrops", mixin)
         self.assertIn("shouldDamageShears", mixin)
         self.assertIn("modifyBreakSpeed", source)

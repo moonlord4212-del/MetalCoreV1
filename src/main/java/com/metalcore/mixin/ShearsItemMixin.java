@@ -16,16 +16,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ShearsItem.class)
 public abstract class ShearsItemMixin {
-    @Redirect(method = "useOn", at = @At(value = "INVOKE",
-            target = "Lnet/minecraftforge/common/IForgeShearable;onSheared(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;I)Ljava/util/List;"))
-    private List<ItemStack> arcon$modifyBlockShearDrops(IForgeShearable target, Player player,
-            ItemStack tool, Level level, BlockPos pos, int fortune) {
-        List<ItemStack> drops = target.onSheared(player, tool, level, pos, fortune);
-        return ArconShearsEnchantments.modifyDrops(target, player, tool, level, pos, drops);
-    }
-
     @Redirect(method = "interactLivingEntity", at = @At(value = "INVOKE",
-            target = "Lnet/minecraftforge/common/IForgeShearable;onSheared(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;I)Ljava/util/List;"))
+            target = "Lnet/minecraftforge/common/IForgeShearable;onSheared(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;I)Ljava/util/List;",
+            remap = false))
     private List<ItemStack> arcon$modifyEntityShearDrops(IForgeShearable target, Player player,
             ItemStack tool, Level level, BlockPos pos, int fortune) {
         List<ItemStack> drops = target.onSheared(player, tool, level, pos, fortune);

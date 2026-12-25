@@ -45,6 +45,10 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.common.IForgeShearable;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod;
@@ -751,7 +755,30 @@ public final class ArconEnchantmentEvents {
     public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
         if (tool.getItem() instanceof net.minecraft.world.item.ShearsItem) {
-            event.setNewSpeed(ArconShearsEnchantments.modifyBreakSpeed(tool, event.getNewSpeed()));
+            event.setNewSpeed(ArconShearsEnchantments.modifyBreakSpeed(tool, event.getState(), event.getNewSpeed()));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onShearsBlockBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player)
+                || !(player.level() instanceof ServerLevel level)) return;
+        ItemStack tool = player.getMainHandItem();
+        if (!(tool.getItem() instanceof net.minecraft.world.item.ShearsItem)
+                || !(event.getState().getBlock() instanceof IForgeShearable shearable)) return;
+        BlockPos pos = event.getPos();
+        if (!shearable.isShearable(tool, level, pos)) return;
+
+        LootParams.Builder loot = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.TOOL, tool)
+                .withOptionalParameter(LootContextParams.BLOCK_ENTITY, level.getBlockEntity(pos))
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, player);
+        List<ItemStack> normalDrops = event.getState().getDrops(loot);
+        List<ItemStack> modifiedDrops = ArconShearsEnchantments.modifyDrops(
+                event.getState().getBlock(), player, tool, level, pos, normalDrops);
+        for (int i = normalDrops.size(); i < modifiedDrops.size(); i++) {
+            Block.popResource(level, pos, modifiedDrops.get(i));
         }
     }
 

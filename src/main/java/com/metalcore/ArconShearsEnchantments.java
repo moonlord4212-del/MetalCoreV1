@@ -15,6 +15,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.IForgeShearable;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Runtime effects for Arcon's explicit shears enchantment category. */
@@ -63,8 +64,9 @@ public final class ArconShearsEnchantments {
         return result;
     }
 
-    public static float modifyBreakSpeed(ItemStack tool, float speed) {
-        if (tool.isEmpty() || !(tool.getItem() instanceof ShearsItem)) return speed;
+    public static float modifyBreakSpeed(ItemStack tool, BlockState state, float speed) {
+        if (tool.isEmpty() || !(tool.getItem() instanceof ShearsItem)
+                || !(state.getBlock() instanceof IForgeShearable)) return speed;
         return (float) (speed * (1.0D + Math.min(100.0D, value(tool, "shear_speed")) / 100.0D));
     }
 
