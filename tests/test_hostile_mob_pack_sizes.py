@@ -41,7 +41,7 @@ class HostileMobPackSizeContractTests(unittest.TestCase):
         self.assertIn("cir.setReturnValue(count >= 7)", source)
         self.assertIn("MobCategory.MONSTER", source)
         self.assertIn("MobSpawnType.NATURAL", source)
-        self.assertIn('"MobSpawnGroupMixin"', config["mixins"])
+        self.assertIn("MobSpawnGroupMixin", config["mixins"])
 
     def test_custom_biome_modifier_codec_is_registered_on_mod_event_bus(self):
         source = REGISTRATION.read_text(encoding="utf-8")
