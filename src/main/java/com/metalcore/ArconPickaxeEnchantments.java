@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
@@ -31,7 +32,7 @@ public final class ArconPickaxeEnchantments {
 
         double bonus = 0.0D;
         if (pos != null && pos.getY() <= 0 && isOreBlock(state)) {
-            bonus += value(tool, "deep_mining");
+            bonus += value(tool, "deep_mining") * 5.0D;
         }
         if (pos != null && !level.canSeeSky(pos)) {
             bonus += value(tool, "stone_speed");
@@ -40,6 +41,11 @@ public final class ArconPickaxeEnchantments {
             bonus += value(tool, "stone_damage");
         }
         return (float) (speed * (1.0D + bonus / 100.0D));
+    }
+
+    public static boolean hasVeinMining(ItemStack tool) {
+        return !tool.isEmpty() && tool.getItem() instanceof PickaxeItem
+                && value(tool, "vein_mine") > 0.0D;
     }
 
     /** Returns true when vanilla mining durability should be consumed. */
@@ -126,9 +132,7 @@ public final class ArconPickaxeEnchantments {
     }
 
     private static boolean hasSilkTouch(ItemStack tool) {
-        return ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("minecraft", "silk_touch")) != null
-                && EnchantmentHelper.getItemEnchantmentLevel(
-                        ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("minecraft", "silk_touch")), tool) > 0;
+        return EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0;
     }
 
     private static boolean chance(ItemStack tool, String effect, Player player) {
