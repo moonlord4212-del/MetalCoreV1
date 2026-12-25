@@ -453,7 +453,8 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
         mixin = (ROOT / "src/main/java/com/metalcore/mixin/DiggerItemMixin.java").read_text(encoding="utf-8")
         drops = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
-        runtime = helper + events + mixin + drops
+        damage = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        runtime = helper + events + mixin + drops + damage
         for effect in ("tree_fell", "wood_yield", "leaf_clear", "damage_bonus", "bark_yield", "durability_save"):
             with self.subTest(effect=effect):
                 self.assertIn('"' + effect + '"', runtime)
