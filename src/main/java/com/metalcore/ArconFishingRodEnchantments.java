@@ -166,7 +166,6 @@ public final class ArconFishingRodEnchantments {
         targetAccess.arcon$setNibble(sourceAccess.arcon$getNibble());
         targetAccess.arcon$setBiting(sourceAccess.arcon$isBiting());
         targetAccess.arcon$setFishAngle(sourceAccess.arcon$getFishAngle());
-        targetAccess.arcon$setCurrentState(sourceAccess.arcon$getCurrentState());
         target.getEntityData().set(FishingHookAccessor.arcon$getDataBiting(), sourceAccess.arcon$isBiting());
     }
 
