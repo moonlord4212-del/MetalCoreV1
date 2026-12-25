@@ -12,7 +12,9 @@
     "BlockDropResourcesMixin",
     "CrossbowItemMixin",
     "SpawnEggItemMixin",
-    "MobSpawnGroupMixin"
+    "MobSpawnGroupMixin",
+    "HoeItemMixin",
+    "CropBlockMixin"
   ],
   "client": [
     "MouseHandlerMixin"
