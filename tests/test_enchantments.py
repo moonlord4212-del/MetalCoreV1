@@ -17,7 +17,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_release_catalogue_has_unique_complete_entries(self):
         self.assertEqual(self.data["release"], "0.4.9")
-        self.assertEqual(len(self.entries), 295)
+        self.assertEqual(len(self.entries), 293)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
             self.assertTrue(entry["ru"], entry["id"])
@@ -569,6 +569,32 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('spec.id().equals("smelter")', source)
         self.assertIn('otherId.equals("silk_touch")', source)
         self.assertIn("return !silkSmelterPair;", source)
+
+
+    def test_shovel_catalogue_contains_only_the_three_approved_enchantments(self):
+        shovel = [entry for entry in self.entries if entry["category"] == "shovel"]
+        self.assertEqual({entry["id"] for entry in shovel}, {
+            "quick_dig", "archaeologist", "sifting"
+        })
+        self.assertNotIn("earthmover", self.by_id)
+        self.assertNotIn("careful_excavation", self.by_id)
+        self.assertEqual(self.by_id["quick_dig"]["values"], list(range(5, 51, 5)))
+        self.assertEqual(self.by_id["archaeologist"]["values"], list(range(5, 51, 5)))
+        self.assertEqual(self.by_id["sifting"]["values"], list(range(2, 21, 2)))
+
+    def test_shovel_quick_dig_only_bonuses_eligible_loose_blocks(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("state.is(BlockTags.DIRT)", helper)
+        self.assertIn("state.is(BlockTags.SAND)", helper)
+        self.assertIn("state.is(BlockTags.SNOW)", helper)
+        self.assertIn("state.is(Blocks.GRAVEL)", helper)
+        self.assertIn('arcon.spec().category().equals("shovel")', helper)
+        self.assertIn('arcon.spec().effect().equals(effect)', helper)
+        self.assertIn("speed * (1.0D + Math.max(0.0D, bonus) / 100.0D)", helper)
+        self.assertIn("onShovelBreakSpeed", events)
+        self.assertIn("ArconShovelEnchantments.modifyBreakSpeed", events)
+
 
 
 if __name__ == "__main__":
