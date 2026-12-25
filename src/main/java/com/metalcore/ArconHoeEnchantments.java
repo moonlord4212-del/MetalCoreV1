@@ -165,8 +165,7 @@ public final class ArconHoeEnchantments {
         for (BlockPos pos : area(context.getClickedPos(), size)) {
             if (!level.hasChunkAt(pos)) continue;
             BlockState state = level.getBlockState(pos);
-            BlockState tilled = state.getToolModifiedState(
-                    level, pos, player, tool, ToolActions.HOE_TILL);
+            BlockState tilled = state.getToolModifiedState(context, ToolActions.HOE_TILL, false);
             if (tilled == null) continue;
             level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.setBlock(pos, tilled, 11);
