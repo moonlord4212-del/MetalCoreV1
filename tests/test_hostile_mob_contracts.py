@@ -36,6 +36,67 @@ class HostileMobSourceContractTests(unittest.TestCase):
         self.assertIn("getNavigation().moveTo", hearing)
         self.assertNotIn("setTarget(player)", hearing)
 
+    def test_spawn_egg_family_tags_are_disjoint_and_include_modded_runner(self):
+        import json
+
+        tag_root = ROOT / "src/main/resources/data/metalcore/tags/entity_types/mob_families"
+        expected = {
+            "zombies": {
+                "minecraft:zombie",
+                "minecraft:husk",
+                "minecraft:drowned",
+                "minecraft:zombie_villager",
+                "metalcore:runner_zombie",
+            },
+            "skeletons": {
+                "minecraft:skeleton",
+                "minecraft:stray",
+                "minecraft:wither_skeleton",
+            },
+            "cows": {"minecraft:cow", "minecraft:mooshroom"},
+            "spiders": {"minecraft:spider", "minecraft:cave_spider"},
+            "horses": {
+                "minecraft:horse",
+                "minecraft:donkey",
+                "minecraft:mule",
+                "minecraft:skeleton_horse",
+                "minecraft:zombie_horse",
+            },
+            "guardians": {"minecraft:guardian", "minecraft:elder_guardian"},
+            "piglins": {
+                "minecraft:piglin",
+                "minecraft:piglin_brute",
+                "minecraft:zombified_piglin",
+            },
+            "hoglins": {"minecraft:hoglin", "minecraft:zoglin"},
+            "llamas": {"minecraft:llama", "minecraft:trader_llama"},
+        }
+        seen = set()
+        for family, members in expected.items():
+            path = tag_root / f"{family}.json"
+            self.assertTrue(path.is_file(), f"Missing family tag: {family}")
+            data = json.loads(path.read_text(encoding="utf-8"))
+            actual = set(data["values"])
+            self.assertEqual(members, actual, family)
+            self.assertFalse(seen.intersection(actual), f"Overlapping family: {family}")
+            seen.update(actual)
+
+    def test_spawn_egg_mixin_redirects_both_use_paths_and_preserves_family(self):
+        mixin = JAVA / "mixin/SpawnEggItemMixin.java"
+        helper = JAVA / "MobFamilySpawnEggs.java"
+        self.assertTrue(mixin.is_file())
+        self.assertTrue(helper.is_file())
+        mixin_source = mixin.read_text(encoding="utf-8")
+        helper_source = helper.read_text(encoding="utf-8")
+        config = (ROOT / "src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
+        self.assertIn('method = "useOn"', mixin_source)
+        self.assertIn('method = "use"', mixin_source)
+        self.assertIn("MobFamilySpawnEggs", mixin_source)
+        self.assertIn('"SpawnEggItemMixin"', config)
+        self.assertIn("originalType.is(family)", helper_source)
+        self.assertIn("level.getRandom().nextInt(candidates.size())", helper_source)
+        self.assertIn("return originalType", helper_source)
+
     def test_skeleton_melee_has_visible_swing_and_cooldown(self):
         handler = (JAVA / "HostileMobBehaviorHandler.java").read_text(encoding="utf-8")
         self.assertIn("mob.swing(InteractionHand.MAIN_HAND, true)", handler)
