@@ -57,7 +57,7 @@ public final class MobHearingHandler {
         AABB search = new AABB(position, position).inflate(MAX_HEARING_RADIUS);
         for (Monster mob : level.getEntitiesOfClass(Monster.class, search,
                 candidate -> candidate.isAlive() && candidate.getTarget() == null)) {
-            double hearingRange = MAX_HEARING_RADIUS * Math.min(1.0D, volume);
+            double hearingRange = MAX_HEARING_RADIUS;
             if (mob.distanceToSqr(position) > hearingRange * hearingRange) continue;
             Long last = LAST_STIMULUS.get(mob.getUUID());
             if (last != null && now - last < MOB_STIMULUS_COOLDOWN_TICKS) continue;
