@@ -299,7 +299,7 @@ def gen_resources(data):
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
-        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Наггет "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
+        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Самородок "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+m["ru"]; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
