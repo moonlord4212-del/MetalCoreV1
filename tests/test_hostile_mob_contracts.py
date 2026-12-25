@@ -101,6 +101,8 @@ class HostileMobSourceContractTests(unittest.TestCase):
         self.assertIn('method = "useOn"', mixin_source)
         self.assertIn('method = "use"', mixin_source)
         self.assertIn("MobFamilySpawnEggs", mixin_source)
+        self.assertIn("Lnet/minecraft/world/entity/Entity;", mixin_source)
+        self.assertNotIn("Lnet/minecraft/world/entity/Mob;", mixin_source)
         self.assertIn('"SpawnEggItemMixin"', config)
         self.assertIn("originalType.is(family)", helper_source)
         self.assertIn("level.getRandom().nextInt(candidates.size())", helper_source)
