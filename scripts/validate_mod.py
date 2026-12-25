@@ -186,6 +186,7 @@ def validate(jar):
                 if p not in have: errors.append("missing planet tag: "+p)
         # Every Claude source PNG must be present in the JAR byte-for-byte.
         manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
+        claude_texture_dimensions={}
         try:
             manifest=json.loads(z.read(manifest_path).decode("utf-8"))
             entries=manifest.get("entries",[])
@@ -202,6 +203,11 @@ def validate(jar):
                 if not isinstance(destination,str) or not destination.startswith("assets/metalcore/textures/"):
                     errors.append("invalid destination in Claude texture manifest")
                     continue
+                dimensions=(entry.get("width"),entry.get("height"))
+                if not all(isinstance(value,int) and value>0 for value in dimensions):
+                    errors.append("invalid dimensions in Claude texture manifest: "+destination)
+                else:
+                    claude_texture_dimensions[destination]=dimensions
                 if destination not in have:
                     errors.append("missing Claude texture in JAR: "+destination)
                 elif hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
@@ -220,12 +226,12 @@ def validate(jar):
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    if "/textures/models/armor/" in n:
+                    if n in claude_texture_dimensions:
+                        expected_size=claude_texture_dimensions[n]
+                    elif "/textures/models/armor/" in n:
                         expected_size=(64,32)
                     elif "/textures/mob_effect/" in n:
                         expected_size=(18,18)
-                    elif "/textures/block/" in n and n.endswith("_block.png"):
-                        expected_size=(32,32)
                     else:
                         expected_size=(16,16)
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
