@@ -481,13 +481,13 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_pickaxe_drop_effects_are_server_side_and_smelter_uses_furnace_recipes(self):
         helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
-        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
         self.assertIn("modifyDrops", helper)
         self.assertIn("RecipeType.SMELTING", helper)
         self.assertIn("getRecipeManager()", helper)
-        self.assertIn("isSilkTouching", events)
-        self.assertIn("onPickaxeHarvestDrops", events)
-        self.assertIn("event.getDrops()", events)
+        self.assertIn("dropResources(", mixin)
+        self.assertIn("Block.getDrops", mixin)
+        self.assertIn("Enchantments.SILK_TOUCH", mixin)
 
     def test_pickaxe_durability_save_only_redirects_pickaxe_mining(self):
         helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
