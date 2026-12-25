@@ -61,7 +61,7 @@ public final class ArconCrossbowEnchantments {
 
     public static boolean shouldCreateInfiniteBolt(LivingEntity shooter, ItemStack crossbow) {
         return crossbow.getItem() instanceof CrossbowItem && itemValue(crossbow, "infinity") > 0.0D
-                && shooter.getProjectile(crossbow).isEmpty();
+                && !CrossbowItem.isCharged(crossbow);
     }
 
     public static void addInfiniteBolt(ItemStack crossbow) {
@@ -79,16 +79,10 @@ public final class ArconCrossbowEnchantments {
 
     public static void onShot(net.minecraft.world.level.Level level, LivingEntity shooter, ItemStack crossbow) {
         if (level.isClientSide || crossbow.isEmpty()) return;
-        boolean infinite = itemValue(crossbow, "infinity") > 0.0D;
-        if (infinite) {
-            addInfiniteBolt(crossbow);
-            crossbow.getOrCreateTag().putBoolean(SHOT_DELAY_APPLIED, true);
-        }
+        crossbow.getOrCreateTag().remove(SHOT_DELAY_APPLIED);
         if (shooter instanceof Player player) {
             int recovery = delayTicks(itemValue(crossbow, "recovery_speed"));
-            int delay = infinite ? delayTicks(itemValue(crossbow, "shot_delay")) : 0;
-            int cooldown = Math.max(recovery, delay);
-            if (cooldown > 0) player.getCooldowns().addCooldown(crossbow.getItem(), cooldown);
+            if (recovery > 0) player.getCooldowns().addCooldown(crossbow.getItem(), recovery);
         }
     }
 
