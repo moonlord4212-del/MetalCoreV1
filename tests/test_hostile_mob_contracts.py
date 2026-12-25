@@ -70,6 +70,15 @@ class HostileMobSourceContractTests(unittest.TestCase):
             },
             "hoglins": {"minecraft:hoglin", "minecraft:zoglin"},
             "llamas": {"minecraft:llama", "minecraft:trader_llama"},
+            "illagers": {
+                "minecraft:pillager",
+                "minecraft:vindicator",
+                "minecraft:evoker",
+                "minecraft:illusioner",
+            },
+            "slimes": {"minecraft:slime", "minecraft:magma_cube"},
+            "cats": {"minecraft:cat", "minecraft:ocelot"},
+            "golems": {"minecraft:iron_golem", "minecraft:snow_golem"},
         }
         seen = set()
         for family, members in expected.items():
