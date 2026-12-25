@@ -5703,8 +5703,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает tree fell.",
-      "description_en": "Increases tree fell."
+      "description_ru": "При рубке бревна срубает до указанного уровня количества дополнительных соединённых блоков бревна (I–X: от 1 до 10). Работает только с уже загруженными чанками и не загружает новые.",
+      "description_en": "When chopping a log, fells up to the enchantment level in additional connected log blocks (I–X: 1–10). Only already-loaded chunks are processed; no chunks are loaded."
     },
     {
       "id": "cutting_plan",
@@ -5727,8 +5727,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает wood yield.",
-      "description_en": "Increases wood yield."
+      "description_ru": "При рубке бревна даёт шанс 5–50% получить один дополнительный предмет этого же бревна.",
+      "description_en": "When breaking a log, grants a 5–50% chance to receive one additional item of that same log."
     },
     {
       "id": "clearance",
@@ -5751,8 +5751,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает leaf clear.",
-      "description_en": "Increases leaf clear."
+      "description_ru": "При рубке бревна удаляет связанные с ним блоки листвы в пределах связанной кроны. Листва уничтожается без выпадения предметов.",
+      "description_en": "When chopping a log, removes leaf blocks connected to its canopy. Cleared leaves are destroyed without dropping items."
     },
     {
       "id": "sharp_edge",
@@ -5775,8 +5775,8 @@
         5
       ],
       "negative": false,
-      "description_ru": "Увеличивает damage bonus.",
-      "description_en": "Increases damage bonus."
+      "description_ru": "Увеличивает урон топора в ближнем бою на 0,5–5 единиц в зависимости от уровня зачарования.",
+      "description_en": "Increases the axe's melee attack damage by 0.5–5 points depending on enchantment level."
     },
     {
       "id": "bark_collector",
@@ -5799,8 +5799,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает bark yield.",
-      "description_en": "Increases bark yield."
+      "description_ru": "При рубке бревна даёт шанс 5–50% получить одну кору. Кора предназначена для будущих рецептов декора.",
+      "description_en": "When breaking a log, grants a 5–50% chance to receive one bark. Bark is reserved for future decoration recipes."
     },
     {
       "id": "precise_chop",
@@ -5823,8 +5823,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "Даёт шанс 5–50% не потратить единицу прочности топора при разрушении блока этим топором.",
+      "description_en": "Grants a 5–50% chance to prevent one point of axe durability loss when the axe breaks a block."
     },
     {
       "id": "earthmover",
