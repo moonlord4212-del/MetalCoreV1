@@ -87,7 +87,7 @@ class ClaudeTexturePackTests(unittest.TestCase):
             resource_zip, tool_zip = self.make_archives(
                 root, omit_resource="dust/iron_dust.png"
             )
-            with self.assertRaisesRegex(ValueError, "534|category|sets"):
+            with self.assertRaisesRegex(ValueError, "resource PNGs|category|sets"):
                 apply_claude_texture_packs(
                     resource_zip, tool_zip, root / "generated",
                     {"iron"}, expected_material_count=1

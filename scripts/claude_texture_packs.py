@@ -92,8 +92,9 @@ def apply_claude_texture_packs(
         members = [info for info in archive.infolist() if not info.is_dir()]
         if any(not info.filename.lower().endswith(".png") for info in members):
             raise ValueError("Claude resource archive contains a non-PNG file")
-        if len(members) != 534:
-            raise ValueError(f"Expected 534 resource PNGs, found {len(members)}")
+        expected_pngs = expected_material_count * len(RESOURCE_LAYOUT)
+        if len(members) != expected_pngs:
+            raise ValueError(f"Expected {expected_pngs} resource PNGs, found {len(members)}")
 
         seen_names = set()
         for info in members:
@@ -155,8 +156,9 @@ def apply_claude_texture_packs(
         members = [info for info in archive.infolist() if not info.is_dir()]
         if any(not info.filename.lower().endswith(".png") for info in members):
             raise ValueError("Claude tool archive contains a non-PNG file")
-        if len(members) != 445:
-            raise ValueError(f"Expected 445 tool PNGs, found {len(members)}")
+        expected_pngs = expected_material_count * len(TOOL_TYPES)
+        if len(members) != expected_pngs:
+            raise ValueError(f"Expected {expected_pngs} tool PNGs, found {len(members)}")
 
         seen_names = set()
         for info in members:
