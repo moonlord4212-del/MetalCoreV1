@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -15,7 +16,7 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.3")
+        self.assertEqual(self.data["release"], "0.4.4")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -43,6 +44,121 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_melee_catalogue_has_50_beneficial_and_50_harmful_candidates(self):
         self.assertEqual(sum(e["category"] == "melee" for e in self.entries), 100)
+
+    def test_shield_effects_have_gameplay_event_hooks(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        for effect in (
+            "shield_repulse", "shield_shockwave", "shield_stop_sprint", "shield_sprint_lock",
+            "shield_counterblow", "shield_angle_penalty", "shield_side_angle_penalty",
+            "shield_projectile_durability", "shield_melee_durability_save",
+            "shield_axe_disable_save", "shield_recovery", "shield_recovery_penalty",
+            "shield_strong_hit_delay", "shield_drop", "shield_knockback_resist",
+            "shield_knockback_penalty", "shield_projectile_knockback_save"
+        ):
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', events)
+
+    def test_counterblow_is_consumed_on_the_next_melee_hit(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('getInt("arcon_counterblow")', events)
+        self.assertIn('getPersistentData().remove("arcon_counterblow")', events)
+
+    def test_shield_effects_are_implemented_or_explicitly_deferred(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        shield = [entry for entry in self.entries if entry["category"] == "shield"]
+        self.assertEqual(len(shield), 27)
+        deferred_client_effects = set()
+        effects = {entry["effect"] for entry in shield}
+        self.assertEqual(effects - deferred_client_effects, {
+            "shield_repulse", "shield_angle", "shield_knockback_resist", "shield_recovery",
+            "shield_projectile_durability", "shield_slow_penalty", "shield_durability_penalty",
+            "shield_angle_penalty", "shield_recovery_penalty", "shield_knockback_penalty",
+            "shield_melee_durability_save", "shield_shockwave", "shield_cracks",
+            "shield_strong_hit_delay", "shield_drop", "shield_projectile_penalty",
+            "shield_counterblow", "shield_axe_disable_save", "shield_slow_save",
+            "shield_stop_sprint", "shield_projectile_knockback_save",
+            "shield_attack_speed_penalty", "shield_sprint_lock",
+            "shield_axe_disable_penalty", "shield_side_angle_penalty",
+            "shield_turn_penalty", "shield_turn_after_block"
+        })
+        client = (ROOT / "src/main/java/com/metalcore/ArconClientEvents.java").read_text(encoding="utf-8")
+        network = (ROOT / "src/main/java/com/metalcore/ArconNetwork.java").read_text(encoding="utf-8")
+        all_sources = events + client + network
+        for effect in effects - deferred_client_effects:
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', all_sources)
+
+    def test_shield_cracks_only_adds_wear_after_a_heavy_block(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('case "shield_cracks" -> {', events)
+        self.assertIn("event.getOriginalBlockedDamage() >= 6.0F", events)
+
+    def test_solid_body_resists_projectile_knockback_only(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("boolean projectileKnockback", events)
+        self.assertIn("&& projectileKnockback", events)
+
+    def test_shield_block_switch_has_no_duplicate_effect_cases(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        handler = events.split("public static void onShieldBlock", 1)[1].split(
+            "private static void damageShield", 1
+        )[0]
+        labels = re.findall(r'case "([^"]+)" ->', handler)
+        self.assertEqual(len(labels), len(set(labels)), "duplicate shield effect case")
+
+    def test_wide_guard_has_an_extended_angle_hurt_hook(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn("onWideShieldGuard", events)
+        self.assertIn("EventPriority.HIGHEST", events)
+        self.assertIn('event.setCanceled(true)', events)
+
+    def test_counterblow_is_consumed_on_the_next_melee_hit(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('getInt("arcon_counterblow")', events)
+        self.assertIn('getPersistentData().remove("arcon_counterblow")', events)
+
+    def test_shield_book_descriptions_are_specific_in_both_languages(self):
+        for entry in (e for e in self.entries if e["category"] == "shield"):
+            self.assertGreater(len(entry["description_ru"]), 40, entry["id"])
+            self.assertGreater(len(entry["description_en"]), 40, entry["id"])
+            self.assertNotIn("Увеличивает shield", entry["description_ru"], entry["id"])
+            self.assertNotIn("Снижает shield", entry["description_ru"], entry["id"])
+            self.assertNotIn("increases shield ", entry["description_en"].lower(), entry["id"])
+            self.assertNotIn("decreases shield ", entry["description_en"].lower(), entry["id"])
+
+    def test_shield_overload_scales_mouse_turning_on_both_axes(self):
+        mixin = ROOT / "src/main/java/com/metalcore/mixin/MouseHandlerMixin.java"
+        self.assertTrue(mixin.exists())
+        source = mixin.read_text(encoding="utf-8")
+        self.assertIn('method = "turnPlayer"', source)
+        self.assertIn("accumulatedDX", source)
+        self.assertIn("accumulatedDY", source)
+        self.assertIn("ArconClientEvents.getTurnMultiplier", source)
+
+    def test_bad_balance_is_sent_to_the_client_after_a_real_shield_block(self):
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        network = ROOT / "src/main/java/com/metalcore/ArconNetwork.java"
+        self.assertTrue(network.exists())
+        self.assertIn('"shield_turn_after_block"', events)
+        self.assertIn("event.getBlockedDamage() > 0.0F", events)
+        self.assertIn("ArconNetwork.sendTurnPenalty", events)
+        self.assertIn("PLAY_TO_CLIENT", network.read_text(encoding="utf-8"))
+
+    def test_shield_mouse_turn_mixin_is_registered_for_the_packaged_mod(self):
+        config = ROOT / "src/main/resources/metalcore.mixins.json"
+        self.assertTrue(config.exists())
+        self.assertIn("MouseHandlerMixin", config.read_text(encoding="utf-8"))
+        build = (ROOT / "build.gradle").read_text(encoding="utf-8")
+        self.assertIn("MixinConfigs", build)
+        self.assertIn("metalcore.mixins.json", build)
+        main = (ROOT / "src/main/java/com/metalcore/MetalCore.java").read_text(encoding="utf-8")
+        self.assertIn("ArconNetwork.register()", main)
+
+    def test_bad_balance_book_description_states_the_one_second_duration(self):
+        entry = self.by_id["bad_balance"]
+        self.assertIn("1 секунды", entry["description_ru"])
+        self.assertIn("1 second", entry["description_en"])
+        self.assertNotIn("требует отдельной", entry["description_ru"].lower())
 
     def test_smelter_is_level_one_only(self):
         self.assertEqual(self.by_id["smelter"]["max_level"], 1)
@@ -83,6 +199,22 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertNotIn("|| left.getItem() == Items.ENCHANTED_BOOK) return;", events)
         self.assertIn("leftIsBook && !rightIsBook", events)
         self.assertIn("!leftIsBook && !arcon.canEnchant(left)", events)
+
+
+    def test_bow_impaler_applies_approved_pierce_target_level_to_arrows(self):
+        impaler = self.by_id["impaler"]
+        self.assertEqual(impaler["category"], "bow")
+        self.assertEqual(impaler["effect"], "pierce_targets")
+        self.assertEqual(impaler["values"], list(range(1, 11)))
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        projectile_hook = events.split("public static void onProjectileJoin", 1)[1].split(
+            "@SubscribeEvent", 1
+        )[0]
+        self.assertIn('arcon.spec().effect().equals("pierce_targets")', projectile_hook)
+        self.assertIn('arcon.spec().category().equals("bow")', projectile_hook)
+        self.assertIn("arrow.setPierceLevel", projectile_hook)
+        self.assertIn("Math.min(10, Math.max(0, pierceLevel))", projectile_hook)
+        self.assertIn("!crossbowShot", projectile_hook)
 
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])

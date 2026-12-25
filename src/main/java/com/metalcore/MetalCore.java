@@ -15,5 +15,6 @@ public final class MetalCore {
         ModItems.ITEMS.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
+        ArconNetwork.register();
     }
 }
