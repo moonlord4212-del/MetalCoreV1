@@ -1512,8 +1512,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает accuracy.",
-      "description_en": "Increases accuracy."
+      "description_ru": "Уменьшает случайное угловое отклонение выпущенной стрелы относительно направления прицеливания.",
+      "description_en": "Reduces the random angular deviation of a fired arrow from the shooter's aim."
     },
     {
       "id": "impaler",

@@ -216,6 +216,31 @@ class Arcon043EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("Math.min(10, Math.max(0, pierceLevel))", projectile_hook)
         self.assertIn("!crossbowShot", projectile_hook)
 
+    def test_bow_accuracy_reduces_random_arrow_deviation_without_changing_speed(self):
+        accuracy = self.by_id["accuracy"]
+        self.assertEqual(accuracy["category"], "bow")
+        self.assertEqual(accuracy["effect"], "accuracy")
+        self.assertEqual(accuracy["values"], list(range(5, 51, 5)))
+        self.assertIn("случайное угловое отклонение", accuracy["description_ru"])
+        self.assertIn("random angular deviation", accuracy["description_en"])
+
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        projectile_hook = events.split("public static void onProjectileJoin", 1)[1].split(
+            "@SubscribeEvent", 1
+        )[0]
+        self.assertIn('arcon.spec().category().equals("bow")', projectile_hook)
+        self.assertIn('arcon.spec().effect().equals("accuracy")', projectile_hook)
+        self.assertIn("!crossbowShot", projectile_hook)
+        self.assertIn("reduceArrowDeviation(arrow, player, arcon.spec().value(level))", projectile_hook)
+
+        helper = events.split("private static void reduceArrowDeviation", 1)[1].split(
+            "@SubscribeEvent", 1
+        )[0]
+        self.assertIn("Math.acos(dot)", helper)
+        self.assertIn("angle * (1.0D - reduction)", helper)
+        self.assertIn("Math.sqrt(speedSqr)", helper)
+        self.assertIn("arrow.setDeltaMovement", helper)
+
     def test_approved_bow_power_progression(self):
         self.assertEqual(self.by_id["power"]["values"], [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5])
 

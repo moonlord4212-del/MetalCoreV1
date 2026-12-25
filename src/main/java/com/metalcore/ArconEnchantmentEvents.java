@@ -249,6 +249,11 @@ public final class ArconEnchantmentEvents {
                 if (arcon.spec().effect().equals("damage_bonus")) {
                     arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
                 }
+                // Accuracy reduces only the random angular deviation of bow-fired arrows.
+                if (!crossbowShot && arcon.spec().category().equals("bow")
+                        && arcon.spec().effect().equals("accuracy")) {
+                    reduceArrowDeviation(arrow, player, arcon.spec().value(level));
+                }
                 // Impaler is a bow-only enchantment: its level is the maximum
                 // number of additional entities the arrow can pierce.
                 if (!crossbowShot && arcon.spec().category().equals("bow")
@@ -292,6 +297,42 @@ public final class ArconEnchantmentEvents {
                 server.addFreshEntity(fragment);
             }
         }
+    }
+
+    /**
+     * Rotates the fired arrow toward the shooter's aim by the requested fraction
+     * of its random angular deviation, without changing its launch speed.
+     */
+    private static void reduceArrowDeviation(AbstractArrow arrow, Player shooter, double reductionPercent) {
+        Vec3 velocity = arrow.getDeltaMovement();
+        double speedSqr = velocity.lengthSqr();
+        if (speedSqr < 1.0E-8D) return;
+
+        double reduction = Math.max(0.0D, Math.min(50.0D, reductionPercent)) / 100.0D;
+        if (reduction <= 0.0D) return;
+
+        Vec3 aim = shooter.getLookAngle().normalize();
+        Vec3 shot = velocity.normalize();
+        double dot = Math.max(-1.0D, Math.min(1.0D, aim.dot(shot)));
+        double angle = Math.acos(dot);
+        if (angle < 1.0E-7D) return;
+
+        Vec3 axis = aim.cross(shot);
+        if (axis.lengthSqr() < 1.0E-12D) {
+            if (dot > 0.0D) return;
+            Vec3 fallback = Math.abs(aim.y) < 0.99D
+                    ? new Vec3(0.0D, 1.0D, 0.0D)
+                    : new Vec3(1.0D, 0.0D, 0.0D);
+            axis = aim.cross(fallback).normalize();
+        } else {
+            axis = axis.normalize();
+        }
+
+        double correctedAngle = angle * (1.0D - reduction);
+        Vec3 correctedDirection = aim.scale(Math.cos(correctedAngle))
+                .add(axis.cross(aim).scale(Math.sin(correctedAngle)))
+                .normalize();
+        arrow.setDeltaMovement(correctedDirection.scale(Math.sqrt(speedSqr)));
     }
 
     @SubscribeEvent
