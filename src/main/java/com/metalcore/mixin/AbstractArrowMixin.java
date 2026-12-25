@@ -1,6 +1,7 @@
 package com.metalcore.mixin;
 
 import com.metalcore.ArconBowEnchantments;
+import com.metalcore.ArconCrossbowEnchantments;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
