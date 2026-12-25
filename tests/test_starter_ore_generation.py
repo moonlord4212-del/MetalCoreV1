@@ -11,7 +11,7 @@ import generate_catalog
 
 
 EXPECTED_STARTER_ORES = {
-    "tin", "zinc", "aluminum", "lead", "lithium", "magnesium", "bismuth", "gallium",
+    "tin", "zinc", "aluminum", "lead", "lithium", "magnesium", "bismuth", "gallium", "iron", "copper",
     "sulfur", "graphite", "bauxite", "hematite", "magnetite", "pyrite",
 }
 
