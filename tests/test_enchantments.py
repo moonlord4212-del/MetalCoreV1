@@ -487,11 +487,8 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("getRecipeManager()", helper)
         self.assertIn("getDrops(", mixin)
         self.assertIn("Block.getDrops", mixin)
-        self.assertIn("playerDestroy(", mixin)
-        self.assertIn("Block.dropResources", mixin)
-        self.assertIn("Block.popResource", mixin)
-        self.assertIn("spawnAfterBreak", mixin)
         self.assertIn("Enchantments.SILK_TOUCH", mixin)
+        self.assertIn("CallbackInfoReturnable<List<ItemStack>>", mixin)
         self.assertIn("tool.isEmpty() ? player.getMainHandItem() : tool", mixin)
 
     def test_pickaxe_durability_save_only_redirects_pickaxe_mining(self):
