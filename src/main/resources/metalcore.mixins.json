@@ -10,7 +10,8 @@
     "ShearsItemMixin",
     "DiggerItemMixin",
     "BlockDropResourcesMixin",
-    "CrossbowItemMixin"
+    "CrossbowItemMixin",
+    "SpawnEggItemMixin"
   ],
   "client": [
     "MouseHandlerMixin"
