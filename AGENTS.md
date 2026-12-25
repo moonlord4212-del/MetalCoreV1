@@ -8,7 +8,7 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.4.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.6.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
 ## Preserved Arcon resource foundation (0.4.0–0.4.2)
@@ -24,11 +24,11 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.4
+## Current release line — Arcon 0.4.6
 
-- Active branch: `feature/arcon-0.4.4-shields`.
-- 0.4.4 is the incremental shield-enchantment implementation update. The 0.4.3 catalogue and all unrelated categories remain unchanged.
-- All 27 shield enchantments now have server/client implementation hooks, including the two mouse-turn effects via a client-only MouseHandler mixin and a server-to-client packet. The client mixin is packaged and mapped; actual Minecraft client gameplay testing is still outstanding. Do not equate CI/server startup with in-game client QA.
+- Active review branch: `feature/arcon-0.4.4-bow-accuracy`; Draft PR #18 is the consolidated Arcon 0.4.6 bow-enchantment review.
+- Arcon 0.4.6 preserves the 295-entry catalogue and adds runtime hooks for all 32 bow enchantments. The implementation uses bow-only projectile tagging, Forge bow events, common BowItem/AbstractArrow mixins, and registered damage-over-time effects.
+- CI and packaged validation are pending for this change. Actual Minecraft client gameplay testing remains outstanding; do not equate CI/server startup with in-game QA.
 
 ## Historical release line — Arcon 0.4.3
 
@@ -64,7 +64,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.4.4.jar
+python scripts/validate_mod.py build/libs/Arcon-0.4.6.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
