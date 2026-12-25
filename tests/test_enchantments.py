@@ -488,6 +488,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("dropResources(", mixin)
         self.assertIn("Block.getDrops", mixin)
         self.assertIn("Enchantments.SILK_TOUCH", mixin)
+        self.assertIn("tool.isEmpty() ? player.getMainHandItem() : tool", mixin)
 
     def test_pickaxe_durability_save_only_redirects_pickaxe_mining(self):
         helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
