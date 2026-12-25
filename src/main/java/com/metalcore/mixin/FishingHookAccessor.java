@@ -37,12 +37,6 @@ public interface FishingHookAccessor {
     @Accessor("fishAngle")
     void arcon$setFishAngle(float value);
 
-    @Accessor("currentState")
-    Object arcon$getCurrentState();
-
-    @Accessor("currentState")
-    void arcon$setCurrentState(Object value);
-
     @Accessor("DATA_BITING")
     static EntityDataAccessor<Boolean> arcon$getDataBiting() {
         throw new AssertionError();
