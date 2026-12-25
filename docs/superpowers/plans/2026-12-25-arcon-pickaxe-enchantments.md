@@ -4,7 +4,7 @@
 
 **Goal:** Implement all ten existing Arcon pickaxe enchantments with server-safe runtime hooks and specific RU/EN book descriptions.
 
-**Architecture:** Keep catalogue as source of truth. Add a pickaxe-scoped runtime helper, Forge break-speed event and a Block.playerDestroy redirect, and a DiggerItem mixin that redirects mining durability only for PickaxeItem. Preserve the existing unlimited vein-mining handler.
+**Architecture:** Keep catalogue as source of truth. Add a pickaxe-scoped runtime helper, Forge break-speed event and a Block.getDrops return injection, and a DiggerItem mixin that redirects mining durability only for PickaxeItem. Preserve the existing unlimited vein-mining handler.
 
 **Tech Stack:** Minecraft 1.20.1, Forge 47.2.0, Java 17, Python unittest, Gradle 8.1.1.
 
