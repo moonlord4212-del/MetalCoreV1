@@ -837,7 +837,7 @@ public final class ArconEnchantmentEvents {
         VEIN_GUARD.set(true);
         try {
             for (BlockPos pos : visited) {
-                if (!pos.equals(start)) player.level().destroyBlock(pos, true, player);
+                if (!pos.equals(start)) player.gameMode.destroyBlock(pos);
             }
         } finally {
             VEIN_GUARD.set(false);
