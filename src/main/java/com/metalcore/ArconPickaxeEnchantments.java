@@ -113,7 +113,7 @@ public final class ArconPickaxeEnchantments {
                 smelted.add(drop.copy());
                 continue;
             }
-            ItemStack result = recipe.get().value().getResultItem(level.registryAccess()).copy();
+            ItemStack result = recipe.get().getResultItem(level.registryAccess()).copy();
             if (result.isEmpty()) {
                 smelted.add(drop.copy());
                 continue;
