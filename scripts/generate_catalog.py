@@ -303,8 +303,8 @@ def gen_resources(data):
     en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt"}
     ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
-    # Temporary vanilla paper icon; the final bark sprite will arrive with the approved art archive.
-    write_json(OUT/"assets/metalcore/models/item/bark.json",{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/paper"}})
+    # Temporary raw-metal icon; the final bark sprite will arrive with the approved art archive.
+    write_json(OUT/"assets/metalcore/models/item/bark.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/raw_tin_chunk"}})
     ru["item.metalcore.bark"]="Кора"
     en["item.metalcore.bark"]="Bark"
     write_json(OUT/"data/minecraft/tags/items/arrows.json",{"replace":False,"values":["metalcore:bolt"]})
