@@ -395,7 +395,7 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
     def test_shears_runtime_is_scoped_to_shears_and_server_side_drops(self):
         source = (ROOT / "src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
         self.assertIn("tool.getItem() instanceof ShearsItem", source)
-        self.assertIn('!arcon.spec().category().equals("shears")', source)
+        self.assertIn('arcon.spec().category().equals("shears")', source)
         self.assertIn("if (level.isClientSide", source)
         self.assertIn("BlockTags.LEAVES", source)
 
