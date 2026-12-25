@@ -29,7 +29,7 @@ public abstract class CrossbowItemMixin {
         cir.setReturnValue(true);
     }
 
-    @Redirect(method = "performShooting", at = @At(value = "INVOKE",
+    @Redirect(method = "shootProjectile", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V"))
     private static void arcon$preserveCrossbowDurability(ItemStack crossbow, int amount,
             LivingEntity user, Consumer<LivingEntity> onBroken) {
