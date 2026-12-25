@@ -76,5 +76,13 @@ class FishingRodEnchantmentsTests(unittest.TestCase):
         self.assertIn("cleanupRig", helper)
 
 
+    def test_rig_retrieval_invokes_each_vanilla_hook_once_and_sums_damage(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
+        self.assertIn("FishingBobberCount.retrieveAndSum", helper)
+        self.assertIn("hook.retrieve(rod)", helper)
+        self.assertIn("if (!hook.isRemoved())", helper)
+        self.assertIn("unregisterRig(rig)", helper)
+
+
 if __name__ == "__main__":
     unittest.main()
