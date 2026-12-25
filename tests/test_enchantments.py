@@ -601,7 +601,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         entry = self.by_id["archaeologist"]
         self.assertEqual(entry["effect"], "bonus_drop_chance")
         self.assertEqual(entry["values"], list(range(5, 51, 5)))
-        self.assertIn('value(tool, "bonus_drop_chance")', helper)
+        self.assertIn('chanceValue(tool, "bonus_drop_chance")', helper)
         self.assertIn("BlockTags.MINEABLE_WITH_SHOVEL", helper)
         self.assertIn("drop.copyWithCount(1)", helper)
         self.assertIn("Enchantments.SILK_TOUCH", helper)
