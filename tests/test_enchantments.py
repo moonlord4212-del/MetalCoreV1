@@ -428,6 +428,7 @@ class Arcon048EnchantmentCatalogueTests(unittest.TestCase):
         helper = (ROOT / "src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8")
         mixin = (ROOT / "src/main/java/com/metalcore/mixin/CrossbowItemMixin.java").read_text(encoding="utf-8")
         self.assertIn("modifyChargeDuration", helper)
+        self.assertIn('arcon.spec().effect().equals(effect)', helper)
         self.assertIn('method = "getChargeDuration"', mixin)
         self.assertIn('method = "tryLoadProjectiles"', mixin)
         self.assertIn('method = "performShooting"', mixin)

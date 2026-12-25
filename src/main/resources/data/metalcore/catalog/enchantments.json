@@ -2281,7 +2281,7 @@
       ],
       "negative": false,
       "description_ru": "Снижает случайное отклонение болта на 5–50%.",
-      "description_en": "Reduces random bolt deviation by 5–50%."
+      "description_en": "Reduces the bolt's random flight deviation by 5–50%."
     },
     {
       "id": "crossbow_distant_target",
@@ -2880,8 +2880,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Поджигает цель на 1–10 секунд.",
-      "description_en": "Sets the target on fire for 1–10 seconds."
+      "description_ru": "Поджигает поражённую цель на 1–10 секунд после попадания.",
+      "description_en": "Sets the struck target on fire for 1–10 seconds after impact."
     },
     {
       "id": "ice_bolt",
@@ -2952,8 +2952,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Снижает броню цели на 5–50% на 5 секунд.",
-      "description_en": "Reduces the target's armor by 5–50% for 5 seconds."
+      "description_ru": "Снижает броню поражённой цели на 5–50% в течение 5 секунд.",
+      "description_en": "Reduces the struck target's armor by 5–50% for 5 seconds."
     },
     {
       "id": "crossbow_poison",
