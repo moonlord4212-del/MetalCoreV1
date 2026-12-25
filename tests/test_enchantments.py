@@ -16,7 +16,7 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         cls.by_id = {entry["id"]: entry for entry in cls.entries}
 
     def test_release_catalogue_has_unique_complete_entries(self):
-        self.assertEqual(self.data["release"], "0.4.6")
+        self.assertEqual(self.data["release"], "0.4.7")
         self.assertEqual(len(self.entries), 295)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
@@ -347,9 +347,9 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
         build = (ROOT / "build.gradle").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
-        self.assertIn("version = '0.4.6'", build)
-        self.assertIn("Arcon-0.4.6.jar", workflow)
-        self.assertIn('enchant_data.get("release") != "0.4.6"', validator)
+        self.assertIn("version = '0.4.7'", build)
+        self.assertIn("Arcon-0.4.7.jar", workflow)
+        self.assertIn('enchant_data.get("release") != "0.4.7"', validator)
 
 
     def test_enchanting_table_uses_the_explicit_arcon_item_allowlist(self):

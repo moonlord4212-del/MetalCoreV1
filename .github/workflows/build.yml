@@ -1,4 +1,4 @@
-name: Build Arcon 0.4.6
+name: Build Arcon 0.4.7
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
       - name: Build Forge mod
         run: gradle --no-daemon build
       - name: Validate packaged JAR
-        run: python scripts/validate_mod.py build/libs/Arcon-0.4.6.jar
+        run: python scripts/validate_mod.py build/libs/Arcon-0.4.7.jar
       - name: Smoke-test dedicated Forge server startup
         run: |
           mkdir -p run
@@ -81,12 +81,12 @@ jobs:
           echo "Forge dedicated server did not reach the Done state within 180 seconds."
           exit 1
       - name: Create SHA-256 checksum
-        run: sha256sum build/libs/Arcon-0.4.6.jar > build/libs/Arcon-0.4.6.jar.sha256
+        run: sha256sum build/libs/Arcon-0.4.7.jar > build/libs/Arcon-0.4.7.jar.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Arcon-0.4.6
+          name: Arcon-0.4.7
           path: |
-            build/libs/Arcon-0.4.6.jar
-            build/libs/Arcon-0.4.6.jar.sha256
+            build/libs/Arcon-0.4.7.jar
+            build/libs/Arcon-0.4.7.jar.sha256
           if-no-files-found: error
           retention-days: 30
