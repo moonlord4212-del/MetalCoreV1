@@ -217,8 +217,15 @@ def shaped(pattern,key,result,count=1):
 def shapeless(inputs,result,count=1):
     return {"type":"minecraft:crafting_shapeless","ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
 def item_model(i):
-    # Ingots are deliberately modelled as a shallow solid cuboid, not a flat generated sprite.
-    if i.endswith("_ingot"):
+    # Stage 1: use the vanilla flat generated-item model for tin only.
+    # Expand to every ingot only after in-game visual verification.
+    if i == "tin_ingot":
+        write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
+            "parent":"minecraft:item/generated",
+            "textures":{"layer0":f"metalcore:item/{i}"}
+        })
+    # Other ingots retain their current model until the tin test is approved.
+    elif i.endswith("_ingot"):
         write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
             "parent":"minecraft:item/generated",
             "textures":{"layer0":f"metalcore:item/{i}"},
