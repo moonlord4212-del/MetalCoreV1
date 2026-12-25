@@ -315,6 +315,8 @@ class Arcon046EnchantmentCatalogueTests(unittest.TestCase):
             with self.subTest(mechanic=mechanic):
                 self.assertIn(mechanic, runtime)
         self.assertIn("arcon_bow_projectile", helper)
+        self.assertIn("motion.x * motion.x + motion.z * motion.z > 0.04D", helper)
+        self.assertIn("ArconBowEnchantments.applySlow(target, 100.0D)", events)
         self.assertIn("arrow.setKnockback(Math.min(2,k))", helper)
         self.assertIn("Math.pow(1.1D,k-2)", helper)
         self.assertIn("arcon_bow_cooldown_fraction", helper)

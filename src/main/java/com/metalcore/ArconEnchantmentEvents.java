@@ -141,6 +141,7 @@ public final class ArconEnchantmentEvents {
                 if (user.level().random.nextDouble() < value / 100.0D) {
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 4));
                     target.setTicksFrozen(Math.max(target.getTicksFrozen(), 40));
+                    if (spec.category().equals("bow")) ArconBowEnchantments.applySlow(target, 100.0D);
                 }
             }
             case "knockback" -> {

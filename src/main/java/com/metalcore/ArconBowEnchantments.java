@@ -187,8 +187,14 @@ public final class ArconBowEnchantments {
         t.putLong("arcon_bow_stun_until",mob.level().getGameTime()+10L);
     }
     public static void interruptDash(LivingEntity target,double chance) {
-        if(!(target instanceof Mob mob)||mob.getRandom().nextDouble()>=chance/100.0D) return;
-        mob.setSprinting(false); mob.getNavigation().stop(); mob.setTarget(null);
+        if (!(target instanceof Mob mob)) return;
+        Vec3 motion = mob.getDeltaMovement();
+        boolean dashing = mob.isSprinting() || motion.x * motion.x + motion.z * motion.z > 0.04D;
+        if (!dashing || mob.getRandom().nextDouble() >= chance / 100.0D) return;
+        mob.setSprinting(false);
+        mob.getNavigation().stop();
+        mob.setTarget(null);
+        mob.setDeltaMovement(0.0D, motion.y, 0.0D);
     }
 
     public static void tickLiving(LivingEntity entity) {
