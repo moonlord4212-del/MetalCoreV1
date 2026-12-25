@@ -57,10 +57,17 @@ Arcon 0.5.0 is the next integrated development milestone on top of the verified 
 
 ## Current baseline and first-block dependency
 
-- Baseline commit: `45d8fa751655590d356e0f1de21aa32dd2bd74b8` (the current 0.4.9 Claude-armor integration head, stacked on the user's merged pickaxe-line commit).
-- Existing Claude armor integration code is present in the baseline branch.
-- The two other approved source archives are available in the user's ChatGPT Library but are not yet present in the GitHub branch. The connected GitHub actions in this session can create UTF-8 files and Git blobs, but do not expose a direct binary upload from a Library file. The tool/resource archives must therefore be placed in the repository before the generator can package their original PNG bytes.
-- Current generator inspection found 79 metal IDs; the approved packs contain 89 IDs. There are 75 matching IDs, 4 generator-only IDs (antimony, germanium, selenium, tellurium), and 14 pack-only IDs (cadmium, copernicium, darmstadtium, flerovium, livermorium, manganese, meitnerium, mercury, moscovium, nihonium, polonium, roentgenium, rubidium, technetium). Resolve this against the approved 89-metal catalogue; do not silently discard or invent entries.
+- Baseline commit: 45d8fa751655590d356e0f1de21aa32dd2bd74b8 (the 0.4.9 Claude-armor integration head, stacked on the user's merged pickaxe-line commit).
+- Active branch: feature/arcon-0.5.0. The two user-supplied source archives are present in assets/texture_packs/:
+  - arcon_all_textures.zip — 534 PNGs: 89 each of ingots, nuggets, raw chunks, ores, storage blocks, and dust.
+  - arcon_tools_16.zip — 445 PNGs: 89 each of swords, pickaxes, axes, shovels, and hoes.
+- Both archives are immutable source assets. Preserve each PNG byte-for-byte, including dimensions, color mode, alpha and palette data. Do not redraw, recolor, resize, retouch, or optimize.
+- Texture replacement must happen after procedural generation on every build. The generated PNGs for covered IDs are overwritten from the Claude archives; the generator must never overwrite them afterward.
+- The six resource categories map to the existing item/block texture IDs; tool sprites map to the five existing tool item IDs. All 89 archive material sets must be retained, including IDs not yet registered in the current catalogue.
+- Current generator/catalogue coverage is 79 IDs: 75 overlap the 89 archive IDs, 14 are archive-only (cadmium, copernicium, darmstadtium, flerovium, livermorium, manganese, meitnerium, mercury, moscovium, nihonium, polonium, roentgenium, rubidium, technetium), and 4 catalogue IDs have no matching archive set (antimony, germanium, selenium, tellurium). Preserve and report all groups; do not silently drop assets or invent metadata/world assignments.
+- The archives do not include plate item icons or crystal item icons. Keep the existing approved/reference-based generation for those uncovered families and report the gap; do not fabricate Claude replacements.
+- Claude armor integration is already present in the baseline and remains unchanged. Apply the new resource/tool overlays after the procedural textures and keep armor overlay behavior intact.
+- Acceptance requires archive SHA-256 verification, ZIP/PNG validation, 979 source PNGs copied, a generated manifest with per-PNG hashes, unit tests, Forge build, packaged-JAR validation against source hashes, dedicated-server smoke test, and an uploaded Arcon-0.5.0.jar artifact. A successful server smoke test is not client/in-game QA.
 
 ## Completion rule
 

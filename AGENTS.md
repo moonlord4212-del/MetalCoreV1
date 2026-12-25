@@ -24,7 +24,14 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.9 (pickaxe enchantments implemented)
+## Active milestone — Arcon 0.5.0 (Claude texture replacement first)
+
+- Active branch: feature/arcon-0.5.0, based on the verified 0.4.9 Claude-armor integration head.
+- First block: replace generated procedural resource/tool sprites with the two approved Claude texture archives; preserve all 89 material sets and source PNG bytes; keep archive-only IDs in the JAR and report catalogue gaps.
+- The generator must overlay Claude textures after procedural texture generation on every build. Verify the 979 packaged PNGs against per-file source hashes and pinned archive SHA-256 values.
+- Do not begin enchantments or other gameplay systems until the texture block is implemented, tested, built, and reported. Keep the PR draft/open; do not merge without explicit user approval.
+
+## Historical release line — Arcon 0.4.9 (pickaxe enchantments implemented)
 
 - Current branch: `feature/arcon-0.4.9-pickaxes`, based on `feature/arcon-0.4.8-crossbow`.
 - Draft PR #21: https://github.com/moonlord4212-del/MetalCoreV1/pull/21. Keep draft and unmerged; do not merge without explicit user approval.

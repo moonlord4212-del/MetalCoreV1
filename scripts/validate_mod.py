@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.4.9 JAR against its embedded catalogue."""
-import argparse,json,struct,sys,zipfile
+"""Validate the packaged Arcon 0.5.0 JAR against its embedded catalogue and Claude texture manifest."""
+import argparse,hashlib,json,struct,sys,zipfile
 from pathlib import Path
 
 def validate(jar):
@@ -14,7 +14,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -184,12 +184,50 @@ def validate(jar):
         for planet in ("moon","mars","venus","mercury"):
             for p in (f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",f"data/metalcore/tags/blocks/planet/{planet}_host.json"):
                 if p not in have: errors.append("missing planet tag: "+p)
-        # Item textures are 16x16; vanilla armor layer textures are 64x32.
+        # Every Claude source PNG must be present in the JAR byte-for-byte.
+        manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
+        try:
+            manifest=json.loads(z.read(manifest_path).decode("utf-8"))
+            entries=manifest.get("entries",[])
+            if manifest.get("schema_version")!=1: errors.append("unsupported Claude texture manifest schema")
+            if manifest.get("resource_pngs")!=534 or manifest.get("tool_pngs")!=445 or manifest.get("copied_pngs")!=979:
+                errors.append("Claude texture manifest has incorrect source PNG counts")
+            if len(manifest.get("material_ids",[]))!=89: errors.append("Claude texture manifest must preserve all 89 material IDs")
+            if len(entries)!=979: errors.append("Claude texture manifest must list all 979 PNGs")
+            destinations=[entry.get("destination") for entry in entries]
+            if len(destinations)!=len(set(destinations)): errors.append("duplicate destination in Claude texture manifest")
+            for entry in entries:
+                destination=entry.get("destination")
+                expected_hash=entry.get("sha256")
+                if not isinstance(destination,str) or not destination.startswith("assets/metalcore/textures/"):
+                    errors.append("invalid destination in Claude texture manifest")
+                    continue
+                if destination not in have:
+                    errors.append("missing Claude texture in JAR: "+destination)
+                elif hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
+                    errors.append("Claude texture bytes differ from source archive: "+destination)
+            expected_archives={
+                "resources":"4d4f6b72d0f951ee0950e3bd64996115ebf3fc13204f638ca5a69a783009c1b3",
+                "tools":"06877d8af3e4169258dfe89f5ed0778a7c7675603f6b01024e74ef3c6441e996",
+            }
+            for key,expected_hash in expected_archives.items():
+                if manifest.get("source_archives",{}).get(key,{}).get("sha256")!=expected_hash:
+                    errors.append("Claude "+key+" archive SHA-256 does not match the approved source")
+        except Exception as e:
+            errors.append("missing or invalid Claude texture manifest: "+str(e))
+        # Inventory, ore, dust and tool sprites are 16x16; storage blocks are 32x32.
         for n in names:
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    expected_size=(64,32) if "/textures/models/armor/" in n else ((18,18) if "/textures/mob_effect/" in n else (16,16))
+                    if "/textures/models/armor/" in n:
+                        expected_size=(64,32)
+                    elif "/textures/mob_effect/" in n:
+                        expected_size=(18,18)
+                    elif "/textures/block/" in n and n.endswith("_block.png"):
+                        expected_size=(32,32)
+                    else:
+                        expected_size=(16,16)
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
                 except Exception: errors.append("invalid texture: "+n)

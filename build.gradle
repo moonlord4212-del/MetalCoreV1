@@ -17,7 +17,7 @@ plugins {
 apply plugin: 'org.spongepowered.mixin'
 
 group = 'com.metalcore'
-version = '0.4.9'
+version = '0.5.0'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -62,6 +62,7 @@ tasks.register('generateCatalog', Exec) {
     inputs.file 'scripts/generate_catalog.py'
     inputs.file 'src/main/resources/data/metalcore/catalog/enchantments.json'
     inputs.dir 'assets/reference'
+    inputs.dir 'assets/texture_packs'
     outputs.dir "$buildDir/generated/sources/catalog/java"
     outputs.dir "$buildDir/generated/resources/catalog"
 }
