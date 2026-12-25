@@ -434,6 +434,57 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('method = "performShooting"', mixin)
 
 
+    def test_axe_catalogue_has_six_approved_effects_and_specific_descriptions(self):
+        axes = [entry for entry in self.entries if entry["category"] == "axe"]
+        self.assertEqual(len(axes), 6)
+        self.assertEqual({entry["id"] for entry in axes}, {
+            "lumberjack", "cutting_plan", "clearance", "sharp_edge",
+            "bark_collector", "precise_chop",
+        })
+        for entry in axes:
+            with self.subTest(enchantment=entry["id"]):
+                self.assertGreater(len(entry["description_ru"]), 55)
+                self.assertGreater(len(entry["description_en"]), 55)
+                self.assertNotIn("Увеличивает " + entry["effect"] + ".", entry["description_ru"])
+                self.assertNotIn("Increases " + entry["effect"] + ".", entry["description_en"])
+
+    def test_axe_runtime_covers_all_six_effects_and_is_item_scoped(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconAxeEnchantments.java").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/DiggerItemMixin.java").read_text(encoding="utf-8")
+        drops = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
+        damage = (ROOT / "src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+        runtime = helper + events + mixin + drops + damage
+        for effect in ("tree_fell", "wood_yield", "leaf_clear", "damage_bonus", "bark_yield", "durability_save"):
+            with self.subTest(effect=effect):
+                self.assertIn('"' + effect + '"', runtime)
+        self.assertIn("instanceof AxeItem", helper)
+        self.assertIn('arcon.spec().category().equals("axe")', helper)
+        self.assertIn("onAxeBlockBreak", events)
+        self.assertIn("shouldDamageAxe", mixin)
+        self.assertIn("ArconAxeEnchantments.modifyDrops", drops)
+
+    def test_axe_tree_effects_only_process_loaded_connected_blocks(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconAxeEnchantments.java").read_text(encoding="utf-8")
+        self.assertIn("BlockTags.LOGS", helper)
+        self.assertIn("BlockTags.LEAVES", helper)
+        self.assertIn("Direction.values()", helper)
+        self.assertIn("hasChunkAt(next)", helper)
+        self.assertIn("player.gameMode.destroyBlock(log)", helper)
+        self.assertIn("level.destroyBlock(leaf, false)", helper)
+        self.assertIn('Math.min(10.0D, value(tool, "tree_fell"))', helper)
+
+    def test_bark_is_registered_localized_and_has_no_decoration_recipe_yet(self):
+        items = (ROOT / "src/main/java/com/metalcore/ModItems.java").read_text(encoding="utf-8")
+        tabs = (ROOT / "src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn('register("bark")', items)
+        self.assertIn('ModItems.get("bark").get()', tabs)
+        self.assertIn('models/item/bark.json', generator)
+        self.assertIn('ru["item.metalcore.bark"]="Кора"', generator)
+        self.assertIn('en["item.metalcore.bark"]="Bark"', generator)
+        self.assertNotIn('recipes/bark', generator)
+
     def test_pickaxe_catalogue_has_exactly_ten_existing_entries(self):
         pickaxes = [entry for entry in self.entries if entry["category"] == "pickaxe"]
         self.assertEqual(len(pickaxes), 10)
