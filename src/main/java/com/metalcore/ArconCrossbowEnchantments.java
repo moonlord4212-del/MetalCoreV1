@@ -254,7 +254,7 @@ public final class ArconCrossbowEnchantments {
             AABB area = new AABB(impact.x, impact.y, impact.z, impact.x, impact.y, impact.z).inflate(radius);
             DamageSource source = server.damageSources().explosion(arrow, owner);
             for (LivingEntity nearby : server.getEntitiesOfClass(LivingEntity.class, area)) {
-                if (nearby == owner || nearby == arrow) continue;
+                if (nearby == owner) continue;
                 double distance = nearby.position().distanceTo(impact);
                 if (distance > radius) continue;
                 double falloff = Math.max(0.1D, 1.0D - distance / Math.max(0.1D, radius));
@@ -271,7 +271,7 @@ public final class ArconCrossbowEnchantments {
             double strength = arrowLevel(arrow, "shockwave") * 0.1D;
             AABB area = new AABB(impact.x, impact.y, impact.z, impact.x, impact.y, impact.z).inflate(shockwaveRadius);
             for (LivingEntity nearby : server.getEntitiesOfClass(LivingEntity.class, area)) {
-                if (nearby == owner || nearby == arrow) continue;
+                if (nearby == owner) continue;
                 double distance = nearby.position().distanceTo(impact);
                 if (distance > shockwaveRadius) continue;
                 Vec3 away = nearby.position().subtract(impact);
