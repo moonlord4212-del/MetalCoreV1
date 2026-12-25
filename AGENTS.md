@@ -8,7 +8,7 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.6.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.8.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
 ## Preserved Arcon resource foundation (0.4.0–0.4.2)
@@ -24,11 +24,14 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.6
+## Current release line — Arcon 0.4.8 (crossbow in progress)
 
-- Active review branch: `feature/arcon-0.4.4-bow-accuracy`; Draft PR #18 is the consolidated Arcon 0.4.6 bow-enchantment review.
-- Arcon 0.4.6 preserves the 295-entry catalogue and adds runtime hooks for all 32 bow enchantments. The implementation uses bow-only projectile tagging, Forge bow events, common BowItem/AbstractArrow mixins, and registered damage-over-time effects.
-- At commit `82e85b9dc679d46a0312f27e9e27fa37a79818ad`, GitHub Actions runs #51746134211 (push) and #51746139510 (pull request) passed unit tests, catalogue generation, Forge compilation, packaged-JAR validation, and dedicated-server startup. Actual Minecraft client/world gameplay testing remains outstanding; do not equate CI/server startup with in-game QA.
+- Base branch: `feature/arcon-0.4.7-shears`, Arcon 0.4.7 implementation commit `9bcddc7c1d265dddae2d35e35813945639cc6be3`.
+- Arcon 0.4.7 scissors are implemented in draft PR #19. CI run #51754590259 passed 67 tests, catalogue generation, Forge compilation, packaged-JAR validation and dedicated-server startup. Actual Minecraft client testing remains outstanding. Do not merge without explicit user approval.
+- Current branch: `feature/arcon-0.4.8-crossbow`. Crossbow catalogue has 37 entries; all 37 are the current source of truth. Implement each effect with explicit crossbow projectile tagging and keep bow hooks scoped to bows.
+- The custom `BoltItem` is an `ArrowItem` and must be included in the vanilla `minecraft:arrows` item tag so the vanilla `CrossbowItem` can load it. Keep the crossbow's vanilla charging/firing flow; custom infinity must provide a bolt when reloading without consuming ammunition, not skip the reload cycle.
+- User's explicit sequence on 2026-12-25: complete shears first, then proceed to crossbow. Keep crossbow work separate from PR #19. Do not merge any draft PR without explicit approval.
+- CI must cover the 37 crossbow effects, bolt ammunition tag, Forge compilation, packaged-JAR validation and dedicated-server startup. Actual client gameplay and visual behavior require separate testing.
 
 ## Historical release line — Arcon 0.4.3
 
