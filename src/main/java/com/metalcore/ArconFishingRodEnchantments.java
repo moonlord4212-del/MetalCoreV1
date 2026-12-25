@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import com.metalcore.mixin.FishingHookAccessor;
 
 /** Server-side lifecycle and synchronized timing for Arcon multi-bobber fishing rigs. */
 @Mod.EventBusSubscriber(modid = MetalCore.MOD_ID)
