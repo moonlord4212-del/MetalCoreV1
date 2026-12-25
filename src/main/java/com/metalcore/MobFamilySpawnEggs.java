@@ -27,7 +27,11 @@ public final class MobFamilySpawnEggs {
             family("guardians"),
             family("piglins"),
             family("hoglins"),
-            family("llamas")
+            family("llamas"),
+            family("illagers"),
+            family("slimes"),
+            family("cats"),
+            family("golems")
     );
 
     private MobFamilySpawnEggs() {}
