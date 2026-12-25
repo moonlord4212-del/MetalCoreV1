@@ -5847,8 +5847,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает harvest area.",
-      "description_en": "Increases harvest area."
+      "description_ru": "Собирает все созревшие культуры в квадратной области от 1×1 до 10×10 вокруг выбранного блока.",
+      "description_en": "Harvests all mature crops in a square area from 1×1 to 10×10 around the selected block."
     },
     {
       "id": "fertility",
@@ -5871,8 +5871,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает crop yield.",
-      "description_en": "Increases crop yield."
+      "description_ru": "Даёт шанс 5–50% получить дополнительный урожай при сборе культуры.",
+      "description_en": "Grants a 5–50% chance to receive an extra crop item when harvesting."
     },
     {
       "id": "transplant",
@@ -5880,23 +5880,23 @@
       "en": "Transplant",
       "category": "hoe",
       "effect": "replant",
-      "scale": 1,
+      "scale": 10,
       "max_level": 10,
       "values": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
       ],
       "negative": false,
-      "description_ru": "Увеличивает replant.",
-      "description_en": "Increases replant."
+      "description_ru": "После сбора автоматически пересаживает культуру с шансом 10–100%, если у игрока есть подходящий посадочный материал.",
+      "description_en": "Automatically replants the crop after harvesting with a 10–100% chance if the player has matching planting material."
     },
     {
       "id": "wide_tilling",
@@ -5919,8 +5919,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает till area.",
-      "description_en": "Increases till area."
+      "description_ru": "Вспахивает все подходящие блоки земли в квадратной области от 1×1 до 10×10 вокруг выбранного блока.",
+      "description_en": "Tills all suitable soil blocks in a square area from 1×1 to 10×10 around the selected block."
     },
     {
       "id": "gentle_harvest",
@@ -5943,8 +5943,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает seed yield.",
-      "description_en": "Increases seed yield."
+      "description_ru": "Даёт шанс 5–50% получить дополнительные семена или посадочный материал при сборе культуры.",
+      "description_en": "Grants a 5–50% chance to receive extra seeds or planting material when harvesting."
     },
     {
       "id": "green_thumb",
@@ -5952,23 +5952,23 @@
       "en": "Green Thumb",
       "category": "hoe",
       "effect": "crop_growth",
-      "scale": 5,
+      "scale": 2,
       "max_level": 10,
       "values": [
-        5,
+        2,
+        4,
+        6,
+        8,
         10,
-        15,
-        20,
-        25,
-        30,
-        35,
-        40,
-        45,
-        50
+        12,
+        14,
+        16,
+        18,
+        20
       ],
       "negative": false,
-      "description_ru": "Увеличивает crop growth.",
-      "description_en": "Increases crop growth."
+      "description_ru": "Даёт шанс 2–20% на дополнительный рост культуры во время её обычного случайного тика, пока игрок находится рядом.",
+      "description_en": "Grants a 2–20% chance of additional crop growth during its normal random tick while the player is nearby."
     },
     {
       "id": "abundant_shearing",
