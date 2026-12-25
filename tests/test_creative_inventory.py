@@ -82,8 +82,8 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 }
                 self.assertTrue(keys.issubset(en.keys()))
                 self.assertTrue(keys.issubset(ru.keys()))
-                self.assertEqual(len({en[k] for k in keys}), 4)
-                self.assertEqual(len({ru[k] for k in keys}), 4)
+                self.assertEqual(len({en[k] for k in keys}), 5)
+                self.assertEqual(len({ru[k] for k in keys}), 5)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
