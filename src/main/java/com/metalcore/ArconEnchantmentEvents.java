@@ -821,9 +821,7 @@ public final class ArconEnchantmentEvents {
         if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
         ItemStack tool = player.getMainHandItem();
         if (!(tool.getItem() instanceof PickaxeItem)) return;
-        int level = ModEnchantments.get("vein_miner") == null ? 0
-                : EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.get("vein_miner").get(), tool);
-        if (level <= 0) return;
+        if (!ArconPickaxeEnchantments.hasVeinMining(tool)) return;
         BlockState origin = event.getState();
         var key = ForgeRegistries.BLOCKS.getKey(origin.getBlock());
         if (key == null || !key.getPath().endsWith("_ore")) return;
