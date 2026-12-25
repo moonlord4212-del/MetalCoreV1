@@ -808,6 +808,14 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
+    public static void onAxeBlockBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
+        ItemStack tool = player.getMainHandItem();
+        if (!(tool.getItem() instanceof AxeItem)) return;
+        ArconAxeEnchantments.applyTreeEffects(player, event.getPos(), event.getState());
+    }
+
+    @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
         ItemStack tool = player.getMainHandItem();
