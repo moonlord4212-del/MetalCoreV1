@@ -24,7 +24,7 @@ Implement the ten existing Arcon pickaxe enchantments for Minecraft 1.20.1 / For
 - Independent percentage bonuses may stack. Existing catalogue value arrays remain unchanged.
 
 ## Implementation approach
-Use a focused ArconPickaxeEnchantments runtime helper, Forge PlayerEvent.BreakSpeed and BlockEvent.HarvestDropsEvent hooks, and a DiggerItem mixin redirect scoped at runtime to PickaxeItem. Keep Жилоруб's current event handler but ensure its effects remain active on every recursively mined block without recursive vein expansion.
+Use a focused ArconPickaxeEnchantments runtime helper, Forge PlayerEvent.BreakSpeed and a Block.dropResources mixin that modifies the vanilla drop list, and a DiggerItem mixin redirect scoped at runtime to PickaxeItem. Keep Жилоруб's current event handler but ensure its effects remain active on every recursively mined block without recursive vein expansion.
 
 ## Verification
 Python unit tests cover catalogue completeness, specific RU/EN descriptions, runtime hook presence and scope, vein limits, smelting compatibility and mixin targeting. CI must also generate catalogue resources, compile Forge 47.2.0 on Java 17, validate the packaged JAR, and start a dedicated Forge server. This does not replace Minecraft client/world testing.
