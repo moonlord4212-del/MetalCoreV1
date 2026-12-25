@@ -5827,30 +5827,6 @@
       "description_en": "Grants a 5–50% chance to prevent one point of axe durability loss when the axe breaks a block."
     },
     {
-      "id": "earthmover",
-      "ru": "Землекоп",
-      "en": "Earthmover",
-      "category": "shovel",
-      "effect": "dig_area",
-      "scale": 1,
-      "max_level": 10,
-      "values": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает dig area.",
-      "description_en": "Increases dig area."
-    },
-    {
       "id": "quick_dig",
       "ru": "Быстрое копание",
       "en": "Quick Dig",
@@ -5871,8 +5847,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Увеличивает dig speed.",
-      "description_en": "Increases dig speed."
+      "description_ru": "Увеличивает скорость копания лопатой по земле, песку, гравию и снегу на 5–50% в зависимости от уровня.",
+      "description_en": "Increases shovel digging speed on dirt, sand, gravel and snow by 5–50%, depending on level."
     },
     {
       "id": "archaeologist",
@@ -5881,6 +5857,30 @@
       "category": "shovel",
       "effect": "artifact_chance",
       "scale": 2,
+      "max_level": 10,
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "negative": false,
+      "description_ru": "Даёт 5–50% шанс получить дополнительный обычный дроп при копании подходящих блоков, включая песок и гравий.",
+      "description_en": "Grants a 5–50% chance to receive an additional normal drop when digging eligible blocks, including sand and gravel."
+    },
+    {
+      "id": "sifting",
+      "ru": "Просеивание",
+      "en": "Sifting",
+      "category": "shovel",
+      "effect": "gravel_yield",
+      "scale": 5,
       "max_level": 10,
       "values": [
         2,
@@ -5895,56 +5895,8 @@
         20
       ],
       "negative": false,
-      "description_ru": "Увеличивает artifact chance.",
-      "description_en": "Increases artifact chance."
-    },
-    {
-      "id": "sifting",
-      "ru": "Просеивание",
-      "en": "Sifting",
-      "category": "shovel",
-      "effect": "gravel_yield",
-      "scale": 5,
-      "max_level": 10,
-      "values": [
-        5,
-        10,
-        15,
-        20,
-        25,
-        30,
-        35,
-        40,
-        45,
-        50
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает gravel yield.",
-      "description_en": "Increases gravel yield."
-    },
-    {
-      "id": "careful_excavation",
-      "ru": "Аккуратный раскоп",
-      "en": "Careful Excavation",
-      "category": "shovel",
-      "effect": "durability_save",
-      "scale": 5,
-      "max_level": 10,
-      "values": [
-        5,
-        10,
-        15,
-        20,
-        25,
-        30,
-        35,
-        40,
-        45,
-        50
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "Даёт 2–20% шанс получить дополнительный материал при копании подходящих рыхлых блоков.",
+      "description_en": "Grants a 2–20% chance to obtain an additional material when digging eligible loose blocks."
     },
     {
       "id": "harvest",
