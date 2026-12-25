@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.IntSupplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -125,10 +126,11 @@ public final class ArconFishingRodEnchantments {
         if (rig == null) return master.retrieve(rod);
 
         unregisterRig(rig);
-        int totalRodDamage = 0;
+        List<IntSupplier> retrievals = new ArrayList<>(rig.hooks.size());
         for (FishingHook hook : rig.hooks) {
-            if (!hook.isRemoved()) totalRodDamage += hook.retrieve(rod);
+            if (!hook.isRemoved()) retrievals.add(() -> hook.retrieve(rod));
         }
+        int totalRodDamage = FishingBobberCount.retrieveAndSum(retrievals.toArray(IntSupplier[]::new));
 
         Player owner = master.getPlayerOwner();
         if (owner != null && owner.fishing == master) owner.fishing = null;
