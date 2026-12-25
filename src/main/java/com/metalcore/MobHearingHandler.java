@@ -6,7 +6,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -22,8 +21,7 @@ import net.minecraft.sounds.SoundSource;
 /** Server-side sound investigation. Mobs navigate to sound positions without acquiring a through-wall combat target. */
 @Mod.EventBusSubscriber(modid = MetalCore.MOD_ID)
 public final class MobHearingHandler {
-    private static final double MAX_HEARING_RADIUS = 32.0D;
-    private static final double HEARING_MULTIPLIER = 1.5D;
+    private static final double MAX_HEARING_RADIUS = 72.0D;
     private static final long STIMULUS_LIFETIME_TICKS = 100L;
     private static final long MOB_STIMULUS_COOLDOWN_TICKS = 12L;
     private static final Map<UUID, Stimulus> STIMULI = new ConcurrentHashMap<>();
@@ -59,8 +57,7 @@ public final class MobHearingHandler {
         AABB search = new AABB(position, position).inflate(MAX_HEARING_RADIUS);
         for (Monster mob : level.getEntitiesOfClass(Monster.class, search,
                 candidate -> candidate.isAlive() && candidate.getTarget() == null)) {
-            double visualRange = mob.getAttributeValue(Attributes.FOLLOW_RANGE);
-            double hearingRange = Math.min(MAX_HEARING_RADIUS, visualRange * HEARING_MULTIPLIER * Math.min(1.0D, volume));
+            double hearingRange = MAX_HEARING_RADIUS * Math.min(1.0D, volume);
             if (mob.distanceToSqr(position) > hearingRange * hearingRange) continue;
             Long last = LAST_STIMULUS.get(mob.getUUID());
             if (last != null && now - last < MOB_STIMULUS_COOLDOWN_TICKS) continue;
