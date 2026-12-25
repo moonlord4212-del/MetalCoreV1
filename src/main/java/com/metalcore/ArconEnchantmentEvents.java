@@ -777,15 +777,6 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
-    public static void onPickaxeHarvestDrops(BlockEvent.HarvestDropsEvent event) {
-        if (!(event.getHarvester() instanceof ServerPlayer player)) return;
-        ItemStack tool = player.getMainHandItem();
-        if (!(tool.getItem() instanceof PickaxeItem)) return;
-        ArconPickaxeEnchantments.modifyDrops(
-                event.getDrops(), player, event.getState(), event.getPos(), event.isSilkTouching());
-    }
-
-    @SubscribeEvent
     public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
         if (tool.getItem() instanceof net.minecraft.world.item.ShearsItem) {
