@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """Validate the packaged Arcon 0.5.0 JAR against its embedded catalogue and Claude texture manifest."""
-import argparse,hashlib,json,struct,sys,zipfile
+import argparse,hashlib,json,re,struct,sys,zipfile
 from pathlib import Path
+
+def validate_localizations(en, ru, required_keys):
+    """Check locale parity, non-empty values, format placeholders, and required registry names."""
+    errors=[]
+    if not isinstance(en,dict) or not isinstance(ru,dict):
+        return ["missing EN/RU locale files"]
+    if set(en)!=set(ru):
+        errors.append("EN/RU translation keys differ")
+    for locale_name, locale in (("EN",en),("RU",ru)):
+        for key,value in locale.items():
+            if not isinstance(value,str) or not value.strip():
+                errors.append(locale_name+" translation is empty or not text: "+str(key))
+    for key in sorted(set(required_keys)):
+        if key not in en or key not in ru:
+            errors.append("missing required localization key: "+key)
+    placeholder_pattern=re.compile(r"%(?:[0-9]+\\$)?[a-zA-Z]")
+    for key in sorted(set(en).intersection(ru)):
+        if isinstance(en[key],str) and isinstance(ru[key],str):
+            en_tokens=placeholder_pattern.findall(en[key])
+            ru_tokens=placeholder_pattern.findall(ru[key])
+            if en_tokens!=ru_tokens:
+                errors.append("EN/RU format placeholders differ: "+key)
+    return errors
 
 def validate(jar):
     jar=Path(jar); errors=[]
@@ -106,23 +129,30 @@ def validate(jar):
             if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
-        if not isinstance(en,dict) or not isinstance(ru,dict):
-            errors.append("missing EN/RU locale files")
-        else:
-            if set(en)!=set(ru): errors.append("EN/RU translation keys differ")
-            if any("enchantment.metalcore."+ident not in en for ident in enchant_ids):
-                errors.append("missing enchantment localization keys")
+        item_model_ids={n.rsplit("/",1)[-1][:-5] for n in names
+                        if n.startswith("assets/metalcore/models/item/") and n.endswith(".json")}
+        block_ids={n.rsplit("/",1)[-1][:-5] for n in names
+                   if n.startswith("assets/metalcore/blockstates/") and n.endswith(".json")}
+        required_locales=set()
+        for ident in item_model_ids:
+            key_type="block" if ident in block_ids else "item"
+            required_locales.add(key_type+".metalcore."+ident)
+        required_locales.update("block.metalcore."+ident for ident in block_ids)
+        for ident in enchant_ids:
+            required_locales.add("enchantment.metalcore."+ident)
+            required_locales.add("tooltip.metalcore.enchantment.description."+ident)
+        for tab in ("ores","ingots","alloys","blocks","dust","crystals",
+                    "melee_weapons","armor","tools","ammunition","enchantment_books"):
+            required_locales.add("itemGroup.metalcore."+tab)
+        for ident in ("bow_poison","bow_wither","bow_bleeding"):
+            required_locales.add("effect.metalcore."+ident)
+            if "assets/metalcore/textures/mob_effect/"+ident+".png" not in have:
+                errors.append("missing bow status effect icon: "+ident)
+        required_locales.add("item.metalcore.bolt")
+        errors.extend(validate_localizations(en,ru,required_locales))
+        if isinstance(en,dict) and isinstance(ru,dict):
             if en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
                 errors.append("missing or incorrect bolt localization")
-            if any(key not in en or not en[key] or not ru[key] for key in (
-                    "itemGroup.metalcore.melee_weapons", "itemGroup.metalcore.armor",
-                    "itemGroup.metalcore.tools", "itemGroup.metalcore.ammunition")):
-                errors.append("missing equipment Creative tab localization")
-            for ident in ("bow_poison","bow_wither","bow_bleeding"):
-                if "effect.metalcore."+ident not in en or "effect.metalcore."+ident not in ru:
-                    errors.append("missing bow status effect localization: "+ident)
-                if "assets/metalcore/textures/mob_effect/"+ident+".png" not in have:
-                    errors.append("missing bow status effect icon: "+ident)
         # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
