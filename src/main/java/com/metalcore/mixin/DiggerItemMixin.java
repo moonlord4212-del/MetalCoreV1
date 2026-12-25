@@ -2,6 +2,8 @@ package com.metalcore.mixin;
 
 import java.util.function.Consumer;
 import com.metalcore.ArconPickaxeEnchantments;
+import com.metalcore.ArconAxeEnchantments;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
@@ -16,8 +18,9 @@ public abstract class DiggerItemMixin {
             target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V"))
     private void arcon$savePickaxeDurability(ItemStack stack, int amount,
             LivingEntity user, Consumer<LivingEntity> onBroken) {
-        if (ArconPickaxeEnchantments.shouldDamagePickaxe(stack, user)) {
-            stack.hurtAndBreak(amount, user, onBroken);
-        }
+        boolean consumeDurability = stack.getItem() instanceof AxeItem
+                ? ArconAxeEnchantments.shouldDamageAxe(stack, user)
+                : ArconPickaxeEnchantments.shouldDamagePickaxe(stack, user);
+        if (consumeDurability) stack.hurtAndBreak(amount, user, onBroken);
     }
 }
