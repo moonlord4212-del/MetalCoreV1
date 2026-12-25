@@ -776,6 +776,7 @@ public final class ArconEnchantmentEvents {
                 tool, event.getState(), event.getEntity().level(), pos, event.getNewSpeed()));
     }
 
+
     @SubscribeEvent
     public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();

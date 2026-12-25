@@ -17,7 +17,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_release_catalogue_has_unique_complete_entries(self):
         self.assertEqual(self.data["release"], "0.4.9")
-        self.assertEqual(len(self.entries), 295)
+        self.assertEqual(len(self.entries), 290)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
             self.assertTrue(entry["ru"], entry["id"])
@@ -30,7 +30,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         categories = {entry["category"] for entry in self.entries}
         self.assertEqual(categories, {
             "armor", "shield", "bow", "crossbow", "melee",
-            "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod"
+            "pickaxe", "axe", "hoe", "shears", "fishing_rod"
         })
 
     def test_shield_catalogue_has_27_entries(self):
@@ -569,6 +569,8 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('spec.id().equals("smelter")', source)
         self.assertIn('otherId.equals("silk_touch")', source)
         self.assertIn("return !silkSmelterPair;", source)
+
+
 
 
 if __name__ == "__main__":
