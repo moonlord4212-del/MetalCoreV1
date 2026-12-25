@@ -567,6 +567,16 @@ def metal_tool_tier(ident):
     if ident in DIAMOND_TOOL_METALS:
         return "diamond"
     return "iron"
+
+
+def apply_starter_ore_frequency(ore):
+    """Make only stone-tier Overworld ores more common in the early game."""
+    if ore["world"] == "overworld" and ore["tool_tier"] == "stone":
+        ore["attempts"] *= 2
+        ore["rarity"] = max(1, (ore["rarity"] + 1) // 2)
+    return ore
+
+
 METAL_ROWS += """
 iron|Железо|Iron|overworld
 copper|Медь|Copper|overworld
@@ -665,6 +675,9 @@ def make_catalog():
             en=f"{fen} composite ({a['en']} + {b['en']})",
             color=colour(i+900,0.3,0.9),tier=2,family=fid,
             composition=[dict(alloy=a["id"],parts=ratio[0]),dict(alloy=b["id"],parts=ratio[1])]))
+    for group in (metals, minerals, crystals):
+        for ore in group:
+            apply_starter_ore_frequency(ore)
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys)
 
 def validate(data):
