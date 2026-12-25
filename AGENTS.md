@@ -8,7 +8,7 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.8.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.4.9.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
 ## Preserved Arcon resource foundation (0.4.0–0.4.2)
@@ -24,17 +24,19 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Current release line — Arcon 0.4.8 (crossbow implemented)
+## Current release line — Arcon 0.4.9 (pickaxe enchantments implemented)
 
-- Base branch: `feature/arcon-0.4.7-shears`, Arcon 0.4.7 implementation commit `9bcddc7c1d265dddae2d35e35813945639cc6be3`.
-- Arcon 0.4.7 scissors are implemented in draft PR #19. CI run #51754590259 passed 67 tests, catalogue generation, Forge compilation, packaged-JAR validation and dedicated-server startup. Actual Minecraft client testing remains outstanding. Do not merge without explicit user approval.
-- Arcon 0.4.8 crossbow is implemented in draft PR #20, branch `feature/arcon-0.4.8-crossbow`, implementation commit `7bdf3ae0b25540199daabc5ff59c2f8c43530a3b`. Base: `feature/arcon-0.4.7-shears`.
-- All 37 crossbow catalogue entries have runtime hooks and specific Russian/English descriptions. The custom `BoltItem` is registered in the vanilla `minecraft:arrows` item tag. The vanilla crossbow charging/firing flow and vanilla enchanting-table interface are retained.
-- Custom infinity loads a bolt during the normal reload cycle without consuming inventory ammunition. It does not skip the reload cycle.
-- CI run #51757707939 passed 70 Python tests, catalogue/resource generation, Forge compilation, packaged-JAR validation, dedicated Forge server startup reaching `Done`, SHA-256 generation and artifact upload. Artifact `Arcon-0.4.8`, ID `17837379216`, expires 2027-01-24. Artifact archive SHA-256: `179fb3e69a7c15f0281193a341e842a30da9e5e8f29b4a9633b78c7e34b2d13f`.
-- Actual Minecraft client testing of enchanting-table offers, bolt loading and live enchantment effects remains outstanding for both scissors and crossbow.
-- Keep PR #19 and PR #20 separate, draft and unmerged. Do not merge either without explicit user approval. User's 2026-12-25 direction was to complete shears, then crossbow; that sequence is complete. Armor and melee are later planned categories; do not begin another category until the user directs it.
-- The explicit Arcon item-category allowlist remains mandatory. Drills, bores, vehicles and firearms must remain excluded from enchanting.
+- Current branch: `feature/arcon-0.4.9-pickaxes`, based on `feature/arcon-0.4.8-crossbow`.
+- Draft PR #21: https://github.com/moonlord4212-del/MetalCoreV1/pull/21. Keep draft and unmerged; do not merge without explicit user approval.
+- Arcon 0.4.9 implements all ten existing pickaxe enchantments, with specific Russian and English descriptions. No new enchantment IDs were added; the catalogue remains 295 entries.
+- Pickaxe behavior: Жилоруб mines the full six-directionally connected same-block ore vein without an artificial block-count cap and only checks loaded chunks; Глубокая добыча adds 5–50% speed to ore blocks at Y <= 0; Крепкий наконечник gives a 5–50% chance to save one mining durability point; Дробитель gives a 5–50% chance for one extra raw metal chunk; Плавитель smelts drops through registered furnace recipes and is incompatible with Silk Touch; Горный мастер adds 5–50% speed where the block cannot see the sky; Камнелом adds 5–50% speed against base stone; Минералог gives a 5–50% chance for one extra mineral dust from MetalCore mineral ore; Обогатитель gives a 5–50% chance for one matching metal nugget from MetalCore metal ore; Чистая порода gives a 5–50% chance for a random MetalCore dust from base stone.
+- Deep Mining keeps the existing 1–10 catalogue curve and scales each level by 5 percentage points. All other existing pickaxe value arrays are preserved.
+- Runtime implementation is pickaxe-scoped: PlayerEvent.BreakSpeed handles speed effects; DiggerItemMixin redirects mining durability only for PickaxeItem; BlockDropResourcesMixin injects into the entity/tool-aware Block.getDrops result and transforms its list while preserving vanilla loot generation and post-break behavior. The explicit item allowlist remains mandatory; drills, bores, firearms, vehicles and unrelated tool categories remain excluded.
+- CI run #51764403498 passed 78 Python tests, catalogue/resource generation, Forge compilation, packaged-JAR validation, dedicated Forge server startup reaching `Done`, SHA-256 generation and artifact upload. Artifact `Arcon-0.4.9`, ID `17840521340`, expires 2027-01-24. Uploaded artifact ZIP SHA-256: `6b287af2e848beb0a61d154883ecdac9ab2ec9206ff08342907882981ede0952`.
+- Actual Minecraft client/world gameplay testing of the ten pickaxe effects remains outstanding. CI and dedicated-server startup do not prove in-world effect correctness.
+- Previously implemented categories remain: shields (27), bows (32), shears (15), crossbows (37). Arcon 0.4.7 is PR #19; Arcon 0.4.8 is PR #20. Both remain draft and unmerged.
+- Remaining tool catalogue categories: axes (6), shovels (5), hoes (6), fishing rods (26). Pickaxes are complete in 0.4.9. Do not begin another tool subtype until the user directs the next block.
+- Armor and melee remain later planned categories. The explicit Arcon item-category allowlist remains mandatory. Do not modify the vanilla crossbow item, model, textures, base stats or mechanics as part of enchantment work.
 
 ## Historical release line — Arcon 0.4.3
 
@@ -70,7 +72,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.4.6.jar
+python scripts/validate_mod.py build/libs/Arcon-0.4.9.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
