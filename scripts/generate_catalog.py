@@ -44,55 +44,75 @@ hafnium|Гафний|Hafnium|overworld
 tantalum|Тантал|Tantalum|overworld
 rhenium|Рений|Rhenium|overworld
 gallium|Галлий|Gallium|overworld
-indium|Индий|Indium|nether
-thallium|Таллий|Thallium|nether
-germanium|Германий|Germanium|nether
-antimony|Сурьма|Antimony|nether
-tellurium|Теллур|Tellurium|nether
-selenium|Селен|Selenium|nether
-beryllium|Бериллий|Beryllium|nether
-strontium|Стронций|Strontium|nether
-barium|Барий|Barium|nether
-cesium|Цезий|Cesium|nether
-lanthanum|Лантан|Lanthanum|end
-cerium|Церий|Cerium|end
-praseodymium|Празеодим|Praseodymium|end
-neodymium|Неодим|Neodymium|end
-promethium|Прометий|Promethium|end
-samarium|Самарий|Samarium|end
-europium|Европий|Europium|end
-gadolinium|Гадолиний|Gadolinium|end
-terbium|Тербий|Terbium|end
-dysprosium|Диспрозий|Dysprosium|end
-holmium|Гольмий|Holmium|moon
-erbium|Эрбий|Erbium|moon
-thulium|Тулий|Thulium|moon
-ytterbium|Иттербий|Ytterbium|moon
-lutetium|Лютеций|Lutetium|moon
-actinium|Актиний|Actinium|moon
-thorium|Торий|Thorium|moon
-protactinium|Протактиний|Protactinium|moon
-neptunium|Нептуний|Neptunium|moon
-plutonium|Плутоний|Plutonium|moon
-americium|Америций|Americium|mars
-curium|Кюрий|Curium|mars
-berkelium|Берклий|Berkelium|mars
-californium|Калифорний|Californium|mars
-einsteinium|Эйнштейний|Einsteinium|mars
-fermium|Фермий|Fermium|mars
-mendelevium|Менделевий|Mendelevium|mars
-nobelium|Нобелий|Nobelium|mars
-lawrencium|Лоуренсий|Lawrencium|mars
-francium|Франций|Francium|mars
-potassium|Калий|Potassium|venus
-sodium|Натрий|Sodium|venus
-calcium|Кальций|Calcium|venus
-radium|Радий|Radium|venus
-rutherfordium|Резерфордий|Rutherfordium|mercury
-dubnium|Дубний|Dubnium|mercury
-seaborgium|Сиборгий|Seaborgium|mercury
-bohrium|Борий|Bohrium|mercury
-hassium|Хассий|Hassium|mercury"""
+indium|Индий|Indium|overworld
+thallium|Таллий|Thallium|overworld
+germanium|Германий|Germanium|overworld
+antimony|Сурьма|Antimony|overworld
+tellurium|Теллур|Tellurium|overworld
+selenium|Селен|Selenium|overworld
+beryllium|Бериллий|Beryllium|overworld
+strontium|Стронций|Strontium|overworld
+barium|Барий|Barium|overworld
+cesium|Цезий|Cesium|overworld
+lanthanum|Лантан|Lanthanum|overworld
+cerium|Церий|Cerium|overworld
+praseodymium|Празеодим|Praseodymium|overworld
+neodymium|Неодим|Neodymium|overworld
+promethium|Прометий|Promethium|overworld
+samarium|Самарий|Samarium|overworld
+europium|Европий|Europium|overworld
+gadolinium|Гадолиний|Gadolinium|overworld
+terbium|Тербий|Terbium|overworld
+dysprosium|Диспрозий|Dysprosium|overworld
+holmium|Гольмий|Holmium|overworld
+erbium|Эрбий|Erbium|overworld
+thulium|Тулий|Thulium|overworld
+ytterbium|Иттербий|Ytterbium|overworld
+lutetium|Лютеций|Lutetium|overworld
+actinium|Актиний|Actinium|overworld
+thorium|Торий|Thorium|overworld
+protactinium|Протактиний|Protactinium|overworld
+neptunium|Нептуний|Neptunium|overworld
+plutonium|Плутоний|Plutonium|overworld
+americium|Америций|Americium|overworld
+curium|Кюрий|Curium|overworld
+berkelium|Берклий|Berkelium|overworld
+californium|Калифорний|Californium|overworld
+einsteinium|Эйнштейний|Einsteinium|overworld
+fermium|Фермий|Fermium|overworld
+mendelevium|Менделевий|Mendelevium|overworld
+nobelium|Нобелий|Nobelium|overworld
+lawrencium|Лоуренсий|Lawrencium|overworld
+francium|Франций|Francium|overworld
+potassium|Калий|Potassium|overworld
+sodium|Натрий|Sodium|overworld
+calcium|Кальций|Calcium|overworld
+radium|Радий|Radium|overworld
+rutherfordium|Резерфордий|Rutherfordium|overworld
+dubnium|Дубний|Dubnium|overworld
+seaborgium|Сиборгий|Seaborgium|overworld
+bohrium|Борий|Bohrium|overworld
+hassium|Хассий|Hassium|overworld
+iron|Железо|Iron|overworld
+copper|Медь|Copper|overworld
+gold|Золото|Gold|overworld
+manganese|Марганец|Manganese|overworld
+mercury|Ртуть|Mercury|overworld
+cadmium|Кадмий|Cadmium|overworld
+rubidium|Рубидий|Rubidium|overworld
+polonium|Полоний|Polonium|overworld
+arsenic|Мышьяк|Arsenic|overworld
+silicon|Кремний|Silicon|overworld
+boron|Бор|Boron|overworld
+copernicium|Коперниций|Copernicium|overworld
+darmstadtium|Дармштадий|Darmstadtium|overworld
+flerovium|Флеровий|Flerovium|overworld
+livermorium|Ливерморий|Livermorium|overworld
+meitnerium|Мейтнерий|Meitnerium|overworld
+moscovium|Московий|Moscovium|overworld
+nihonium|Нихоний|Nihonium|overworld
+roentgenium|Рентгений|Roentgenium|overworld
+technetium|Технеций|Technetium|overworld"""
 MINERAL_ROWS="""sulfur|Сера|Sulfur|overworld
 graphite|Графит|Graphite|overworld
 bauxite|Боксит|Bauxite|overworld
@@ -105,18 +125,18 @@ barite|Барит|Barite|overworld
 calcite|Кальцит|Calcite|overworld
 borax|Бура|Borax|overworld
 sylvite|Сильвин|Sylvite|overworld
-rutile|Рутил|Rutile|nether
-ilmenite|Ильменит|Ilmenite|nether
-zircon_sand|Цирконовый минерал|Zircon Mineral|nether
-monazite|Монацит|Monazite|end
-celestite|Целестин|Celestite|end
-cryolite|Криолит|Cryolite|moon
-perchlorate|Перхлорат|Perchlorate|mars
-vanadinite|Ванадинит|Vanadinite|mars
-cinnabar|Киноварь|Cinnabar|venus
-realgar|Реальгар|Realgar|venus
-molybdenite|Молибденит|Molybdenite|mercury
-chromite|Хромит|Chromite|mercury"""
+rutile|Рутил|Rutile|overworld
+ilmenite|Ильменит|Ilmenite|overworld
+zircon_sand|Цирконовый минерал|Zircon Mineral|overworld
+monazite|Монацит|Monazite|overworld
+celestite|Целестин|Celestite|overworld
+cryolite|Криолит|Cryolite|overworld
+perchlorate|Перхлорат|Perchlorate|overworld
+vanadinite|Ванадинит|Vanadinite|overworld
+cinnabar|Киноварь|Cinnabar|overworld
+realgar|Реальгар|Realgar|overworld
+molybdenite|Молибденит|Molybdenite|overworld
+chromite|Хромит|Chromite|overworld"""
 CRYSTAL_ROWS="""amethyst|Аметист|Amethyst|overworld
 ruby|Рубин|Ruby|overworld
 sapphire|Сапфир|Sapphire|overworld
@@ -182,32 +202,12 @@ WORLD={
  "mars":("metalcore:planet/mars","metalcore:planet/mars_host",-32,96),
  "venus":("metalcore:planet/venus","metalcore:planet/venus_host",-16,112),
  "mercury":("metalcore:planet/mercury","metalcore:planet/mercury_host",-64,48)}
-NO_DUST={"uranium","platinum","iridium","osmium","tungsten","rhenium","hafnium","tantalum","promethium","actinium","protactinium","neptunium","plutonium","americium","californium","francium"}
 
 def rows(source):
     return [line.split("|") for line in source.strip().splitlines() if line.strip()]
 def colour(i,s=0.42,v=0.86):
     r,g,b=colorsys.hsv_to_rgb((i*0.61803398875)%1,s,v)
     return "#%02X%02X%02X"%(int(r*255),int(g*255),int(b*255))
-def make_catalog():
-    metals=[]
-    for i,(ident,ru,en,world) in enumerate(rows(METAL_ROWS)):
-        biome,host,y0,y1=WORLD[world]
-        metals.append(dict(id=ident,ru=ru,en=en,color=colour(i),dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,tool_tier="iron" if i<18 else "diamond"))
-    minerals=[]
-    for i,(ident,ru,en,world) in enumerate(rows(MINERAL_ROWS)):
-        biome,host,y0,y1=WORLD[world]
-        minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+85,0.5,0.82),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,tool_tier="iron" if i<8 else "diamond"))
-    crystals=[]
-    for i,(ident,ru,en,world) in enumerate(rows(CRYSTAL_ROWS)):
-        biome,host,y0,y1=WORLD[world]
-        crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+140,0.55,0.9),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,tool_tier="iron" if i<6 else "diamond"))
-    alloys=[]
-    for i,(ident,ru,en,parts) in enumerate(rows(ALLOY_ROWS)):
-        comp=[dict(metal=p.split(":")[0],parts=int(p.split(":")[1])) for p in parts.split(",")]
-        alloys.append(dict(id=ident,ru=ru,en=en,color=colour(i+190,0.34,0.88),composition=comp))
-    return dict(schema_version=1,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys)
-
 def write_json(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -332,7 +332,7 @@ def gen_resources(data):
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
-        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Наггет "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
+        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Самородок "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+m["ru"]; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
@@ -585,48 +585,35 @@ def metal_tool_tier(ident):
     if ident in DIAMOND_TOOL_METALS:
         return "diamond"
     return "iron"
-METAL_ROWS += """
-iron|Железо|Iron|overworld
-copper|Медь|Copper|overworld
-gold|Золото|Gold|overworld
-manganese|Марганец|Manganese|overworld
-mercury|Ртуть|Mercury|nether
-cadmium|Кадмий|Cadmium|overworld
-rubidium|Рубидий|Rubidium|venus
-polonium|Полоний|Polonium|mars
-arsenic|Мышьяк|Arsenic|nether
-silicon|Кремний|Silicon|end
-boron|Бор|Boron|end
-"""
+
 def make_catalog():
     metals=[]
-    for i,(ident,ru,en,world) in enumerate(rows(METAL_ROWS)):
-        biome,host,y0,y1=WORLD[world]
+    for i,(ident,ru,en,_old_world) in enumerate(rows(METAL_ROWS)):
+        biome,host,y0,y1=WORLD["overworld"]
         metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
-            dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,
+            dust=True,world="overworld",biome_tag=biome,host_tag=host,
             y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,
             tool_tier=metal_tool_tier(ident),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
-    planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
-        "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
-    mineral_src=rows(MINERAL_ROWS); crystal_src=rows(CRYSTAL_ROWS)
-    minerals=[]; crystals=[]
-    for i,(ident,ru,en,world) in enumerate(mineral_src):
-        biome,host,y0,y1=WORLD[world]
+    mineral_src=rows(MINERAL_ROWS)
+    minerals=[]
+    for i,(ident,ru,en,_old_world) in enumerate(mineral_src):
+        biome,host,y0,y1=WORLD["overworld"]
         minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
-            world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,tool_tier=("stone" if world=="overworld" and i<6 else ("iron" if world=="overworld" else "diamond")),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
-    for p,(pru,pen) in planets.items():
-        biome,host,y0,y1=WORLD[p]
-        for i,(ident,ru,en,_) in enumerate(mineral_src):
-            minerals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
-                color=colour(i+300,0.5,0.82),world=p,biome_tag=biome,host_tag=host,
-                y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=6+i%5,
-                rarity=3+i%12,tool_tier="diamond",hardness=3.5+(i%5)*0.55,resistance=5.0+(i%5)*0.8))
+            world="overworld",biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
+            vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,
+            tool_tier=("stone" if i<6 else "diamond"),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
+    crystal_src=rows(CRYSTAL_ROWS)
+    crystals=[]
     for i,(ident,ru,en,world) in enumerate(crystal_src):
         biome,host,y0,y1=WORLD[world]
         crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+230,0.55,0.9),
             world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
+            vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,
+            tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),
+            hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
+    # Crystal catalogue and its existing world distribution are intentionally unchanged.
+    planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
+        "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(crystal_src):
@@ -688,8 +675,18 @@ def make_catalog():
 def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
     if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
-    if len(data["metals"])<90 or len(data["mineral_dusts"])<100 or len(data["crystals"])<100:
-        raise ValueError("resource catalogue is below Arcon 0.4.0 minimum size")
+    if len(data["metals"]) != 99:
+        raise ValueError(f"Arcon 0.5.2 requires exactly 99 metals, found {len(data['metals'])}")
+    if len(data["mineral_dusts"]) != 24:
+        raise ValueError(f"Arcon 0.5.2 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
+    if len(data["crystals"]) < 100:
+        raise ValueError("crystal catalogue was unexpectedly reduced; crystal work is deferred")
+    if any(not metal.get("dust") for metal in data["metals"]):
+        raise ValueError("every Arcon 0.5.2 metal must have a dust item")
+    if any(ore["world"] != "overworld" for ore in data["metals"] + data["mineral_dusts"]):
+        raise ValueError("current metal and natural mineral rosters must be Overworld-only")
+    if any("_planetary_" in ore["id"] for ore in data["mineral_dusts"]):
+        raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.2")
     if len(data["alloys"])<900: raise ValueError("alloy catalogue is below ~1000 entries")
     metal_ids={x["id"] for x in data["metals"]}
     tier1={x["id"] for x in data["alloys"] if x.get("tier")==1}

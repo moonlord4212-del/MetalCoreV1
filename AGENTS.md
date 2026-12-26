@@ -8,8 +8,22 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.0.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.2.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
+
+## Current active milestone — Arcon 0.5.2
+
+- Active branch: `feature/arcon-0.5.2`, based on verified commit `9ce2ebc90b249087896f09c170372bc9a6065120`.
+- Current source-of-truth roster: exactly 99 metals and 24 natural mineral-dust resources. Historical 89/90/120 metal/mineral counts are not current targets.
+- All 99 metals have matching metal dust. No legacy `NO_DUST` exclusions are allowed.
+- During the current base-world milestone, all metals and natural mineral-dust ores are generated only in the Overworld. No planetary duplicate resource IDs are allowed for these families.
+- One material has one registry ID and one texture reused across dimensions if/when later world content is added. Do not infer future planet resource distribution; the user will direct it separately.
+- Crystal catalogue and crystal behavior are explicitly deferred and must remain unchanged during current metal/mineral work.
+- Russian UI terminology is `самородок`; preserve technical registry IDs ending in `_nugget`.
+- Metal-chain scope includes ore, raw metal chunk, smelting, ingot, nugget, storage block, metal dust, and downstream metal equipment. Preserve the established Silk Touch ore-block drop behavior from 0.5.0.
+- Do not add unrequested machinery, gears, panels, or unrelated intermediate items. Pressed metal is currently a simple two-ingot crafting product; do not expand it into a machine system.
+- Creative tab organization follows the user's current 0.5.2 instructions, not conflicting historical 0.4.x/0.5.0 tab rules.
+- Do not generate or edit crystal textures until the user supplies them.
 
 ## Preserved Arcon resource foundation (0.4.0–0.4.2)
 - Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Arcon 0.4.3 must continue from the verified 0.4.2 baseline and preserve its accepted resource catalogues, recipes, tabs, and world generation.

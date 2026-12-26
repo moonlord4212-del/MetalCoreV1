@@ -69,8 +69,12 @@ def validate(jar):
             if enchantment.get("max_level") not in (1,10): errors.append("invalid enchantment max level: "+str(enchantment.get("id")))
             if len(enchantment.get("values",[]))!=enchantment.get("max_level"): errors.append("incorrect level progression length: "+str(enchantment.get("id")))
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
-        if len(metals)<90 or len(minerals)<100 or len(crystals)<100:
-            errors.append("Arcon 0.4.0 resource catalogue is below required scale")
+        if len(metals) != 99: errors.append(f"Arcon 0.5.2 requires 99 metals, found {len(metals)}")
+        if len(minerals) != 24: errors.append(f"Arcon 0.5.2 requires 24 natural mineral dusts, found {len(minerals)}")
+        if len(crystals) < 100: errors.append("crystal catalogue was unexpectedly reduced")
+        if any(not m.get("dust") for m in metals): errors.append("every base metal must have a dust item")
+        if any(m.get("world") != "overworld" for m in metals + minerals): errors.append("metals and natural minerals must be Overworld-only")
+        if any("_planetary_" in m.get("id", "") for m in minerals): errors.append("planetary mineral duplicates are forbidden")
         if len(alloys)<900: errors.append("Arcon 0.4.0 alloy catalogue is below ~1000 entries")
         if len({x["id"] for x in metals+minerals+crystals+alloys}) != len(metals)+len(minerals)+len(crystals)+len(alloys):
             errors.append("duplicate resource catalogue IDs")
