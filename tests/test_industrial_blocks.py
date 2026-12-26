@@ -157,7 +157,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
                 state = json.loads(blockstates.read_text(encoding="utf-8"))
                 self.assertEqual(len(state["multipart"]), 7)
                 self.assertEqual(state["multipart"][0]["apply"]["model"], "metalcore:block/energy_cable_core")
-                conditions = {entry["when"]: entry["apply"]["model"] for entry in state["multipart"][1:]}
+                conditions = {next(iter(entry["when"])): entry["apply"]["model"] for entry in state["multipart"][1:]}
                 self.assertEqual(set(conditions), {"north", "east", "south", "west", "up", "down"})
                 for direction in ("north", "east", "south", "west"):
                     model = json.loads((generate_catalog.OUT / f"assets/metalcore/models/block/energy_cable_{direction}.json").read_text(encoding="utf-8"))
