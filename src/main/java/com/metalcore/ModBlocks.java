@@ -22,6 +22,11 @@ public final class ModBlocks {
         for (String metal : GeneratedCatalog.METALS) {
             register(metal + "_block", true, 5.0F, 6.0F);
         }
+        register("coal_generator", true, 5.0F, 6.0F);
+        register("energy_cable", false, 2.0F, 3.0F);
+        register("fluid_pipe", false, 2.0F, 3.0F);
+        register("gas_pipe", false, 2.0F, 3.0F);
+        register("item_pipe", false, 2.0F, 3.0F);
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
