@@ -31,6 +31,11 @@ class Arcon052CatalogueTests(unittest.TestCase):
         self.assertEqual(generate_catalog.METAL_GENITIVE_RU["iridium"], "иридия")
         self.assertEqual(generate_catalog.METAL_GENITIVE_RU["copper"], "меди")
         self.assertEqual(generate_catalog.METAL_GENITIVE_RU["iron"], "железа")
+        self.assertEqual(set(generate_catalog.METAL_ADJECTIVE_RU), {m["id"] for m in self.catalogue["metals"]})
+        self.assertEqual(generate_catalog.adjective_form_ru("iridium", "helmet"), "иридиевый")
+        self.assertEqual(generate_catalog.adjective_form_ru("copper", "sword"), "медный")
+        self.assertEqual(generate_catalog.adjective_form_ru("copper", "pickaxe"), "медная")
+        self.assertEqual(generate_catalog.adjective_form_ru("silver", "leggings"), "серебряные")
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
             with patch.object(generate_catalog, "OUT", output):
@@ -43,8 +48,11 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 "item.metalcore.iridium_plate": "Пластина иридия",
                 "block.metalcore.iridium_ore": "Руда: иридия",
                 "block.metalcore.iridium_block": "Блок иридия",
-                "item.metalcore.iridium_helmet": "Шлем из иридия",
-                "item.metalcore.copper_sword": "Меч из меди",
+                "item.metalcore.iridium_helmet": "Иридиевый шлем",
+                "item.metalcore.copper_sword": "Медный меч",
+                "item.metalcore.copper_pickaxe": "Медная кирка",
+                "item.metalcore.silver_leggings": "Серебряные поножи",
+                "item.metalcore.tin_boots": "Оловянные ботинки",
             }
             for key, value in expected.items():
                 with self.subTest(key=key):
