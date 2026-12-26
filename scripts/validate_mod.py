@@ -7,6 +7,12 @@ from PIL import Image
 
 EXPECTED_CRYSTAL_IDS = set(['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal'])
 
+CREATIVE_TAB_IDS = (
+    "ores", "ingots", "dust", "crystals", "blocks", "alloys",
+    "melee_weapons", "ranged_weapons", "tools", "armor",
+    "ammunition", "enchantment_books",
+)
+
 def validate_localizations(en, ru, required_keys):
     """Check locale parity, non-empty values, format placeholders, and required registry names."""
     errors=[]
@@ -166,8 +172,8 @@ def validate(jar):
                     ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
                     if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
         tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
-        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"firearms",b"enchantment_books"):
-            if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
+        for tab in CREATIVE_TAB_IDS:
+            if tab.encode() not in tab_class: errors.append("missing Creative tab registry id: "+tab)
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
         item_model_ids={n.rsplit("/",1)[-1][:-5] for n in names
@@ -182,8 +188,7 @@ def validate(jar):
         for ident in enchant_ids:
             required_locales.add("enchantment.metalcore."+ident)
             required_locales.add("tooltip.metalcore.enchantment.description."+ident)
-        for tab in ("ores","ingots","alloys","blocks","dust","crystals",
-                    "melee_weapons","armor","tools","ammunition","firearms","enchantment_books"):
+        for tab in CREATIVE_TAB_IDS:
             required_locales.add("itemGroup.metalcore."+tab)
         for ident in ("bow_poison","bow_wither","bow_bleeding"):
             required_locales.add("effect.metalcore."+ident)
