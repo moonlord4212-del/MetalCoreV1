@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Validate the packaged Arcon 0.5.3 JAR against its embedded catalogue and texture manifest."""
 import argparse,hashlib,json,re,struct,sys,zipfile
+from io import BytesIO
 from pathlib import Path
+from PIL import Image
 
 EXPECTED_CRYSTAL_IDS = set(['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal'])
 
@@ -39,7 +41,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","assets/metalcore/models/item/ak47.mtl","assets/metalcore/models/item/ak47.obj","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -126,19 +128,34 @@ def validate(jar):
         for ident in block_ids:
             for p in (f"assets/metalcore/blockstates/{ident}.json",f"assets/metalcore/models/block/{ident}.json",f"assets/metalcore/textures/block/{ident}.png",f"data/metalcore/loot_tables/blocks/{ident}.json"):
                 if p not in have: errors.append("missing block resource: "+p)
-        # The AK-47 uses Forge's OBJ loader and a sibling material library.
+        # Validate the user-supplied Blockbench model export and its 32x32 UV atlas.
         try:
             ak47_model=json.loads(z.read("assets/metalcore/models/item/ak47.json"))
-            if ak47_model.get("loader") != "forge:obj" or ak47_model.get("model") != "metalcore:models/item/ak47.obj":
-                errors.append("AK-47 item model does not point to the Forge OBJ loader/model")
-            ak47_obj=z.read("assets/metalcore/models/item/ak47.obj").decode("utf-8")
-            ak47_mtl=z.read("assets/metalcore/models/item/ak47.mtl").decode("utf-8")
-            if "mtllib ak47.mtl" not in ak47_obj or "usemtl ak47_material" not in ak47_obj:
-                errors.append("AK-47 OBJ is missing its material library/material assignment")
-            if "newmtl ak47_material" not in ak47_mtl or "map_Kd metalcore:item/ak47" not in ak47_mtl:
-                errors.append("AK-47 MTL has an invalid material or texture reference")
+            if ak47_model.get("credit") != "AK-47":
+                errors.append("AK-47 model credit metadata is missing")
+            if ak47_model.get("texture_size") != [32,32]:
+                errors.append("AK-47 model texture_size must be 32x32")
+            ak47_textures=ak47_model.get("textures",{})
+            if ak47_textures.get("0") != "metalcore:item/ak47" or ak47_textures.get("particle") != "metalcore:item/ak47":
+                errors.append("AK-47 model texture references must use metalcore:item/ak47")
+            ak47_elements=ak47_model.get("elements",[])
+            if len(ak47_elements) != 31:
+                errors.append("AK-47 Blockbench model must retain all 31 geometry elements")
+            for element in ak47_elements:
+                for face in element.get("faces",{}).values():
+                    uv=face.get("uv")
+                    if face.get("texture") != "#0":
+                        errors.append("AK-47 face references an unexpected texture: "+str(element.get("name")))
+                        break
+                    if not isinstance(uv,list) or len(uv)!=4 or any(not isinstance(v,(int,float)) or v<0 or v>32 for v in uv):
+                        errors.append("AK-47 face has UV coordinates outside the 32x32 atlas: "+str(element.get("name")))
+                        break
+            ak47_display=ak47_model.get("display",{})
+            for transform in ("gui","firstperson_righthand","thirdperson_righthand"):
+                if transform not in ak47_display:
+                    errors.append("AK-47 item model is missing display transform: "+transform)
         except Exception as e:
-            errors.append("invalid AK-47 OBJ model resources: " + str(e))
+            errors.append("invalid AK-47 Blockbench model resources: " + str(e))
         # Model texture references must resolve.
         for n in names:
             if "/models/" not in n or not n.endswith(".json"): continue
@@ -478,11 +495,14 @@ def validate(jar):
                     elif "/textures/mob_effect/" in n:
                         expected_size=(18,18)
                     elif n.endswith("/textures/item/ak47.png"):
-                        expected_size=(128,128)
+                        expected_size=(32,32)
                     else:
                         expected_size=(16,16)
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
+                    if n.endswith("/textures/item/ak47.png"):
+                        with Image.open(BytesIO(z.read(n))) as ak47_texture:
+                            ak47_texture.verify()
                 except Exception: errors.append("invalid texture: "+n)
         # Alloy records are metadata only: no recipes and no natural ore blocks.
         for a in alloys:

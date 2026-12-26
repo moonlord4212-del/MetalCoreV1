@@ -1,8 +1,0 @@
-Model: Pixel AK-47
-Author: FireWarden
-Source: https://sketchfab.com/3d-models/pixel-ak-47-a0918a68c5d040a985f00ae4bd5bdb71
-License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
-License URL: https://creativecommons.org/licenses/by/4.0/
-
-Attribution:
-This work is based on "Pixel AK-47" (https://sketchfab.com/3d-models/pixel-ak-47-a0918a68c5d040a985f00ae4bd5bdb71) by FireWarden (https://sketchfab.com/FireWarden) licensed under CC-BY-4.0.
