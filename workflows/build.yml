@@ -1,0 +1,58 @@
+name: Build MetalCore
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'metalcore_project2.zip'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract project archive
+        run: |
+          mkdir -p extracted
+          unzip -q metalcore_project2.zip -d extracted
+          echo "Archive contents:"
+          find extracted -maxdepth 4 -type f | sort | head -200
+
+      - name: Locate Gradle wrapper
+        id: locate
+        shell: bash
+        run: |
+          WRAPPER="$(find "$GITHUB_WORKSPACE/extracted" -type f -name gradlew -print -quit)"
+          if [ -z "$WRAPPER" ]; then
+            echo "::error::No gradlew file found in the ZIP archive."
+            echo "Searching for Gradle build files:"
+            find "$GITHUB_WORKSPACE/extracted" -type f \( -name build.gradle -o -name build.gradle.kts \) -print
+            exit 1
+          fi
+          echo "dir=$(dirname "$WRAPPER")" >> "$GITHUB_OUTPUT"
+
+      - name: Build mod
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetalCore-build
+          path: ${{ steps.locate.outputs.dir }}/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
