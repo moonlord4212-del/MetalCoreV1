@@ -47,7 +47,7 @@ class FullTexturePackTests(unittest.TestCase):
             for name, size in expected.items():
                 if name == omit:
                     continue
-                actual_size = wrong_size if name == wrong_size[0] else size if False else size
+                actual_size = size
                 if wrong_size and name == wrong_size[0]:
                     actual_size = wrong_size[1]
                 archive.writestr(name, self.make_png(actual_size))
