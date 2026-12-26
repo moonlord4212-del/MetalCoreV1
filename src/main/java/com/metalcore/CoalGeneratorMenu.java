@@ -5,6 +5,8 @@ import java.util.Objects;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.ContainerData;
@@ -46,6 +48,32 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
 
     public int getHeatPercent() { return data.get(0) * 100 / CoalGeneratorBlockEntity.HEAT_UP_TICKS; }
     public int getOutputPerTick() { return data.get(3) * 20; }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        ItemStack empty = ItemStack.EMPTY;
+        if (index < 0 || index >= slots.size()) return empty;
+        Slot slot = slots.get(index);
+        if (slot == null || !slot.hasItem()) return empty;
+        ItemStack stack = slot.getItem();
+        ItemStack original = stack.copy();
+
+        if (index == 0) {
+            if (!moveItemStackTo(stack, 1, 37, true)) return empty;
+        } else if (stack.is(Items.COAL) || stack.is(Items.COAL_BLOCK)) {
+            if (!moveItemStackTo(stack, 0, 1, false)) return empty;
+        } else if (index < 28) {
+            if (!moveItemStackTo(stack, 28, 37, false)) return empty;
+        } else if (!moveItemStackTo(stack, 1, 28, false)) {
+            return empty;
+        }
+
+        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
+        else slot.setChanged();
+        if (stack.getCount() == original.getCount()) return empty;
+        slot.onTake(player, stack);
+        return original;
+    }
 
     @Override
     public boolean stillValid(Player player) {
