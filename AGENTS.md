@@ -38,7 +38,7 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Active milestone — Arcon 0.5.0 (Claude texture replacement first)
+## Historical release line — Arcon 0.5.0 (Claude texture replacement first)
 
 - Active branch: feature/arcon-0.5.0, based on the verified 0.4.9 Claude-armor integration head.
 - First block: replace generated procedural resource/tool sprites with the two approved Claude texture archives; preserve all 89 material sets and source PNG bytes; keep archive-only IDs in the JAR and report catalogue gaps.
@@ -93,7 +93,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.0.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.2.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.

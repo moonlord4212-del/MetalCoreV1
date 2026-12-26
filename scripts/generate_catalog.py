@@ -601,7 +601,7 @@ def make_catalog():
         minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
             world="overworld",biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
             vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,
-            tool_tier=("stone" if i<6 else "diamond"),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
+            tool_tier=("stone" if i<6 else "iron"),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
     crystal_src=rows(CRYSTAL_ROWS)
     crystals=[]
     for i,(ident,ru,en,world) in enumerate(crystal_src):
@@ -635,12 +635,14 @@ def make_catalog():
         ("spring","Пружинный","Spring"),
         ("chemical_resistant","Химически стойкий","Chemical-resistant")]
     alloys=[]
-    metal_pairs=set(); cursor=0; metal_count=len(metals)
+    metal_pairs=set(); cursor=0; metal_count=min(len(metals),90)
     while len(metal_pairs)<400:
         ai=(cursor*37+7)%metal_count
         bi=(ai+1+(cursor*53+13)%(metal_count-1))%metal_count
         metal_pairs.add(tuple(sorted((ai,bi))))
         cursor+=1
+    # Keep the already-established 0.5.0 alloy composition set stable while the 99-metal base roster is introduced.
+    # The user will direct any future expansion of alloy combinations separately.
     pairs=[(metals[a],metals[b]) for a,b in sorted(metal_pairs)]
     for i,(a,b) in enumerate(pairs):
         fid,fru,fen=families[i%len(families)]
