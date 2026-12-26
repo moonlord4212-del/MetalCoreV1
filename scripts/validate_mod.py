@@ -39,7 +39,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -335,8 +335,80 @@ def validate(jar):
                 if p not in have: errors.append("missing planet tag: "+p)
         # Every active texture source PNG must be present in the JAR byte-for-byte.
         # The dedicated dust pack supersedes the legacy dust icons in the resource pack.
-        manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
+        full_manifest_path="data/metalcore/catalog/claude_full_texture_manifest.json"
+        full_texture_destinations=set()
         claude_texture_dimensions={}
+        try:
+            full_manifest=json.loads(z.read(full_manifest_path).decode("utf-8"))
+            full_entries=full_manifest.get("entries",[])
+            if full_manifest.get("schema_version")!=1:
+                errors.append("unsupported full Claude texture manifest schema")
+            if (
+                full_manifest.get("source_sha256")!="5fbc12b63462ba99e184b17cde5c9292b63a602c70be20f2ba79f3bdc91ae39b"
+                or full_manifest.get("source_pngs")!=1779
+                or full_manifest.get("copied_pngs")!=1779
+                or full_manifest.get("family_png_counts")!={"metal":1683,"mineral":48,"crystal":48}
+            ):
+                errors.append("full Claude texture manifest has incorrect archive hash or PNG counts")
+            if (
+                len(full_manifest.get("metal_ids",[]))!=99
+                or len(full_manifest.get("mineral_ids",[]))!=24
+                or set(full_manifest.get("crystal_ids",[]))!=EXPECTED_CRYSTAL_IDS
+            ):
+                errors.append("full Claude texture manifest has incorrect material rosters")
+            expected_full_destinations=set()
+            for metal in metals:
+                ident=metal["id"]
+                expected_full_destinations.update(
+                    f"assets/metalcore/textures/item/{ident}_{suffix}.png"
+                    for suffix in ("ingot","nugget","dust","sword","pickaxe","axe","shovel","hoe",
+                                   "boots","leggings","chestplate","helmet")
+                )
+                expected_full_destinations.add(f"assets/metalcore/textures/item/raw_{ident}_chunk.png")
+                expected_full_destinations.update({
+                    f"assets/metalcore/textures/block/{ident}_ore.png",
+                    f"assets/metalcore/textures/block/{ident}_block.png",
+                    f"assets/metalcore/textures/models/armor/{ident}_layer_1.png",
+                    f"assets/metalcore/textures/models/armor/{ident}_layer_2.png",
+                })
+            for mineral in minerals:
+                ident=mineral["id"]
+                expected_full_destinations.update({
+                    f"assets/metalcore/textures/block/{ident}_ore.png",
+                    f"assets/metalcore/textures/item/{ident}_dust.png",
+                })
+            for crystal in crystals:
+                ident=crystal["id"]
+                expected_full_destinations.update({
+                    f"assets/metalcore/textures/block/{ident}_ore.png",
+                    f"assets/metalcore/textures/item/{ident}_crystal.png",
+                })
+            full_destinations=[entry.get("destination") for entry in full_entries]
+            if (
+                len(full_entries)!=1779
+                or len(full_destinations)!=len(set(full_destinations))
+                or set(full_destinations)!=expected_full_destinations
+            ):
+                errors.append("full Claude texture manifest does not cover the exact Arcon texture roster")
+            for entry in full_entries:
+                destination=entry.get("destination")
+                expected_hash=entry.get("sha256")
+                if not isinstance(destination,str) or not destination.startswith("assets/metalcore/textures/"):
+                    errors.append("invalid destination in full Claude texture manifest")
+                    continue
+                full_texture_destinations.add(destination)
+                dimensions=(entry.get("width"),entry.get("height"))
+                if not all(isinstance(value,int) and value>0 for value in dimensions):
+                    errors.append("invalid dimensions in full Claude texture manifest: "+destination)
+                else:
+                    claude_texture_dimensions[destination]=dimensions
+                if destination not in have:
+                    errors.append("missing full Claude texture in JAR: "+destination)
+                elif hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
+                    errors.append("full Claude texture bytes differ from source archive: "+destination)
+        except Exception as e:
+            errors.append("missing or invalid full Claude texture manifest: "+str(e))
+        manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
         try:
             manifest=json.loads(z.read(manifest_path).decode("utf-8"))
             entries=manifest.get("entries",[])
@@ -364,11 +436,11 @@ def validate(jar):
                 dimensions=(entry.get("width"),entry.get("height"))
                 if not all(isinstance(value,int) and value>0 for value in dimensions):
                     errors.append("invalid dimensions in Claude texture manifest: "+destination)
-                else:
+                elif destination not in full_texture_destinations:
                     claude_texture_dimensions[destination]=dimensions
                 if destination not in have:
                     errors.append("missing Claude texture in JAR: "+destination)
-                elif hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
+                elif destination not in full_texture_destinations and hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
                     errors.append("Claude texture bytes differ from source archive: "+destination)
             expected_archives={
                 "resources":"4d4f6b72d0f951ee0950e3bd64996115ebf3fc13204f638ca5a69a783009c1b3",
