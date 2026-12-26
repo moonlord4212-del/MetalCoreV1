@@ -48,6 +48,20 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 section = self.tabs[self.tabs.index(" " + constant + " ="):]
                 self.assertIn(f'withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "{previous}"))', section.split(".build()", 1)[0])
 
+    def test_pressed_metal_plate_has_no_crafting_recipe_yet(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                recipes = generate_catalog.OUT / "data/metalcore/recipes"
+                self.assertFalse((recipes / "iron_plate.json").exists())
+                self.assertFalse((recipes / "tin_plate.json").exists())
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
     def test_ingot_gui_model_presents_the_broad_face(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
