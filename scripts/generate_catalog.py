@@ -248,7 +248,7 @@ def block_model(i):
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
     write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
-MINERAL_DUST_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
+ORE_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
 
 def loot(i,drop,weighted_counts=None):
     if weighted_counts:
@@ -686,9 +686,9 @@ def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
     if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
     if len(data["metals"]) != 99:
-        raise ValueError(f"Arcon 0.5.2 requires exactly 99 metals, found {len(data['metals'])}")
+        raise ValueError(f"Arcon 0.5.3 requires exactly 99 metals, found {len(data['metals'])}")
     if len(data["mineral_dusts"]) != 24:
-        raise ValueError(f"Arcon 0.5.2 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
+        raise ValueError(f"Arcon 0.5.3 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
     expected_crystal_ids = ['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal']
     actual_crystal_ids = {x["id"] for x in data["crystals"]}
     if actual_crystal_ids != set(expected_crystal_ids):
@@ -696,11 +696,11 @@ def validate(data):
         unexpected = sorted(actual_crystal_ids - set(expected_crystal_ids))
         raise ValueError(f"crystal roster mismatch: missing={missing}, unexpected={unexpected}")
     if any(not metal.get("dust") for metal in data["metals"]):
-        raise ValueError("every Arcon 0.5.2 metal must have a dust item")
+        raise ValueError("every Arcon 0.5.3 metal must have a dust item")
     if any(ore["world"] != "overworld" for ore in data["metals"] + data["mineral_dusts"]):
         raise ValueError("current metal and natural mineral rosters must be Overworld-only")
     if any("_planetary_" in ore["id"] for ore in data["mineral_dusts"]):
-        raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.2")
+        raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.3")
     if len(data["alloys"])<900: raise ValueError("alloy catalogue is below ~1000 entries")
     metal_ids={x["id"] for x in data["metals"]}
     tier1={x["id"] for x in data["alloys"] if x.get("tier")==1}
