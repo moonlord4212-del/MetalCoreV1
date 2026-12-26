@@ -151,5 +151,23 @@ public final class ModCreativeTabs {
         return stack;
     }
 
+    // New industrial categories are deliberately appended after the existing twelve tabs.
+    public static final RegistryObject<CreativeModeTab> INDUSTRIAL_BLOCKS = CREATIVE_TABS.register("industrial_blocks", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.industrial_blocks"))
+            .icon(() -> new ItemStack(ModItems.get("coal_generator").get()))
+            .displayItems((p, o) -> o.accept(ModItems.get("coal_generator").get()))
+            .build());
+
+    public static final RegistryObject<CreativeModeTab> PIPES = CREATIVE_TABS.register("pipes", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.metalcore.pipes"))
+            .icon(() -> new ItemStack(ModItems.get("energy_cable").get()))
+            .displayItems((p, o) -> {
+                o.accept(ModItems.get("energy_cable").get());
+                o.accept(ModItems.get("fluid_pipe").get());
+                o.accept(ModItems.get("gas_pipe").get());
+                o.accept(ModItems.get("item_pipe").get());
+            })
+            .build());
+
     private ModCreativeTabs() {}
 }
