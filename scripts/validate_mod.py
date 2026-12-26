@@ -10,7 +10,7 @@ EXPECTED_CRYSTAL_IDS = set(['amethyst','ruby','sapphire','topaz','emeraldine','g
 CREATIVE_TAB_IDS = (
     "ores", "ingots", "dust", "crystals", "blocks", "alloys",
     "melee_weapons", "ranged_weapons", "tools", "armor",
-    "ammunition", "enchantment_books",
+    "ammunition", "enchantment_books", "industrial_blocks", "pipes",
 )
 
 AK47_DISPLAY_EXPECTATIONS = {
@@ -343,6 +343,7 @@ def validate(jar):
             expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
         expected.update(m["id"]+"_ore_smelting" for m in minerals+crystals)
+        expected.add("coal_generator")
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
