@@ -178,7 +178,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -346,6 +346,25 @@ def validate(jar):
         expected.add("coal_generator")
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
+        generator_recipe_path="data/metalcore/recipes/coal_generator.json"
+        if generator_recipe_path in have:
+            try:
+                generator_recipe=json.loads(z.read(generator_recipe_path))
+                if generator_recipe.get("pattern") != ["IOI","OBO","COC"]:
+                    errors.append("coal generator recipe must use iron/obsidian, blast furnace centre, copper/obsidian/copper bottom row")
+                expected_generator_key={"I":{"item":"minecraft:iron_block"},"O":{"item":"minecraft:obsidian"},
+                                        "B":{"item":"minecraft:blast_furnace"},"C":{"item":"minecraft:copper_block"}}
+                if generator_recipe.get("key") != expected_generator_key:
+                    errors.append("coal generator recipe ingredients do not match the approved recipe")
+                if generator_recipe.get("result",{}).get("item") != "metalcore:coal_generator":
+                    errors.append("coal generator recipe output is incorrect")
+            except Exception as error:
+                errors.append("invalid coal generator recipe: "+str(error))
+        for texture in ("coal_generator_front.png","coal_generator_front_on.png","coal_generator_back.png",
+                        "coal_generator_top.png","coal_generator_side.png","energy_cable.png",
+                        "fluid_pipe.png","gas_pipe.png","item_pipe.png"):
+            if "assets/metalcore/textures/block/"+texture not in have:
+                errors.append("missing industrial texture: "+texture)
         for m in metal_ids:
             for suffix in ("ore_smelting","raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
                 name=f"data/metalcore/recipes/{m}_{suffix}.json"
