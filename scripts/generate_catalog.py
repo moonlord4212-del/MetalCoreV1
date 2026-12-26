@@ -310,6 +310,119 @@ METAL_GENITIVE_RU = {
     "technetium": "технеция"
 }
 
+METAL_ADJECTIVE_RU = {
+    "tin": "оловянный",
+    "zinc": "цинковый",
+    "silver": "серебряный",
+    "aluminum": "алюминиевый",
+    "nickel": "никелевый",
+    "cobalt": "кобальтовый",
+    "chromium": "хромовый",
+    "titanium": "титановый",
+    "tungsten": "вольфрамовый",
+    "lead": "свинцовый",
+    "lithium": "литиевый",
+    "magnesium": "магниевый",
+    "platinum": "платиновый",
+    "uranium": "урановый",
+    "iridium": "иридиевый",
+    "osmium": "осмиевый",
+    "palladium": "палладиевый",
+    "vanadium": "ванадиевый",
+    "molybdenum": "молибденовый",
+    "bismuth": "висмутовый",
+    "scandium": "скандиевый",
+    "yttrium": "иттриевый",
+    "zirconium": "циркониевый",
+    "niobium": "ниобиевый",
+    "ruthenium": "рутениевый",
+    "rhodium": "родиевый",
+    "hafnium": "гафниевый",
+    "tantalum": "танталовый",
+    "rhenium": "рениевый",
+    "gallium": "галлиевый",
+    "indium": "индиевый",
+    "thallium": "таллиевый",
+    "germanium": "германиевый",
+    "antimony": "сурьмяный",
+    "tellurium": "теллуровый",
+    "selenium": "селеновый",
+    "beryllium": "бериллиевый",
+    "strontium": "стронциевый",
+    "barium": "бариевый",
+    "cesium": "цезиевый",
+    "lanthanum": "лантановый",
+    "cerium": "цериевый",
+    "praseodymium": "празеодимовый",
+    "neodymium": "неодимовый",
+    "promethium": "прометиевый",
+    "samarium": "самариевый",
+    "europium": "европиевый",
+    "gadolinium": "гадолиниевый",
+    "terbium": "тербиевый",
+    "dysprosium": "диспрозиевый",
+    "holmium": "гольмиевый",
+    "erbium": "эрбиевый",
+    "thulium": "тулиевый",
+    "ytterbium": "иттербиевый",
+    "lutetium": "лютециевый",
+    "actinium": "актиниевый",
+    "thorium": "ториевый",
+    "protactinium": "протактиниевый",
+    "neptunium": "нептуниевый",
+    "plutonium": "плутониевый",
+    "americium": "америциевый",
+    "curium": "кюриевый",
+    "berkelium": "берклиевый",
+    "californium": "калифорниевый",
+    "einsteinium": "эйнштейниевый",
+    "fermium": "фермиевый",
+    "mendelevium": "менделевиевый",
+    "nobelium": "нобелиевый",
+    "lawrencium": "лоуренсиевый",
+    "francium": "франциевый",
+    "potassium": "калиевый",
+    "sodium": "натриевый",
+    "calcium": "кальциевый",
+    "radium": "радиевый",
+    "rutherfordium": "резерфордиевый",
+    "dubnium": "дубниевый",
+    "seaborgium": "сиборгиевый",
+    "bohrium": "бориевый",
+    "hassium": "хассиевый",
+    "iron": "железный",
+    "copper": "медный",
+    "gold": "золотой",
+    "manganese": "марганцевый",
+    "mercury": "ртутный",
+    "cadmium": "кадмиевый",
+    "rubidium": "рубидиевый",
+    "polonium": "полониевый",
+    "arsenic": "мышьяковый",
+    "silicon": "кремниевый",
+    "boron": "борный",
+    "copernicium": "копернициевый",
+    "darmstadtium": "дармштадтиевый",
+    "flerovium": "флеровиевый",
+    "livermorium": "ливермориевый",
+    "meitnerium": "мейтнериевый",
+    "moscovium": "московиевый",
+    "nihonium": "нихониевый",
+    "roentgenium": "рентгениевый",
+    "technetium": "технециевый"
+}
+
+def adjective_form_ru(ident, suffix):
+    adjective = METAL_ADJECTIVE_RU[ident]
+    if suffix in ("helmet", "chestplate", "sword"):
+        return adjective
+    if suffix in ("leggings", "boots"):
+        return adjective[:-2] + ("ие" if adjective.endswith("ий") else "ые")
+    if suffix in ("pickaxe", "axe", "shovel", "hoe"):
+        return adjective[:-2] + ("яя" if adjective.endswith("ий") else "ая")
+    raise ValueError("unknown equipment suffix: " + suffix)
+
+
 
 def rows(source):
     return [line.split("|") for line in source.strip().splitlines() if line.strip()]
@@ -535,7 +648,7 @@ def gen_resources(data):
             else:
                 item_model(item_id)
             en["item.metalcore."+item_id]=metal["en"]+" "+suffix.title()
-            ru["item.metalcore."+item_id]=ru_parts[suffix].capitalize()+" из "+METAL_GENITIVE_RU[ident]
+            ru["item.metalcore."+item_id]=adjective_form_ru(ident,suffix).capitalize()+" "+ru_parts[suffix]
             key={"I":item_ref(ident+"_ingot")}
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
