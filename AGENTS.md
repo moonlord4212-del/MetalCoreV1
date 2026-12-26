@@ -8,8 +8,22 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.0.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.2.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
+
+## Current active milestone — Arcon 0.5.2
+
+- Active branch: `feature/arcon-0.5.2`, based on verified commit `9ce2ebc90b249087896f09c170372bc9a6065120`.
+- Current source-of-truth roster: exactly 99 metals and 24 natural mineral-dust resources. Historical 89/90/120 metal/mineral counts are not current targets.
+- All 99 metals have matching metal dust. No legacy `NO_DUST` exclusions are allowed.
+- During the current base-world milestone, all metals and natural mineral-dust ores are generated only in the Overworld. No planetary duplicate resource IDs are allowed for these families.
+- One material has one registry ID and one texture reused across dimensions if/when later world content is added. Do not infer future planet resource distribution; the user will direct it separately.
+- Crystal catalogue and crystal behavior are explicitly deferred and must remain unchanged during current metal/mineral work.
+- Russian UI terminology is `самородок`; preserve technical registry IDs ending in `_nugget`.
+- Metal-chain scope includes ore, raw metal chunk, smelting, ingot, nugget, storage block, metal dust, and downstream metal equipment. Preserve the established Silk Touch ore-block drop behavior from 0.5.0.
+- Do not add unrequested machinery, gears, panels, or unrelated intermediate items. Pressed-metal plates remain outside the ingot Creative tab. In Arcon 0.5.2, each plate has a temporary 2×2 recipe using four matching ingots; replace this placeholder with production through the dedicated block station when the user directs it.
+- Creative tab organization follows the user's current 0.5.2 instructions, not conflicting historical 0.4.x/0.5.0 tab rules.
+- Do not generate or edit crystal textures until the user supplies them.
 
 ## Preserved Arcon resource foundation (0.4.0–0.4.2)
 - Do not migrate old 0.3.x catalogues, IDs, counts, recipes, tabs, or worldgen records automatically. Arcon 0.4.3 must continue from the verified 0.4.2 baseline and preserve its accepted resource catalogues, recipes, tabs, and world generation.
@@ -24,7 +38,7 @@
 - Catalogues are extensible. Counts are current starting content, not immutable targets.
 - Use only the approved 16x16 shape templates in assets/reference. Do not silently substitute unrelated old infographic assets.
 
-## Active milestone — Arcon 0.5.0 (Claude texture replacement first)
+## Historical release line — Arcon 0.5.0 (Claude texture replacement first)
 
 - Active branch: feature/arcon-0.5.0, based on the verified 0.4.9 Claude-armor integration head.
 - First block: replace generated procedural resource/tool sprites with the two approved Claude texture archives; preserve all 89 material sets and source PNG bytes; keep archive-only IDs in the JAR and report catalogue gaps.
@@ -79,7 +93,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.0.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.2.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.

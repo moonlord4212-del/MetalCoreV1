@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.5.0 JAR against its embedded catalogue and Claude texture manifest."""
+"""Validate the packaged Arcon 0.5.2 JAR against its embedded catalogue and Claude texture manifest."""
 import argparse,hashlib,json,re,struct,sys,zipfile
 from pathlib import Path
 
@@ -69,8 +69,12 @@ def validate(jar):
             if enchantment.get("max_level") not in (1,10): errors.append("invalid enchantment max level: "+str(enchantment.get("id")))
             if len(enchantment.get("values",[]))!=enchantment.get("max_level"): errors.append("incorrect level progression length: "+str(enchantment.get("id")))
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
-        if len(metals)<90 or len(minerals)<100 or len(crystals)<100:
-            errors.append("Arcon 0.4.0 resource catalogue is below required scale")
+        if len(metals) != 99: errors.append(f"Arcon 0.5.2 requires 99 metals, found {len(metals)}")
+        if len(minerals) != 24: errors.append(f"Arcon 0.5.2 requires 24 natural mineral dusts, found {len(minerals)}")
+        if len(crystals) < 100: errors.append("crystal catalogue was unexpectedly reduced")
+        if any(not m.get("dust") for m in metals): errors.append("every base metal must have a dust item")
+        if any(m.get("world") != "overworld" for m in metals + minerals): errors.append("metals and natural minerals must be Overworld-only")
+        if any("_planetary_" in m.get("id", "") for m in minerals): errors.append("planetary mineral duplicates are forbidden")
         if len(alloys)<900: errors.append("Arcon 0.4.0 alloy catalogue is below ~1000 entries")
         if len({x["id"] for x in metals+minerals+crystals+alloys}) != len(metals)+len(minerals)+len(crystals)+len(alloys):
             errors.append("duplicate resource catalogue IDs")
@@ -159,6 +163,7 @@ def validate(jar):
         for m in metal_ids:
             expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
+        expected.update(m["id"]+"_ore_smelting" for m in minerals)
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
@@ -172,7 +177,7 @@ def validate(jar):
                 elif suffix in ("raw_chunk_smelting","raw_chunk_blasting"):
                     if r.get("ingredient",{}).get("item")!="metalcore:raw_"+m+"_chunk" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect smelting recipe: "+name)
                 elif suffix=="plate":
-                    if r.get("pattern")!=["II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect plate recipe: "+name)
+                    if r.get("pattern")!=["II","II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect temporary 2x2 plate recipe: "+name)
                 elif suffix=="ingot_to_nuggets":
                     if r.get("pattern")!=["III","III","III"] or r.get("result",{}).get("item")!="metalcore:"+m+"_nugget" or r.get("result",{}).get("count")!=9: errors.append("incorrect nugget recipe: "+name)
                 elif suffix=="nuggets_to_ingot":
@@ -181,6 +186,22 @@ def validate(jar):
                     if r.get("result",{}).get("item")!="metalcore:"+m+"_block": errors.append("incorrect storage block recipe: "+name)
                 elif suffix=="block_to_ingots":
                     if r.get("ingredients",[{}])[0].get("item")!="metalcore:"+m+"_block" or r.get("result",{}).get("count")!=9: errors.append("incorrect reverse storage recipe: "+name)
+        # Natural mineral ore smelting is deterministic: one intact ore block -> one matching dust.
+        for mineral in minerals:
+            ident=mineral["id"]
+            name=f"data/metalcore/recipes/{ident}_ore_smelting.json"
+            if name not in have:
+                errors.append("missing natural mineral ore smelting recipe: "+ident)
+                continue
+            try:
+                recipe=json.loads(z.read(name))
+                if (recipe.get("type")!="minecraft:smelting"
+                        or recipe.get("ingredient",{}).get("item")!="metalcore:"+ident+"_ore"
+                        or recipe.get("result")!="metalcore:"+ident+"_dust"
+                        or recipe.get("cookingtime")!=200):
+                    errors.append("natural mineral ore must smelt to exactly one matching dust: "+ident)
+            except Exception as e:
+                errors.append("invalid natural mineral ore smelting recipe: "+ident+": "+str(e))
         # Equipment crafting: each metal uses its own ingots; tool handles use vanilla sticks.
         for metal in metals:
             ident=metal["id"]
@@ -256,21 +277,45 @@ def validate(jar):
                 try:
                     loot=json.loads(z.read(loot_path))
                     if "metalcore:"+drops[block] not in json.dumps(loot): errors.append("incorrect ore drop: "+block)
-                except Exception: pass
+                    if ident in {m["id"] for m in minerals}:
+                        expected_mineral_loot={
+                            "type":"minecraft:block",
+                            "pools":[{"rolls":1,"entries":[
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_dust","weight":80,
+                                 "functions":[{"function":"minecraft:set_count","count":1}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_dust","weight":15,
+                                 "functions":[{"function":"minecraft:set_count","count":2}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_dust","weight":5,
+                                 "functions":[{"function":"minecraft:set_count","count":3}]}
+                            ]}]
+                        }
+                        if loot != expected_mineral_loot:
+                            errors.append("mineral ore must use fixed 80/15/5 dust distribution: "+ident)
+                except Exception as e:
+                    errors.append("invalid ore loot table: "+block+": "+str(e))
         for planet in ("moon","mars","venus","mercury"):
             for p in (f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",f"data/metalcore/tags/blocks/planet/{planet}_host.json"):
                 if p not in have: errors.append("missing planet tag: "+p)
-        # Every Claude source PNG must be present in the JAR byte-for-byte.
+        # Every active texture source PNG must be present in the JAR byte-for-byte.
+        # The dedicated dust pack supersedes the legacy dust icons in the resource pack.
         manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
         claude_texture_dimensions={}
         try:
             manifest=json.loads(z.read(manifest_path).decode("utf-8"))
             entries=manifest.get("entries",[])
-            if manifest.get("schema_version")!=1: errors.append("unsupported Claude texture manifest schema")
-            if manifest.get("resource_pngs")!=534 or manifest.get("tool_pngs")!=445 or manifest.get("copied_pngs")!=979:
+            if manifest.get("schema_version")!=2: errors.append("unsupported Claude texture manifest schema")
+            if (
+                manifest.get("resource_pngs")!=534
+                or manifest.get("tool_pngs")!=445
+                or manifest.get("dust_pngs")!=123
+                or manifest.get("copied_pngs")!=1013
+                or manifest.get("superseded_resource_dust_pngs")!=89
+            ):
                 errors.append("Claude texture manifest has incorrect source PNG counts")
-            if len(manifest.get("material_ids",[]))!=89: errors.append("Claude texture manifest must preserve all 89 material IDs")
-            if len(entries)!=979: errors.append("Claude texture manifest must list all 979 PNGs")
+            if len(manifest.get("material_ids",[]))!=89: errors.append("Claude texture manifest must preserve all 89 legacy material IDs")
+            if len(manifest.get("dust_metal_ids",[]))!=99: errors.append("Claude dust manifest must include all 99 metal dust IDs")
+            if len(manifest.get("dust_mineral_ids",[]))!=24: errors.append("Claude dust manifest must include all 24 mineral dust IDs")
+            if len(entries)!=1013: errors.append("Claude texture manifest must list all 1013 active PNGs")
             destinations=[entry.get("destination") for entry in entries]
             if len(destinations)!=len(set(destinations)): errors.append("duplicate destination in Claude texture manifest")
             for entry in entries:
@@ -291,6 +336,7 @@ def validate(jar):
             expected_archives={
                 "resources":"4d4f6b72d0f951ee0950e3bd64996115ebf3fc13204f638ca5a69a783009c1b3",
                 "tools":"06877d8af3e4169258dfe89f5ed0778a7c7675603f6b01024e74ef3c6441e996",
+                "dust":"97d56524a78a8d3481a25d30f119a81936ab05babcd3858ee62cddcc17fd2b88",
             }
             for key,expected_hash in expected_archives.items():
                 if manifest.get("source_archives",{}).get(key,{}).get("sha256")!=expected_hash:

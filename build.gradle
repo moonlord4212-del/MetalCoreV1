@@ -17,7 +17,7 @@ plugins {
 apply plugin: 'org.spongepowered.mixin'
 
 group = 'com.metalcore'
-version = '0.5.0'
+version = '0.5.2'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -81,7 +81,7 @@ tasks.withType(ProcessResources).configureEach {
         mod_name: 'Arcon',
         mod_license: 'All Rights Reserved',
         mod_version: project.version,
-        mod_authors: 'Arcon Team',
+        mod_authors: 'G.K.N.L.',
         mod_description: 'Expanded resources, volumetric ingots and equipment progression'
     ]
     inputs.properties replaceProperties

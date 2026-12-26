@@ -344,12 +344,12 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         for asset in ('"bow_poison"', '"bow_wither"', '"bow_bleeding"'):
             self.assertIn(asset, generator)
 
-    def test_arcon_050_build_keeps_the_049_enchantment_catalogue_version(self):
+    def test_arcon_052_build_keeps_the_049_enchantment_catalogue_version(self):
         build = (ROOT / "build.gradle").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
-        self.assertIn("version = '0.5.0'", build)
-        self.assertIn("Arcon-0.5.0.jar", workflow)
+        self.assertIn("version = '0.5.2'", build)
+        self.assertIn("Arcon-0.5.2.jar", workflow)
         self.assertIn('enchant_data.get("release") != "0.4.9"', validator)
 
 

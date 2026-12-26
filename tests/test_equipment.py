@@ -44,7 +44,7 @@ class Arcon041EquipmentTests(unittest.TestCase):
         self.assertTrue(stats_harvest_levels)
         self.assertEqual(set(stats_harvest_levels), {"harvestLevel(metal)"})
 
-    def test_all_90_metals_generate_nine_equipment_items(self):
+    def test_all_99_metals_generate_nine_equipment_items(self):
         catalogue = generate_catalog.make_catalog()
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
@@ -68,7 +68,8 @@ class Arcon041EquipmentTests(unittest.TestCase):
                         self.assertEqual(recipe["result"]["item"], f"metalcore:{item_id}")
                         if part in ("sword", "pickaxe", "axe", "shovel", "hoe"):
                             self.assertEqual(recipe["key"]["S"]["item"], "minecraft:stick")
-                self.assertEqual(len(catalogue["metals"]) * len(parts), 810)
+                self.assertEqual(len(catalogue["metals"]), 99)
+                self.assertEqual(len(catalogue["metals"]) * len(parts), 891)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
