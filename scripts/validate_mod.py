@@ -15,14 +15,14 @@ CREATIVE_TAB_IDS = (
 
 AK47_DISPLAY_EXPECTATIONS = {
     "thirdperson_righthand": {
-        "rotation": [0, 0, 90],
-        "translation": [-1.87, -5.63, 0],
+        "rotation": [90, 0, 90],
+        "translation": [0, -5.628103136663823, 1.874953754865575],
         "scale": [0.6, 0.6, 0.6],
     },
     "firstperson_righthand": {
-        "rotation": [0, 0, 0],
-        "translation": [-3.75, 1.25, 0],
-        "scale": [0.4, 0.4, 0.4],
+        "rotation": [0, -55, 0],
+        "translation": [-3.2281473405437806, 1.874953754865575, -4.610272189867457],
+        "scale": [0.6, 0.6, 0.6],
     },
 }
 
