@@ -13,6 +13,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tabs = (ROOT / "src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
+        cls.items = (ROOT / "src/main/java/com/metalcore/ModItems.java").read_text(encoding="utf-8")
 
     def section(self, constant, next_constant):
         start = self.tabs.index(" " + constant + " =")
@@ -99,9 +100,18 @@ class ArconCreativeInventoryTests(unittest.TestCase):
             self.assertIn('"' + part + '"', section)
 
     def test_bolts_have_a_dedicated_ammunition_tab(self):
-        section = self.section("AMMUNITION", "ENCHANTMENT_BOOKS")
+        section = self.section("AMMUNITION", "FIREARMS")
         self.assertIn('register("ammunition"', section)
         self.assertIn('get("bolt")', section)
+
+    def test_ak47_is_registered_as_a_single_stack_item(self):
+        self.assertIn('register("ak47",()->new Item(new Item.Properties().stacksTo(1)));', self.items)
+
+    def test_ak47_has_a_dedicated_firearms_tab_after_ammunition(self):
+        section = self.section("FIREARMS", "ENCHANTMENT_BOOKS")
+        self.assertIn('register("firearms"', section)
+        self.assertIn('get("ak47")', section)
+        self.assertIn('withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))', section)
 
     def test_equipment_tab_names_are_generated_in_both_locales(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
@@ -123,6 +133,10 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 self.assertTrue(keys.issubset(ru.keys()))
                 self.assertEqual(len({en[k] for k in keys}), 4)
                 self.assertEqual(len({ru[k] for k in keys}), 4)
+                self.assertEqual(en["itemGroup.metalcore.firearms"], "Arcon | Firearms")
+                self.assertEqual(ru["itemGroup.metalcore.firearms"], "Arcon | Огнестрельное оружие")
+                self.assertEqual(en["item.metalcore.ak47"], "AK-47")
+                self.assertEqual(ru["item.metalcore.ak47"], "АК-47")
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
