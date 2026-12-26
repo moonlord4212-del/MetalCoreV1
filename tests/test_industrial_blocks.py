@@ -71,11 +71,36 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
         cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlockEntity.java").read_text(encoding="utf-8")
         block = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlock.java").read_text(encoding="utf-8")
-        for expected in ("Items.COAL", "Items.COAL_BLOCK", "HEAT_UP_TICKS = 20 * 20",
-                         "COAL_BURN_TICKS = 20 * 80", "COAL_BLOCK_BURN_TICKS = 20 * 800",
-                         "OUTPUT_PER_TICK = 28", "getOpposite()", "ForgeCapabilities.ENERGY"):
+        for expected in (
+            "Items.COAL", "Items.COAL_BLOCK",
+            "HEAT_UP_TICKS = 20 * 40",
+            "COOLDOWN_TICKS = 20 * 6",
+            "OUTPUT_RAMP_UP_TICKS = 20 * 6",
+            "OUTPUT_RAMP_DOWN_TICKS = 20 * 4",
+            "COAL_BURN_TICKS = 20 * 80",
+            "COAL_BLOCK_BURN_TICKS = 20 * 260",
+            "OUTPUT_PER_TICK = 28",
+            "getOpposite()", "ForgeCapabilities.ENERGY",
+            "generator.heatCooldownRemainder += HEAT_UP_TICKS",
+            "generator.outputRampUpRemainder += MAX_OUTPUT_POWER",
+            "generator.outputRampDownStartPower = generator.outputPower",
+            "generator.outputPower = generator.outputRampDownStartPower",
+            "generator.hasRearEnergyCable() ? generatedThisTick : 0",
+            'tag.putInt("GeneratorLogicVersion", OUTPUT_RAMP_DOWN_NBT_VERSION)',
+        ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, generator)
+
+        self.assertLess(
+            generator.index("else if (generator.heatTicks > 0)"),
+            generator.index("else if (generator.outputPower > 0)"),
+            "output rundown must begin only after heat has reached zero",
+        )
+        self.assertNotIn(
+            "&& cableConnected",
+            generator,
+            "a missing cable must not pause generator heat or output progression",
+        )
         self.assertIn("new ArrayDeque", cable)
         self.assertIn("isConnectedAtRear", cable)
         self.assertIn("NetworkHooks.openScreen", block)
