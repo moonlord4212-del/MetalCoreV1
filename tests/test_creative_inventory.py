@@ -68,7 +68,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
-    def test_ingot_gui_model_presents_the_broad_face(self):
+    def test_material_items_use_vanilla_generated_models_without_display_overrides(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
             with tempfile.TemporaryDirectory() as temp:
@@ -76,8 +76,36 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 generate_catalog.OUT = root / "resources"
                 generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
                 generate_catalog.gen_resources(generate_catalog.make_catalog())
-                model = json.loads((generate_catalog.OUT / "assets/metalcore/models/item/iron_ingot.json").read_text(encoding="utf-8"))
-                self.assertEqual(model["display"]["gui"]["rotation"], [25, 0, 0])
+                model_dir = generate_catalog.OUT / "assets/metalcore/models/item"
+                for item_id in (
+                    "iron_ingot", "iron_nugget", "iron_dust",
+                    "amethyst_dust", "amethyst_crystal", "iron_plate",
+                ):
+                    with self.subTest(item=item_id):
+                        model = json.loads((model_dir / f"{item_id}.json").read_text(encoding="utf-8"))
+                        self.assertEqual(model, {
+                            "parent": "minecraft:item/generated",
+                            "textures": {"layer0": f"metalcore:item/{item_id}"},
+                        })
+                        self.assertNotIn("display", model)
+                        self.assertNotIn("elements", model)
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+    def test_metal_tools_use_vanilla_handheld_parent(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                model_dir = generate_catalog.OUT / "assets/metalcore/models/item"
+                for item_id in ("iron_sword", "iron_pickaxe", "iron_axe", "iron_shovel", "iron_hoe"):
+                    with self.subTest(item=item_id):
+                        model = json.loads((model_dir / f"{item_id}.json").read_text(encoding="utf-8"))
+                        self.assertEqual(model["parent"], "minecraft:item/handheld")
+                        self.assertNotIn("display", model)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 

@@ -222,33 +222,11 @@ def shaped(pattern,key,result,count=1):
 def shapeless(inputs,result,count=1):
     return {"type":"minecraft:crafting_shapeless","ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
 def item_model(i):
-    # Ingots are deliberately modelled as a shallow solid cuboid, not a flat generated sprite.
-    if i.endswith("_ingot"):
-        write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
-            "parent":"minecraft:item/generated",
-            "textures":{"layer0":f"metalcore:item/{i}"},
-            "elements":[{
-                "from":[2,4,5],"to":[14,12,11],
-                "faces":{
-                    "north":{"texture":"#layer0","uv":[0,0,16,16]},
-                    "south":{"texture":"#layer0","uv":[0,0,16,16]},
-                    "east":{"texture":"#layer0","uv":[0,0,16,16]},
-                    "west":{"texture":"#layer0","uv":[0,0,16,16]},
-                    "up":{"texture":"#layer0","uv":[0,0,16,16]},
-                    "down":{"texture":"#layer0","uv":[0,0,16,16]}
-                }
-            }],
-            "display":{
-                "gui":{"rotation":[25,0,0],"translation":[0,0,0],"scale":[0.85,0.85,0.85]},
-                "ground":{"rotation":[0,0,0],"translation":[0,2,0],"scale":[0.55,0.55,0.55]},
-                "fixed":{"rotation":[0,180,0],"translation":[0,0,0],"scale":[0.8,0.8,0.8]},
-                "thirdperson_righthand":{"rotation":[75,45,0],"translation":[0,2.5,0],"scale":[0.55,0.55,0.55]},
-                "firstperson_righthand":{"rotation":[0,45,0],"translation":[0,1,0],"scale":[0.65,0.65,0.65]},
-                "firstperson_lefthand":{"rotation":[0,225,0],"translation":[0,1,0],"scale":[0.65,0.65,0.65]}
-            }
-        })
-    else:
-        write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":"minecraft:item/generated","textures":{"layer0":f"metalcore:item/{i}"}})
+    # Vanilla generated sprites use Minecraft's default display transforms.
+    write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
+        "parent":"minecraft:item/generated",
+        "textures":{"layer0":f"metalcore:item/{i}"}
+    })
 def block_model(i):
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
     write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.5.3 JAR against its embedded catalogue and texture manifest."""
+"""Validate the packaged Arcon 0.5.5 JAR against its embedded catalogue and texture manifest."""
 import argparse,hashlib,json,re,struct,sys,zipfile
 from io import BytesIO
 from pathlib import Path
@@ -73,8 +73,8 @@ def validate(jar):
             if enchantment.get("max_level") not in (1,10): errors.append("invalid enchantment max level: "+str(enchantment.get("id")))
             if len(enchantment.get("values",[]))!=enchantment.get("max_level"): errors.append("incorrect level progression length: "+str(enchantment.get("id")))
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
-        if len(metals) != 99: errors.append(f"Arcon 0.5.3 requires 99 metals, found {len(metals)}")
-        if len(minerals) != 24: errors.append(f"Arcon 0.5.3 requires 24 natural mineral dusts, found {len(minerals)}")
+        if len(metals) != 99: errors.append(f"Arcon 0.5.5 requires 99 metals, found {len(metals)}")
+        if len(minerals) != 24: errors.append(f"Arcon 0.5.5 requires 24 natural mineral dusts, found {len(minerals)}")
         if set(x.get("id") for x in crystals) != EXPECTED_CRYSTAL_IDS:
             missing = sorted(EXPECTED_CRYSTAL_IDS - {x.get("id") for x in crystals})
             unexpected = sorted({x.get("id") for x in crystals} - EXPECTED_CRYSTAL_IDS)
