@@ -21,7 +21,10 @@ class Arcon052CatalogueTests(unittest.TestCase):
         self.assertEqual(len(self.catalogue["metals"]), 99)
         self.assertEqual(len(self.catalogue["mineral_dusts"]), 24)
         self.assertEqual({m["id"] for m in self.catalogue["metals"]}, EXPECTED_METAL_IDS)
-        self.assertGreaterEqual(len(self.catalogue["crystals"]), 100)
+        expected_crystals = set("amethyst ruby sapphire topaz emeraldine garnet opal tourmaline zircon quartz_crystal void_crystal energy_crystal xenocrystal luminite heliodor selenite mars_opal red_beryl sulfur_crystal obsidian_crystal ice_crystal iridescent_crystal plasma_crystal deep_core_crystal".split())
+        self.assertEqual({x["id"] for x in self.catalogue["crystals"]}, expected_crystals)
+        self.assertEqual(len(self.catalogue["crystals"]), 24)
+        self.assertFalse(any("_planetary_" in x["id"] for x in self.catalogue["crystals"]))
 
     def test_all_metals_have_dust_and_overworld_ore(self):
         for metal in self.catalogue["metals"]:
@@ -169,21 +172,47 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 self.assertEqual(actual, expected, ident)
                 self.assertNotIn("conditions", pool, ident)
 
-    def test_crystal_ore_loot_remains_single_crystal_until_crystal_stage(self):
+    def test_every_crystal_ore_uses_fixed_80_15_5_crystal_distribution(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            expected = [(1, 80), (2, 15), (3, 5)]
+            for crystal in self.catalogue["crystals"]:
+                ident = crystal["id"]
+                path = output / "data/metalcore/loot_tables/blocks" / f"{ident}_ore.json"
+                self.assertTrue(path.is_file(), f"missing crystal ore loot table: {ident}")
+                loot = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(loot["type"], "minecraft:block", ident)
+                self.assertEqual(len(loot["pools"]), 1, ident)
+                pool = loot["pools"][0]
+                self.assertEqual(pool["rolls"], 1, ident)
+                actual = []
+                for entry in pool["entries"]:
+                    self.assertEqual(entry["type"], "minecraft:item", ident)
+                    self.assertEqual(entry["name"], f"metalcore:{ident}_crystal", ident)
+                    self.assertEqual(len(entry["functions"]), 1, ident)
+                    function = entry["functions"][0]
+                    self.assertEqual(function["function"], "minecraft:set_count", ident)
+                    actual.append((function["count"], entry["weight"]))
+                self.assertEqual(actual, expected, ident)
+                self.assertNotIn("conditions", pool, ident)
+
+    def test_every_crystal_ore_smelt_guarantees_one_matching_crystal(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
             with patch.object(generate_catalog, "OUT", output):
                 generate_catalog.gen_resources(self.catalogue)
             for crystal in self.catalogue["crystals"]:
                 ident = crystal["id"]
-                path = output / "data/metalcore/loot_tables/blocks" / f"{ident}_ore.json"
-                loot = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(loot, {
-                    "type": "minecraft:block",
-                    "pools": [{"rolls": 1, "entries": [
-                        {"type": "minecraft:item", "name": f"metalcore:{ident}_crystal"}
-                    ]}]
-                }, ident)
+                path = output / "data/metalcore/recipes" / f"{ident}_ore_smelting.json"
+                self.assertTrue(path.is_file(), f"missing crystal ore smelting recipe: {ident}")
+                recipe = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(recipe["type"], "minecraft:smelting", ident)
+                self.assertEqual(recipe["ingredient"], {"item": f"metalcore:{ident}_ore"}, ident)
+                self.assertEqual(recipe["result"], f"metalcore:{ident}_crystal", ident)
+                self.assertEqual(recipe["experience"], 0.7, ident)
+                self.assertEqual(recipe["cookingtime"], 200, ident)
 
 
 
