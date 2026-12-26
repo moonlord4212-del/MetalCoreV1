@@ -1,0 +1,73 @@
+{
+  "weapon": "metalcore:ak47",
+  "coordinate_space": "blockbench_pixels",
+  "origin": [8, 8, 8],
+  "mount_points": [
+    {
+      "id": "optic_top",
+      "type": "optic_rail",
+      "position": [13.5, 11.4, 8.0],
+      "rotation": [0, 0, 0],
+      "accepts": ["optic"]
+    },
+    {
+      "id": "side_left",
+      "type": "side_rail",
+      "position": [2.0, 8.2, 6.35],
+      "rotation": [0, 90, 0],
+      "accepts": ["laser", "flashlight"]
+    },
+    {
+      "id": "side_right",
+      "type": "side_rail",
+      "position": [2.0, 8.2, 9.65],
+      "rotation": [0, -90, 0],
+      "accepts": ["laser", "flashlight"]
+    },
+    {
+      "id": "magazine_well",
+      "type": "magazine_well",
+      "position": [8.0, 6.8, 8.0],
+      "rotation": [0, 0, 0],
+      "accepts": ["magazine"]
+    },
+    {
+      "id": "stock_socket",
+      "type": "stock_socket",
+      "position": [19.0, 8.1, 8.0],
+      "rotation": [0, 0, 0],
+      "accepts": ["stock"]
+    },
+    {
+      "id": "barrel_socket",
+      "type": "barrel_socket",
+      "position": [6.0, 8.4, 8.0],
+      "rotation": [0, 0, 0],
+      "accepts": ["barrel"]
+    },
+    {
+      "id": "muzzle",
+      "type": "muzzle",
+      "position": [-15.0, 8.4, 8.0],
+      "rotation": [0, 0, 180],
+      "accepts": ["muzzle_device"]
+    },
+    {
+      "id": "underbarrel_rail",
+      "type": "underbarrel_rail",
+      "position": [2.0, 6.3, 8.0],
+      "rotation": [0, 0, 0],
+      "accepts": ["foregrip"]
+    }
+  ],
+  "family_limits": {
+    "optic": 1,
+    "laser": 1,
+    "flashlight": 1,
+    "magazine": 1,
+    "stock": 1,
+    "barrel": 1,
+    "muzzle_device": 1,
+    "foregrip": 1
+  }
+}
