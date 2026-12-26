@@ -218,6 +218,7 @@ def apply_claude_texture_packs(
     dust_archive_hash = None
     dust_metal_ids = set()
     dust_mineral_ids = set()
+    superseded_resource_dust_pngs = 0
     if dust_archive is not None:
         dust_archive = Path(dust_archive)
         dust_archive_hash = _archive_sha256(dust_archive)
@@ -277,6 +278,9 @@ def apply_claude_texture_packs(
             missing = sorted(set(mineral_catalogue_ids) - dust_mineral_ids)
             unknown = sorted(dust_mineral_ids - set(mineral_catalogue_ids))
             raise ValueError(f"Dust archive mineral IDs do not match catalogue; missing={missing}, unknown={unknown}")
+        superseded_resource_dust_pngs = len(
+            resource_ids_by_category.get("dust", set()) & dust_metal_ids
+        )
 
     destinations = [entry["destination"] for entry in pending]
     if len(destinations) != len(set(destinations)):
@@ -297,6 +301,7 @@ def apply_claude_texture_packs(
             "path": "assets/texture_packs/arcon_all_textures.zip",
             "sha256": archive_hashes["resources"],
             "png_count": resource_png_count,
+            "superseded_pngs": superseded_resource_dust_pngs,
         },
         "tools": {
             "path": "assets/texture_packs/arcon_tools_16.zip",
@@ -321,10 +326,11 @@ def apply_claude_texture_packs(
         for entry in sorted(pending, key=lambda item: item["destination"])
     ]
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
         "resource_pngs": resource_png_count,
         "tool_pngs": tool_png_count,
         "dust_pngs": dust_png_count,
+        "superseded_resource_dust_pngs": superseded_resource_dust_pngs,
         "dust_metal_ids": sorted(dust_metal_ids),
         "dust_mineral_ids": sorted(dust_mineral_ids),
         "copied_pngs": len(pending),

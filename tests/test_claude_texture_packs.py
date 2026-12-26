@@ -70,6 +70,9 @@ class ClaudeTexturePackTests(unittest.TestCase):
                 self.assertEqual(image.size, (32, 32))
             manifest = output / "data/metalcore/catalog/claude_texture_manifest.json"
             self.assertTrue(manifest.is_file())
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            self.assertEqual(data["schema_version"], 2)
+            self.assertEqual(data["superseded_resource_dust_pngs"], 1)
 
     def test_reports_catalogue_ids_without_texture_coverage(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -126,6 +129,7 @@ class ClaudeTexturePackTests(unittest.TestCase):
             self.assertEqual((output / "assets/metalcore/textures/item/calcite_dust.png").read_bytes(),
                              zipfile.ZipFile(dust_zip).read("mineral/calcite_dust.png"))
             self.assertEqual(report["dust_pngs"], 2)
+            self.assertEqual(report["superseded_resource_dust_pngs"], 1)
             self.assertEqual(report["dust_metal_ids"], ["iron"])
             self.assertEqual(report["dust_mineral_ids"], ["calcite"])
             self.assertEqual(report["copied_pngs"], 12)

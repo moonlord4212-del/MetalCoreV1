@@ -264,17 +264,26 @@ def validate(jar):
         for planet in ("moon","mars","venus","mercury"):
             for p in (f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",f"data/metalcore/tags/blocks/planet/{planet}_host.json"):
                 if p not in have: errors.append("missing planet tag: "+p)
-        # Every Claude source PNG must be present in the JAR byte-for-byte.
+        # Every active texture source PNG must be present in the JAR byte-for-byte.
+        # The dedicated dust pack supersedes the legacy dust icons in the resource pack.
         manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
         claude_texture_dimensions={}
         try:
             manifest=json.loads(z.read(manifest_path).decode("utf-8"))
             entries=manifest.get("entries",[])
-            if manifest.get("schema_version")!=1: errors.append("unsupported Claude texture manifest schema")
-            if manifest.get("resource_pngs")!=534 or manifest.get("tool_pngs")!=445 or manifest.get("copied_pngs")!=979:
+            if manifest.get("schema_version")!=2: errors.append("unsupported Claude texture manifest schema")
+            if (
+                manifest.get("resource_pngs")!=534
+                or manifest.get("tool_pngs")!=445
+                or manifest.get("dust_pngs")!=123
+                or manifest.get("copied_pngs")!=1013
+                or manifest.get("superseded_resource_dust_pngs")!=89
+            ):
                 errors.append("Claude texture manifest has incorrect source PNG counts")
-            if len(manifest.get("material_ids",[]))!=89: errors.append("Claude texture manifest must preserve all 89 material IDs")
-            if len(entries)!=979: errors.append("Claude texture manifest must list all 979 PNGs")
+            if len(manifest.get("material_ids",[]))!=89: errors.append("Claude texture manifest must preserve all 89 legacy material IDs")
+            if len(manifest.get("dust_metal_ids",[]))!=99: errors.append("Claude dust manifest must include all 99 metal dust IDs")
+            if len(manifest.get("dust_mineral_ids",[]))!=24: errors.append("Claude dust manifest must include all 24 mineral dust IDs")
+            if len(entries)!=1013: errors.append("Claude texture manifest must list all 1013 active PNGs")
             destinations=[entry.get("destination") for entry in entries]
             if len(destinations)!=len(set(destinations)): errors.append("duplicate destination in Claude texture manifest")
             for entry in entries:
@@ -295,6 +304,7 @@ def validate(jar):
             expected_archives={
                 "resources":"4d4f6b72d0f951ee0950e3bd64996115ebf3fc13204f638ca5a69a783009c1b3",
                 "tools":"06877d8af3e4169258dfe89f5ed0778a7c7675603f6b01024e74ef3c6441e996",
+                "dust":"97d56524a78a8d3481a25d30f119a81936ab05babcd3858ee62cddcc17fd2b88",
             }
             for key,expected_hash in expected_archives.items():
                 if manifest.get("source_archives",{}).get(key,{}).get("sha256")!=expected_hash:
