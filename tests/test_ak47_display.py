@@ -26,12 +26,14 @@ class AK47DisplayTransformTests(unittest.TestCase):
         cls.model = json.loads(MODEL_PATH.read_text(encoding="utf-8"))
         cls.source = json.loads(SOURCE_PATH.read_text(encoding="utf-8"))
 
-    def test_first_person_muzzle_points_down_instead_of_left(self):
+    def test_first_person_aims_forward_at_a_three_quarter_angle_and_shows_more_rifle(self):
         display = self.model["display"]["firstperson_righthand"]
-        self.assertEqual(display["rotation"], [0, 0, 90])
+        self.assertEqual(display["rotation"], [0, -55, 0])
+        self.assertEqual(display["scale"], [0.6, 0.6, 0.6])
         muzzle_direction = rotate_xyz([-1, 0, 0], display["rotation"])
-        self.assertAlmostEqual(muzzle_direction[0], 0, delta=1e-6)
-        self.assertLess(muzzle_direction[1], -0.999)
+        self.assertLess(muzzle_direction[0], -0.5)
+        self.assertLess(muzzle_direction[2], -0.8)
+        self.assertAlmostEqual(muzzle_direction[1], 0, delta=1e-6)
 
     def test_third_person_model_is_turned_off_its_flat_side_and_muzzle_points_down(self):
         display = self.model["display"]["thirdperson_righthand"]
