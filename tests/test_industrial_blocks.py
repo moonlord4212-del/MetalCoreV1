@@ -63,6 +63,8 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
                 for name in expected:
                     self.assertEqual((texture_dir / name).read_bytes(),
                                      (ROOT / "assets/reference/industrial" / name).read_bytes())
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
 
 if __name__ == "__main__":
