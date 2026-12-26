@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.5.2 JAR against its embedded catalogue and Claude texture manifest."""
+"""Validate the packaged Arcon 0.5.3 JAR against its embedded catalogue and texture manifest."""
 import argparse,hashlib,json,re,struct,sys,zipfile
+from io import BytesIO
 from pathlib import Path
+from PIL import Image
+
+EXPECTED_CRYSTAL_IDS = set(['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal'])
 
 def validate_localizations(en, ru, required_keys):
     """Check locale parity, non-empty values, format placeholders, and required registry names."""
@@ -37,7 +41,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -69,9 +73,14 @@ def validate(jar):
             if enchantment.get("max_level") not in (1,10): errors.append("invalid enchantment max level: "+str(enchantment.get("id")))
             if len(enchantment.get("values",[]))!=enchantment.get("max_level"): errors.append("incorrect level progression length: "+str(enchantment.get("id")))
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
-        if len(metals) != 99: errors.append(f"Arcon 0.5.2 requires 99 metals, found {len(metals)}")
-        if len(minerals) != 24: errors.append(f"Arcon 0.5.2 requires 24 natural mineral dusts, found {len(minerals)}")
-        if len(crystals) < 100: errors.append("crystal catalogue was unexpectedly reduced")
+        if len(metals) != 99: errors.append(f"Arcon 0.5.3 requires 99 metals, found {len(metals)}")
+        if len(minerals) != 24: errors.append(f"Arcon 0.5.3 requires 24 natural mineral dusts, found {len(minerals)}")
+        if set(x.get("id") for x in crystals) != EXPECTED_CRYSTAL_IDS:
+            missing = sorted(EXPECTED_CRYSTAL_IDS - {x.get("id") for x in crystals})
+            unexpected = sorted({x.get("id") for x in crystals} - EXPECTED_CRYSTAL_IDS)
+            errors.append(f"crystal roster mismatch: missing={missing}, unexpected={unexpected}")
+        if any("_planetary_" in x.get("id", "") for x in crystals):
+            errors.append("planet-prefixed duplicate crystal IDs are forbidden")
         if any(not m.get("dust") for m in metals): errors.append("every base metal must have a dust item")
         if any(m.get("world") != "overworld" for m in metals + minerals): errors.append("metals and natural minerals must be Overworld-only")
         if any("_planetary_" in m.get("id", "") for m in minerals): errors.append("planetary mineral duplicates are forbidden")
@@ -110,7 +119,7 @@ def validate(jar):
         ordinary += [m+"_dust" for m in mineral_ids]+[m+"_crystal" for m in crystal_ids]+[m+"_alloy" for m in alloy_ids]
         equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
         equipment_ids=[m["id"]+"_"+part for m in metals for part in equipment_parts]
-        ordinary += equipment_ids
+        ordinary += equipment_ids + ["ak47"]
         block_ids=ore_blocks+storage
         for ident in ordinary+block_ids:
             p=f"assets/metalcore/models/item/{ident}.json"
@@ -119,6 +128,34 @@ def validate(jar):
         for ident in block_ids:
             for p in (f"assets/metalcore/blockstates/{ident}.json",f"assets/metalcore/models/block/{ident}.json",f"assets/metalcore/textures/block/{ident}.png",f"data/metalcore/loot_tables/blocks/{ident}.json"):
                 if p not in have: errors.append("missing block resource: "+p)
+        # Validate the user-supplied Blockbench model export and its 32x32 UV atlas.
+        try:
+            ak47_model=json.loads(z.read("assets/metalcore/models/item/ak47.json"))
+            if ak47_model.get("credit") != "AK-47":
+                errors.append("AK-47 model credit metadata is missing")
+            if ak47_model.get("texture_size") != [32,32]:
+                errors.append("AK-47 model texture_size must be 32x32")
+            ak47_textures=ak47_model.get("textures",{})
+            if ak47_textures.get("0") != "metalcore:item/ak47" or ak47_textures.get("particle") != "metalcore:item/ak47":
+                errors.append("AK-47 model texture references must use metalcore:item/ak47")
+            ak47_elements=ak47_model.get("elements",[])
+            if len(ak47_elements) != 31:
+                errors.append("AK-47 Blockbench model must retain all 31 geometry elements")
+            for element in ak47_elements:
+                for face in element.get("faces",{}).values():
+                    uv=face.get("uv")
+                    if face.get("texture") != "#0":
+                        errors.append("AK-47 face references an unexpected texture: "+str(element.get("name")))
+                        break
+                    if not isinstance(uv,list) or len(uv)!=4 or any(not isinstance(v,(int,float)) or v<0 or v>32 for v in uv):
+                        errors.append("AK-47 face has UV coordinates outside the 32x32 atlas: "+str(element.get("name")))
+                        break
+            ak47_display=ak47_model.get("display",{})
+            for transform in ("gui","firstperson_righthand","thirdperson_righthand"):
+                if transform not in ak47_display:
+                    errors.append("AK-47 item model is missing display transform: "+transform)
+        except Exception as e:
+            errors.append("invalid AK-47 Blockbench model resources: " + str(e))
         # Model texture references must resolve.
         for n in names:
             if "/models/" not in n or not n.endswith(".json"): continue
@@ -129,7 +166,7 @@ def validate(jar):
                     ns,path=value.split(":",1) if ":" in value else ("minecraft",value)
                     if f"assets/{ns}/textures/{path}.png" not in have: errors.append(f"unresolved model texture {value} in {n}")
         tab_class=z.read("com/metalcore/ModCreativeTabs.class") if "com/metalcore/ModCreativeTabs.class" in have else b""
-        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"enchantment_books"):
+        for tab in (b"ores",b"ingots",b"alloys",b"blocks",b"dust",b"crystals",b"melee_weapons",b"armor",b"tools",b"ammunition",b"firearms",b"enchantment_books"):
             if tab not in tab_class: errors.append("missing Creative tab registry id: "+tab.decode())
         en=json.loads(z.read("assets/metalcore/lang/en_us.json")) if "assets/metalcore/lang/en_us.json" in have else None
         ru=json.loads(z.read("assets/metalcore/lang/ru_ru.json")) if "assets/metalcore/lang/ru_ru.json" in have else None
@@ -146,7 +183,7 @@ def validate(jar):
             required_locales.add("enchantment.metalcore."+ident)
             required_locales.add("tooltip.metalcore.enchantment.description."+ident)
         for tab in ("ores","ingots","alloys","blocks","dust","crystals",
-                    "melee_weapons","armor","tools","ammunition","enchantment_books"):
+                    "melee_weapons","armor","tools","ammunition","firearms","enchantment_books"):
             required_locales.add("itemGroup.metalcore."+tab)
         for ident in ("bow_poison","bow_wither","bow_bleeding"):
             required_locales.add("effect.metalcore."+ident)
@@ -163,7 +200,7 @@ def validate(jar):
         for m in metal_ids:
             expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
-        expected.update(m["id"]+"_ore_smelting" for m in minerals)
+        expected.update(m["id"]+"_ore_smelting" for m in minerals+crystals)
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
@@ -202,6 +239,22 @@ def validate(jar):
                     errors.append("natural mineral ore must smelt to exactly one matching dust: "+ident)
             except Exception as e:
                 errors.append("invalid natural mineral ore smelting recipe: "+ident+": "+str(e))
+        # Crystal ore smelting is deterministic: one intact ore block -> one matching crystal.
+        for crystal in crystals:
+            ident=crystal["id"]
+            name=f"data/metalcore/recipes/{ident}_ore_smelting.json"
+            if name not in have:
+                errors.append("missing crystal ore smelting recipe: "+ident)
+                continue
+            try:
+                recipe=json.loads(z.read(name))
+                if (recipe.get("type")!="minecraft:smelting"
+                        or recipe.get("ingredient",{}).get("item")!="metalcore:"+ident+"_ore"
+                        or recipe.get("result")!="metalcore:"+ident+"_crystal"
+                        or recipe.get("cookingtime")!=200):
+                    errors.append("crystal ore must smelt to exactly one matching crystal: "+ident)
+            except Exception as e:
+                errors.append("invalid crystal ore smelting recipe: "+ident+": "+str(e))
         # Equipment crafting: each metal uses its own ingots; tool handles use vanilla sticks.
         for metal in metals:
             ident=metal["id"]
@@ -291,6 +344,20 @@ def validate(jar):
                         }
                         if loot != expected_mineral_loot:
                             errors.append("mineral ore must use fixed 80/15/5 dust distribution: "+ident)
+                    if ident in {x["id"] for x in crystals}:
+                        expected_crystal_loot={
+                            "type":"minecraft:block",
+                            "pools":[{"rolls":1,"entries":[
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_crystal","weight":80,
+                                 "functions":[{"function":"minecraft:set_count","count":1}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_crystal","weight":15,
+                                 "functions":[{"function":"minecraft:set_count","count":2}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_crystal","weight":5,
+                                 "functions":[{"function":"minecraft:set_count","count":3}]}
+                            ]}]
+                        }
+                        if loot != expected_crystal_loot:
+                            errors.append("crystal ore must use fixed 80/15/5 crystal distribution: "+ident)
                 except Exception as e:
                     errors.append("invalid ore loot table: "+block+": "+str(e))
         for planet in ("moon","mars","venus","mercury"):
@@ -298,8 +365,81 @@ def validate(jar):
                 if p not in have: errors.append("missing planet tag: "+p)
         # Every active texture source PNG must be present in the JAR byte-for-byte.
         # The dedicated dust pack supersedes the legacy dust icons in the resource pack.
-        manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
+        full_manifest_path="data/metalcore/catalog/claude_full_texture_manifest.json"
+        full_texture_destinations=set()
         claude_texture_dimensions={}
+        try:
+            full_manifest=json.loads(z.read(full_manifest_path).decode("utf-8"))
+            full_entries=full_manifest.get("entries",[])
+            if full_manifest.get("schema_version")!=1:
+                errors.append("unsupported full Claude texture manifest schema")
+            if (
+                full_manifest.get("source_sha256")!="5fbc12b63462ba99e184b17cde5c9292b63a602c70be20f2ba79f3bdc91ae39b"
+                or full_manifest.get("source_pngs")!=1779
+                or full_manifest.get("copied_pngs")!=1779
+                or full_manifest.get("family_png_counts")!={"metal":1683,"mineral":48,"crystal":48}
+            ):
+                errors.append("full Claude texture manifest has incorrect archive hash or PNG counts")
+            if (
+                set(full_manifest.get("metal_ids",[]))!={item["id"] for item in metals}
+                or set(full_manifest.get("mineral_ids",[]))!={item["id"] for item in minerals}
+                or set(full_manifest.get("crystal_ids",[]))!={item["id"] for item in crystals}
+                or full_manifest.get("alloys_and_pressed_metal_sheets_included") is not False
+            ):
+                errors.append("full Claude texture manifest has incorrect material rosters or includes out-of-scope assets")
+            expected_full_destinations=set()
+            for metal in metals:
+                ident=metal["id"]
+                expected_full_destinations.update(
+                    f"assets/metalcore/textures/item/{ident}_{suffix}.png"
+                    for suffix in ("ingot","nugget","dust","sword","pickaxe","axe","shovel","hoe",
+                                   "boots","leggings","chestplate","helmet")
+                )
+                expected_full_destinations.add(f"assets/metalcore/textures/item/raw_{ident}_chunk.png")
+                expected_full_destinations.update({
+                    f"assets/metalcore/textures/block/{ident}_ore.png",
+                    f"assets/metalcore/textures/block/{ident}_block.png",
+                    f"assets/metalcore/textures/models/armor/{ident}_layer_1.png",
+                    f"assets/metalcore/textures/models/armor/{ident}_layer_2.png",
+                })
+            for mineral in minerals:
+                ident=mineral["id"]
+                expected_full_destinations.update({
+                    f"assets/metalcore/textures/block/{ident}_ore.png",
+                    f"assets/metalcore/textures/item/{ident}_dust.png",
+                })
+            for crystal in crystals:
+                ident=crystal["id"]
+                expected_full_destinations.update({
+                    f"assets/metalcore/textures/block/{ident}_ore.png",
+                    f"assets/metalcore/textures/item/{ident}_crystal.png",
+                })
+            full_destinations=[entry.get("destination") for entry in full_entries]
+            if (
+                len(full_entries)!=1779
+                or len(full_destinations)!=len(set(full_destinations))
+                or set(full_destinations)!=expected_full_destinations
+            ):
+                errors.append("full Claude texture manifest does not cover the exact Arcon texture roster")
+            for entry in full_entries:
+                destination=entry.get("destination")
+                expected_hash=entry.get("sha256")
+                if not isinstance(destination,str) or not destination.startswith("assets/metalcore/textures/"):
+                    errors.append("invalid destination in full Claude texture manifest")
+                    continue
+                full_texture_destinations.add(destination)
+                dimensions=(entry.get("width"),entry.get("height"))
+                if not all(isinstance(value,int) and value>0 for value in dimensions):
+                    errors.append("invalid dimensions in full Claude texture manifest: "+destination)
+                else:
+                    claude_texture_dimensions[destination]=dimensions
+                if destination not in have:
+                    errors.append("missing full Claude texture in JAR: "+destination)
+                elif hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
+                    errors.append("full Claude texture bytes differ from source archive: "+destination)
+        except Exception as e:
+            errors.append("missing or invalid full Claude texture manifest: "+str(e))
+        manifest_path="data/metalcore/catalog/claude_texture_manifest.json"
         try:
             manifest=json.loads(z.read(manifest_path).decode("utf-8"))
             entries=manifest.get("entries",[])
@@ -327,11 +467,11 @@ def validate(jar):
                 dimensions=(entry.get("width"),entry.get("height"))
                 if not all(isinstance(value,int) and value>0 for value in dimensions):
                     errors.append("invalid dimensions in Claude texture manifest: "+destination)
-                else:
+                elif destination not in full_texture_destinations:
                     claude_texture_dimensions[destination]=dimensions
                 if destination not in have:
                     errors.append("missing Claude texture in JAR: "+destination)
-                elif hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
+                elif destination not in full_texture_destinations and hashlib.sha256(z.read(destination)).hexdigest()!=expected_hash:
                     errors.append("Claude texture bytes differ from source archive: "+destination)
             expected_archives={
                 "resources":"4d4f6b72d0f951ee0950e3bd64996115ebf3fc13204f638ca5a69a783009c1b3",
@@ -354,10 +494,15 @@ def validate(jar):
                         expected_size=(64,32)
                     elif "/textures/mob_effect/" in n:
                         expected_size=(18,18)
+                    elif n.endswith("/textures/item/ak47.png"):
+                        expected_size=(32,32)
                     else:
                         expected_size=(16,16)
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
+                    if n.endswith("/textures/item/ak47.png"):
+                        with Image.open(BytesIO(z.read(n))) as ak47_texture:
+                            ak47_texture.verify()
                 except Exception: errors.append("invalid texture: "+n)
         # Alloy records are metadata only: no recipes and no natural ore blocks.
         for a in alloys:

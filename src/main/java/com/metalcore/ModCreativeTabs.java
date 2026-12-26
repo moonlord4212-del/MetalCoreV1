@@ -100,6 +100,13 @@ public final class ModCreativeTabs {
             .displayItems((p, o) -> o.accept(ModItems.get("bolt").get()))
             .build());
 
+    public static final RegistryObject<CreativeModeTab> FIREARMS = CREATIVE_TABS.register("firearms", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))
+            .title(Component.translatable("itemGroup.metalcore.firearms"))
+            .icon(() -> new ItemStack(ModItems.get("ak47").get()))
+            .displayItems((p, o) -> o.accept(ModItems.get("ak47").get()))
+            .build());
+
     // One tab, with positive books first and negative books last. Each enchantment
     // is represented by a level-I book and a max-level book for direct testing/use.
     private static final java.util.List<String> ENCHANTMENT_CATEGORY_ORDER = java.util.List.of(
@@ -107,7 +114,7 @@ public final class ModCreativeTabs {
             "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod");
 
     public static final RegistryObject<CreativeModeTab> ENCHANTMENT_BOOKS = CREATIVE_TABS.register("enchantment_books", () -> CreativeModeTab.builder()
-            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "firearms"))
             .title(Component.translatable("itemGroup.metalcore.enchantment_books"))
             .icon(() -> enchantedBook((net.minecraft.world.item.enchantment.Enchantment) ModEnchantments.ALL.get(0).get(), 1))
             .displayItems((p, o) -> {

@@ -8,6 +8,11 @@ from claude_texture_packs import (
     RESOURCE_ARCHIVE_PATH, TOOL_ARCHIVE_PATH, EXPECTED_ARCHIVE_HASHES,
     DUST_ARCHIVE_PATH, EXPECTED_DUST_ARCHIVE_SHA256, apply_claude_texture_packs,
 )
+from claude_full_texture_pack import (
+    ARCHIVE_PATH as FULL_TEXTURE_ARCHIVE_PATH,
+    EXPECTED_SHA256 as FULL_TEXTURE_ARCHIVE_SHA256,
+    apply_full_texture_pack,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
@@ -248,7 +253,7 @@ def block_model(i):
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
     write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
-MINERAL_DUST_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
+ORE_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
 
 def loot(i,drop,weighted_counts=None):
     if weighted_counts:
@@ -327,8 +332,8 @@ public final class GeneratedCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt"}
-    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт"}
+    en={"itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.firearms":"Arcon | Firearms","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt"}
+    ru={"itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.firearms":"Arcon | Огнестрельное оружие","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
     write_json(OUT/"data/minecraft/tags/items/arrows.json",{"replace":False,"values":["metalcore:bolt"]})
     enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
@@ -365,12 +370,11 @@ def gen_resources(data):
         for ore in group:
             i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
             item_model(drop); block_model(block)
-            loot(block,drop,MINERAL_DUST_DROP_WEIGHTS if suffix=="dust" else None)
-            if suffix=="dust":
-                write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{
-                    "type":"minecraft:smelting","ingredient":item_ref(block),
-                    "result":"metalcore:"+drop,"experience":0.7,"cookingtime":200
-                })
+            loot(block,drop,ORE_DROP_WEIGHTS)
+            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{
+                "type":"minecraft:smelting","ingredient":item_ref(block),
+                "result":"metalcore:"+drop,"experience":0.7,"cookingtime":200
+            })
             worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
@@ -629,16 +633,7 @@ def make_catalog():
             vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,
             tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),
             hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
-    # Crystal catalogue and its existing world distribution are intentionally unchanged.
-    planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
-        "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
-    for p,(pru,pen) in planets.items():
-        biome,host,y0,y1=WORLD[p]
-        for i,(ident,ru,en,_) in enumerate(crystal_src):
-            crystals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
-                color=colour(i+500,0.55,0.9),world=p,biome_tag=biome,host_tag=host,
-                y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=4+i%5,
-                rarity=5+i%14,tool_tier="diamond",hardness=5.0+(i%5)*0.65,resistance=7.0+(i%5)*1.0))
+    # Each crystal has one registry ID and one texture pair; no planet-prefixed duplicates.
     families=[
         ("structural","Конструкционный","Structural"),
         ("corrosion_resistant","Коррозионностойкий","Corrosion-resistant"),
@@ -696,17 +691,21 @@ def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
     if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
     if len(data["metals"]) != 99:
-        raise ValueError(f"Arcon 0.5.2 requires exactly 99 metals, found {len(data['metals'])}")
+        raise ValueError(f"Arcon 0.5.3 requires exactly 99 metals, found {len(data['metals'])}")
     if len(data["mineral_dusts"]) != 24:
-        raise ValueError(f"Arcon 0.5.2 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
-    if len(data["crystals"]) < 100:
-        raise ValueError("crystal catalogue was unexpectedly reduced; crystal work is deferred")
+        raise ValueError(f"Arcon 0.5.3 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
+    expected_crystal_ids = ['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal']
+    actual_crystal_ids = {x["id"] for x in data["crystals"]}
+    if actual_crystal_ids != set(expected_crystal_ids):
+        missing = sorted(set(expected_crystal_ids) - actual_crystal_ids)
+        unexpected = sorted(actual_crystal_ids - set(expected_crystal_ids))
+        raise ValueError(f"crystal roster mismatch: missing={missing}, unexpected={unexpected}")
     if any(not metal.get("dust") for metal in data["metals"]):
-        raise ValueError("every Arcon 0.5.2 metal must have a dust item")
+        raise ValueError("every Arcon 0.5.3 metal must have a dust item")
     if any(ore["world"] != "overworld" for ore in data["metals"] + data["mineral_dusts"]):
         raise ValueError("current metal and natural mineral rosters must be Overworld-only")
     if any("_planetary_" in ore["id"] for ore in data["mineral_dusts"]):
-        raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.2")
+        raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.3")
     if len(data["alloys"])<900: raise ValueError("alloy catalogue is below ~1000 entries")
     metal_ids={x["id"] for x in data["metals"]}
     tier1={x["id"] for x in data["alloys"] if x.get("tier")==1}
@@ -749,5 +748,12 @@ def main():
     armor_report=apply_claude_armor(ROOT/ARCHIVE_PATH, OUT, {m["id"] for m in data["metals"]})
     if armor_report["incomplete_ids"]:
         raise ValueError("incomplete Claude armor sets: "+", ".join(armor_report["incomplete_ids"]))
-    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report},ensure_ascii=False))
+    full_texture_report=apply_full_texture_pack(
+        FULL_TEXTURE_ARCHIVE_PATH, OUT,
+        {m["id"] for m in data["metals"]},
+        {m["id"] for m in data["mineral_dusts"]},
+        {m["id"] for m in data["crystals"]},
+        expected_sha256=FULL_TEXTURE_ARCHIVE_SHA256,
+    )
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report},ensure_ascii=False))
 if __name__=="__main__": main()

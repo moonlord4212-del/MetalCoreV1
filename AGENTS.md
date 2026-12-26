@@ -8,17 +8,18 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.2.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.3.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.2
+## Current active milestone — Arcon 0.5.3
 
-- Active branch: `feature/arcon-0.5.2`, based on verified commit `9ce2ebc90b249087896f09c170372bc9a6065120`.
+- Active branch: `feature/arcon-0.5.3-crystals`, based on Arcon 0.5.2 commit `ef5427975fe327d9dcb58f381439ef9001b30e15`.
 - Current source-of-truth roster: exactly 99 metals and 24 natural mineral-dust resources. Historical 89/90/120 metal/mineral counts are not current targets.
 - All 99 metals have matching metal dust. No legacy `NO_DUST` exclusions are allowed.
 - During the current base-world milestone, all metals and natural mineral-dust ores are generated only in the Overworld. No planetary duplicate resource IDs are allowed for these families.
 - One material has one registry ID and one texture reused across dimensions if/when later world content is added. Do not infer future planet resource distribution; the user will direct it separately.
-- Crystal catalogue and crystal behavior are explicitly deferred and must remain unchanged during current metal/mineral work.
+- Crystal roster: exactly 24 unique crystal IDs. Do not create planet-prefixed duplicate IDs or duplicate texture variants; one crystal ID and one item/block texture pair are reused wherever the resource is available. Preserve each unique crystal's currently assigned world unless the user directs a separate distribution change.
+- Crystal ore drops use the same fixed weighted distribution as natural mineral dust: 1 crystal = 80%, 2 = 15%, 3 = 5%. An intact crystal ore block smelts deterministically into exactly one matching crystal (200 ticks, 0.7 XP), matching natural mineral ore processing. Fortune remains out of scope.
 - Russian UI terminology is `самородок`; preserve technical registry IDs ending in `_nugget`.
 - Metal-chain scope includes ore, raw metal chunk, smelting, ingot, nugget, storage block, metal dust, and downstream metal equipment. Preserve the established Silk Touch ore-block drop behavior from 0.5.0.
 - Do not add unrequested machinery, gears, panels, or unrelated intermediate items. Pressed-metal plates remain outside the ingot Creative tab. In Arcon 0.5.2, each plate has a temporary 2×2 recipe using four matching ingots; replace this placeholder with production through the dedicated block station when the user directs it.
@@ -93,7 +94,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.2.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.3.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
