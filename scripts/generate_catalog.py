@@ -624,7 +624,7 @@ def gen_resources(data):
             worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
-    # Complete vanilla-shaped equipment sets for all 90 base metals.
+    # Complete vanilla-shaped equipment sets for all 99 base metals.
     equipment = {
         "helmet": ["III","I I"],
         "chestplate": ["I I","III","III"],
