@@ -331,26 +331,30 @@ def gen_resources(data):
         ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба"}[ident]
         en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe"}[ident]
     # The generator has distinct front/back/top/side artwork and horizontal facing.
-    write_json(OUT/"assets/metalcore/blockstates/coal_generator.json",{
-        "variants":{
-            "facing=north":{"model":"metalcore:block/coal_generator"},
-            "facing=east":{"model":"metalcore:block/coal_generator","y":90},
-            "facing=south":{"model":"metalcore:block/coal_generator","y":180},
-            "facing=west":{"model":"metalcore:block/coal_generator","y":270}
-        }
-    })
-    write_json(OUT/"assets/metalcore/models/block/coal_generator.json",{
-        "parent":"minecraft:block/cube",
-        "textures":{
-            "particle":"metalcore:block/coal_generator_side",
-            "down":"metalcore:block/coal_generator_side",
-            "up":"metalcore:block/coal_generator_top",
-            "north":"metalcore:block/coal_generator_front",
-            "south":"metalcore:block/coal_generator_back",
-            "east":"metalcore:block/coal_generator_side",
-            "west":"metalcore:block/coal_generator_side"
-        }
-    })
+    for lit, model in ((False,"coal_generator"),(True,"coal_generator_on")):
+        variants={}
+        for facing,rotation in (("north",0),("east",90),("south",180),("west",270)):
+            variant={"model":"metalcore:block/"+model}
+            if rotation: variant["y"]=rotation
+            variants["facing="+facing+",lit="+str(lit).lower()]=variant
+        if lit is False:
+            generator_variants=variants
+        else:
+            generator_variants.update(variants)
+    write_json(OUT/"assets/metalcore/blockstates/coal_generator.json",{"variants":generator_variants})
+    for model_name,front_texture in (("coal_generator","coal_generator_front"),("coal_generator_on","coal_generator_front_on")):
+        write_json(OUT/f"assets/metalcore/models/block/{model_name}.json",{
+            "parent":"minecraft:block/cube",
+            "textures":{
+                "particle":"metalcore:block/coal_generator_side",
+                "down":"metalcore:block/coal_generator_side",
+                "up":"metalcore:block/coal_generator_top",
+                "north":"metalcore:block/"+front_texture,
+                "south":"metalcore:block/coal_generator_back",
+                "east":"metalcore:block/coal_generator_side",
+                "west":"metalcore:block/coal_generator_side"
+            }
+        })
     write_json(OUT/"assets/metalcore/models/item/coal_generator.json",{"parent":"metalcore:block/coal_generator"})
     for ident in ("energy_cable","fluid_pipe","gas_pipe","item_pipe"):
         block_model(ident)
