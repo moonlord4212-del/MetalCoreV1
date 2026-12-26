@@ -30,6 +30,6 @@ public final class CoalGeneratorScreen extends AbstractContainerScreen<CoalGener
         graphics.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         graphics.drawString(font, Component.literal("Heat: " + menu.getHeatPercent() + "%"), 78, 22, 0x404040, false);
         graphics.drawString(font, Component.literal("Output: " + menu.getOutputPerTick() + " FE/s"), 78, 45, 0x404040, false);
-        graphics.drawString(font, inventory.getDisplayName(), inventoryLabelX, inventoryLabelY, 0x404040, false);
+        graphics.drawString(font, Component.translatable("container.inventory"), inventoryLabelX, inventoryLabelY, 0x404040, false);
     }
 }
