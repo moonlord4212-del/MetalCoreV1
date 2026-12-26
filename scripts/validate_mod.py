@@ -220,17 +220,26 @@ def validate(jar):
                     if len(features)!=7 or [x.get("chance") for x in features]!=expected_chances:
                         errors.append("ore random selector must provide equal 1..8 vein-size chances: "+ident)
                     if config.get("default")!="metalcore:ore_"+ident+"_size_8": errors.append("ore random selector default must be size 8: "+ident)
+                    if [x.get("feature") for x in features] != ["metalcore:ore_"+ident+"_size_"+str(size) for size in range(1,8)]:
+                        errors.append("ore random selector references incorrect placed-feature variants: "+ident)
                     for size in range(1,9):
                         variant=f"data/metalcore/worldgen/configured_feature/ore_{ident}_size_{size}.json"
+                        placed_variant=f"data/metalcore/worldgen/placed_feature/ore_{ident}_size_{size}.json"
                         if variant not in have:
-                            errors.append("missing ore vein-size variant: "+variant)
+                            errors.append("missing ore vein-size configured feature: "+variant)
                             continue
                         feature=json.loads(z.read(variant))
                         if feature.get("type")!="minecraft:ore" or feature.get("config",{}).get("size")!=size:
-                            errors.append("incorrect ore vein-size variant: "+variant)
+                            errors.append("incorrect ore vein-size configured feature: "+variant)
                         targets=feature.get("config",{}).get("targets",[])
                         if not targets or targets[0].get("state",{}).get("Name")!="metalcore:"+block:
-                            errors.append("ore vein-size variant targets wrong block: "+variant)
+                            errors.append("ore vein-size configured feature targets wrong block: "+variant)
+                        if placed_variant not in have:
+                            errors.append("missing ore vein-size placed feature: "+placed_variant)
+                        else:
+                            placed_size=json.loads(z.read(placed_variant))
+                            if placed_size.get("feature")!="metalcore:ore_"+ident+"_size_"+str(size) or placed_size.get("placement")!=[]:
+                                errors.append("incorrect ore vein-size placed feature wrapper: "+placed_variant)
                 except Exception as e: errors.append("invalid ore random selector: "+ident+": "+str(e))
             if placed_path in have:
                 try:
