@@ -8,10 +8,22 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.3.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.5.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.3
+## Current active milestone — Arcon 0.5.5
+
+- Active branch: `feature/arcon-0.5.5-ak47-display`, based on `feature/arcon-0.5.5-creative-tabs`.
+- Draft PR #38 (Creative tabs) and draft PR #39 (AK-47 display) remain open and unmerged. Never merge without explicit user approval.
+- 0.5.5 Stage 1 is complete: ingots, nuggets (Russian UI term: самородки), dust, crystals, and plates use vanilla `minecraft:item/generated` item models with only `layer0`; metal tools use `minecraft:item/handheld`. No custom `display` or `elements` overrides are used for those material items.
+- 0.5.5 Stage 2 is complete. Exact Creative tab order: Руды, Слитки, Пыль, Кристаллы, Блоки, Сплавы, Оружие ближнего боя, Оружие дальнего боя, Инструменты, Броня, Боеприпасы, Книги зачарований. Melee icon is a sword; ranged icon is the AK-47. The separate `firearms` tab is removed. The ammunition tab currently contains vanilla arrow variants and the Arcon bolt; no bullet item is registered yet, so do not add a placeholder.
+- 0.5.5 Stage 3 implementation is in the AK-47 display PR. Third-person right hand: rotation `[0, 0, 90]`, translation `[-1.87, -5.63, 0]`, scale `[0.6, 0.6, 0.6]` (muzzle down, stock up, grip aligned to hand). First-person right hand: rotation `[0, 0, 0]`, translation `[-3.75, 1.25, 0]`, scale `[0.4, 0.4, 0.4]` (rifle presented across the screen). Keep `ak47.bbmodel` and `ak47.json` display transforms synchronized.
+- Preserve the AK-47's 31 model elements and the supplied 32×32 texture bytes. Do not change the texture or geometry during display-only work.
+- CI passing and dedicated Forge server startup do not establish client visual correctness. First-/third-person AK-47 visual QA is pending user/Kent confirmation. Do not mark the AK JSON as the accepted reusable weapon template until that confirmation.
+- Current AK-47 display scope excludes firing, reload, sound, animations, ammunition mechanics, enchantments, and attachment points. Sounds/animations and the reusable weapon mounting-point/attachment system are future separate blocks. Vehicles including motorcycles and the 1967 Impala are future project scope, not part of 0.5.5.
+- Successful current AK-47 CI run: https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/51950162944. Artifact: `Arcon-0.5.5`; JAR SHA-256 `9c4ca5ae3f87c794b2f3af9a2ab7ca57ed98bd69df599566ba081243a8259897`.
+
+## Historical milestone — Arcon 0.5.3 (superseded by 0.5.5)
 
 - Active branch: `feature/arcon-0.5.3-crystals`, based on Arcon 0.5.2 commit `ef5427975fe327d9dcb58f381439ef9001b30e15`.
 - Current source-of-truth roster: exactly 99 metals and 24 natural mineral-dust resources. Historical 89/90/120 metal/mineral counts are not current targets.
@@ -94,7 +106,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.3.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.5.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
