@@ -1,4 +1,5 @@
 import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -112,6 +113,24 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         self.assertIn('register("firearms"', section)
         self.assertIn('get("ak47")', section)
         self.assertIn('withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))', section)
+
+    def test_ak47_model_is_uncompressed_and_credited(self):
+        model_dir = ROOT / "src/main/resources/assets/metalcore/models/item"
+        obj = model_dir / "ak47.obj"
+        mtl = model_dir / "ak47.mtl"
+        texture = ROOT / "src/main/resources/assets/metalcore/textures/item/ak47.png"
+        license_file = ROOT / "assets/reference/ak47/LICENSE.txt"
+        self.assertTrue(obj.is_file())
+        self.assertFalse((model_dir / "ak47.obj.gz").exists())
+        self.assertIn("mtllib ak47.mtl", obj.read_text(encoding="utf-8"))
+        self.assertIn("usemtl ak47_material", obj.read_text(encoding="utf-8"))
+        self.assertTrue(mtl.is_file())
+        license_text = license_file.read_text(encoding="utf-8")
+        self.assertIn("FireWarden", license_text)
+        self.assertIn("CC-BY-4.0", license_text)
+        png = texture.read_bytes()
+        self.assertEqual(png[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+        self.assertEqual(struct.unpack(">II", png[16:24]), (128, 128))
 
     def test_equipment_tab_names_are_generated_in_both_locales(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
