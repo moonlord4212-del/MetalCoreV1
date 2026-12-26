@@ -44,6 +44,29 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
+    def test_generator_gui_uses_vanilla_font_black_text_and_localized_labels(self):
+        screen = (ROOT / "src/main/java/com/metalcore/CoalGeneratorScreen.java").read_text(encoding="utf-8")
+        self.assertIn("drawString(font", screen)
+        self.assertIn("0x000000", screen)
+        self.assertIn("screen.metalcore.coal_generator.heat", screen)
+        self.assertIn("screen.metalcore.coal_generator.output", screen)
+
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                en = json.loads((generate_catalog.OUT / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
+                ru = json.loads((generate_catalog.OUT / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
+                self.assertEqual(en["screen.metalcore.coal_generator.heat"], "Heat: %s%%")
+                self.assertEqual(ru["screen.metalcore.coal_generator.heat"], "Нагрев: %s%%")
+                self.assertEqual(en["screen.metalcore.coal_generator.output"], "Output: %s FE/s")
+                self.assertEqual(ru["screen.metalcore.coal_generator.output"], "Выработка: %s FE/с")
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
     def test_generator_runtime_contract_has_fuel_heat_rear_output_and_networked_cable(self):
         generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
         cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlockEntity.java").read_text(encoding="utf-8")
