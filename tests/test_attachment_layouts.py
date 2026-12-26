@@ -102,6 +102,10 @@ class AK47AttachmentLayoutTests(unittest.TestCase):
                 self.assertIn(family, points[mount_id]["accepts"])
                 self.assertEqual(self.layout["family_limits"][family], 1)
 
+    def test_layout_registry_is_loaded_during_mod_initialization(self):
+        source = (ROOT / "src/main/java/com/metalcore/MetalCore.java").read_text(encoding="utf-8")
+        self.assertIn("WeaponAttachmentLayouts.all();", source)
+
     def test_ak47_does_not_claim_a_bayonet_mount_without_model_approval(self):
         points = {point["id"]: point for point in self.layout["mount_points"]}
         self.assertNotIn("bayonet", {
