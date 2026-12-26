@@ -44,6 +44,19 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
+    def test_generator_runtime_contract_has_fuel_heat_rear_output_and_networked_cable(self):
+        generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlockEntity.java").read_text(encoding="utf-8")
+        block = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlock.java").read_text(encoding="utf-8")
+        for expected in ("Items.COAL", "Items.COAL_BLOCK", "HEAT_UP_TICKS = 20 * 20",
+                         "COAL_BURN_TICKS = 20 * 80", "COAL_BLOCK_BURN_TICKS = 20 * 800",
+                         "OUTPUT_PER_TICK = 28", "getOpposite()", "ForgeCapabilities.ENERGY"):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, generator)
+        self.assertIn("new ArrayDeque", cable)
+        self.assertIn("isConnectedAtRear", cable)
+        self.assertIn("NetworkHooks.openScreen", block)
+
     def test_original_generator_and_pipe_textures_are_copied_into_generated_resources(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
