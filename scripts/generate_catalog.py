@@ -208,6 +208,222 @@ WORLD={
  "venus":("metalcore:planet/venus","metalcore:planet/venus_host",-16,112),
  "mercury":("metalcore:planet/mercury","metalcore:planet/mercury_host",-64,48)}
 
+METAL_GENITIVE_RU = {
+    "tin": "олова",
+    "zinc": "цинка",
+    "silver": "серебра",
+    "aluminum": "алюминия",
+    "nickel": "никеля",
+    "cobalt": "кобальта",
+    "chromium": "хрома",
+    "titanium": "титана",
+    "tungsten": "вольфрама",
+    "lead": "свинца",
+    "lithium": "лития",
+    "magnesium": "магния",
+    "platinum": "платины",
+    "uranium": "урана",
+    "iridium": "иридия",
+    "osmium": "осмия",
+    "palladium": "палладия",
+    "vanadium": "ванадия",
+    "molybdenum": "молибдена",
+    "bismuth": "висмута",
+    "scandium": "скандия",
+    "yttrium": "иттрия",
+    "zirconium": "циркония",
+    "niobium": "ниобия",
+    "ruthenium": "рутения",
+    "rhodium": "родия",
+    "hafnium": "гафния",
+    "tantalum": "тантала",
+    "rhenium": "рения",
+    "gallium": "галлия",
+    "indium": "индия",
+    "thallium": "таллия",
+    "germanium": "германия",
+    "antimony": "сурьмы",
+    "tellurium": "теллура",
+    "selenium": "селена",
+    "beryllium": "бериллия",
+    "strontium": "стронция",
+    "barium": "бария",
+    "cesium": "цезия",
+    "lanthanum": "лантана",
+    "cerium": "церия",
+    "praseodymium": "празеодима",
+    "neodymium": "неодима",
+    "promethium": "прометия",
+    "samarium": "самария",
+    "europium": "европия",
+    "gadolinium": "гадолиния",
+    "terbium": "тербия",
+    "dysprosium": "диспрозия",
+    "holmium": "гольмия",
+    "erbium": "эрбия",
+    "thulium": "тулия",
+    "ytterbium": "иттербия",
+    "lutetium": "лютеция",
+    "actinium": "актиния",
+    "thorium": "тория",
+    "protactinium": "протактиния",
+    "neptunium": "нептуния",
+    "plutonium": "плутония",
+    "americium": "америция",
+    "curium": "кюрия",
+    "berkelium": "берклия",
+    "californium": "калифорния",
+    "einsteinium": "эйнштейния",
+    "fermium": "фермия",
+    "mendelevium": "менделевия",
+    "nobelium": "нобелия",
+    "lawrencium": "лоуренсия",
+    "francium": "франция",
+    "potassium": "калия",
+    "sodium": "натрия",
+    "calcium": "кальция",
+    "radium": "радия",
+    "rutherfordium": "резерфордия",
+    "dubnium": "дубния",
+    "seaborgium": "сиборгия",
+    "bohrium": "бория",
+    "hassium": "хассия",
+    "iron": "железа",
+    "copper": "меди",
+    "gold": "золота",
+    "manganese": "марганца",
+    "mercury": "ртути",
+    "cadmium": "кадмия",
+    "rubidium": "рубидия",
+    "polonium": "полония",
+    "arsenic": "мышьяка",
+    "silicon": "кремния",
+    "boron": "бора",
+    "copernicium": "коперниция",
+    "darmstadtium": "дармштадтия",
+    "flerovium": "флеровия",
+    "livermorium": "ливермория",
+    "meitnerium": "мейтнерия",
+    "moscovium": "московия",
+    "nihonium": "нихония",
+    "roentgenium": "рентгения",
+    "technetium": "технеция"
+}
+
+METAL_ADJECTIVE_RU = {
+    "tin": "оловянный",
+    "zinc": "цинковый",
+    "silver": "серебряный",
+    "aluminum": "алюминиевый",
+    "nickel": "никелевый",
+    "cobalt": "кобальтовый",
+    "chromium": "хромовый",
+    "titanium": "титановый",
+    "tungsten": "вольфрамовый",
+    "lead": "свинцовый",
+    "lithium": "литиевый",
+    "magnesium": "магниевый",
+    "platinum": "платиновый",
+    "uranium": "урановый",
+    "iridium": "иридиевый",
+    "osmium": "осмиевый",
+    "palladium": "палладиевый",
+    "vanadium": "ванадиевый",
+    "molybdenum": "молибденовый",
+    "bismuth": "висмутовый",
+    "scandium": "скандиевый",
+    "yttrium": "иттриевый",
+    "zirconium": "циркониевый",
+    "niobium": "ниобиевый",
+    "ruthenium": "рутениевый",
+    "rhodium": "родиевый",
+    "hafnium": "гафниевый",
+    "tantalum": "танталовый",
+    "rhenium": "рениевый",
+    "gallium": "галлиевый",
+    "indium": "индиевый",
+    "thallium": "таллиевый",
+    "germanium": "германиевый",
+    "antimony": "сурьмяный",
+    "tellurium": "теллуровый",
+    "selenium": "селеновый",
+    "beryllium": "бериллиевый",
+    "strontium": "стронциевый",
+    "barium": "бариевый",
+    "cesium": "цезиевый",
+    "lanthanum": "лантановый",
+    "cerium": "цериевый",
+    "praseodymium": "празеодимовый",
+    "neodymium": "неодимовый",
+    "promethium": "прометиевый",
+    "samarium": "самариевый",
+    "europium": "европиевый",
+    "gadolinium": "гадолиниевый",
+    "terbium": "тербиевый",
+    "dysprosium": "диспрозиевый",
+    "holmium": "гольмиевый",
+    "erbium": "эрбиевый",
+    "thulium": "тулиевый",
+    "ytterbium": "иттербиевый",
+    "lutetium": "лютециевый",
+    "actinium": "актиниевый",
+    "thorium": "ториевый",
+    "protactinium": "протактиниевый",
+    "neptunium": "нептуниевый",
+    "plutonium": "плутониевый",
+    "americium": "америциевый",
+    "curium": "кюриевый",
+    "berkelium": "берклиевый",
+    "californium": "калифорниевый",
+    "einsteinium": "эйнштейниевый",
+    "fermium": "фермиевый",
+    "mendelevium": "менделевиевый",
+    "nobelium": "нобелиевый",
+    "lawrencium": "лоуренсиевый",
+    "francium": "франциевый",
+    "potassium": "калиевый",
+    "sodium": "натриевый",
+    "calcium": "кальциевый",
+    "radium": "радиевый",
+    "rutherfordium": "резерфордиевый",
+    "dubnium": "дубниевый",
+    "seaborgium": "сиборгиевый",
+    "bohrium": "бориевый",
+    "hassium": "хассиевый",
+    "iron": "железный",
+    "copper": "медный",
+    "gold": "золотой",
+    "manganese": "марганцевый",
+    "mercury": "ртутный",
+    "cadmium": "кадмиевый",
+    "rubidium": "рубидиевый",
+    "polonium": "полониевый",
+    "arsenic": "мышьяковый",
+    "silicon": "кремниевый",
+    "boron": "борный",
+    "copernicium": "копернициевый",
+    "darmstadtium": "дармштадтиевый",
+    "flerovium": "флеровиевый",
+    "livermorium": "ливермориевый",
+    "meitnerium": "мейтнериевый",
+    "moscovium": "московиевый",
+    "nihonium": "нихониевый",
+    "roentgenium": "рентгениевый",
+    "technetium": "технециевый"
+}
+
+def adjective_form_ru(ident, suffix):
+    adjective = METAL_ADJECTIVE_RU[ident]
+    if suffix in ("helmet", "chestplate", "sword"):
+        return adjective
+    if suffix in ("leggings", "boots"):
+        return adjective[:-2] + ("ие" if adjective.endswith("ий") else "ые")
+    if suffix in ("pickaxe", "axe", "shovel", "hoe"):
+        return adjective[:-2] + ("яя" if adjective.endswith("ий") else "ая")
+    raise ValueError("unknown equipment suffix: " + suffix)
+
+
+
 def rows(source):
     return [line.split("|") for line in source.strip().splitlines() if line.strip()]
 def colour(i,s=0.42,v=0.86):
@@ -376,16 +592,17 @@ def gen_resources(data):
         shutil.copy2(source,industrial_texture_dir/texture_name)
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
-        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+m["ru"],"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+m["ru"],m["en"]+" Ingot"),(i+"_nugget","Самородок "+m["ru"],m["en"]+" Nugget"),(i+"_plate","Пластина "+m["ru"],m["en"]+" Plate")]:
+        genitive = METAL_GENITIVE_RU[i]
+        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+genitive,"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+genitive,m["en"]+" Ingot"),(i+"_nugget","Самородок "+genitive,m["en"]+" Nugget"),(i+"_plate","Пластина "+genitive,m["en"]+" Plate")]:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         if m["dust"]:
-            item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+m["ru"]; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
+            item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
         block_model(block); loot(block,"raw_"+i+"_chunk")
         write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
-        ru["block.metalcore."+block]="Руда: "+m["ru"]; en["block.metalcore."+block]=m["en"]+" Ore"
+        ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
         block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
-        ru["block.metalcore."+i+"_block"]="Блок "+m["ru"]; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
+        ru["block.metalcore."+i+"_block"]="Блок "+genitive; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
         write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
         write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":100})
         write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_nugget",9))
@@ -407,7 +624,7 @@ def gen_resources(data):
             worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
-    # Complete vanilla-shaped equipment sets for all 90 base metals.
+    # Complete vanilla-shaped equipment sets for all 99 base metals.
     equipment = {
         "helmet": ["III","I I"],
         "chestplate": ["I I","III","III"],
@@ -431,7 +648,7 @@ def gen_resources(data):
             else:
                 item_model(item_id)
             en["item.metalcore."+item_id]=metal["en"]+" "+suffix.title()
-            ru["item.metalcore."+item_id]=metal["ru"]+" "+ru_parts[suffix]
+            ru["item.metalcore."+item_id]=adjective_form_ru(ident,suffix).capitalize()+" "+ru_parts[suffix]
             key={"I":item_ref(ident+"_ingot")}
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))

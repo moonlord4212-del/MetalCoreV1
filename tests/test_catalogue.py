@@ -26,6 +26,38 @@ class Arcon052CatalogueTests(unittest.TestCase):
         self.assertEqual(len(self.catalogue["crystals"]), 24)
         self.assertFalse(any("_planetary_" in x["id"] for x in self.catalogue["crystals"]))
 
+    def test_russian_metal_item_names_use_explicit_genitive_forms(self):
+        self.assertEqual(set(generate_catalog.METAL_GENITIVE_RU), {m["id"] for m in self.catalogue["metals"]})
+        self.assertEqual(generate_catalog.METAL_GENITIVE_RU["iridium"], "иридия")
+        self.assertEqual(generate_catalog.METAL_GENITIVE_RU["copper"], "меди")
+        self.assertEqual(generate_catalog.METAL_GENITIVE_RU["iron"], "железа")
+        self.assertEqual(set(generate_catalog.METAL_ADJECTIVE_RU), {m["id"] for m in self.catalogue["metals"]})
+        self.assertEqual(generate_catalog.adjective_form_ru("iridium", "helmet"), "иридиевый")
+        self.assertEqual(generate_catalog.adjective_form_ru("copper", "sword"), "медный")
+        self.assertEqual(generate_catalog.adjective_form_ru("copper", "pickaxe"), "медная")
+        self.assertEqual(generate_catalog.adjective_form_ru("silver", "leggings"), "серебряные")
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            locale = json.loads((output / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
+            expected = {
+                "item.metalcore.iridium_ingot": "Слиток иридия",
+                "item.metalcore.iridium_nugget": "Самородок иридия",
+                "item.metalcore.iridium_dust": "Пыль иридия",
+                "item.metalcore.iridium_plate": "Пластина иридия",
+                "block.metalcore.iridium_ore": "Руда: иридия",
+                "block.metalcore.iridium_block": "Блок иридия",
+                "item.metalcore.iridium_helmet": "Иридиевый шлем",
+                "item.metalcore.copper_sword": "Медный меч",
+                "item.metalcore.copper_pickaxe": "Медная кирка",
+                "item.metalcore.silver_leggings": "Серебряные поножи",
+                "item.metalcore.tin_boots": "Оловянные ботинки",
+            }
+            for key, value in expected.items():
+                with self.subTest(key=key):
+                    self.assertEqual(locale[key], value)
+
     def test_all_metals_have_dust_and_overworld_ore(self):
         for metal in self.catalogue["metals"]:
             with self.subTest(metal=metal["id"]):
