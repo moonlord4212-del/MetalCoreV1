@@ -572,7 +572,43 @@ def gen_resources(data):
             }
         })
     write_json(OUT/"assets/metalcore/models/item/coal_generator.json",{"parent":"metalcore:block/coal_generator"})
-    for ident in ("energy_cable","fluid_pipe","gas_pipe","item_pipe"):
+    # Energy cable uses a thin, connection-aware multipart model instead of a full cube.
+    cable_faces = {face: {"texture": "#cable", "uv": [0, 0, 16, 16]}
+                   for face in ("down", "up", "north", "south", "west", "east")}
+    cable_bounds = {
+        "core": ([6, 0, 6], [10, 4, 10]),
+        "north": ([6, 0, 0], [10, 4, 8]),
+        "east": ([8, 0, 6], [16, 4, 10]),
+        "south": ([6, 0, 8], [10, 4, 16]),
+        "west": ([0, 0, 6], [8, 4, 10]),
+        "vertical": ([6, 0, 6], [10, 16, 10]),
+    }
+    for model_name, (start, end) in cable_bounds.items():
+        write_json(OUT/f"assets/metalcore/models/block/energy_cable_{model_name}.json", {
+            "textures": {"cable": "metalcore:block/energy_cable", "particle": "metalcore:block/energy_cable"},
+            "elements": [{"from": start, "to": end, "faces": cable_faces}]
+        })
+    cable_parts = [{"apply": {"model": "metalcore:block/energy_cable_core"}}]
+    for direction in ("north", "east", "south", "west"):
+        cable_parts.append({"when": {direction: "true"},
+                            "apply": {"model": f"metalcore:block/energy_cable_{direction}"}})
+    for direction in ("up", "down"):
+        cable_parts.append({"when": {direction: "true"},
+                            "apply": {"model": "metalcore:block/energy_cable_vertical"}})
+    write_json(OUT/"assets/metalcore/blockstates/energy_cable.json", {"multipart": cable_parts})
+    inventory_elements = [
+        {"from": start, "to": end, "faces": cable_faces}
+        for start, end in (cable_bounds["core"], cable_bounds["north"], cable_bounds["east"],
+                           cable_bounds["south"], cable_bounds["west"])
+    ]
+    write_json(OUT/"assets/metalcore/models/block/energy_cable_inventory.json", {
+        "textures": {"cable": "metalcore:block/energy_cable", "particle": "metalcore:block/energy_cable"},
+        "elements": inventory_elements
+    })
+    write_json(OUT/"assets/metalcore/models/item/energy_cable.json", {
+        "parent": "metalcore:block/energy_cable_inventory"
+    })
+    for ident in ("fluid_pipe","gas_pipe","item_pipe"):
         block_model(ident)
     write_json(OUT/"data/metalcore/recipes/coal_generator.json",shaped(
         ["IOI","OBO","COC"],
