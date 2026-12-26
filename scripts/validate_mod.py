@@ -260,7 +260,22 @@ def validate(jar):
                 try:
                     loot=json.loads(z.read(loot_path))
                     if "metalcore:"+drops[block] not in json.dumps(loot): errors.append("incorrect ore drop: "+block)
-                except Exception: pass
+                    if ident in {m["id"] for m in minerals}:
+                        expected_mineral_loot={
+                            "type":"minecraft:block",
+                            "pools":[{"rolls":1,"entries":[
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_dust","weight":80,
+                                 "functions":[{"function":"minecraft:set_count","count":1}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_dust","weight":15,
+                                 "functions":[{"function":"minecraft:set_count","count":2}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_dust","weight":5,
+                                 "functions":[{"function":"minecraft:set_count","count":3}]}
+                            ]}]
+                        }
+                        if loot != expected_mineral_loot:
+                            errors.append("mineral ore must use fixed 80/15/5 dust distribution: "+ident)
+                except Exception as e:
+                    errors.append("invalid ore loot table: "+block+": "+str(e))
         for planet in ("moon","mars","venus","mercury"):
             for p in (f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",f"data/metalcore/tags/blocks/planet/{planet}_host.json"):
                 if p not in have: errors.append("missing planet tag: "+p)

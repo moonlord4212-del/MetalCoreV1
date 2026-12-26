@@ -248,8 +248,18 @@ def block_model(i):
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
     write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
-def loot(i,drop):
-    write_json(OUT/f"data/metalcore/loot_tables/blocks/{i}.json",{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"metalcore:"+drop}]}]})
+MINERAL_DUST_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
+
+def loot(i,drop,weighted_counts=None):
+    if weighted_counts:
+        entries=[
+            {"type":"minecraft:item","name":"metalcore:"+drop,"weight":weight,
+             "functions":[{"function":"minecraft:set_count","count":count}]}
+            for count,weight in weighted_counts
+        ]
+    else:
+        entries=[{"type":"minecraft:item","name":"metalcore:"+drop}]
+    write_json(OUT/f"data/metalcore/loot_tables/blocks/{i}.json",{"type":"minecraft:block","pools":[{"rolls":1,"entries":entries}]})
 def worldgen(ore,block):
     ident=ore["id"]
     configured=OUT/"data/metalcore/worldgen/configured_feature"
@@ -354,7 +364,9 @@ def gen_resources(data):
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
         for ore in group:
             i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
-            item_model(drop); block_model(block); loot(block,drop); worldgen(ore,block)
+            item_model(drop); block_model(block)
+            loot(block,drop,MINERAL_DUST_DROP_WEIGHTS if suffix=="dust" else None)
+            worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
     # Complete vanilla-shaped equipment sets for all 90 base metals.

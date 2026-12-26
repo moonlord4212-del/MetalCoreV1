@@ -127,5 +127,49 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 self.assertEqual(recipe["result"], f"metalcore:{ident}_ingot", ident)
 
 
+    def test_natural_mineral_ores_use_fixed_80_15_5_dust_distribution(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            expected = [(1, 80), (2, 15), (3, 5)]
+            for mineral in self.catalogue["mineral_dusts"]:
+                ident = mineral["id"]
+                path = output / "data/metalcore/loot_tables/blocks" / f"{ident}_ore.json"
+                self.assertTrue(path.is_file(), f"missing mineral ore loot table: {ident}")
+                loot = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(loot["type"], "minecraft:block", ident)
+                self.assertEqual(len(loot["pools"]), 1, ident)
+                pool = loot["pools"][0]
+                self.assertEqual(pool["rolls"], 1, ident)
+                actual = []
+                for entry in pool["entries"]:
+                    self.assertEqual(entry["type"], "minecraft:item", ident)
+                    self.assertEqual(entry["name"], f"metalcore:{ident}_dust", ident)
+                    self.assertEqual(len(entry["functions"]), 1, ident)
+                    function = entry["functions"][0]
+                    self.assertEqual(function["function"], "minecraft:set_count", ident)
+                    actual.append((function["count"], entry["weight"]))
+                self.assertEqual(actual, expected, ident)
+                self.assertNotIn("conditions", pool, ident)
+
+    def test_crystal_ore_loot_remains_single_crystal_until_crystal_stage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            for crystal in self.catalogue["crystals"]:
+                ident = crystal["id"]
+                path = output / "data/metalcore/loot_tables/blocks" / f"{ident}_ore.json"
+                loot = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(loot, {
+                    "type": "minecraft:block",
+                    "pools": [{"rolls": 1, "entries": [
+                        {"type": "minecraft:item", "name": f"metalcore:{ident}_crystal"}
+                    ]}]
+                }, ident)
+
+
+
 if __name__ == "__main__":
     unittest.main()
