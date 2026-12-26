@@ -65,8 +65,6 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
             return 4;
         }
     };
-    private final LazyOptional<IItemHandler> fuelCapability = LazyOptional.of(() -> fuel);
-    private final LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
     private final IEnergyStorage energyStorage = new IEnergyStorage() {
         @Override public int receiveEnergy(int maxReceive, boolean simulate) { return 0; }
         @Override public int extractEnergy(int maxExtract, boolean simulate) {
@@ -77,6 +75,8 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
         @Override public boolean canExtract() { return true; }
         @Override public boolean canReceive() { return false; }
     };
+    private final LazyOptional<IItemHandler> fuelCapability = LazyOptional.of(() -> fuel);
+    private final LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
 
     private int burnTicksRemaining;
     private int totalBurnTicks;
