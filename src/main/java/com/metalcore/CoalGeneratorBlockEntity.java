@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -37,7 +37,7 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
             setChanged();
         }
     };
-    private final ContainerData data = new SimpleContainerData(4) {
+    private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
             return switch (index) {
@@ -51,7 +51,18 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
 
         @Override
         public void set(int index, int value) {
-            // Server-authoritative values; client receives them through menu data slots.
+            switch (index) {
+                case 0 -> heatTicks = Math.min(HEAT_UP_TICKS, value);
+                case 1 -> burnTicksRemaining = Math.max(0, value);
+                case 2 -> totalBurnTicks = Math.max(0, value);
+                case 3 -> availableEnergy = Math.max(0, Math.min(OUTPUT_PER_TICK, value));
+                default -> { }
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return 4;
         }
     };
     private final LazyOptional<IItemHandler> fuelCapability = LazyOptional.of(() -> fuel);
@@ -80,14 +91,15 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
         if (level.isClientSide) return;
 
         if (generator.burnTicksRemaining <= 0) generator.startFuel();
-        if (generator.burnTicksRemaining > 0) {
-            generator.burnTicksRemaining--;
+        boolean burningThisTick = generator.burnTicksRemaining > 0;
+        if (burningThisTick) {
             generator.heatTicks = Math.min(HEAT_UP_TICKS, generator.heatTicks + 1);
         }
 
         boolean cableConnected = generator.hasRearEnergyCable();
-        generator.availableEnergy = generator.burnTicksRemaining > 0
+        generator.availableEnergy = burningThisTick
                 && generator.heatTicks >= HEAT_UP_TICKS && cableConnected ? OUTPUT_PER_TICK : 0;
+        if (burningThisTick) generator.burnTicksRemaining--;
 
         boolean lit = generator.availableEnergy > 0;
         if (state.getValue(CoalGeneratorBlock.LIT) != lit) {
