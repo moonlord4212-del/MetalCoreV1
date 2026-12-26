@@ -1,6 +1,9 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import generate_catalog
@@ -51,6 +54,23 @@ class Arcon040CatalogueTests(unittest.TestCase):
                 self.assertIn(ore["world"], generate_catalog.WORLD)
                 self.assertEqual(ore["biome_tag"], generate_catalog.WORLD[ore["world"]][0])
                 self.assertEqual(ore["host_tag"], generate_catalog.WORLD[ore["world"]][1])
+
+
+    def test_every_base_metal_ore_smelt_directly_to_one_ingot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+
+            for metal in self.catalogue["metals"]:
+                ident = metal["id"]
+                recipe_path = output / "data/metalcore/recipes" / f"{ident}_ore_smelting.json"
+                self.assertTrue(recipe_path.is_file(), f"missing intact ore smelting recipe: {ident}")
+                recipe = json.loads(recipe_path.read_text(encoding="utf-8"))
+                self.assertEqual(recipe["type"], "minecraft:smelting", ident)
+                self.assertEqual(recipe["ingredient"], {"item": f"metalcore:{ident}_ore"}, ident)
+                self.assertEqual(recipe["result"], f"metalcore:{ident}_ingot", ident)
+
 
 
 if __name__ == "__main__":
