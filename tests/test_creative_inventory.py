@@ -1,5 +1,6 @@
 import json
 import struct
+from PIL import Image
 import tempfile
 import unittest
 from pathlib import Path
@@ -114,23 +115,29 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         self.assertIn('get("ak47")', section)
         self.assertIn('withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))', section)
 
-    def test_ak47_model_is_uncompressed_and_credited(self):
+    def test_ak47_uses_the_user_blockbench_model_and_embedded_texture(self):
         model_dir = ROOT / "src/main/resources/assets/metalcore/models/item"
-        obj = model_dir / "ak47.obj"
-        mtl = model_dir / "ak47.mtl"
-        texture = ROOT / "src/main/resources/assets/metalcore/textures/item/ak47.png"
-        license_file = ROOT / "assets/reference/ak47/LICENSE.txt"
-        self.assertTrue(obj.is_file())
+        model_path = model_dir / "ak47.json"
+        source_path = ROOT / "assets/reference/ak47/ak47.bbmodel"
+        texture_path = ROOT / "src/main/resources/assets/metalcore/textures/item/ak47.png"
+        self.assertTrue(source_path.is_file())
+        source = json.loads(source_path.read_text(encoding="utf-8"))
+        self.assertEqual(source["meta"]["model_format"], "java_block")
+        self.assertEqual(source["resolution"], {"width": 32, "height": 32})
+        self.assertEqual(len(source["elements"]), 31)
+        self.assertTrue(source["textures"][0]["source"].startswith("data:image/png;base64,"))
+        model = json.loads(model_path.read_text(encoding="utf-8"))
+        self.assertEqual(model["texture_size"], [32, 32])
+        self.assertEqual(len(model["elements"]), 31)
+        self.assertEqual(model["textures"]["0"], "metalcore:item/ak47")
+        self.assertEqual(model["textures"]["particle"], "metalcore:item/ak47")
+        self.assertTrue({"gui", "firstperson_righthand", "thirdperson_righthand"}.issubset(model["display"]))
+        self.assertFalse((model_dir / "ak47.obj").exists())
+        self.assertFalse((model_dir / "ak47.mtl").exists())
         self.assertFalse((model_dir / "ak47.obj.gz").exists())
-        self.assertIn("mtllib ak47.mtl", obj.read_text(encoding="utf-8"))
-        self.assertIn("usemtl ak47_material", obj.read_text(encoding="utf-8"))
-        self.assertTrue(mtl.is_file())
-        license_text = license_file.read_text(encoding="utf-8")
-        self.assertIn("FireWarden", license_text)
-        self.assertIn("CC-BY-4.0", license_text)
-        png = texture.read_bytes()
-        self.assertEqual(png[:8], bytes((137, 80, 78, 71, 13, 10, 26, 10)))
-        self.assertEqual(struct.unpack(">II", png[16:24]), (128, 128))
+        with Image.open(texture_path) as image:
+            self.assertEqual(image.size, (32, 32))
+            image.verify()
 
     def test_equipment_tab_names_are_generated_in_both_locales(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
