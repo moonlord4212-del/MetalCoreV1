@@ -365,12 +365,11 @@ def gen_resources(data):
         for ore in group:
             i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
             item_model(drop); block_model(block)
-            loot(block,drop,MINERAL_DUST_DROP_WEIGHTS if suffix=="dust" else None)
-            if suffix=="dust":
-                write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{
-                    "type":"minecraft:smelting","ingredient":item_ref(block),
-                    "result":"metalcore:"+drop,"experience":0.7,"cookingtime":200
-                })
+            loot(block,drop,MINERAL_DUST_DROP_WEIGHTS)
+            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{
+                "type":"minecraft:smelting","ingredient":item_ref(block),
+                "result":"metalcore:"+drop,"experience":0.7,"cookingtime":200
+            })
             worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
@@ -629,16 +628,7 @@ def make_catalog():
             vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,
             tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),
             hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
-    # Crystal catalogue and its existing world distribution are intentionally unchanged.
-    planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
-        "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
-    for p,(pru,pen) in planets.items():
-        biome,host,y0,y1=WORLD[p]
-        for i,(ident,ru,en,_) in enumerate(crystal_src):
-            crystals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
-                color=colour(i+500,0.55,0.9),world=p,biome_tag=biome,host_tag=host,
-                y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=4+i%5,
-                rarity=5+i%14,tool_tier="diamond",hardness=5.0+(i%5)*0.65,resistance=7.0+(i%5)*1.0))
+    # Each crystal has one registry ID and one texture pair; no planet-prefixed duplicates.
     families=[
         ("structural","Конструкционный","Structural"),
         ("corrosion_resistant","Коррозионностойкий","Corrosion-resistant"),
@@ -699,8 +689,12 @@ def validate(data):
         raise ValueError(f"Arcon 0.5.2 requires exactly 99 metals, found {len(data['metals'])}")
     if len(data["mineral_dusts"]) != 24:
         raise ValueError(f"Arcon 0.5.2 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
-    if len(data["crystals"]) < 100:
-        raise ValueError("crystal catalogue was unexpectedly reduced; crystal work is deferred")
+    expected_crystal_ids = ['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal']
+    actual_crystal_ids = {x["id"] for x in data["crystals"]}
+    if actual_crystal_ids != set(expected_crystal_ids):
+        missing = sorted(set(expected_crystal_ids) - actual_crystal_ids)
+        unexpected = sorted(actual_crystal_ids - set(expected_crystal_ids))
+        raise ValueError(f"crystal roster mismatch: missing={missing}, unexpected={unexpected}")
     if any(not metal.get("dust") for metal in data["metals"]):
         raise ValueError("every Arcon 0.5.2 metal must have a dust item")
     if any(ore["world"] != "overworld" for ore in data["metals"] + data["mineral_dusts"]):
