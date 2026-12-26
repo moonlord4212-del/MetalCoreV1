@@ -13,6 +13,39 @@ CREATIVE_TAB_IDS = (
     "ammunition", "enchantment_books",
 )
 
+AK47_DISPLAY_EXPECTATIONS = {
+    "thirdperson_righthand": {
+        "rotation": [0, 0, 90],
+        "translation": [-1.87, -5.63, 0],
+        "scale": [0.6, 0.6, 0.6],
+    },
+    "firstperson_righthand": {
+        "rotation": [0, 0, 0],
+        "translation": [-3.75, 1.25, 0],
+        "scale": [0.4, 0.4, 0.4],
+    },
+}
+
+
+def validate_ak47_display(display):
+    errors = []
+    if not isinstance(display, dict):
+        return ["AK-47 item model has no valid display transform object"]
+    for transform, expected in AK47_DISPLAY_EXPECTATIONS.items():
+        actual = display.get(transform)
+        if not isinstance(actual, dict):
+            errors.append("AK-47 item model is missing display transform: " + transform)
+            continue
+        for property_name, expected_value in expected.items():
+            if actual.get(property_name) != expected_value:
+                errors.append(
+                    "AK-47 " + transform + " has incorrect " + property_name
+                    + ": expected " + str(expected_value)
+                    + ", found " + str(actual.get(property_name))
+                )
+    return errors
+
+
 def validate_localizations(en, ru, required_keys):
     """Check locale parity, non-empty values, format placeholders, and required registry names."""
     errors=[]
@@ -157,9 +190,9 @@ def validate(jar):
                         errors.append("AK-47 face has UV coordinates outside the 32x32 atlas: "+str(element.get("name")))
                         break
             ak47_display=ak47_model.get("display",{})
-            for transform in ("gui","firstperson_righthand","thirdperson_righthand"):
-                if transform not in ak47_display:
-                    errors.append("AK-47 item model is missing display transform: "+transform)
+            errors.extend(validate_ak47_display(ak47_display))
+            if "gui" not in ak47_display:
+                errors.append("AK-47 item model is missing display transform: gui")
         except Exception as e:
             errors.append("invalid AK-47 Blockbench model resources: " + str(e))
         # Model texture references must resolve.
