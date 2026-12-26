@@ -21,6 +21,13 @@
 - Preserve the AK-47's 31 model elements and the supplied 32×32 texture bytes. Do not change the texture or geometry during display-only work.
 - CI passing and dedicated Forge server startup do not establish client visual correctness. First-/third-person AK-47 visual QA is pending user/Kent confirmation. Do not mark the AK JSON as the accepted reusable weapon template until that confirmation.
 - Current AK-47 display scope excludes firing, reload, sound, animations, ammunition mechanics, enchantments, and attachment points. Sounds/animations and the reusable weapon mounting-point/attachment system are future separate blocks. Vehicles including motorcycles and the 1967 Impala are future project scope, not part of 0.5.5.
+
+- The reusable weapon attachment layout foundation is now implemented on branch `feature/arcon-0.5.5-ak47-attachment-mounts`, stacked on the AK-47 display branch; draft PR #40 remains open and unmerged. Never merge without explicit user approval.
+- The shared API is `AttachmentFamily`, `AttachmentMountType`, `AttachmentMountPoint`, `WeaponAttachmentLayout`, and `WeaponAttachmentLayouts`. Bundled per-weapon layout data lives under `src/main/resources/data/metalcore/weapon_attachments/`; the registry loads and validates the layouts during mod startup.
+- The current AK-47 layout defines eight mount points: top optic rail, left and right side rails, magazine well, stock socket, barrel socket, muzzle, and underbarrel foregrip rail. Coordinates use Blockbench model pixels with origin [8, 8, 8]. Do not alter the base AK geometry, texture, display transforms, or registry ID for attachment-layout work.
+- One laser and one flashlight may be installed simultaneously on separate side points; duplicate modules of the same family are forbidden. The AK-47 underbarrel point currently accepts a foregrip only. Do not assign a bayonet point to the AK-47 without user approval.
+- This block is mount metadata/API only. Attachment inventory items, separate 3D models/textures, installation UI, composite weapon rendering, optics behavior, laser/flashlight effects, firing, suppressor sound attenuation, and bayonet attacks remain separate future blocks. Do not claim that installed attachments are visible or usable yet.
+- Design and implementation plan: `docs/superpowers/specs/2026-12-26-ak47-attachment-mounts-design.md` and `docs/superpowers/plans/2026-12-26-ak47-attachment-mounts.md`.
 - Successful current AK-47 CI run: https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/51950162944. Artifact: `Arcon-0.5.5`; JAR SHA-256 `9c4ca5ae3f87c794b2f3af9a2ab7ca57ed98bd69df599566ba081243a8259897`.
 
 ## Historical milestone — Arcon 0.5.3 (superseded by 0.5.5)
