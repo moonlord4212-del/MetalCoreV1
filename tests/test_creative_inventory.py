@@ -194,8 +194,8 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 }
                 self.assertTrue(keys.issubset(en.keys()))
                 self.assertTrue(keys.issubset(ru.keys()))
-                self.assertEqual(len({en[k] for k in keys}), 4)
-                self.assertEqual(len({ru[k] for k in keys}), 4)
+                self.assertEqual(len({en[k] for k in keys}), 5)
+                self.assertEqual(len({ru[k] for k in keys}), 5)
                 self.assertEqual(en["itemGroup.metalcore.ranged_weapons"], "Arcon | Ranged Weapons")
                 self.assertEqual(ru["itemGroup.metalcore.ranged_weapons"], "Arcon | Оружие дальнего боя")
                 self.assertEqual(en["item.metalcore.ak47"], "AK-47")
