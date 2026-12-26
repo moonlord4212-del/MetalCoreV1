@@ -20,9 +20,9 @@ AK47_DISPLAY_EXPECTATIONS = {
         "scale": [0.6, 0.6, 0.6],
     },
     "firstperson_righthand": {
-        "rotation": [0, 0, 90],
-        "translation": [-1.25, -3.75, 0],
-        "scale": [0.4, 0.4, 0.4],
+        "rotation": [0, -55, 0],
+        "translation": [-3.2281473405437806, 1.874953754865575, -4.610272189867457],
+        "scale": [0.6, 0.6, 0.6],
     },
 }
 
