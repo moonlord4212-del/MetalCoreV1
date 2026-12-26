@@ -351,11 +351,12 @@ def validate(jar):
             ):
                 errors.append("full Claude texture manifest has incorrect archive hash or PNG counts")
             if (
-                len(full_manifest.get("metal_ids",[]))!=99
-                or len(full_manifest.get("mineral_ids",[]))!=24
-                or set(full_manifest.get("crystal_ids",[]))!=EXPECTED_CRYSTAL_IDS
+                set(full_manifest.get("metal_ids",[]))!={item["id"] for item in metals}
+                or set(full_manifest.get("mineral_ids",[]))!={item["id"] for item in minerals}
+                or set(full_manifest.get("crystal_ids",[]))!={item["id"] for item in crystals}
+                or full_manifest.get("alloys_and_pressed_metal_sheets_included") is not False
             ):
-                errors.append("full Claude texture manifest has incorrect material rosters")
+                errors.append("full Claude texture manifest has incorrect material rosters or includes out-of-scope assets")
             expected_full_destinations=set()
             for metal in metals:
                 ident=metal["id"]
