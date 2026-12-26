@@ -176,7 +176,7 @@ def validate(jar):
                 elif suffix in ("raw_chunk_smelting","raw_chunk_blasting"):
                     if r.get("ingredient",{}).get("item")!="metalcore:raw_"+m+"_chunk" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect smelting recipe: "+name)
                 elif suffix=="plate":
-                    if r.get("pattern")!=["II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect plate recipe: "+name)
+                    if r.get("pattern")!=["II","II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect temporary 2x2 plate recipe: "+name)
                 elif suffix=="ingot_to_nuggets":
                     if r.get("pattern")!=["III","III","III"] or r.get("result",{}).get("item")!="metalcore:"+m+"_nugget" or r.get("result",{}).get("count")!=9: errors.append("incorrect nugget recipe: "+name)
                 elif suffix=="nuggets_to_ingot":

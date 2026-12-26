@@ -348,7 +348,8 @@ def gen_resources(data):
         write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},i+"_ingot"))
         write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_block"))
         write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([i+"_block"],i+"_ingot",9))
-        # Pressed-metal plates are reserved for a future dedicated block station; no crafting recipe yet.
+        write_json(OUT/f"data/metalcore/recipes/{i}_plate.json",shaped(["II","II"],{"I":item_ref(i+"_ingot")},i+"_plate"))
+        # Temporary 0.5.2 placeholder: replace with the dedicated block station later.
         worldgen(m,block)
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
         for ore in group:

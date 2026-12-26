@@ -21,7 +21,7 @@
 - Crystal catalogue and crystal behavior are explicitly deferred and must remain unchanged during current metal/mineral work.
 - Russian UI terminology is `самородок`; preserve technical registry IDs ending in `_nugget`.
 - Metal-chain scope includes ore, raw metal chunk, smelting, ingot, nugget, storage block, metal dust, and downstream metal equipment. Preserve the established Silk Touch ore-block drop behavior from 0.5.0.
-- Do not add unrequested machinery, gears, panels, or unrelated intermediate items. Pressed-metal plate items may remain registered for future use, but currently have no crafting recipe and are not displayed in the ingot Creative tab. Their production is deferred to a separate dedicated block station; do not implement that station or its recipes until the user directs it.
+- Do not add unrequested machinery, gears, panels, or unrelated intermediate items. Pressed-metal plates remain outside the ingot Creative tab. In Arcon 0.5.2, each plate has a temporary 2×2 recipe using four matching ingots; replace this placeholder with production through the dedicated block station when the user directs it.
 - Creative tab organization follows the user's current 0.5.2 instructions, not conflicting historical 0.4.x/0.5.0 tab rules.
 - Do not generate or edit crystal textures until the user supplies them.
 
