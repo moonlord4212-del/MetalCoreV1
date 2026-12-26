@@ -8,6 +8,11 @@ from claude_texture_packs import (
     RESOURCE_ARCHIVE_PATH, TOOL_ARCHIVE_PATH, EXPECTED_ARCHIVE_HASHES,
     DUST_ARCHIVE_PATH, EXPECTED_DUST_ARCHIVE_SHA256, apply_claude_texture_packs,
 )
+from claude_full_texture_pack import (
+    ARCHIVE_PATH as FULL_TEXTURE_ARCHIVE_PATH,
+    EXPECTED_SHA256 as FULL_TEXTURE_ARCHIVE_SHA256,
+    apply_full_texture_pack,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
@@ -743,5 +748,12 @@ def main():
     armor_report=apply_claude_armor(ROOT/ARCHIVE_PATH, OUT, {m["id"] for m in data["metals"]})
     if armor_report["incomplete_ids"]:
         raise ValueError("incomplete Claude armor sets: "+", ".join(armor_report["incomplete_ids"]))
-    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report},ensure_ascii=False))
+    full_texture_report=apply_full_texture_pack(
+        FULL_TEXTURE_ARCHIVE_PATH, OUT,
+        {m["id"] for m in data["metals"]},
+        {m["id"] for m in data["mineral_dusts"]},
+        {m["id"] for m in data["crystals"]},
+        expected_sha256=FULL_TEXTURE_ARCHIVE_SHA256,
+    )
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report},ensure_ascii=False))
 if __name__=="__main__": main()
