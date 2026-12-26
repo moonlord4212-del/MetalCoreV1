@@ -1,0 +1,21 @@
+package com.metalcore;
+
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MetalCore.MOD_ID);
+
+    public static final RegistryObject<BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR =
+            BLOCK_ENTITIES.register("coal_generator", () -> BlockEntityType.Builder
+                    .of(CoalGeneratorBlockEntity::new, ModBlocks.get("coal_generator").get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<EnergyCableBlockEntity>> ENERGY_CABLE =
+            BLOCK_ENTITIES.register("energy_cable", () -> BlockEntityType.Builder
+                    .of(EnergyCableBlockEntity::new, ModBlocks.get("energy_cable").get()).build(null));
+
+    private ModBlockEntities() {}
+}

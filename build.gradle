@@ -17,7 +17,7 @@ plugins {
 apply plugin: 'org.spongepowered.mixin'
 
 group = 'com.metalcore'
-version = '0.5.5'
+version = '0.5.6'
 base { archivesName = 'Arcon' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 

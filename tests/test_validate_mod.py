@@ -74,11 +74,11 @@ class AK47DisplayValidatorTests(unittest.TestCase):
 
 
 class CreativeTabValidatorTests(unittest.TestCase):
-    def test_validator_requires_the_approved_twelve_tabs_without_firearms(self):
+    def test_validator_requires_the_approved_fourteen_tabs_without_firearms(self):
         self.assertEqual(CREATIVE_TAB_IDS, (
             "ores", "ingots", "dust", "crystals", "blocks", "alloys",
             "melee_weapons", "ranged_weapons", "tools", "armor",
-            "ammunition", "enchantment_books",
+            "ammunition", "enchantment_books", "industrial_blocks", "pipes",
         ))
         self.assertNotIn("firearms", CREATIVE_TAB_IDS)
 

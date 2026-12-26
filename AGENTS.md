@@ -8,10 +8,24 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.5.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.6.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.5
+## Current active milestone — Arcon 0.5.6 (coal generator and transport blocks)
+
+- Active branch: `feature/arcon-0.5.6-coal-generator-pipes`, based on `feature/arcon-0.5.5-ak47-attachment-mounts). Draft PR #41 remains open and unmerged. Never merge without explicit user approval.
+- The final two Creative tabs are appended after the existing twelve: 13) `Промышленные блоки`, 14) `Трубы`. The industrial tab contains the coal generator and is represented by the generator icon. The pipes tab contains `energy_cable`, `fluid_pipe`, `gas_pipe`, and `item_pipe`.
+- The approved generator crafting recipe is `IOI / OBO / COC`: top row iron block / obsidian / iron block; middle row obsidian / vanilla blast furnace / obsidian; bottom row copper block / obsidian / copper block. Do not substitute a smoker or change the bottom row.
+- Nine original 16×16 PNG files are stored under `assets/reference/industrial/` and copied byte-for-byte into generated block textures: five coal-generator faces/states and four pipe textures. Preserve the supplied source files; do not redraw them.
+- `CoalGeneratorBlock` faces the player when placed and has a lit/unlit front texture. Its menu accepts only vanilla coal and coal blocks. The GUI currently uses the vanilla furnace panel with a heat bar and output readout.
+- Generator runtime implementation: heat-up 400 ticks (20 seconds); coal burn 1,600 ticks (80 seconds); coal-block burn 16,000 ticks (800 seconds); output 28 FE/tick (560 FE/second) once heat reaches 100% while fuel is burning and an energy cable is attached directly to the rear. These timing values are implementation defaults and remain subject to the user's later balance confirmation.
+- The generator has no internal energy buffer. Available output is a per-tick shared budget; energy not extracted during that tick is discarded. The generator's energy capability is exposed only on the rear face. A cable network traverses adjacent `energy_cable` blocks and aggregates connected generators only where the cable meets each generator's rear. No other pipe type connects to the generator.
+- `fluid_pipe`, `gas_pipe`, and `item_pipe` are registered/placeable Creative blocks with their approved textures; their transport mechanics are not implemented yet. Do not claim they transfer fluids, gases, or items until a separate implementation is completed.
+- The press is intentionally postponed to the next implementation block. Do not begin it until the generator/cable work has been reviewed and the user directs continuation.
+- CI run #51974521581 passed: Python unit tests, generated catalogue/resources, Forge 1.20.1 / 47.2.0 build, packaged-JAR validation, and dedicated Forge server startup reaching `Done`. Artifact: `Arcon-0.5.6`, artifact ID `17922761686`. JAR SHA-256: `c876119ce5d39429e36192ee159f1b2aacabf0e87a069a1a1c8bc4f1b46ab71c`.
+- CI does not verify client rendering or actual in-world gameplay. Placing the generator, inserting fuel, watching the GUI, connecting cables, and drawing power through a consumer still require client/world QA.
+
+## Previous milestone — Arcon 0.5.5 (superseded by 0.5.6)
 
 - Active branch: `feature/arcon-0.5.5-ak47-display`, based on `feature/arcon-0.5.5-creative-tabs`.
 - Draft PR #38 (Creative tabs) and draft PR #39 (AK-47 display) remain open and unmerged. Never merge without explicit user approval.

@@ -2,6 +2,7 @@ package com.metalcore;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -22,6 +23,11 @@ public final class ModBlocks {
         for (String metal : GeneratedCatalog.METALS) {
             register(metal + "_block", true, 5.0F, 6.0F);
         }
+        registerCustom("coal_generator", CoalGeneratorBlock::new);
+        registerCustom("energy_cable", EnergyCableBlock::new);
+        register("fluid_pipe", false, 2.0F, 3.0F);
+        register("gas_pipe", false, 2.0F, 3.0F);
+        register("item_pipe", false, 2.0F, 3.0F);
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
@@ -30,6 +36,13 @@ public final class ModBlocks {
                 .requiresCorrectToolForDrops()
                 .sound(storage ? SoundType.METAL : SoundType.STONE);
         RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties));
+        BY_ID.put(id, block);
+        ModItems.registerBlockItem(id, block);
+        return block;
+    }
+
+    private static RegistryObject<Block> registerCustom(String id, Supplier<? extends Block> factory) {
+        RegistryObject<Block> block = BLOCKS.register(id, () -> factory.get());
         BY_ID.put(id, block);
         ModItems.registerBlockItem(id, block);
         return block;
