@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.5.2 JAR against its embedded catalogue and Claude texture manifest."""
+"""Validate the packaged Arcon 0.5.3 JAR against its embedded catalogue and texture manifest."""
 import argparse,hashlib,json,re,struct,sys,zipfile
 from pathlib import Path
+
+EXPECTED_CRYSTAL_IDS = set(['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal'])
 
 def validate_localizations(en, ru, required_keys):
     """Check locale parity, non-empty values, format placeholders, and required registry names."""
@@ -71,7 +73,12 @@ def validate(jar):
         metals=data["metals"]; minerals=data["mineral_dusts"]; crystals=data["crystals"]; alloys=data["alloys"]
         if len(metals) != 99: errors.append(f"Arcon 0.5.2 requires 99 metals, found {len(metals)}")
         if len(minerals) != 24: errors.append(f"Arcon 0.5.2 requires 24 natural mineral dusts, found {len(minerals)}")
-        if len(crystals) < 100: errors.append("crystal catalogue was unexpectedly reduced")
+        if set(x.get("id") for x in crystals) != EXPECTED_CRYSTAL_IDS:
+            missing = sorted(EXPECTED_CRYSTAL_IDS - {x.get("id") for x in crystals})
+            unexpected = sorted({x.get("id") for x in crystals} - EXPECTED_CRYSTAL_IDS)
+            errors.append(f"crystal roster mismatch: missing={missing}, unexpected={unexpected}")
+        if any("_planetary_" in x.get("id", "") for x in crystals):
+            errors.append("planet-prefixed duplicate crystal IDs are forbidden")
         if any(not m.get("dust") for m in metals): errors.append("every base metal must have a dust item")
         if any(m.get("world") != "overworld" for m in metals + minerals): errors.append("metals and natural minerals must be Overworld-only")
         if any("_planetary_" in m.get("id", "") for m in minerals): errors.append("planetary mineral duplicates are forbidden")
@@ -163,7 +170,7 @@ def validate(jar):
         for m in metal_ids:
             expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
-        expected.update(m["id"]+"_ore_smelting" for m in minerals)
+        expected.update(m["id"]+"_ore_smelting" for m in minerals+crystals)
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
@@ -202,6 +209,22 @@ def validate(jar):
                     errors.append("natural mineral ore must smelt to exactly one matching dust: "+ident)
             except Exception as e:
                 errors.append("invalid natural mineral ore smelting recipe: "+ident+": "+str(e))
+        # Crystal ore smelting is deterministic: one intact ore block -> one matching crystal.
+        for crystal in crystals:
+            ident=crystal["id"]
+            name=f"data/metalcore/recipes/{ident}_ore_smelting.json"
+            if name not in have:
+                errors.append("missing crystal ore smelting recipe: "+ident)
+                continue
+            try:
+                recipe=json.loads(z.read(name))
+                if (recipe.get("type")!="minecraft:smelting"
+                        or recipe.get("ingredient",{}).get("item")!="metalcore:"+ident+"_ore"
+                        or recipe.get("result")!="metalcore:"+ident+"_crystal"
+                        or recipe.get("cookingtime")!=200):
+                    errors.append("crystal ore must smelt to exactly one matching crystal: "+ident)
+            except Exception as e:
+                errors.append("invalid crystal ore smelting recipe: "+ident+": "+str(e))
         # Equipment crafting: each metal uses its own ingots; tool handles use vanilla sticks.
         for metal in metals:
             ident=metal["id"]
@@ -291,6 +314,20 @@ def validate(jar):
                         }
                         if loot != expected_mineral_loot:
                             errors.append("mineral ore must use fixed 80/15/5 dust distribution: "+ident)
+                    if ident in {x["id"] for x in crystals}:
+                        expected_crystal_loot={
+                            "type":"minecraft:block",
+                            "pools":[{"rolls":1,"entries":[
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_crystal","weight":80,
+                                 "functions":[{"function":"minecraft:set_count","count":1}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_crystal","weight":15,
+                                 "functions":[{"function":"minecraft:set_count","count":2}]},
+                                {"type":"minecraft:item","name":"metalcore:"+ident+"_crystal","weight":5,
+                                 "functions":[{"function":"minecraft:set_count","count":3}]}
+                            ]}]
+                        }
+                        if loot != expected_crystal_loot:
+                            errors.append("crystal ore must use fixed 80/15/5 crystal distribution: "+ident)
                 except Exception as e:
                     errors.append("invalid ore loot table: "+block+": "+str(e))
         for planet in ("moon","mars","venus","mercury"):
