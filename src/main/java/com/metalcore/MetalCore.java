@@ -12,10 +12,12 @@ public final class MetalCore {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITY_TYPES.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ArconMobEffects.EFFECTS.register(modBus);
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
+        ModMenuTypes.MENU_TYPES.register(modBus);
         WeaponAttachmentLayouts.all(); // Load and validate bundled weapon mount layouts at startup.
         ArconNetwork.register();
     }
