@@ -29,7 +29,7 @@ public final class CoalGeneratorScreen extends AbstractContainerScreen<CoalGener
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         graphics.drawString(font, Component.literal("Heat: " + menu.getHeatPercent() + "%"), 78, 22, 0x404040, false);
-        graphics.drawString(font, Component.literal("Output: " + menu.getOutputPerTick() + " FE/t"), 78, 45, 0x404040, false);
+        graphics.drawString(font, Component.literal("Output: " + menu.getOutputPerTick() + " FE/s"), 78, 45, 0x404040, false);
         graphics.drawString(font, inventory.getDisplayName(), inventoryLabelX, inventoryLabelY, 0x404040, false);
     }
 }
