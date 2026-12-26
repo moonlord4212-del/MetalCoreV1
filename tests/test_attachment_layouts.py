@@ -1,7 +1,11 @@
 import json
 import math
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from validate_mod import validate_attachment_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT_PATH = ROOT / "src/main/resources/data/metalcore/weapon_attachments/ak47.json"
@@ -16,6 +20,35 @@ EXPECTED_MOUNT_IDS = {
     "muzzle",
     "underbarrel_rail",
 }
+
+
+class AK47AttachmentLayoutValidatorTests(unittest.TestCase):
+    def setUp(self):
+        self.layout = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
+
+    def test_validator_accepts_the_approved_ak47_layout(self):
+        self.assertEqual(validate_attachment_layout(self.layout), [])
+
+    def test_validator_rejects_duplicate_mount_ids(self):
+        invalid = json.loads(json.dumps(self.layout))
+        invalid["mount_points"][1]["id"] = invalid["mount_points"][0]["id"]
+        self.assertTrue(any("duplicate mount point ids" in error for error in validate_attachment_layout(invalid)))
+
+    def test_validator_rejects_unknown_attachment_families(self):
+        invalid = json.loads(json.dumps(self.layout))
+        invalid["mount_points"][0]["accepts"] = ["scope_but_not_a_registered_family"]
+        self.assertTrue(any("unknown attachment family" in error for error in validate_attachment_layout(invalid)))
+
+    def test_validator_rejects_non_finite_mount_coordinates(self):
+        invalid = json.loads(json.dumps(self.layout))
+        invalid["mount_points"][0]["position"][0] = float("inf")
+        self.assertTrue(any("invalid position vector" in error for error in validate_attachment_layout(invalid)))
+
+    def test_validator_rejects_duplicate_side_modules(self):
+        invalid = json.loads(json.dumps(self.layout))
+        invalid["family_limits"]["laser"] = 2
+        errors = validate_attachment_layout(invalid)
+        self.assertTrue(any("at most one laser" in error for error in errors))
 
 
 class AK47AttachmentLayoutTests(unittest.TestCase):
