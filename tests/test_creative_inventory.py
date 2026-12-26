@@ -129,7 +129,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         self.assertIn("FireWarden", license_text)
         self.assertIn("CC-BY-4.0", license_text)
         png = texture.read_bytes()
-        self.assertEqual(png[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+        self.assertEqual(png[:8], bytes((137, 80, 78, 71, 13, 10, 26, 10)))
         self.assertEqual(struct.unpack(">II", png[16:24]), (128, 128))
 
     def test_equipment_tab_names_are_generated_in_both_locales(self):
