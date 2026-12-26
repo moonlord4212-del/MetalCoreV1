@@ -366,6 +366,11 @@ def gen_resources(data):
             i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
             item_model(drop); block_model(block)
             loot(block,drop,MINERAL_DUST_DROP_WEIGHTS if suffix=="dust" else None)
+            if suffix=="dust":
+                write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{
+                    "type":"minecraft:smelting","ingredient":item_ref(block),
+                    "result":"metalcore:"+drop,"experience":0.7,"cookingtime":200
+                })
             worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]

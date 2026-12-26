@@ -127,6 +127,22 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 self.assertEqual(recipe["result"], f"metalcore:{ident}_ingot", ident)
 
 
+    def test_every_natural_mineral_ore_smelt_guarantees_one_matching_dust(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            for mineral in self.catalogue["mineral_dusts"]:
+                ident = mineral["id"]
+                path = output / "data/metalcore/recipes" / f"{ident}_ore_smelting.json"
+                self.assertTrue(path.is_file(), f"missing mineral ore smelting recipe: {ident}")
+                recipe = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(recipe["type"], "minecraft:smelting", ident)
+                self.assertEqual(recipe["ingredient"], {"item": f"metalcore:{ident}_ore"}, ident)
+                self.assertEqual(recipe["result"], f"metalcore:{ident}_dust", ident)
+                self.assertEqual(recipe["experience"], 0.7, ident)
+                self.assertEqual(recipe["cookingtime"], 200, ident)
+
     def test_natural_mineral_ores_use_fixed_80_15_5_dust_distribution(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)

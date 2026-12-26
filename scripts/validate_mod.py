@@ -163,6 +163,7 @@ def validate(jar):
         for m in metal_ids:
             expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
+        expected.update(m["id"]+"_ore_smelting" for m in minerals)
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
@@ -185,6 +186,22 @@ def validate(jar):
                     if r.get("result",{}).get("item")!="metalcore:"+m+"_block": errors.append("incorrect storage block recipe: "+name)
                 elif suffix=="block_to_ingots":
                     if r.get("ingredients",[{}])[0].get("item")!="metalcore:"+m+"_block" or r.get("result",{}).get("count")!=9: errors.append("incorrect reverse storage recipe: "+name)
+        # Natural mineral ore smelting is deterministic: one intact ore block -> one matching dust.
+        for mineral in minerals:
+            ident=mineral["id"]
+            name=f"data/metalcore/recipes/{ident}_ore_smelting.json"
+            if name not in have:
+                errors.append("missing natural mineral ore smelting recipe: "+ident)
+                continue
+            try:
+                recipe=json.loads(z.read(name))
+                if (recipe.get("type")!="minecraft:smelting"
+                        or recipe.get("ingredient",{}).get("item")!="metalcore:"+ident+"_ore"
+                        or recipe.get("result")!="metalcore:"+ident+"_dust"
+                        or recipe.get("cookingtime")!=200):
+                    errors.append("natural mineral ore must smelt to exactly one matching dust: "+ident)
+            except Exception as e:
+                errors.append("invalid natural mineral ore smelting recipe: "+ident+": "+str(e))
         # Equipment crafting: each metal uses its own ingots; tool handles use vanilla sticks.
         for metal in metals:
             ident=metal["id"]
