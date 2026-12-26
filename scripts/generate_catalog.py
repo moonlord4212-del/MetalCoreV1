@@ -242,9 +242,6 @@ def item_model(i):
                 "gui":{"rotation":[25,0,0],"translation":[0,0,0],"scale":[0.85,0.85,0.85]},
                 "ground":{"rotation":[0,0,0],"translation":[0,2,0],"scale":[0.55,0.55,0.55]},
                 "fixed":{"rotation":[0,180,0],"translation":[0,0,0],"scale":[0.8,0.8,0.8]},
-                "thirdperson_righthand":{"rotation":[75,45,0],"translation":[0,2.5,0],"scale":[0.55,0.55,0.55]},
-                "firstperson_righthand":{"rotation":[0,45,0],"translation":[0,1,0],"scale":[0.65,0.65,0.65]},
-                "firstperson_lefthand":{"rotation":[0,225,0],"translation":[0,1,0],"scale":[0.65,0.65,0.65]}
             }
         })
     else:
