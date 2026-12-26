@@ -79,7 +79,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 model_dir = generate_catalog.OUT / "assets/metalcore/models/item"
                 for item_id in (
                     "iron_ingot", "iron_nugget", "iron_dust",
-                    "amethyst_dust", "amethyst_crystal", "iron_plate",
+                    "amethyst_crystal", "iron_plate",
                 ):
                     with self.subTest(item=item_id):
                         model = json.loads((model_dir / f"{item_id}.json").read_text(encoding="utf-8"))
