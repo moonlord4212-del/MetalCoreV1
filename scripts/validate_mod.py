@@ -78,10 +78,13 @@ def validate_attachment_layout(layout):
     ids = [point.get("id") for point in points if isinstance(point, dict)]
     if len(ids) != len(points):
         errors.append("AK-47 attachment layout contains a non-object mount point")
-    if len(ids) != len(set(ids)):
-        errors.append("AK-47 attachment layout contains duplicate mount point ids")
-    if set(ids) != AK47_ATTACHMENT_MOUNT_IDS or len(points) != len(AK47_ATTACHMENT_MOUNT_IDS):
-        errors.append("AK-47 attachment mount point roster does not match the approved eight points")
+    if any(not isinstance(ident, str) for ident in ids):
+        errors.append("AK-47 attachment mount point ids must be strings")
+    else:
+        if len(ids) != len(set(ids)):
+            errors.append("AK-47 attachment layout contains duplicate mount point ids")
+        if set(ids) != AK47_ATTACHMENT_MOUNT_IDS or len(points) != len(AK47_ATTACHMENT_MOUNT_IDS):
+            errors.append("AK-47 attachment mount point roster does not match the approved eight points")
 
     for point in points:
         if not isinstance(point, dict):
@@ -117,8 +120,14 @@ def validate_attachment_layout(layout):
         if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
             errors.append("attachment family limit must be a positive integer: " + str(family))
 
-    for family in {family for point in points if isinstance(point, dict)
-                   for family in point.get("accepts", []) if isinstance(point.get("accepts"), list)}:
+    accepted_families = set()
+    for point in points:
+        if not isinstance(point, dict):
+            continue
+        accepted = point.get("accepts")
+        if isinstance(accepted, list):
+            accepted_families.update(family for family in accepted if isinstance(family, str))
+    for family in accepted_families:
         if family not in limits:
             errors.append("missing attachment family limit: " + str(family))
 
