@@ -193,15 +193,15 @@ def make_catalog():
     metals=[]
     for i,(ident,ru,en,world) in enumerate(rows(METAL_ROWS)):
         biome,host,y0,y1=WORLD[world]
-        metals.append(dict(id=ident,ru=ru,en=en,color=colour(i),dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size=7+i%6,attempts=3+i%5,rarity=2+i%17,tool_tier="iron" if i<18 else "diamond"))
+        metals.append(dict(id=ident,ru=ru,en=en,color=colour(i),dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,tool_tier="iron" if i<18 else "diamond"))
     minerals=[]
     for i,(ident,ru,en,world) in enumerate(rows(MINERAL_ROWS)):
         biome,host,y0,y1=WORLD[world]
-        minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+85,0.5,0.82),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size=5+i%5,attempts=2+i%4,rarity=6+i%19,tool_tier="iron" if i<8 else "diamond"))
+        minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+85,0.5,0.82),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,tool_tier="iron" if i<8 else "diamond"))
     crystals=[]
     for i,(ident,ru,en,world) in enumerate(rows(CRYSTAL_ROWS)):
         biome,host,y0,y1=WORLD[world]
-        crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+140,0.55,0.9),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size=3+i%4,attempts=1+i%3,rarity=10+i%20,tool_tier="iron" if i<6 else "diamond"))
+        crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+140,0.55,0.9),world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,tool_tier="iron" if i<6 else "diamond"))
     alloys=[]
     for i,(ident,ru,en,parts) in enumerate(rows(ALLOY_ROWS)):
         comp=[dict(metal=p.split(":")[0],parts=int(p.split(":")[1])) for p in parts.split(",")]
@@ -252,8 +252,20 @@ def loot(i,drop):
     write_json(OUT/f"data/metalcore/loot_tables/blocks/{i}.json",{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"metalcore:"+drop}]}]})
 def worldgen(ore,block):
     ident=ore["id"]
-    write_json(OUT/f"data/metalcore/worldgen/configured_feature/ore_{ident}.json",{"type":"minecraft:ore","config":{"size":ore["vein_size"],"discard_chance_on_air_exposure":0.0,"targets":[{"target":{"predicate_type":"minecraft:tag_match","tag":ore["host_tag"]},"state":{"Name":"metalcore:"+block}}]}})
-    write_json(OUT/f"data/metalcore/worldgen/placed_feature/ore_{ident}.json",{"feature":"metalcore:ore_"+ident,"placement":[{"type":"minecraft:count","count":ore["attempts"]},{"type":"minecraft:in_square"},{"type":"minecraft:rarity_filter","chance":ore["rarity"]},{"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"absolute":ore["y_min"]},"max_inclusive":{"absolute":ore["y_max"]}}},{"type":"minecraft:biome"}]})
+    configured=OUT/"data/metalcore/worldgen/configured_feature"
+    placed=OUT/"data/metalcore/worldgen/placed_feature"
+    target={"target":{"predicate_type":"minecraft:tag_match","tag":ore["host_tag"]},"state":{"Name":"metalcore:"+block}}
+    # RandomSelectorConfiguration resolves its choices from the placed_feature registry.
+    # Each size-specific placed feature wraps one configured ore feature without extra placement modifiers.
+    selector_features=[]
+    for size in range(1,9):
+        variant=f"ore_{ident}_size_{size}"
+        write_json(configured/f"{variant}.json",{"type":"minecraft:ore","config":{"size":size,"discard_chance_on_air_exposure":0.0,"targets":[target]}})
+        write_json(placed/f"{variant}.json",{"feature":"metalcore:"+variant,"placement":[]})
+        if size < 8:
+            selector_features.append({"chance":1/(9-size),"feature":"metalcore:"+variant})
+    write_json(configured/f"ore_{ident}.json",{"type":"minecraft:random_selector","config":{"features":selector_features,"default":"metalcore:ore_"+ident+"_size_8"}})
+    write_json(placed/f"ore_{ident}.json",{"feature":"metalcore:ore_"+ident,"placement":[{"type":"minecraft:count","count":ore["attempts"]},{"type":"minecraft:in_square"},{"type":"minecraft:rarity_filter","chance":ore["rarity"]},{"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"absolute":ore["y_min"]},"max_inclusive":{"absolute":ore["y_max"]}}},{"type":"minecraft:biome"}]})
     write_json(OUT/f"data/metalcore/forge/biome_modifier/ore_{ident}.json",{"type":"forge:add_features","biomes":"#"+ore["biome_tag"] if ":" in ore["biome_tag"] and not ore["biome_tag"].startswith("#") else ore["biome_tag"],"features":"metalcore:ore_"+ident,"step":"underground_ores"})
 
 def validate(data):
@@ -264,7 +276,7 @@ def validate(data):
     metal_ids={x["id"] for x in data["metals"]}
     for group in ("metals","mineral_dusts","crystals"):
         for ore in data[group]:
-            if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or min(ore["vein_size"],ore["attempts"],ore["rarity"])<1: raise ValueError("invalid ore worldgen: "+ore["id"])
+            if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or ore["vein_size_min"]!=1 or ore["vein_size_max"]!=8 or min(ore["attempts"],ore["rarity"])<1: raise ValueError("invalid ore worldgen: "+ore["id"])
     for alloy in data["alloys"]:
         if not alloy["composition"] or any(x["metal"] not in metal_ids or x["parts"]<1 for x in alloy["composition"]): raise ValueError("invalid alloy composition: "+alloy["id"])
 
@@ -326,6 +338,7 @@ def gen_resources(data):
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+m["ru"]; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
         block_model(block); loot(block,"raw_"+i+"_chunk")
+        write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
         ru["block.metalcore."+block]="Руда: "+m["ru"]; en["block.metalcore."+block]=m["en"]+" Ore"
         block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
         ru["block.metalcore."+i+"_block"]="Блок "+m["ru"]; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
@@ -591,7 +604,7 @@ def make_catalog():
         biome,host,y0,y1=WORLD[world]
         metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
             dust=ident not in NO_DUST,world=world,biome_tag=biome,host_tag=host,
-            y_min=y0,y_max=y1,vein_size=6+i%7,attempts=2+i%6,rarity=3+i%19,
+            y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,
             tool_tier=metal_tool_tier(ident),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
     planets={"moon":("Лунный","Lunar"),"mars":("Марсианский","Martian"),
         "venus":("Венерианский","Venusian"),"mercury":("Меркурианский","Mercurian")}
@@ -601,26 +614,26 @@ def make_catalog():
         biome,host,y0,y1=WORLD[world]
         minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
             world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size=4+i%6,attempts=2+i%5,rarity=5+i%23,tool_tier=("stone" if world=="overworld" and i<6 else ("iron" if world=="overworld" else "diamond")),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
+            vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,tool_tier=("stone" if world=="overworld" and i<6 else ("iron" if world=="overworld" else "diamond")),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(mineral_src):
             minerals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+300,0.5,0.82),world=p,biome_tag=biome,host_tag=host,
-                y_min=y0,y_max=y1,vein_size=4+i%5,attempts=1+i%4,
-                rarity=7+i%21,tool_tier="diamond",hardness=3.5+(i%5)*0.55,resistance=5.0+(i%5)*0.8))
+                y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=6+i%5,
+                rarity=3+i%12,tool_tier="diamond",hardness=3.5+(i%5)*0.55,resistance=5.0+(i%5)*0.8))
     for i,(ident,ru,en,world) in enumerate(crystal_src):
         biome,host,y0,y1=WORLD[world]
         crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+230,0.55,0.9),
             world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size=3+i%5,attempts=1+i%4,rarity=8+i%25,tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
+            vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
     for p,(pru,pen) in planets.items():
         biome,host,y0,y1=WORLD[p]
         for i,(ident,ru,en,_) in enumerate(crystal_src):
             crystals.append(dict(id=f"{p}_planetary_{ident}",ru=f"{pru} {ru}",en=f"{pen} {en}",
                 color=colour(i+500,0.55,0.9),world=p,biome_tag=biome,host_tag=host,
-                y_min=y0,y_max=y1,vein_size=3+i%4,attempts=1+i%3,
-                rarity=10+i%23,tool_tier="diamond",hardness=5.0+(i%5)*0.65,resistance=7.0+(i%5)*1.0))
+                y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=4+i%5,
+                rarity=5+i%14,tool_tier="diamond",hardness=5.0+(i%5)*0.65,resistance=7.0+(i%5)*1.0))
     families=[
         ("structural","Конструкционный","Structural"),
         ("corrosion_resistant","Коррозионностойкий","Corrosion-resistant"),
@@ -684,7 +697,7 @@ def validate(data):
     if len(tier1)<350 or len(tier2)<500: raise ValueError("two-stage alloy catalogue is incomplete")
     for group in ("metals","mineral_dusts","crystals"):
         for ore in data[group]:
-            if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or min(ore["vein_size"],ore["attempts"],ore["rarity"])<1:
+            if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or ore["vein_size_min"]!=1 or ore["vein_size_max"]!=8 or min(ore["attempts"],ore["rarity"])<1:
                 raise ValueError("invalid ore worldgen: "+ore["id"])
             if ore["biome_tag"]!=WORLD[ore["world"]][0] or ore["host_tag"]!=WORLD[ore["world"]][1]:
                 raise ValueError("ore world/host tag mismatch: "+ore["id"])
