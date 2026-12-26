@@ -68,6 +68,24 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
+    def test_ingot_held_views_inherit_vanilla_item_generated_transforms(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                model = json.loads((generate_catalog.OUT / "assets/metalcore/models/item/iron_ingot.json").read_text(encoding="utf-8"))
+                display = model["display"]
+                for view in ("thirdperson_righthand", "thirdperson_lefthand",
+                             "firstperson_righthand", "firstperson_lefthand"):
+                    with self.subTest(view=view):
+                        self.assertNotIn(view, display)
+                self.assertEqual(display["gui"]["rotation"], [25, 0, 0])
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
     def test_ingot_gui_model_presents_the_broad_face(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:

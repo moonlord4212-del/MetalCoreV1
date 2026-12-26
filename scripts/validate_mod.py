@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged Arcon 0.5.3 JAR against its embedded catalogue and texture manifest."""
+"""Validate the packaged Arcon 0.5.5 JAR against its embedded catalogue and texture manifest."""
 import argparse,hashlib,json,re,struct,sys,zipfile
 from io import BytesIO
 from pathlib import Path

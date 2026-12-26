@@ -8,10 +8,20 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.3.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.5.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.3
+## Current active milestone — Arcon 0.5.5
+
+- Active branch: `feature/arcon-0.5.5-visual-fixes`, based on verified Arcon 0.5.3 commit `9ec380a550fad40c76974801f206b902c90bb89f`.
+- Scope is limited to the user's accepted in-game visual and Creative-tab corrections. Execute exactly one block at a time, in this order: (1) ingot held-display orientation; (2) Creative tab structure/order; (3) AK-47 held-display orientation and first-person visibility.
+- Ingot block: preserve texture, shape, recipe and registry IDs; keep its existing Creative/GUI icon appearance; correct first- and third-person held presentation so the broad face is visible like a vanilla ingot.
+- Creative tab target order: Ores, Ingots, Dust, Crystals, Blocks, Alloys, Melee Weapons (sword icon), Ranged Weapons (AK-47 icon), Tools, Armor, Ammunition. Ammunition is one tab for bullets, arrows, bolts and future ammo. Do not silently remove or hide the existing Enchantment Books tab; resolve its placement with the user before implementing the tab block.
+- AK-47 block: preserve the approved texture. Third person: hand attaches to the pistol grip behind the trigger, muzzle down and stock up, current scale unchanged. First person: increase visible weapon size/presence so receiver and magazine are clearly visible.
+- No firing, reload, ammunition mechanics, animations, attachments, or firearm enchantments are included.
+- Preserve all existing resources and working behavior. Add regression tests before production changes. After each block, run the focused tests and full test suite, Forge build, packaged-JAR validation and dedicated-server smoke test. Wait for the user's/Kent's in-game visual confirmation before marking the relevant visual QA complete. Keep PR open; never merge without explicit user approval.
+
+## Previous implementation baseline — Arcon 0.5.3
 
 - Active branch: `feature/arcon-0.5.3-crystals`, based on Arcon 0.5.2 commit `ef5427975fe327d9dcb58f381439ef9001b30e15`.
 - Current source-of-truth roster: exactly 99 metals and 24 natural mineral-dust resources. Historical 89/90/120 metal/mineral counts are not current targets.
@@ -94,7 +104,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.3.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.5.jar
 ```
 
 A successful CI build proves compilation and packaging, not an in-game launch. Report separately whether the mod compiled, packaged, launched, and was tested in a Minecraft world.
