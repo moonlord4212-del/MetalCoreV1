@@ -166,7 +166,9 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
                 core = json.loads((generate_catalog.OUT / "assets/metalcore/models/block/energy_cable_core.json").read_text(encoding="utf-8"))
                 self.assertEqual(core["elements"][0]["to"], [10, 4, 10])
                 item = json.loads((generate_catalog.OUT / "assets/metalcore/models/item/energy_cable.json").read_text(encoding="utf-8"))
-                self.assertEqual(item["parent"], "metalcore:block/energy_cable_core")
+                self.assertEqual(item["parent"], "metalcore:block/energy_cable_inventory")
+                inventory = json.loads((generate_catalog.OUT / "assets/metalcore/models/block/energy_cable_inventory.json").read_text(encoding="utf-8"))
+                self.assertEqual(len(inventory["elements"]), 5)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
