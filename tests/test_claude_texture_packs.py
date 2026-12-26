@@ -128,7 +128,7 @@ class ClaudeTexturePackTests(unittest.TestCase):
             self.assertEqual(report["dust_pngs"], 2)
             self.assertEqual(report["dust_metal_ids"], ["iron"])
             self.assertEqual(report["dust_mineral_ids"], ["calcite"])
-            self.assertEqual(report["copied_pngs"], 13)
+            self.assertEqual(report["copied_pngs"], 12)
 
     def test_rejects_dust_pack_metal_catalogue_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:

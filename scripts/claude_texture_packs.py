@@ -247,10 +247,14 @@ def apply_claude_texture_packs(
                     raise ValueError(f"Invalid material ID in dust archive path: {info.filename}")
                 payload = archive.read(info)
                 width, height = _validate_png(payload, info.filename, (16, 16))
+                destination = f"assets/metalcore/textures/item/{material_id}_dust.png"
+                # The dedicated 99-metal/24-mineral dust pack supersedes the
+                # legacy dust sprites embedded in the 89-material resource pack.
+                pending = [entry for entry in pending if entry["destination"] != destination]
                 pending.append({
                     "archive": "dust",
                     "source_path": info.filename,
-                    "destination": f"assets/metalcore/textures/item/{material_id}_dust.png",
+                    "destination": destination,
                     "payload": payload,
                     "sha256": _sha256(payload),
                     "width": width,
@@ -353,7 +357,5 @@ if __name__ == "__main__":
         ROOT / "build/generated/resources/catalog",
         set(),
         expected_archive_hashes=EXPECTED_ARCHIVE_HASHES,
-        dust_archive=DUST_ARCHIVE_PATH,
-        expected_dust_archive_sha256=EXPECTED_DUST_ARCHIVE_SHA256,
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
