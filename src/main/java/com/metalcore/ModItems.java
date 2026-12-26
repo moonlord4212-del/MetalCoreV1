@@ -21,6 +21,7 @@ public final class ModItems {
  private static final Map<String,RegistryObject<Item>> BY_ID=new LinkedHashMap<>();
  static {
   register("bolt",()->new BoltItem(new Item.Properties()));
+  register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
    register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);

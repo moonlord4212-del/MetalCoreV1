@@ -1,4 +1,6 @@
 import json
+import struct
+from PIL import Image
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +15,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tabs = (ROOT / "src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
+        cls.items = (ROOT / "src/main/java/com/metalcore/ModItems.java").read_text(encoding="utf-8")
 
     def section(self, constant, next_constant):
         start = self.tabs.index(" " + constant + " =")
@@ -99,9 +102,42 @@ class ArconCreativeInventoryTests(unittest.TestCase):
             self.assertIn('"' + part + '"', section)
 
     def test_bolts_have_a_dedicated_ammunition_tab(self):
-        section = self.section("AMMUNITION", "ENCHANTMENT_BOOKS")
+        section = self.section("AMMUNITION", "FIREARMS")
         self.assertIn('register("ammunition"', section)
         self.assertIn('get("bolt")', section)
+
+    def test_ak47_is_registered_as_a_single_stack_item(self):
+        self.assertIn('register("ak47",()->new Item(new Item.Properties().stacksTo(1)));', self.items)
+
+    def test_ak47_has_a_dedicated_firearms_tab_after_ammunition(self):
+        section = self.section("FIREARMS", "ENCHANTMENT_BOOKS")
+        self.assertIn('register("firearms"', section)
+        self.assertIn('get("ak47")', section)
+        self.assertIn('withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))', section)
+
+    def test_ak47_uses_the_user_blockbench_model_and_embedded_texture(self):
+        model_dir = ROOT / "src/main/resources/assets/metalcore/models/item"
+        model_path = model_dir / "ak47.json"
+        source_path = ROOT / "assets/reference/ak47/ak47.bbmodel"
+        texture_path = ROOT / "src/main/resources/assets/metalcore/textures/item/ak47.png"
+        self.assertTrue(source_path.is_file())
+        source = json.loads(source_path.read_text(encoding="utf-8"))
+        self.assertEqual(source["meta"]["model_format"], "java_block")
+        self.assertEqual(source["resolution"], {"width": 32, "height": 32})
+        self.assertEqual(len(source["elements"]), 31)
+        self.assertTrue(source["textures"][0]["source"].startswith("data:image/png;base64,"))
+        model = json.loads(model_path.read_text(encoding="utf-8"))
+        self.assertEqual(model["texture_size"], [32, 32])
+        self.assertEqual(len(model["elements"]), 31)
+        self.assertEqual(model["textures"]["0"], "metalcore:item/ak47")
+        self.assertEqual(model["textures"]["particle"], "metalcore:item/ak47")
+        self.assertTrue({"gui", "firstperson_righthand", "thirdperson_righthand"}.issubset(model["display"]))
+        self.assertFalse((model_dir / "ak47.obj").exists())
+        self.assertFalse((model_dir / "ak47.mtl").exists())
+        self.assertFalse((model_dir / "ak47.obj.gz").exists())
+        with Image.open(texture_path) as image:
+            self.assertEqual(image.size, (32, 32))
+            image.verify()
 
     def test_equipment_tab_names_are_generated_in_both_locales(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
@@ -123,6 +159,10 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 self.assertTrue(keys.issubset(ru.keys()))
                 self.assertEqual(len({en[k] for k in keys}), 4)
                 self.assertEqual(len({ru[k] for k in keys}), 4)
+                self.assertEqual(en["itemGroup.metalcore.firearms"], "Arcon | Firearms")
+                self.assertEqual(ru["itemGroup.metalcore.firearms"], "Arcon | Огнестрельное оружие")
+                self.assertEqual(en["item.metalcore.ak47"], "AK-47")
+                self.assertEqual(ru["item.metalcore.ak47"], "АК-47")
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
