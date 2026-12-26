@@ -349,7 +349,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
         self.assertIn("version = '0.5.6'", build)
-        self.assertIn("Arcon-0.5.5.jar", workflow)
+        self.assertIn("Arcon-0.5.6.jar", workflow)
         self.assertIn('enchant_data.get("release") != "0.4.9"', validator)
 
 
