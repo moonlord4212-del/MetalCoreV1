@@ -40,11 +40,17 @@ class ArconCreativeInventoryTests(unittest.TestCase):
 
     def test_custom_tabs_are_explicitly_ordered_ores_then_ingots_then_alloys(self):
         ordered = [
-            ("INGOTS", "ores"),
-            ("ALLOYS", "ingots"),
+            ("ORES", "ingots"),
+            ("INGOTS", "dust"),
+            ("DUST", "crystals"),
+            ("CRYSTALS", "blocks"),
             ("BLOCKS", "alloys"),
-            ("DUST", "blocks"),
-            ("CRYSTALS", "dust"),
+            ("ALLOYS", "melee_weapons"),
+            ("MELEE_WEAPONS", "ranged_weapons"),
+            ("RANGED_WEAPONS", "tools"),
+            ("TOOLS", "armor"),
+            ("ARMOR", "ammunition"),
+            ("AMMUNITION", "enchantment_books"),
         ]
         for constant, previous in ordered:
             with self.subTest(tab=constant):
@@ -110,27 +116,27 @@ class ArconCreativeInventoryTests(unittest.TestCase):
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
     def test_melee_weapons_have_a_dedicated_tab(self):
-        section = self.section("MELEE_WEAPONS", "ARMOR")
+        section = self.section("MELEE_WEAPONS", "RANGED_WEAPONS")
         self.assertIn('register("melee_weapons"', section)
         self.assertIn('m + "_sword"', section)
         for forbidden in ('"_helmet"', '"_pickaxe"', 'get("bolt")'):
             self.assertNotIn(forbidden, section)
 
     def test_armor_has_a_dedicated_tab(self):
-        section = self.section("ARMOR", "TOOLS")
+        section = self.section("ARMOR", "AMMUNITION")
         self.assertIn('register("armor"', section)
         for part in ("helmet", "chestplate", "leggings", "boots"):
             self.assertIn('m + "_" + part', section)
             self.assertIn('"' + part + '"', section)
 
     def test_tools_have_a_dedicated_tab(self):
-        section = self.section("TOOLS", "AMMUNITION")
+        section = self.section("TOOLS", "ARMOR")
         self.assertIn('register("tools"', section)
         for part in ("pickaxe", "axe", "shovel", "hoe"):
             self.assertIn('"' + part + '"', section)
 
     def test_bolts_have_a_dedicated_ammunition_tab(self):
-        section = self.section("AMMUNITION", "FIREARMS")
+        section = self.section("AMMUNITION", "ENCHANTMENT_BOOKS")
         self.assertIn('register("ammunition"', section)
         self.assertIn('get("bolt")', section)
 
@@ -138,10 +144,12 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         self.assertIn('register("ak47",()->new Item(new Item.Properties().stacksTo(1)));', self.items)
 
     def test_ak47_has_a_dedicated_firearms_tab_after_ammunition(self):
-        section = self.section("FIREARMS", "ENCHANTMENT_BOOKS")
-        self.assertIn('register("firearms"', section)
+        section = self.section("RANGED_WEAPONS", "TOOLS")
+        self.assertIn('register("ranged_weapons"', section)
         self.assertIn('get("ak47")', section)
-        self.assertIn('withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))', section)
+        self.assertIn("Items.BOW", section)
+        self.assertIn("Items.CROSSBOW", section)
+        self.assertIn('new ItemStack(ModItems.get("ak47").get())', section)
 
     def test_ak47_uses_the_user_blockbench_model_and_embedded_texture(self):
         model_dir = ROOT / "src/main/resources/assets/metalcore/models/item"
@@ -182,13 +190,14 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                     "itemGroup.metalcore.armor",
                     "itemGroup.metalcore.tools",
                     "itemGroup.metalcore.ammunition",
+                    "itemGroup.metalcore.ranged_weapons",
                 }
                 self.assertTrue(keys.issubset(en.keys()))
                 self.assertTrue(keys.issubset(ru.keys()))
                 self.assertEqual(len({en[k] for k in keys}), 4)
                 self.assertEqual(len({ru[k] for k in keys}), 4)
-                self.assertEqual(en["itemGroup.metalcore.firearms"], "Arcon | Firearms")
-                self.assertEqual(ru["itemGroup.metalcore.firearms"], "Arcon | Огнестрельное оружие")
+                self.assertEqual(en["itemGroup.metalcore.ranged_weapons"], "Arcon | Ranged Weapons")
+                self.assertEqual(ru["itemGroup.metalcore.ranged_weapons"], "Arcon | Оружие дальнего боя")
                 self.assertEqual(en["item.metalcore.ak47"], "AK-47")
                 self.assertEqual(ru["item.metalcore.ak47"], "АК-47")
         finally:
