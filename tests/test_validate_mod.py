@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import validate, validate_localizations
+from validate_mod import CREATIVE_TAB_IDS, validate, validate_localizations
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +60,16 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class CreativeTabValidatorTests(unittest.TestCase):
+    def test_validator_requires_the_approved_twelve_tabs_without_firearms(self):
+        self.assertEqual(CREATIVE_TAB_IDS, (
+            "ores", "ingots", "dust", "crystals", "blocks", "alloys",
+            "melee_weapons", "ranged_weapons", "tools", "armor",
+            "ammunition", "enchantment_books",
+        ))
+        self.assertNotIn("firearms", CREATIVE_TAB_IDS)
 
 
 class LocalizationValidationTests(unittest.TestCase):
