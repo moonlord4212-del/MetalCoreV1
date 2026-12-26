@@ -365,7 +365,7 @@ def gen_resources(data):
         for ore in group:
             i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
             item_model(drop); block_model(block)
-            loot(block,drop,MINERAL_DUST_DROP_WEIGHTS)
+            loot(block,drop,ORE_DROP_WEIGHTS)
             write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{
                 "type":"minecraft:smelting","ingredient":item_ref(block),
                 "result":"metalcore:"+drop,"experience":0.7,"cookingtime":200
