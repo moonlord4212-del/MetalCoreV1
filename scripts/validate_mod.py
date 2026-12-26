@@ -205,8 +205,52 @@ def validate(jar):
         drops.update({m["id"]+"_ore":m["id"]+"_crystal" for m in crystals})
         for ore in metals+minerals+crystals:
             ident=ore["id"]; block=ident+"_ore"
-            for p in (f"data/metalcore/worldgen/configured_feature/ore_{ident}.json",f"data/metalcore/worldgen/placed_feature/ore_{ident}.json",f"data/metalcore/forge/biome_modifier/ore_{ident}.json"):
+            root_path=f"data/metalcore/worldgen/configured_feature/ore_{ident}.json"
+            placed_path=f"data/metalcore/worldgen/placed_feature/ore_{ident}.json"
+            modifier_path=f"data/metalcore/forge/biome_modifier/ore_{ident}.json"
+            for p in (root_path,placed_path,modifier_path):
                 if p not in have: errors.append("missing worldgen resource: "+p)
+            if root_path in have:
+                try:
+                    root=json.loads(z.read(root_path))
+                    if root.get("type")!="minecraft:random_selector": errors.append("ore must use random vein-size selector: "+ident)
+                    config=root.get("config",{})
+                    features=config.get("features",[])
+                    expected_chances=[1/8,1/7,1/6,1/5,1/4,1/3,1/2]
+                    if len(features)!=7 or [x.get("chance") for x in features]!=expected_chances:
+                        errors.append("ore random selector must provide equal 1..8 vein-size chances: "+ident)
+                    if config.get("default")!="metalcore:ore_"+ident+"_size_8": errors.append("ore random selector default must be size 8: "+ident)
+                    if [x.get("feature") for x in features] != ["metalcore:ore_"+ident+"_size_"+str(size) for size in range(1,8)]:
+                        errors.append("ore random selector references incorrect placed-feature variants: "+ident)
+                    for size in range(1,9):
+                        variant=f"data/metalcore/worldgen/configured_feature/ore_{ident}_size_{size}.json"
+                        placed_variant=f"data/metalcore/worldgen/placed_feature/ore_{ident}_size_{size}.json"
+                        if variant not in have:
+                            errors.append("missing ore vein-size configured feature: "+variant)
+                            continue
+                        feature=json.loads(z.read(variant))
+                        if feature.get("type")!="minecraft:ore" or feature.get("config",{}).get("size")!=size:
+                            errors.append("incorrect ore vein-size configured feature: "+variant)
+                        targets=feature.get("config",{}).get("targets",[])
+                        if not targets or targets[0].get("state",{}).get("Name")!="metalcore:"+block:
+                            errors.append("ore vein-size configured feature targets wrong block: "+variant)
+                        if placed_variant not in have:
+                            errors.append("missing ore vein-size placed feature: "+placed_variant)
+                        else:
+                            placed_size=json.loads(z.read(placed_variant))
+                            if placed_size.get("feature")!="metalcore:ore_"+ident+"_size_"+str(size) or placed_size.get("placement")!=[]:
+                                errors.append("incorrect ore vein-size placed feature wrapper: "+placed_variant)
+                except Exception as e: errors.append("invalid ore random selector: "+ident+": "+str(e))
+            if placed_path in have:
+                try:
+                    placed=json.loads(z.read(placed_path))
+                    if placed.get("feature")!="metalcore:ore_"+ident: errors.append("placed feature points to wrong selector: "+ident)
+                    placement=placed.get("placement",[])
+                    count=next((x.get("count") for x in placement if x.get("type")=="minecraft:count"),None)
+                    rarity=next((x.get("chance") for x in placement if x.get("type")=="minecraft:rarity_filter"),None)
+                    if count!=ore.get("attempts") or rarity!=ore.get("rarity"):
+                        errors.append("ore placement frequency differs from catalogue: "+ident)
+                except Exception as e: errors.append("invalid placed ore feature: "+ident+": "+str(e))
             loot_path=f"data/metalcore/loot_tables/blocks/{block}.json"
             if loot_path in have:
                 try:
