@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from claude_armor import ARCHIVE_PATH, apply_claude_armor
 from claude_texture_packs import (
     RESOURCE_ARCHIVE_PATH, TOOL_ARCHIVE_PATH, EXPECTED_ARCHIVE_HASHES,
-    apply_claude_texture_packs,
+    DUST_ARCHIVE_PATH, EXPECTED_DUST_ARCHIVE_SHA256, apply_claude_texture_packs,
 )
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -725,6 +725,9 @@ def main():
         RESOURCE_ARCHIVE_PATH, TOOL_ARCHIVE_PATH, OUT,
         {m["id"] for m in data["metals"]},
         expected_archive_hashes=EXPECTED_ARCHIVE_HASHES,
+        dust_archive=DUST_ARCHIVE_PATH,
+        expected_dust_archive_sha256=EXPECTED_DUST_ARCHIVE_SHA256,
+        mineral_catalogue_ids={m["id"] for m in data["mineral_dusts"]},
     )
     armor_report=apply_claude_armor(ROOT/ARCHIVE_PATH, OUT, {m["id"] for m in data["metals"]})
     if armor_report["incomplete_ids"]:

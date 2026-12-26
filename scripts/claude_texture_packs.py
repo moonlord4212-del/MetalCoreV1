@@ -11,11 +11,13 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCE_ARCHIVE_PATH = ROOT / "assets/texture_packs/arcon_all_textures.zip"
 TOOL_ARCHIVE_PATH = ROOT / "assets/texture_packs/arcon_tools_16.zip"
+DUST_ARCHIVE_PATH = ROOT / "assets/texture_packs/arcon_DUST_ONLY_metal99_mineral24.zip"
 
 EXPECTED_ARCHIVE_HASHES = {
     "resources": "4d4f6b72d0f951ee0950e3bd64996115ebf3fc13204f638ca5a69a783009c1b3",
     "tools": "06877d8af3e4169258dfe89f5ed0778a7c7675603f6b01024e74ef3c6441e996",
 }
+EXPECTED_DUST_ARCHIVE_SHA256 = "97d56524a78a8d3481a25d30f119a81936ab05babcd3858ee62cddcc17fd2b88"
 
 RESOURCE_LAYOUT = {
     "ingots": ("item", "_ingot", (16, 16)),
@@ -63,6 +65,11 @@ def apply_claude_texture_packs(
     catalogue_ids,
     expected_archive_hashes=None,
     expected_material_count=EXPECTED_MATERIAL_COUNT,
+    dust_archive=None,
+    expected_dust_archive_sha256=None,
+    mineral_catalogue_ids=None,
+    expected_metal_dust_count=99,
+    expected_mineral_dust_count=24,
 ):
     """Overlay all approved pack PNGs after procedural generation and emit a hash manifest."""
     resource_archive = Path(resource_archive)
@@ -204,6 +211,69 @@ def apply_claude_texture_packs(
     if any(ids != first_set for ids in tool_id_sets):
         raise ValueError("Claude tool categories do not contain the same material IDs")
 
+    if any(ids != first_set for ids in tool_id_sets):
+        raise ValueError("Claude tool categories do not contain the same material IDs")
+
+    dust_png_count = 0
+    dust_archive_hash = None
+    dust_metal_ids = set()
+    dust_mineral_ids = set()
+    if dust_archive is not None:
+        dust_archive = Path(dust_archive)
+        dust_archive_hash = _archive_sha256(dust_archive)
+        if expected_dust_archive_sha256 and dust_archive_hash != expected_dust_archive_sha256:
+            raise ValueError(
+                "Claude dust archive SHA-256 mismatch: "
+                f"expected {expected_dust_archive_sha256}, got {dust_archive_hash}"
+            )
+        with zipfile.ZipFile(dust_archive) as archive:
+            bad_member = archive.testzip()
+            if bad_member:
+                raise ValueError(f"Corrupt Claude dust archive member: {bad_member}")
+            members = [info for info in archive.infolist() if not info.is_dir()]
+            expected_pngs = expected_metal_dust_count + expected_mineral_dust_count
+            if len(members) != expected_pngs:
+                raise ValueError(f"Expected {expected_pngs} dust PNGs, found {len(members)}")
+            seen_names = set()
+            for info in members:
+                if info.filename in seen_names:
+                    raise ValueError(f"Duplicate dust archive path: {info.filename}")
+                seen_names.add(info.filename)
+                parts = PurePosixPath(info.filename).parts
+                if len(parts) != 2 or parts[0] not in ("metal", "mineral") or not parts[1].endswith("_dust.png"):
+                    raise ValueError(f"Unexpected dust archive path: {info.filename}")
+                material_id = parts[1][:-len("_dust.png")]
+                if not re.fullmatch(r"[a-z0-9_]+", material_id):
+                    raise ValueError(f"Invalid material ID in dust archive path: {info.filename}")
+                payload = archive.read(info)
+                width, height = _validate_png(payload, info.filename, (16, 16))
+                pending.append({
+                    "archive": "dust",
+                    "source_path": info.filename,
+                    "destination": f"assets/metalcore/textures/item/{material_id}_dust.png",
+                    "payload": payload,
+                    "sha256": _sha256(payload),
+                    "width": width,
+                    "height": height,
+                })
+                if parts[0] == "metal":
+                    dust_metal_ids.add(material_id)
+                else:
+                    dust_mineral_ids.add(material_id)
+                dust_png_count += 1
+        if len(dust_metal_ids) != expected_metal_dust_count:
+            raise ValueError(f"Expected {expected_metal_dust_count} metal dust IDs, found {len(dust_metal_ids)}")
+        if len(dust_mineral_ids) != expected_mineral_dust_count:
+            raise ValueError(f"Expected {expected_mineral_dust_count} mineral dust IDs, found {len(dust_mineral_ids)}")
+        if dust_metal_ids != catalogue_ids:
+            missing = sorted(catalogue_ids - dust_metal_ids)
+            unknown = sorted(dust_metal_ids - catalogue_ids)
+            raise ValueError(f"Dust archive metal IDs do not match catalogue; missing={missing}, unknown={unknown}")
+        if mineral_catalogue_ids is not None and dust_mineral_ids != set(mineral_catalogue_ids):
+            missing = sorted(set(mineral_catalogue_ids) - dust_mineral_ids)
+            unknown = sorted(dust_mineral_ids - set(mineral_catalogue_ids))
+            raise ValueError(f"Dust archive mineral IDs do not match catalogue; missing={missing}, unknown={unknown}")
+
     destinations = [entry["destination"] for entry in pending]
     if len(destinations) != len(set(destinations)):
         raise ValueError("Claude texture packs map multiple source PNGs to one destination")
@@ -230,6 +300,14 @@ def apply_claude_texture_packs(
             "png_count": tool_png_count,
         },
     }
+    if dust_archive is not None:
+        source_archives["dust"] = {
+            "path": "assets/texture_packs/arcon_DUST_ONLY_metal99_mineral24.zip",
+            "sha256": dust_archive_hash,
+            "png_count": dust_png_count,
+            "metal_ids": sorted(dust_metal_ids),
+            "mineral_ids": sorted(dust_mineral_ids),
+        }
     uncovered = [
         "plate item icons (neither archive contains plate PNGs)",
         "crystal item icons (neither archive contains crystal PNGs)",
@@ -242,6 +320,9 @@ def apply_claude_texture_packs(
         "schema_version": 1,
         "resource_pngs": resource_png_count,
         "tool_pngs": tool_png_count,
+        "dust_pngs": dust_png_count,
+        "dust_metal_ids": sorted(dust_metal_ids),
+        "dust_mineral_ids": sorted(dust_mineral_ids),
         "copied_pngs": len(pending),
         "material_ids": material_ids,
         "active_material_ids": active_ids,
@@ -272,5 +353,7 @@ if __name__ == "__main__":
         ROOT / "build/generated/resources/catalog",
         set(),
         expected_archive_hashes=EXPECTED_ARCHIVE_HASHES,
+        dust_archive=DUST_ARCHIVE_PATH,
+        expected_dust_archive_sha256=EXPECTED_DUST_ARCHIVE_SHA256,
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))

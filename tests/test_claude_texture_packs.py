@@ -104,5 +104,47 @@ class ClaudeTexturePackTests(unittest.TestCase):
                 )
 
 
+    def test_dust_pack_overlays_metal_and_mineral_dust_textures(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            resource_zip, tool_zip = self.make_archives(root)
+            dust_zip = root / "dust.zip"
+            with zipfile.ZipFile(dust_zip, "w") as archive:
+                archive.writestr("metal/iron_dust.png", self.make_png((16, 16), (1, 2, 3, 255)))
+                archive.writestr("mineral/calcite_dust.png", self.make_png((16, 16), (4, 5, 6, 255)))
+            output = root / "generated"
+            report = apply_claude_texture_packs(
+                resource_zip, tool_zip, output, {"iron"},
+                expected_material_count=1,
+                dust_archive=dust_zip,
+                mineral_catalogue_ids={"calcite"},
+                expected_metal_dust_count=1,
+                expected_mineral_dust_count=1,
+            )
+            self.assertEqual((output / "assets/metalcore/textures/item/iron_dust.png").read_bytes(),
+                             zipfile.ZipFile(dust_zip).read("metal/iron_dust.png"))
+            self.assertEqual((output / "assets/metalcore/textures/item/calcite_dust.png").read_bytes(),
+                             zipfile.ZipFile(dust_zip).read("mineral/calcite_dust.png"))
+            self.assertEqual(report["dust_pngs"], 2)
+            self.assertEqual(report["dust_metal_ids"], ["iron"])
+            self.assertEqual(report["dust_mineral_ids"], ["calcite"])
+            self.assertEqual(report["copied_pngs"], 13)
+
+    def test_rejects_dust_pack_metal_catalogue_mismatch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            resource_zip, tool_zip = self.make_archives(root)
+            dust_zip = root / "dust.zip"
+            with zipfile.ZipFile(dust_zip, "w") as archive:
+                archive.writestr("metal/iron_dust.png", self.make_png((16, 16), (1, 2, 3, 255)))
+            with self.assertRaisesRegex(ValueError, "Expected 2 dust PNGs"):
+                apply_claude_texture_packs(
+                    resource_zip, tool_zip, root / "generated", {"iron"},
+                    expected_material_count=1,
+                    dust_archive=dust_zip,
+                    expected_metal_dust_count=1,
+                    expected_mineral_dust_count=1,
+                )
+
 if __name__ == "__main__":
     unittest.main()
