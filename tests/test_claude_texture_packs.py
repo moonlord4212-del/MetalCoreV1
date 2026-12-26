@@ -73,7 +73,7 @@ class ClaudeTexturePackTests(unittest.TestCase):
             self.assertTrue(manifest.is_file())
             data = json.loads(manifest.read_text(encoding="utf-8"))
             self.assertEqual(data["schema_version"], 2)
-            self.assertEqual(data["superseded_resource_dust_pngs"], 1)
+            self.assertEqual(data["superseded_resource_dust_pngs"], 0)
 
     def test_reports_catalogue_ids_without_texture_coverage(self):
         with tempfile.TemporaryDirectory() as temp:
