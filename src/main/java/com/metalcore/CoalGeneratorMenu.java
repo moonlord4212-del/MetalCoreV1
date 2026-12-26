@@ -45,7 +45,7 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
     }
 
     public int getHeatPercent() { return data.get(0) * 100 / CoalGeneratorBlockEntity.HEAT_UP_TICKS; }
-    public int getOutputPerTick() { return data.get(3); }
+    public int getOutputPerTick() { return data.get(3) * 20; }
 
     @Override
     public boolean stillValid(Player player) {
