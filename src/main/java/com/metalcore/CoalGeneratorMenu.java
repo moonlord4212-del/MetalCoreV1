@@ -7,12 +7,14 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraftforge.items.SlotItemHandler;
 
 public final class CoalGeneratorMenu extends AbstractContainerMenu {
     private final CoalGeneratorBlockEntity generator;
     private final ContainerLevelAccess access;
+    private final ContainerData data;
 
     public CoalGeneratorMenu(int id, Inventory inventory, FriendlyByteBuf buffer) {
         this(id, inventory, getGenerator(inventory, buffer));
@@ -28,6 +30,7 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
         super(ModMenuTypes.COAL_GENERATOR.get(), id);
         this.generator = Objects.requireNonNull(generator);
         this.access = ContainerLevelAccess.create(generator.getLevel(), generator.getBlockPos());
+        this.data = generator.getContainerData();
         addSlot(new SlotItemHandler(generator.getFuelHandler(), 0, 56, 53));
 
         for (int row = 0; row < 3; row++) {
@@ -38,7 +41,7 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(inventory, column, 8 + column * 18, 142));
         }
-        addDataSlots(generator.getContainerData());
+        addDataSlots(data);
     }
 
     public int getHeatPercent() { return data.get(0) * 100 / CoalGeneratorBlockEntity.HEAT_UP_TICKS; }
