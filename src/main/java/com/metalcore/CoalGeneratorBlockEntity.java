@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -21,10 +20,16 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
 public final class CoalGeneratorBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
-    public static final int HEAT_UP_TICKS = 20 * 20;
+    public static final int HEAT_UP_TICKS = 20 * 40;
+    public static final int COOLDOWN_TICKS = 20 * 6;
+    public static final int OUTPUT_RAMP_UP_TICKS = 20 * 6;
+    public static final int OUTPUT_RAMP_DOWN_TICKS = 20 * 4;
     public static final int COAL_BURN_TICKS = 20 * 80;
-    public static final int COAL_BLOCK_BURN_TICKS = 20 * 800;
+    public static final int COAL_BLOCK_BURN_TICKS = 20 * 260;
     public static final int OUTPUT_PER_TICK = 28;
+    private static final int POWER_SCALE = 100;
+    private static final int MAX_OUTPUT_POWER = OUTPUT_PER_TICK * POWER_SCALE;
+    private static final int OUTPUT_RAMP_DOWN_NBT_VERSION = 2;
 
     private final ItemStackHandler fuel = new ItemStackHandler(1) {
         @Override
@@ -52,7 +57,7 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
         @Override
         public void set(int index, int value) {
             switch (index) {
-                case 0 -> heatTicks = Math.min(HEAT_UP_TICKS, value);
+                case 0 -> heatTicks = Math.max(0, Math.min(HEAT_UP_TICKS, value));
                 case 1 -> burnTicksRemaining = Math.max(0, value);
                 case 2 -> totalBurnTicks = Math.max(0, value);
                 case 3 -> availableEnergy = Math.max(0, Math.min(OUTPUT_PER_TICK, value));
@@ -81,6 +86,11 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
     private int burnTicksRemaining;
     private int totalBurnTicks;
     private int heatTicks;
+    private int heatCooldownRemainder;
+    private int outputPower;
+    private int outputRampUpRemainder;
+    private int outputRampDownStartPower;
+    private int outputRampDownTicks;
     private int availableEnergy;
 
     public CoalGeneratorBlockEntity(BlockPos pos, BlockState state) {
@@ -92,16 +102,51 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
 
         if (generator.burnTicksRemaining <= 0) generator.startFuel();
         boolean burningThisTick = generator.burnTicksRemaining > 0;
+
         if (burningThisTick) {
+            generator.heatCooldownRemainder = 0;
+            generator.outputRampDownTicks = 0;
+            generator.outputRampDownStartPower = 0;
             generator.heatTicks = Math.min(HEAT_UP_TICKS, generator.heatTicks + 1);
+
+            if (generator.heatTicks >= HEAT_UP_TICKS && generator.outputPower < MAX_OUTPUT_POWER) {
+                generator.outputRampUpRemainder += MAX_OUTPUT_POWER;
+                int increase = generator.outputRampUpRemainder / OUTPUT_RAMP_UP_TICKS;
+                generator.outputRampUpRemainder %= OUTPUT_RAMP_UP_TICKS;
+                generator.outputPower = Math.min(MAX_OUTPUT_POWER, generator.outputPower + increase);
+            }
+            generator.burnTicksRemaining--;
+        } else if (generator.heatTicks > 0) {
+            // The current fuel item has finished burning and the fuel slot is empty.
+            // Retain the current output while heat decays; output rundown starts only at 0% heat.
+            generator.outputRampDownTicks = 0;
+            generator.outputRampDownStartPower = 0;
+            generator.heatCooldownRemainder += HEAT_UP_TICKS;
+            int cooling = generator.heatCooldownRemainder / COOLDOWN_TICKS;
+            generator.heatCooldownRemainder %= COOLDOWN_TICKS;
+            generator.heatTicks = Math.max(0, generator.heatTicks - cooling);
+        } else if (generator.outputPower > 0) {
+            // Start the separate 4-second output rundown only after heat has reached zero.
+            if (generator.outputRampDownTicks == 0) {
+                generator.outputRampDownStartPower = generator.outputPower;
+            }
+            generator.outputRampDownTicks++;
+            generator.outputPower = generator.outputRampDownStartPower
+                    * (OUTPUT_RAMP_DOWN_TICKS - generator.outputRampDownTicks)
+                    / OUTPUT_RAMP_DOWN_TICKS;
+            if (generator.outputRampDownTicks >= OUTPUT_RAMP_DOWN_TICKS) {
+                generator.outputPower = 0;
+                generator.outputRampDownTicks = 0;
+                generator.outputRampDownStartPower = 0;
+            }
         }
 
-        boolean cableConnected = generator.hasRearEnergyCable();
-        generator.availableEnergy = burningThisTick
-                && generator.heatTicks >= HEAT_UP_TICKS && cableConnected ? OUTPUT_PER_TICK : 0;
-        if (burningThisTick) generator.burnTicksRemaining--;
+        // Generation and its ramp continue without a cable. Untransferred energy is discarded,
+        // never stored for a later cable connection.
+        int generatedThisTick = generator.outputPower / POWER_SCALE;
+        generator.availableEnergy = generator.hasRearEnergyCable() ? generatedThisTick : 0;
 
-        boolean lit = generator.availableEnergy > 0;
+        boolean lit = burningThisTick || generator.heatTicks > 0 || generator.outputPower > 0;
         if (state.getValue(CoalGeneratorBlock.LIT) != lit) {
             level.setBlock(pos, state.setValue(CoalGeneratorBlock.LIT, lit), 3);
         }
@@ -164,19 +209,40 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
     @Override
     public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        tag.putInt("GeneratorLogicVersion", OUTPUT_RAMP_DOWN_NBT_VERSION);
         tag.put("Fuel", fuel.serializeNBT());
         tag.putInt("BurnTicksRemaining", burnTicksRemaining);
         tag.putInt("TotalBurnTicks", totalBurnTicks);
         tag.putInt("HeatTicks", heatTicks);
+        tag.putInt("HeatCooldownRemainder", heatCooldownRemainder);
+        tag.putInt("OutputPower", outputPower);
+        tag.putInt("OutputRampUpRemainder", outputRampUpRemainder);
+        tag.putInt("OutputRampDownStartPower", outputRampDownStartPower);
+        tag.putInt("OutputRampDownTicks", outputRampDownTicks);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         if (tag.contains("Fuel")) fuel.deserializeNBT(tag.getCompound("Fuel"));
-        burnTicksRemaining = tag.getInt("BurnTicksRemaining");
-        totalBurnTicks = tag.getInt("TotalBurnTicks");
-        heatTicks = Math.min(HEAT_UP_TICKS, tag.getInt("HeatTicks"));
+        burnTicksRemaining = Math.max(0, tag.getInt("BurnTicksRemaining"));
+        totalBurnTicks = Math.max(0, tag.getInt("TotalBurnTicks"));
+        if (tag.getInt("GeneratorLogicVersion") < OUTPUT_RAMP_DOWN_NBT_VERSION) {
+            // Previous releases used a 20-second (400-tick) heat scale.
+            heatTicks = Math.min(HEAT_UP_TICKS, Math.max(0, tag.getInt("HeatTicks")) * 2);
+            heatCooldownRemainder = 0;
+            outputPower = 0;
+            outputRampUpRemainder = 0;
+            outputRampDownStartPower = 0;
+            outputRampDownTicks = 0;
+        } else {
+            heatTicks = Math.max(0, Math.min(HEAT_UP_TICKS, tag.getInt("HeatTicks")));
+            heatCooldownRemainder = Math.max(0, tag.getInt("HeatCooldownRemainder"));
+            outputPower = Math.max(0, Math.min(MAX_OUTPUT_POWER, tag.getInt("OutputPower")));
+            outputRampUpRemainder = Math.max(0, tag.getInt("OutputRampUpRemainder"));
+            outputRampDownStartPower = Math.max(0, Math.min(MAX_OUTPUT_POWER, tag.getInt("OutputRampDownStartPower")));
+            outputRampDownTicks = Math.max(0, Math.min(OUTPUT_RAMP_DOWN_TICKS, tag.getInt("OutputRampDownTicks")));
+        }
         availableEnergy = 0;
     }
 
