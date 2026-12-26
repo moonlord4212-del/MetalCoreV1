@@ -91,7 +91,7 @@ jobs:
         with:
           name: Arcon-0.5.6
           path: |
-            build/libs/Arcon-0.5.5.jar
-            build/libs/Arcon-0.5.5.jar.sha256
+            build/libs/Arcon-0.5.6.jar
+            build/libs/Arcon-0.5.6.jar.sha256
           if-no-files-found: error
           retention-days: 30
