@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import CREATIVE_TAB_IDS, validate, validate_localizations
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, validate, validate_ak47_display, validate_localizations
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +60,17 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class AK47DisplayValidatorTests(unittest.TestCase):
+    def test_validator_accepts_the_approved_first_and_third_person_transforms(self):
+        self.assertEqual(validate_ak47_display(AK47_DISPLAY_EXPECTATIONS), [])
+
+    def test_validator_rejects_a_muzzle_toward_camera_first_person_transform(self):
+        invalid = {name: dict(values) for name, values in AK47_DISPLAY_EXPECTATIONS.items()}
+        invalid["firstperson_righthand"]["rotation"] = [0, -90, 0]
+        errors = validate_ak47_display(invalid)
+        self.assertTrue(any("firstperson_righthand has incorrect rotation" in error for error in errors))
 
 
 class CreativeTabValidatorTests(unittest.TestCase):
