@@ -30,8 +30,36 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                           '"_sword"', '"_pickaxe"', '"_axe"', '"_shovel"', '"_hoe"',
                           'get("bolt")'):
             self.assertNotIn(forbidden, section)
-        for required in ('"_ingot"', '"_nugget"', '"_plate"'):
-            self.assertIn(required, section)
+        self.assertIn('for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_ingot").get());', section)
+        self.assertIn('for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());', section)
+        self.assertNotIn('"_plate"', section)
+        self.assertLess(section.index('m + "_ingot"'), section.index('m + "_nugget"'))
+
+    def test_custom_tabs_are_explicitly_ordered_ores_then_ingots_then_alloys(self):
+        ordered = [
+            ("INGOTS", "ores"),
+            ("ALLOYS", "ingots"),
+            ("BLOCKS", "alloys"),
+            ("DUST", "blocks"),
+            ("CRYSTALS", "dust"),
+        ]
+        for constant, previous in ordered:
+            with self.subTest(tab=constant):
+                section = self.tabs[self.tabs.index(" " + constant + " ="):]
+                self.assertIn(f'withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "{previous}"))', section.split(".build()", 1)[0])
+
+    def test_ingot_gui_model_presents_the_broad_face(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                model = json.loads((generate_catalog.OUT / "assets/metalcore/models/item/iron_ingot.json").read_text(encoding="utf-8"))
+                self.assertEqual(model["display"]["gui"]["rotation"], [25, 0, 0])
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
     def test_melee_weapons_have_a_dedicated_tab(self):
         section = self.section("MELEE_WEAPONS", "ARMOR")

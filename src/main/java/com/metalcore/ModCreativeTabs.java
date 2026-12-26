@@ -2,6 +2,7 @@ package com.metalcore;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
@@ -24,27 +25,29 @@ public final class ModCreativeTabs {
             }).build());
 
     public static final RegistryObject<CreativeModeTab> INGOTS = CREATIVE_TABS.register("ingots", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ores"))
             .title(Component.translatable("itemGroup.metalcore.ingots"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ingot").get()))
             .displayItems((p, o) -> {
-                for (String m : GeneratedCatalog.METALS) {
-                    o.accept(ModItems.get(m + "_ingot").get());
-                    o.accept(ModItems.get(m + "_nugget").get());
-                    o.accept(ModItems.get(m + "_plate").get());
-                }
+                // Keep all ingots together, followed by all nuggets; plates belong to a future workstation flow.
+                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_ingot").get());
+                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());
             }).build());
 
     public static final RegistryObject<CreativeModeTab> ALLOYS = CREATIVE_TABS.register("alloys", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ingots"))
             .title(Component.translatable("itemGroup.metalcore.alloys"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.ALLOYS.get(0) + "_alloy").get()))
             .displayItems((p, o) -> GeneratedCatalog.ALLOYS.forEach(id -> o.accept(ModItems.get(id + "_alloy").get()))).build());
 
     public static final RegistryObject<CreativeModeTab> BLOCKS = CREATIVE_TABS.register("blocks", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "alloys"))
             .title(Component.translatable("itemGroup.metalcore.blocks"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_block").get()))
             .displayItems((p, o) -> GeneratedCatalog.METALS.forEach(id -> o.accept(ModItems.get(id + "_block").get()))).build());
 
     public static final RegistryObject<CreativeModeTab> DUST = CREATIVE_TABS.register("dust", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "blocks"))
             .title(Component.translatable("itemGroup.metalcore.dust"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METAL_DUSTS.get(0) + "_dust").get()))
             .displayItems((p, o) -> {
@@ -53,18 +56,21 @@ public final class ModCreativeTabs {
             }).build());
 
     public static final RegistryObject<CreativeModeTab> CRYSTALS = CREATIVE_TABS.register("crystals", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "dust"))
             .title(Component.translatable("itemGroup.metalcore.crystals"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.CRYSTALS.get(0) + "_crystal").get()))
             .displayItems((p, o) -> GeneratedCatalog.CRYSTALS.forEach(id -> o.accept(ModItems.get(id + "_crystal").get()))).build());
 
     // Equipment tabs: items are separated by their actual gameplay role.
     public static final RegistryObject<CreativeModeTab> MELEE_WEAPONS = CREATIVE_TABS.register("melee_weapons", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "crystals"))
             .title(Component.translatable("itemGroup.metalcore.melee_weapons"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_sword").get()))
             .displayItems((p, o) -> GeneratedCatalog.METALS.forEach(m -> o.accept(ModItems.get(m + "_sword").get())))
             .build());
 
     public static final RegistryObject<CreativeModeTab> ARMOR = CREATIVE_TABS.register("armor", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "melee_weapons"))
             .title(Component.translatable("itemGroup.metalcore.armor"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_helmet").get()))
             .displayItems((p, o) -> {
@@ -76,6 +82,7 @@ public final class ModCreativeTabs {
             }).build());
 
     public static final RegistryObject<CreativeModeTab> TOOLS = CREATIVE_TABS.register("tools", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "armor"))
             .title(Component.translatable("itemGroup.metalcore.tools"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_pickaxe").get()))
             .displayItems((p, o) -> {
@@ -87,6 +94,7 @@ public final class ModCreativeTabs {
             }).build());
 
     public static final RegistryObject<CreativeModeTab> AMMUNITION = CREATIVE_TABS.register("ammunition", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "tools"))
             .title(Component.translatable("itemGroup.metalcore.ammunition"))
             .icon(() -> new ItemStack(ModItems.get("bolt").get()))
             .displayItems((p, o) -> o.accept(ModItems.get("bolt").get()))
@@ -99,6 +107,7 @@ public final class ModCreativeTabs {
             "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod");
 
     public static final RegistryObject<CreativeModeTab> ENCHANTMENT_BOOKS = CREATIVE_TABS.register("enchantment_books", () -> CreativeModeTab.builder()
+            .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ammunition"))
             .title(Component.translatable("itemGroup.metalcore.enchantment_books"))
             .icon(() -> enchantedBook((net.minecraft.world.item.enchantment.Enchantment) ModEnchantments.ALL.get(0).get(), 1))
             .displayItems((p, o) -> {
