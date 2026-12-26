@@ -253,17 +253,19 @@ def loot(i,drop):
 def worldgen(ore,block):
     ident=ore["id"]
     configured=OUT/"data/metalcore/worldgen/configured_feature"
+    placed=OUT/"data/metalcore/worldgen/placed_feature"
     target={"target":{"predicate_type":"minecraft:tag_match","tag":ore["host_tag"]},"state":{"Name":"metalcore:"+block}}
-    # Each placement chooses one independent vein size with equal probability.
+    # RandomSelectorConfiguration resolves its choices from the placed_feature registry.
+    # Each size-specific placed feature wraps one configured ore feature without extra placement modifiers.
     selector_features=[]
-    for size in range(1,8):
+    for size in range(1,9):
         variant=f"ore_{ident}_size_{size}"
         write_json(configured/f"{variant}.json",{"type":"minecraft:ore","config":{"size":size,"discard_chance_on_air_exposure":0.0,"targets":[target]}})
-        selector_features.append({"chance":1/(9-size),"feature":"metalcore:"+variant})
-    variant=f"ore_{ident}_size_8"
-    write_json(configured/f"{variant}.json",{"type":"minecraft:ore","config":{"size":8,"discard_chance_on_air_exposure":0.0,"targets":[target]}})
-    write_json(configured/f"ore_{ident}.json",{"type":"minecraft:random_selector","config":{"features":selector_features,"default":"metalcore:"+variant}})
-    write_json(OUT/f"data/metalcore/worldgen/placed_feature/ore_{ident}.json",{"feature":"metalcore:ore_"+ident,"placement":[{"type":"minecraft:count","count":ore["attempts"]},{"type":"minecraft:in_square"},{"type":"minecraft:rarity_filter","chance":ore["rarity"]},{"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"absolute":ore["y_min"]},"max_inclusive":{"absolute":ore["y_max"]}}},{"type":"minecraft:biome"}]})
+        write_json(placed/f"{variant}.json",{"feature":"metalcore:"+variant,"placement":[]})
+        if size < 8:
+            selector_features.append({"chance":1/(9-size),"feature":"metalcore:"+variant})
+    write_json(configured/f"ore_{ident}.json",{"type":"minecraft:random_selector","config":{"features":selector_features,"default":"metalcore:ore_"+ident+"_size_8"}})
+    write_json(placed/f"ore_{ident}.json",{"feature":"metalcore:ore_"+ident,"placement":[{"type":"minecraft:count","count":ore["attempts"]},{"type":"minecraft:in_square"},{"type":"minecraft:rarity_filter","chance":ore["rarity"]},{"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"absolute":ore["y_min"]},"max_inclusive":{"absolute":ore["y_max"]}}},{"type":"minecraft:biome"}]})
     write_json(OUT/f"data/metalcore/forge/biome_modifier/ore_{ident}.json",{"type":"forge:add_features","biomes":"#"+ore["biome_tag"] if ":" in ore["biome_tag"] and not ore["biome_tag"].startswith("#") else ore["biome_tag"],"features":"metalcore:ore_"+ident,"step":"underground_ores"})
 
 def validate(data):
