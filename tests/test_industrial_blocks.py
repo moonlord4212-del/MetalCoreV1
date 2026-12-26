@@ -128,5 +128,47 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
 
+
+    def test_energy_cable_has_thin_collision_and_directional_connection_state(self):
+        cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlock.java").read_text(encoding="utf-8")
+        for expected in (
+            "BlockStateProperties.NORTH", "BlockStateProperties.EAST",
+            "BlockStateProperties.SOUTH", "BlockStateProperties.WEST",
+            "BlockStateProperties.UP", "BlockStateProperties.DOWN",
+            "getCollisionShape", "updateShape", "getStateForPlacement",
+            "Block.box(6, 0, 6, 10, 4, 10)",
+            "Block.box(6, 0, 0, 10, 4, 8)",
+            "ModBlocks.get(\"energy_cable\")",
+            "ModBlocks.get(\"coal_generator\")",
+            "CoalGeneratorBlock.FACING",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, cable)
+
+    def test_energy_cable_resources_use_thin_multipart_model_and_core_item_icon(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                blockstates = generate_catalog.OUT / "assets/metalcore/blockstates/energy_cable.json"
+                state = json.loads(blockstates.read_text(encoding="utf-8"))
+                self.assertEqual(len(state["multipart"]), 7)
+                self.assertEqual(state["multipart"][0]["apply"]["model"], "metalcore:block/energy_cable_core")
+                conditions = {entry["when"]: entry["apply"]["model"] for entry in state["multipart"][1:]}
+                self.assertEqual(set(conditions), {"north", "east", "south", "west", "up", "down"})
+                for direction in ("north", "east", "south", "west"):
+                    model = json.loads((generate_catalog.OUT / f"assets/metalcore/models/block/energy_cable_{direction}.json").read_text(encoding="utf-8"))
+                    element = model["elements"][0]
+                    self.assertEqual(element["to"][1] - element["from"][1], 4)
+                core = json.loads((generate_catalog.OUT / "assets/metalcore/models/block/energy_cable_core.json").read_text(encoding="utf-8"))
+                self.assertEqual(core["elements"][0]["to"], [10, 4, 10])
+                item = json.loads((generate_catalog.OUT / "assets/metalcore/models/item/energy_cable.json").read_text(encoding="utf-8"))
+                self.assertEqual(item["parent"], "metalcore:block/energy_cable_core")
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
 if __name__ == "__main__":
     unittest.main()
