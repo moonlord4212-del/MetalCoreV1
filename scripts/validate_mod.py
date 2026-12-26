@@ -157,17 +157,19 @@ def validate(jar):
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
         for m in metal_ids:
-            expected.update({f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
+            expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
         expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
         if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
         for m in metal_ids:
-            for suffix in ("raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
+            for suffix in ("ore_smelting","raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
                 name=f"data/metalcore/recipes/{m}_{suffix}.json"
                 if name not in have: continue
                 try: r=json.loads(z.read(name))
                 except Exception: continue
-                if suffix in ("raw_chunk_smelting","raw_chunk_blasting"):
+                if suffix=="ore_smelting":
+                    if r.get("type")!="minecraft:smelting" or r.get("ingredient",{}).get("item")!="metalcore:"+m+"_ore" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect intact ore smelting recipe: "+name)
+                elif suffix in ("raw_chunk_smelting","raw_chunk_blasting"):
                     if r.get("ingredient",{}).get("item")!="metalcore:raw_"+m+"_chunk" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect smelting recipe: "+name)
                 elif suffix=="plate":
                     if r.get("pattern")!=["II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect plate recipe: "+name)
