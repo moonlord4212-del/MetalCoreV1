@@ -326,6 +326,7 @@ def gen_resources(data):
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+m["ru"]; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
         block_model(block); loot(block,"raw_"+i+"_chunk")
+        write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
         ru["block.metalcore."+block]="Руда: "+m["ru"]; en["block.metalcore."+block]=m["en"]+" Ore"
         block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
         ru["block.metalcore."+i+"_block"]="Блок "+m["ru"]; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
