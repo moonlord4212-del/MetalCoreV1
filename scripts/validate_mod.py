@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate the packaged Arcon 0.5.5 JAR against its embedded catalogue and texture manifest."""
-import argparse,hashlib,json,re,struct,sys,zipfile
+import argparse,hashlib,json,math,re,struct,sys,zipfile
 from io import BytesIO
 from pathlib import Path
 from PIL import Image
@@ -46,6 +46,104 @@ def validate_ak47_display(display):
     return errors
 
 
+ATTACHMENT_FAMILIES = {
+    "optic", "laser", "flashlight", "magazine", "stock",
+    "barrel", "muzzle_device", "foregrip", "bayonet",
+}
+ATTACHMENT_MOUNT_TYPES = {
+    "optic_rail", "side_rail", "magazine_well", "stock_socket",
+    "barrel_socket", "muzzle", "underbarrel_rail",
+}
+AK47_ATTACHMENT_MOUNT_IDS = {
+    "optic_top", "side_left", "side_right", "magazine_well",
+    "stock_socket", "barrel_socket", "muzzle", "underbarrel_rail",
+}
+
+
+def validate_attachment_layout(layout):
+    errors = []
+    if not isinstance(layout, dict):
+        return ["weapon attachment layout must be a JSON object"]
+    if layout.get("weapon") != "metalcore:ak47":
+        errors.append("AK-47 attachment layout has incorrect weapon id")
+    if layout.get("coordinate_space") != "blockbench_pixels":
+        errors.append("AK-47 attachment layout must use blockbench_pixels coordinates")
+    if layout.get("origin") != [8, 8, 8]:
+        errors.append("AK-47 attachment layout origin must be [8, 8, 8]")
+
+    points = layout.get("mount_points")
+    if not isinstance(points, list):
+        return errors + ["AK-47 attachment layout mount_points must be an array"]
+
+    ids = [point.get("id") for point in points if isinstance(point, dict)]
+    if len(ids) != len(points):
+        errors.append("AK-47 attachment layout contains a non-object mount point")
+    if any(not isinstance(ident, str) for ident in ids):
+        errors.append("AK-47 attachment mount point ids must be strings")
+    else:
+        if len(ids) != len(set(ids)):
+            errors.append("AK-47 attachment layout contains duplicate mount point ids")
+        if set(ids) != AK47_ATTACHMENT_MOUNT_IDS or len(points) != len(AK47_ATTACHMENT_MOUNT_IDS):
+            errors.append("AK-47 attachment mount point roster does not match the approved eight points")
+
+    for point in points:
+        if not isinstance(point, dict):
+            continue
+        mount_id = str(point.get("id"))
+        if point.get("type") not in ATTACHMENT_MOUNT_TYPES:
+            errors.append("unknown attachment mount type on " + mount_id)
+        for field in ("position", "rotation"):
+            vector = point.get(field)
+            if (
+                not isinstance(vector, list) or len(vector) != 3
+                or any(not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value)
+                       for value in vector)
+            ):
+                errors.append("invalid " + field + " vector on attachment mount " + mount_id)
+        accepted = point.get("accepts")
+        if not isinstance(accepted, list) or not accepted:
+            errors.append("attachment mount must accept at least one family: " + mount_id)
+        elif len(accepted) != len(set(accepted)):
+            errors.append("duplicate accepted attachment family on " + mount_id)
+        else:
+            for family in accepted:
+                if family not in ATTACHMENT_FAMILIES:
+                    errors.append("unknown attachment family on " + mount_id + ": " + str(family))
+
+    limits = layout.get("family_limits")
+    if not isinstance(limits, dict):
+        errors.append("AK-47 attachment layout family_limits must be an object")
+        limits = {}
+    for family, limit in limits.items():
+        if family not in ATTACHMENT_FAMILIES:
+            errors.append("unknown attachment family limit: " + str(family))
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+            errors.append("attachment family limit must be a positive integer: " + str(family))
+
+    accepted_families = set()
+    for point in points:
+        if not isinstance(point, dict):
+            continue
+        accepted = point.get("accepts")
+        if isinstance(accepted, list):
+            accepted_families.update(family for family in accepted if isinstance(family, str))
+    for family in accepted_families:
+        if family not in limits:
+            errors.append("missing attachment family limit: " + str(family))
+
+    by_id = {point.get("id"): point for point in points if isinstance(point, dict)}
+    for side_id in ("side_left", "side_right"):
+        side = by_id.get(side_id)
+        if side and set(side.get("accepts", [])) != {"laser", "flashlight"}:
+            errors.append(side_id + " must accept exactly one laser or one flashlight")
+    if limits.get("laser") != 1 or limits.get("flashlight") != 1:
+        errors.append("AK-47 must allow at most one laser and one flashlight")
+    underbarrel = by_id.get("underbarrel_rail")
+    if underbarrel and set(underbarrel.get("accepts", [])) != {"foregrip"}:
+        errors.append("AK-47 underbarrel rail must accept only a foregrip; bayonet is not approved")
+    return errors
+
+
 def validate_localizations(en, ru, required_keys):
     """Check locale parity, non-empty values, format placeholders, and required registry names."""
     errors=[]
@@ -80,7 +178,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -195,6 +293,12 @@ def validate(jar):
                 errors.append("AK-47 item model is missing display transform: gui")
         except Exception as e:
             errors.append("invalid AK-47 Blockbench model resources: " + str(e))
+        # Validate the data-driven AK-47 attachment mount layout.
+        try:
+            attachment_layout=json.loads(z.read("data/metalcore/weapon_attachments/ak47.json").decode("utf-8"))
+            errors.extend(validate_attachment_layout(attachment_layout))
+        except Exception as e:
+            errors.append("missing or invalid AK-47 attachment mount layout: " + str(e))
         # Model texture references must resolve.
         for n in names:
             if "/models/" not in n or not n.endswith(".json"): continue
