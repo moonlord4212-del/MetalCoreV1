@@ -73,8 +73,8 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("HORIZONTAL_FACING", block)
         self.assertIn("context.getHorizontalDirection().getOpposite()", block)
         self.assertIn("NetworkHooks.openScreen", block)
-        self.assertIn("EnergyCableBlockEntity", entity)
-        self.assertIn("EnergyNetworkManager.extractEnergyForPress(level, cablePos, worldPosition, maxInput)", entity)
+        self.assertIn("IEnergyNetworkConsumer", entity)
+        self.assertIn("EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput)", entity)
         self.assertIn('ModBlocks.ENERGY_CABLE.get()', entity)
         self.assertIn("getOpposite()", entity)
         self.assertIn("rear", entity.lower())
@@ -117,7 +117,7 @@ class ArconPressTests(unittest.TestCase):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         pull = entity[entity.index("private void pullRearEnergy()"):entity.index("public static final class PressInputContainer")]
         self.assertIn("Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored)", pull)
-        self.assertIn("EnergyNetworkManager.extractEnergyForPress(level, cablePos, worldPosition, maxInput)", pull)
+        self.assertIn("EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput)", pull)
 
     def test_press_menu_uses_exact_3x3_and_output_slot_coordinates(self):
         menu = (JAVA / "PressMenu.java").read_text(encoding="utf-8")
@@ -318,22 +318,22 @@ class ArconPressTests(unittest.TestCase):
         network = (JAVA / "energy/EnergyNetworkManager.java").read_text(encoding="utf-8")
         press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         for expected in (
-            "extractEnergyForPress(Level level, BlockPos cablePos, BlockPos pressPos, int maxExtract)",
+            "extractEnergyForConsumer(Level level, BlockPos cablePos, IEnergyNetworkConsumer consumer, int maxExtract)",
             "private static final Map<Level, Map<BlockPos, FairAllocationState>> FAIR_ALLOCATIONS",
             "allocation.gameTime != gameTime",
             "allocation.quotas.clear()",
-            "press.getEnergyStored() < PressBlockEntity.ENERGY_CAPACITY",
+            "candidate.getEnergyStored() < candidate.getEnergyCapacity()",
             "int totalBudget = Math.min(availableEnergy",
-            "int baseShare = totalBudget / consumers.size()",
-            "int remainder = totalBudget % consumers.size()",
+            "int totalInputLimit = activeConsumers.stream()",
+            "int remaining = totalBudget",
             "int rotation = (int) Math.floorMod(gameTime, consumers.size())",
-            "allocation.quotas.put(consumers.get(consumerIndex), quota)",
+            "allocation.quotas.put(candidatePos, currentQuota + 1)",
             "allocation.served.add(consumerPos)",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, network)
-        self.assertIn("EnergyNetworkManager.extractEnergyForPress(level, cablePos, worldPosition, maxInput)", press)
-        self.assertIn("press.isConnectedAtRear(cablePos)", network)
+        self.assertIn("EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput)", press)
+        self.assertIn("consumer.isConnectedAtRear(cablePos)", network)
         self.assertIn("public boolean isConnectedAtRear(BlockPos cablePos)", press)
 
     def test_fair_energy_quota_reaches_six_presses_without_exceeding_generator_budget(self):
@@ -370,9 +370,9 @@ class ArconPressTests(unittest.TestCase):
         ]
         self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", storage)
         self.assertIn("EnergyNetworkManager.extractEnergy(level, worldPosition, maxExtract, simulate)", storage)
-        self.assertIn("generator.extractEnergy(remaining, simulate)", network)
+        self.assertIn("producer.extractEnergy(remaining, simulate)", network)
         self.assertIn("remaining -= amount;", network)
-        self.assertIn("EnergyNetworkManager.hasGenerators(level, worldPosition)", storage)
+        self.assertIn("EnergyNetworkManager.hasProducers(level, worldPosition)", storage)
         self.assertIn("canReceive() { return false; }", storage)
         self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", generator)
         self.assertIn("canReceive() { return false; }", generator)
@@ -399,7 +399,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("canReceive() { return false; }", cable)
         self.assertIn("EnergyNetworkManager.hasGenerators(level, worldPosition)", cable)
         self.assertIn("press.pullRearEnergy()", press)
-        self.assertIn("EnergyNetworkManager.extractEnergyForPress(level, cablePos, worldPosition, maxInput)", press)
+        self.assertIn("EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput)", press)
         self.assertNotIn("receiveEnergy(", press)
 
 
