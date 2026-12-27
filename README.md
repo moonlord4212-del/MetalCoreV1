@@ -1,53 +1,44 @@
-# Arcon 0.5.0
+# Arcon 0.5.9
 
-Arcon is a Minecraft Forge mod for Minecraft Java Edition 1.20.1.
+Arcon is a long-term personal Minecraft Forge project for Minecraft Java Edition 1.20.1. Its direction is industrialization, automation, tactical combat, vehicles, large interconnected systems and a creator-driven catalogue of original assets.
 
 ## Compatibility
-
 - Minecraft: 1.20.1
 - Minecraft Forge: 47.2.0
 - Java: 17
 - Mod ID: `metalcore`
 
-Use the matching Forge version on both the client and dedicated server.
+Use the matching Forge version on both client and dedicated server.
 
-## Install a prebuilt JAR
+## Project status
+Arcon 0.5.9 is an active development line, not a finished public release. The current work includes industrial systems, a generated material catalogue, enchantments, weapons, transport blocks and the foundations for a much larger personal mod collection.
 
-1. Download the `Arcon-0.5.0` artifact ZIP from the successful [GitHub Actions build](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/51810775853).
-2. Extract the artifact ZIP. Keep `Arcon-0.5.0.jar` as a JAR; do not extract the JAR itself.
-3. Copy `Arcon-0.5.0.jar` into the Minecraft instance's `mods` folder.
-4. Start the game with Minecraft 1.20.1 and Forge 47.2.0. For multiplayer, install the same mod build on the server and each connecting client.
-5. Back up an existing world before testing a new mod build.
+The architecture work is focused on making content independently changeable: display names, descriptions, recipes, mechanics, textures and models should be replaceable without forcing unrelated systems to be rewritten. Registry identity and save compatibility must remain stable or be migrated explicitly.
 
-The CI build and dedicated-server startup check passed. A Minecraft client/world visual and gameplay test has **not** yet been performed, so treat this as a test build rather than a fully in-game-verified release.
+Architecture documents:
+- [Flexible architecture specification](docs/architecture/arcon-flexible-architecture.md)
+- [Repository/source-of-truth map](docs/architecture/arcon-repository-source-map.md)
+
+## Install a test build
+Use the latest successful GitHub Actions workflow artifact for the branch or pull request you intend to test:
+[Arcon 0.5.9 GitHub Actions](https://github.com/moonlord4212-del/MetalCoreV1/actions).
+
+Extract the artifact ZIP and copy the contained JAR into the Minecraft instance's `mods` folder. Keep the same mod build on the server and each connecting client. Back up existing worlds before testing a new build.
+
+A successful CI build confirms automated tests, resource generation, compilation, packaging and the configured dedicated-server startup smoke test. It does **not** prove that every GUI, recipe, model, transport system or gameplay mechanic has been manually verified in a Minecraft client/world.
 
 ## Build from source
-
-Requirements: JDK 17, Gradle 8.1.1, Python 3.12, and Pillow. This repository does not include a Gradle Wrapper.
+Requirements: JDK 17, Gradle 8.1.1, Python 3.12 and Pillow (see `requirements-build.txt`). This repository does not include a Gradle Wrapper.
 
 ```bash
 python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.0.jar
+python scripts/validate_mod.py build/libs/Arcon-0.5.9.jar
 ```
 
-The catalogue generator creates Java registrations, recipes, loot tables, models, blockstates, translations, world-generation data, and generated textures. Approved Claude resource and tool textures are overlaid after procedural generation; the packaged JAR is checked against the source-PNG SHA-256 manifest.
+The catalogue generator produces Java catalogue data and generated resources such as recipes, localization, models, blockstates, loot tables, tags and world-generation data. Treat `build/generated/**` as disposable output; edit the authored inputs instead.
 
-## Texture coverage in 0.5.0
-
-- 979 PNG files from the two approved Claude resource/tool archives are preserved byte-for-byte in the JAR.
-- 80 material IDs currently overlap the registered catalogue and use the matching Claude textures.
-- 9 archive-only material IDs are retained in the JAR but are not registered in the current catalogue.
-- 10 registered catalogue IDs have no matching set in the supplied archives.
-- The supplied archives do not include plate or crystal item icons; existing generated textures remain for those families.
-- Claude armor integration is retained from the preceding branch.
-
-These coverage notes describe packaged assets, not client-side visual QA.
-
-## Project notes
-
-The six material Creative tabs are: `Руда`, `Слитки`, `Сплавы`, `Блоки`, `Пыль`, and `Кристаллы`.
-
-The resource catalogue and implementation are still under development. Passing CI confirms automated checks, packaging, and dedicated-server startup; it does not prove that every recipe, texture, world-generation feature, or gameplay system has been manually tested in a Minecraft client.
+## Development rules
+Read [AGENTS.md](AGENTS.md) before contributing. Preserve the Minecraft/Forge compatibility target, stable registry IDs, old-world save compatibility and the user's approved gameplay constraints. Work in small feature branches, add regression tests, verify packaged output where relevant, and do not merge pull requests without explicit approval.
