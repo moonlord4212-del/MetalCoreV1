@@ -116,7 +116,7 @@ class ArconPressTests(unittest.TestCase):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         pull = entity[entity.index("private void pullRearEnergy()"):entity.index("public static final class PressInputContainer")]
         self.assertIn("Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored)", pull)
-        self.assertIn("storage.extractEnergy(maxInput, false)", pull)
+        self.assertIn("energyCable.extractEnergyForPress(worldPosition, maxInput)", pull)
 
     def test_press_menu_uses_exact_3x3_and_output_slot_coordinates(self):
         menu = (JAVA / "PressMenu.java").read_text(encoding="utf-8")
@@ -314,6 +314,44 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("if (visited.add(next)) queue.add(next);", network)
         self.assertIn("generator.isConnectedAtRear(cablePos)", network)
 
+    def test_press_energy_is_shared_fairly_across_all_connected_non_full_presses(self):
+        cable = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
+        press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        for expected in (
+            "extractEnergyForPress(BlockPos pressPos, int maxExtract)",
+            "private static final Map<Level, Map<BlockPos, FairAllocationState>> FAIR_ALLOCATIONS",
+            "allocation.gameTime != gameTime",
+            "allocation.consumers = network.presses().stream()",
+            "press.getEnergyStored() < PressBlockEntity.ENERGY_CAPACITY",
+            "allocation.served.add(consumerPos)",
+            "int fairShare = (availableEnergy + remainingConsumers - 1) / remainingConsumers",
+            "Math.min(maxExtract, fairShare)",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, cable)
+        self.assertIn("energyCable.extractEnergyForPress(worldPosition, maxInput)", press)
+        self.assertIn("press.isConnectedAtRear(cablePos)", cable)
+        self.assertIn("public boolean isConnectedAtRear(BlockPos cablePos)", press)
+
+    def test_fair_energy_quota_reaches_six_presses_without_exceeding_generator_budget(self):
+        def allocate(available, consumers, per_press_cap=7):
+            allocations = []
+            remaining = available
+            for index in range(consumers):
+                remaining_consumers = consumers - index
+                share = (remaining + remaining_consumers - 1) // remaining_consumers
+                amount = min(per_press_cap, share, remaining)
+                allocations.append(amount)
+                remaining -= amount
+            return allocations
+
+        self.assertEqual(allocate(28, 4), [7, 7, 7, 7])
+        six_press_allocation = allocate(28, 6)
+        self.assertEqual(six_press_allocation, [5, 5, 5, 5, 4, 4])
+        self.assertEqual(sum(six_press_allocation), 28)
+        self.assertLessEqual(max(six_press_allocation) - min(six_press_allocation), 1)
+        self.assertEqual(sum(allocate(28, 5)), 28)
+
     def test_energy_cable_storage_is_extract_only_and_never_feeds_generators_back(self):
         cable_entity = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
         generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
@@ -350,7 +388,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("canReceive() { return false; }", cable)
         self.assertIn("connectedGenerators()", cable)
         self.assertIn("press.pullRearEnergy()", press)
-        self.assertIn("storage.extractEnergy(maxInput, false)", press)
+        self.assertIn("energyCable.extractEnergyForPress(worldPosition, maxInput)", press)
         self.assertNotIn("receiveEnergy(", press)
 
 
