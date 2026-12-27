@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "catalogue": "metal_equipment",
+  "profiles": [
+    {
+      "id": "profile_01",
+      "harvest_level": 1,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_02",
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_03",
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_04",
+      "harvest_level": 1,
+      "enchantability": 14,
+      "armor_multiplier": 10,
+      "durability": 160,
+      "mining_speed": 6,
+      "attack_bonus": 0.8,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        5,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "profile_05",
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_06",
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "profile_07",
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    {
+      "id": "profile_08",
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_09",
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_10",
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_11",
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_12",
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_13",
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_14",
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_15",
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_16",
+      "harvest_level": 1,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_17",
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_18",
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_19",
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_20",
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_21",
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_22",
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_23",
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_24",
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_25",
+      "harvest_level": 3,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_26",
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_27",
+      "harvest_level": 3,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_28",
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_29",
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_30",
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_31",
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_32",
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_33",
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "profile_34",
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "metal": "tin",
+      "profile": "profile_01"
+    },
+    {
+      "metal": "zinc",
+      "profile": "profile_02"
+    },
+    {
+      "metal": "silver",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "aluminum",
+      "profile": "profile_04"
+    },
+    {
+      "metal": "nickel",
+      "profile": "profile_05"
+    },
+    {
+      "metal": "cobalt",
+      "profile": "profile_06"
+    },
+    {
+      "metal": "chromium",
+      "profile": "profile_06"
+    },
+    {
+      "metal": "titanium",
+      "profile": "profile_06"
+    },
+    {
+      "metal": "tungsten",
+      "profile": "profile_07"
+    },
+    {
+      "metal": "lead",
+      "profile": "profile_02"
+    },
+    {
+      "metal": "lithium",
+      "profile": "profile_08"
+    },
+    {
+      "metal": "magnesium",
+      "profile": "profile_09"
+    },
+    {
+      "metal": "platinum",
+      "profile": "profile_07"
+    },
+    {
+      "metal": "uranium",
+      "profile": "profile_10"
+    },
+    {
+      "metal": "iridium",
+      "profile": "profile_07"
+    },
+    {
+      "metal": "osmium",
+      "profile": "profile_07"
+    },
+    {
+      "metal": "palladium",
+      "profile": "profile_11"
+    },
+    {
+      "metal": "vanadium",
+      "profile": "profile_06"
+    },
+    {
+      "metal": "molybdenum",
+      "profile": "profile_12"
+    },
+    {
+      "metal": "bismuth",
+      "profile": "profile_02"
+    },
+    {
+      "metal": "scandium",
+      "profile": "profile_13"
+    },
+    {
+      "metal": "yttrium",
+      "profile": "profile_14"
+    },
+    {
+      "metal": "zirconium",
+      "profile": "profile_06"
+    },
+    {
+      "metal": "niobium",
+      "profile": "profile_06"
+    },
+    {
+      "metal": "ruthenium",
+      "profile": "profile_10"
+    },
+    {
+      "metal": "rhodium",
+      "profile": "profile_15"
+    },
+    {
+      "metal": "hafnium",
+      "profile": "profile_14"
+    },
+    {
+      "metal": "tantalum",
+      "profile": "profile_07"
+    },
+    {
+      "metal": "rhenium",
+      "profile": "profile_07"
+    },
+    {
+      "metal": "gallium",
+      "profile": "profile_01"
+    },
+    {
+      "metal": "indium",
+      "profile": "profile_16"
+    },
+    {
+      "metal": "thallium",
+      "profile": "profile_17"
+    },
+    {
+      "metal": "germanium",
+      "profile": "profile_18"
+    },
+    {
+      "metal": "antimony",
+      "profile": "profile_18"
+    },
+    {
+      "metal": "tellurium",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "selenium",
+      "profile": "profile_19"
+    },
+    {
+      "metal": "beryllium",
+      "profile": "profile_20"
+    },
+    {
+      "metal": "strontium",
+      "profile": "profile_20"
+    },
+    {
+      "metal": "barium",
+      "profile": "profile_19"
+    },
+    {
+      "metal": "cesium",
+      "profile": "profile_17"
+    },
+    {
+      "metal": "lanthanum",
+      "profile": "profile_19"
+    },
+    {
+      "metal": "cerium",
+      "profile": "profile_20"
+    },
+    {
+      "metal": "praseodymium",
+      "profile": "profile_20"
+    },
+    {
+      "metal": "neodymium",
+      "profile": "profile_18"
+    },
+    {
+      "metal": "promethium",
+      "profile": "profile_17"
+    },
+    {
+      "metal": "samarium",
+      "profile": "profile_11"
+    },
+    {
+      "metal": "europium",
+      "profile": "profile_12"
+    },
+    {
+      "metal": "gadolinium",
+      "profile": "profile_21"
+    },
+    {
+      "metal": "terbium",
+      "profile": "profile_17"
+    },
+    {
+      "metal": "dysprosium",
+      "profile": "profile_22"
+    },
+    {
+      "metal": "holmium",
+      "profile": "profile_18"
+    },
+    {
+      "metal": "erbium",
+      "profile": "profile_23"
+    },
+    {
+      "metal": "thulium",
+      "profile": "profile_12"
+    },
+    {
+      "metal": "ytterbium",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "lutetium",
+      "profile": "profile_22"
+    },
+    {
+      "metal": "actinium",
+      "profile": "profile_15"
+    },
+    {
+      "metal": "thorium",
+      "profile": "profile_13"
+    },
+    {
+      "metal": "protactinium",
+      "profile": "profile_24"
+    },
+    {
+      "metal": "neptunium",
+      "profile": "profile_25"
+    },
+    {
+      "metal": "plutonium",
+      "profile": "profile_24"
+    },
+    {
+      "metal": "americium",
+      "profile": "profile_26"
+    },
+    {
+      "metal": "curium",
+      "profile": "profile_27"
+    },
+    {
+      "metal": "berkelium",
+      "profile": "profile_15"
+    },
+    {
+      "metal": "californium",
+      "profile": "profile_28"
+    },
+    {
+      "metal": "einsteinium",
+      "profile": "profile_13"
+    },
+    {
+      "metal": "fermium",
+      "profile": "profile_10"
+    },
+    {
+      "metal": "mendelevium",
+      "profile": "profile_10"
+    },
+    {
+      "metal": "nobelium",
+      "profile": "profile_24"
+    },
+    {
+      "metal": "lawrencium",
+      "profile": "profile_24"
+    },
+    {
+      "metal": "francium",
+      "profile": "profile_22"
+    },
+    {
+      "metal": "potassium",
+      "profile": "profile_29"
+    },
+    {
+      "metal": "sodium",
+      "profile": "profile_30"
+    },
+    {
+      "metal": "calcium",
+      "profile": "profile_09"
+    },
+    {
+      "metal": "radium",
+      "profile": "profile_31"
+    },
+    {
+      "metal": "rutherfordium",
+      "profile": "profile_15"
+    },
+    {
+      "metal": "dubnium",
+      "profile": "profile_32"
+    },
+    {
+      "metal": "seaborgium",
+      "profile": "profile_33"
+    },
+    {
+      "metal": "bohrium",
+      "profile": "profile_13"
+    },
+    {
+      "metal": "hassium",
+      "profile": "profile_14"
+    },
+    {
+      "metal": "iron",
+      "profile": "profile_09"
+    },
+    {
+      "metal": "copper",
+      "profile": "profile_34"
+    },
+    {
+      "metal": "gold",
+      "profile": "profile_23"
+    },
+    {
+      "metal": "manganese",
+      "profile": "profile_21"
+    },
+    {
+      "metal": "mercury",
+      "profile": "profile_21"
+    },
+    {
+      "metal": "cadmium",
+      "profile": "profile_05"
+    },
+    {
+      "metal": "rubidium",
+      "profile": "profile_21"
+    },
+    {
+      "metal": "polonium",
+      "profile": "profile_28"
+    },
+    {
+      "metal": "arsenic",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "silicon",
+      "profile": "profile_34"
+    },
+    {
+      "metal": "boron",
+      "profile": "profile_02"
+    },
+    {
+      "metal": "copernicium",
+      "profile": "profile_19"
+    },
+    {
+      "metal": "darmstadtium",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "flerovium",
+      "profile": "profile_11"
+    },
+    {
+      "metal": "livermorium",
+      "profile": "profile_11"
+    },
+    {
+      "metal": "meitnerium",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "moscovium",
+      "profile": "profile_17"
+    },
+    {
+      "metal": "nihonium",
+      "profile": "profile_18"
+    },
+    {
+      "metal": "roentgenium",
+      "profile": "profile_03"
+    },
+    {
+      "metal": "technetium",
+      "profile": "profile_05"
+    }
+  ]
+}
