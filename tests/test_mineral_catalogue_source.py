@@ -61,7 +61,7 @@ class MineralCatalogueSourceTests(unittest.TestCase):
             [(entry.get("id"), entry.get("ru"), entry.get("en")) for entry in payload["entries"]],
             EXPECTED,
         )
-        self.assertTrue(all(set(entry) == {"id", "ru", "en"} for entry in payload["entries"]))
+        self.assertTrue(all(set(entry) == {"id", "ru", "en", "color", "attempts", "rarity", "tool_tier", "hardness", "resistance"} for entry in payload["entries"]))
 
     def test_make_catalog_uses_the_authored_names_without_reordering(self):
         loaded = self._loader()(CATALOGUE_PATH)
@@ -74,7 +74,7 @@ class MineralCatalogueSourceTests(unittest.TestCase):
 
     def test_loader_rejects_unsupported_schema_duplicate_ids_and_unknown_fields(self):
         loader = self._loader()
-        valid = {"schema_version": 1, "catalogue": "mineral_dusts", "entries": [{"id": "test_mineral", "ru": "Тест", "en": "Test"}]}
+        valid = {"schema_version": 1, "catalogue": "mineral_dusts", "entries": [{"id": "test_mineral", "ru": "Тест", "en": "Test", "color": "#AABBCC", "attempts": 6, "rarity": 3, "tool_tier": "stone", "hardness": 2.8, "resistance": 4.0}]}
         with tempfile.TemporaryDirectory() as temp:
             unsupported = copy.deepcopy(valid)
             unsupported["schema_version"] = 2
