@@ -84,12 +84,14 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             if (amount > 0) { energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount); setChanged(); }
         });
     }
+    private static final class PressInputContainer extends SimpleContainer implements CraftingContainer {
+        private PressInputContainer() { super(INPUT_SLOTS); }
+        @Override public int getWidth() { return 3; }
+        @Override public int getHeight() { return 3; }
+    }
     private CraftingContainer createInputContainer() {
         // Machine ticks have no player-owned menu; use a standalone 3x3 container.
-        CraftingContainer container = new SimpleContainer(INPUT_SLOTS) {
-            @Override public int getWidth() { return 3; }
-            @Override public int getHeight() { return 3; }
-        };
+        CraftingContainer container = new PressInputContainer();
         for (int i = 0; i < INPUT_SLOTS; i++) {
             container.setItem(i, inventory.getStackInSlot(i).copy());
         }
