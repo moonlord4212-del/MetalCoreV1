@@ -149,7 +149,7 @@ Each item is a separate reviewable block. Do not start the next until the curren
 
 0. **This architecture specification.** Agree on boundaries, principles, changeability and migration rules. No runtime code changes.
 1. **Repository/source-of-truth map.** Inventory authored inputs, generated outputs, registrations, runtime systems, assets, persistence and tests; document actual dependency edges and ownership.
-2. **Catalogue schema and data extraction design.** Define the schema and compatibility contract, then extract one small content family from the embedded generator as a pilot. Keep generated output equivalent and prove determinism.
+2. **Catalogue schema and data extraction design.** Draft policy is documented in [the catalogue schema and identity policy](arcon-catalogue-schema-and-identity-policy.md). Review the ID, registration, asset, recipe and migration boundaries before approving a data-extraction pilot. No catalogue family has been extracted yet; keep generated output unchanged until a pilot is separately scoped.
 3. **Generator decomposition.** Separate data loading, validation and output generation without changing generated behavior. Add golden/regression checks.
 4. **Identity and localization boundary.** Prove that display-name/localization edits do not change registry IDs. Define safe ID migration rules.
 5. **Asset-source pipeline pilot.** Establish source/export metadata and validate one representative 2D or 3D asset family; do not move large asset collections wholesale.
