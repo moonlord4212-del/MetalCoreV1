@@ -435,8 +435,8 @@ def write_json(path,obj):
 def item_ref(i): return {"item":"metalcore:"+i}
 def shaped(pattern,key,result,count=1):
     return {"type":"minecraft:crafting_shaped","pattern":pattern,"key":key,"result":{"item":"metalcore:"+result,"count":count}}
-def shapeless(inputs,result,count=1):
-    return {"type":"minecraft:crafting_shapeless","ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
+def shapeless(inputs,result,count=1,recipe_type="minecraft:crafting_shapeless"):
+    return {"type":recipe_type,"ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
 def item_model(i):
     # Vanilla generated sprites use Minecraft's default display transforms.
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
@@ -736,8 +736,8 @@ def gen_resources(data):
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         # Base-metal plates are industrial-press products: 9/6/3 ingots
         # according to configured ore availability (frequent/medium/rare).
-        write_json(OUT/"data/metalcore/press_recipes"/f"{i}_plate.json",
-                   shapeless([i+"_ingot"] * m["plate_ingot_cost"], i+"_plate"))
+        write_json(OUT/"data/metalcore/recipes/press"/f"{i}_plate.json",
+                   shapeless([i+"_ingot"] * m["plate_ingot_cost"], i+"_plate", recipe_type="metalcore:press"))
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
@@ -803,8 +803,8 @@ def gen_resources(data):
         item_model(i+"_alloy_plate")
         en["item.metalcore."+i+"_alloy_plate"]=a["en"]+" Plate"
         ru["item.metalcore."+i+"_alloy_plate"]="Пластина: "+a["ru"]
-        write_json(OUT/"data/metalcore/press_recipes"/f"{i}_alloy_plate.json",
-                   shapeless([i+"_alloy"], i+"_alloy_plate"))
+        write_json(OUT/"data/metalcore/recipes/press"/f"{i}_alloy_plate.json",
+                   shapeless([i+"_alloy"], i+"_alloy_plate", recipe_type="metalcore:press"))
         if a["tier"] == 1:
             ingredients=[]
             for component in a["composition"]:
@@ -813,8 +813,8 @@ def gen_resources(data):
             ingredients=[]
             for component in a["composition"]:
                 ingredients.extend([component["alloy"]+"_alloy_plate"] * 3)
-        write_json(OUT/"data/metalcore/press_recipes"/f"{i}_alloy.json",
-                   shapeless(ingredients, i+"_alloy"))
+        write_json(OUT/"data/metalcore/recipes/press"/f"{i}_alloy.json",
+                   shapeless(ingredients, i+"_alloy", recipe_type="metalcore:press"))
     for planet in ("moon","mars","venus","mercury"):
         write_json(OUT/f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",{"replace":False,"values":[]})
         write_json(OUT/f"data/metalcore/tags/blocks/planet/{planet}_host.json",{"replace":False,"values":[]})
