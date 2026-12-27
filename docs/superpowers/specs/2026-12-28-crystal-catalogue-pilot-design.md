@@ -28,7 +28,20 @@ Move these per-crystal authored values into `crystals.json`:
 - `color`: current exact hex tint;
 - `attempts`, `rarity`: current worldgen frequency values;
 - `tool_tier`: current mining requirement;
-- `hardness`, `resistance`: current block properties.
+- `hardness`, `resistance`: current ore-block properties only. In Minecraft these feed `BlockBehaviour.Properties.strength(hardness, resistance)`: hardness controls block breaking time; resistance controls resistance to explosions. They are not durability values for tools, weapons or armor.
+
+The mining tier is also a property of the ore block's harvesting requirement, not an equipment statistic. The generator writes each crystal ore into exactly one vanilla `minecraft:needs_<tier>_tool` block tag. Java registers the ore block with `.requiresCorrectToolForDrops()`; the tag supplies the tier gate. No crystal tool/weapon/armor stats are defined by this catalogue. If crystal equipment is added later, its durability/armor/damage fields belong to the relevant equipment catalogue, not here.
+
+## Runtime source-of-truth check
+
+The current path is verified end-to-end:
+
+1. `crystals.json` is loaded into the crystal entries by `make_catalog()`.
+2. `make_java()` copies each ore's `hardness`, `resistance` and `tool_tier` into the generated `GeneratedCatalog.Ore` record.
+3. `ModBlocks` iterates `GeneratedCatalog.ORES` and passes `ore.hardness()` and `ore.resistance()` directly to the shared block registration helper, which applies `.strength(hardness, resistance)`.
+4. `gen_resources()` uses `ore.tool_tier` to populate the corresponding `needs_<tier>_tool` tag. The tag is generated from the same catalogue entry; there is no second Java-side crystal mining-level constant.
+
+Therefore, changing these catalogue values changes the registered ore block's hardness/explosion resistance and/or its generated harvesting tier. There is no separate crystal-equipment source to synchronize.
 
 Keep the following in the generator as shared rules:
 
