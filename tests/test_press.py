@@ -106,7 +106,7 @@ class ArconPressTests(unittest.TestCase):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
         self.assertIn("press.pullRearEnergy();", tick)
-        self.assertIn("if (found.isEmpty())", tick)
+        self.assertIn("if (recipe == null)", tick)
         self.assertIn("if (!press.canAcceptOutput(result))", tick)
         self.assertIn("press.energyStored -= ENERGY_PER_TICK;", tick)
         self.assertLess(tick.index("if (found.isEmpty())"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
@@ -114,7 +114,7 @@ class ArconPressTests(unittest.TestCase):
 
     def test_press_energy_input_is_limited_to_seven_fe_per_tick(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
-        pull = entity[entity.index("private void pullRearEnergy()"):entity.index("private static final class PressInputContainer")]
+        pull = entity[entity.index("private void pullRearEnergy()"):entity.index("public static final class PressInputContainer")]
         self.assertIn("Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored)", pull)
         self.assertIn("storage.extractEnergy(maxInput, false)", pull)
 
