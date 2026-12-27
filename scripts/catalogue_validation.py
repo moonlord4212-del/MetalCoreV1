@@ -15,8 +15,8 @@ _VALID_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 _VALID_TOOL_TIERS = {"wood", "stone", "iron", "diamond", "netherite"}
 
 
-def load_catalogue_entries(path, catalogue_name, schema_version):
-    """Read a catalogue document and validate its common root structure."""
+def load_catalogue_document(path, catalogue_name, required_root_fields):
+    """Read JSON and enforce a caller-defined exact root-field set."""
     path = Path(path)
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -25,13 +25,23 @@ def load_catalogue_entries(path, catalogue_name, schema_version):
 
     if not isinstance(payload, dict):
         raise ValueError(f"invalid {catalogue_name} catalogue {path}: root must be an object")
-    if set(payload) != _ROOT_FIELDS:
-        unknown = sorted(set(payload) - _ROOT_FIELDS)
-        missing = sorted(_ROOT_FIELDS - set(payload))
+
+    required = set(required_root_fields)
+    if set(payload) != required:
+        unknown = sorted(set(payload) - required)
+        missing = sorted(required - set(payload))
         raise ValueError(
             f"invalid {catalogue_name} catalogue {path}: "
-            f"unknown fields={unknown}, missing fields={missing}"
+            f"unknown root fields={unknown}, missing root fields={missing}"
         )
+    return payload
+
+
+def load_catalogue_entries(path, catalogue_name, schema_version):
+    """Read a standard catalogue document and return its entries."""
+    payload = load_catalogue_document(
+        path, catalogue_name, ("schema_version", "catalogue", "entries")
+    )
     if type(payload["schema_version"]) is not int or payload["schema_version"] != schema_version:
         raise ValueError(
             f"invalid {catalogue_name} catalogue {path}: "
@@ -75,6 +85,20 @@ def validate_catalogue_entry(
     return ident
 
 
+def validate_positive_finite_number(value, path, catalogue_name, ident, field):
+    """Require a numeric value greater than zero, excluding booleans and infinities."""
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value <= 0
+    ):
+        raise ValueError(
+            f"invalid {catalogue_name} catalogue {path}: "
+            f"entry {ident} field {field} must be a positive finite number"
+        )
+
+
 def validate_ore_properties(entry, path, catalogue_name, ident):
     """Validate ore-generation and ore-block properties shared by both families."""
     prefix = f"invalid {catalogue_name} catalogue {path}: entry {ident}"
@@ -90,11 +114,4 @@ def validate_ore_properties(entry, path, catalogue_name, ident):
             raise ValueError(f"{prefix} field {field} must be a positive integer")
 
     for field in ("hardness", "resistance"):
-        value = entry[field]
-        if (
-            isinstance(value, bool)
-            or not isinstance(value, (int, float))
-            or not math.isfinite(value)
-            or value <= 0
-        ):
-            raise ValueError(f"{prefix} field {field} must be a positive finite number")
+        validate_positive_finite_number(entry[field], path, catalogue_name, ident, field)
