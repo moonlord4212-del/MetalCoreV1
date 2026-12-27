@@ -86,8 +86,8 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
 
     def test_cosmetic_name_changes_leave_non_localization_outputs_identical(self):
         original = generate_catalog.make_catalog()
-        renamed = copy.deepcopy(original)
-        for entry in renamed["crystals"]:
+        payload = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+        for entry in payload["entries"]:
             entry["ru"] += " (переименовано)"
             entry["en"] += " (renamed)"
 
@@ -104,9 +104,13 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
             }
 
         with tempfile.TemporaryDirectory() as temp:
+            source = self._write_payload(temp, payload)
             output = Path(temp) / "resources"
             java_output = Path(temp) / "GeneratedCatalog.java"
-            with patch.object(generate_catalog, "OUT", output), patch.object(generate_catalog, "JAVA", java_output):
+            with patch.object(generate_catalog, "CRYSTAL_CATALOGUE_FILE", source), \
+                 patch.object(generate_catalog, "OUT", output), \
+                 patch.object(generate_catalog, "JAVA", java_output):
+                renamed = generate_catalog.make_catalog()
                 generate_catalog.gen_resources(original)
                 generate_catalog.make_java(original)
                 baseline_resources = snapshot(output)
@@ -120,11 +124,9 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
 
     def test_changing_one_crystals_world_changes_only_its_worldgen_files(self):
         original = generate_catalog.make_catalog()
-        changed = copy.deepcopy(original)
-        target = next(x for x in changed["crystals"] if x["id"] == "amethyst")
+        payload = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+        target = next(x for x in payload["entries"] if x["id"] == "amethyst")
         target["world"] = "moon"
-        biome, host, y_min, y_max = generate_catalog.WORLD["moon"]
-        target.update(biome_tag=biome, host_tag=host, y_min=y_min, y_max=y_max)
 
         def snapshot(output):
             return {
@@ -135,9 +137,13 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
             }
 
         with tempfile.TemporaryDirectory() as temp:
+            source = self._write_payload(temp, payload)
             output = Path(temp) / "resources"
             java_output = Path(temp) / "GeneratedCatalog.java"
-            with patch.object(generate_catalog, "OUT", output), patch.object(generate_catalog, "JAVA", java_output):
+            with patch.object(generate_catalog, "CRYSTAL_CATALOGUE_FILE", source), \
+                 patch.object(generate_catalog, "OUT", output), \
+                 patch.object(generate_catalog, "JAVA", java_output):
+                changed = generate_catalog.make_catalog()
                 generate_catalog.gen_resources(original)
                 generate_catalog.make_java(original)
                 baseline = snapshot(output)
