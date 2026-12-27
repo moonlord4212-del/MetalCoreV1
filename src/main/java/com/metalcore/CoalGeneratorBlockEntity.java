@@ -50,6 +50,7 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
                 case 1 -> burnTicksRemaining;
                 case 2 -> totalBurnTicks;
                 case 3 -> availableEnergy;
+                case 4 -> outputPower / POWER_SCALE;
                 default -> 0;
             };
         }
@@ -61,13 +62,14 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
                 case 1 -> burnTicksRemaining = Math.max(0, value);
                 case 2 -> totalBurnTicks = Math.max(0, value);
                 case 3 -> availableEnergy = Math.max(0, Math.min(OUTPUT_PER_TICK, value));
+                case 4 -> outputPower = Math.max(0, Math.min(MAX_OUTPUT_POWER, value * POWER_SCALE));
                 default -> { }
             }
         }
 
         @Override
         public int getCount() {
-            return 4;
+            return 5;
         }
     };
     private final IEnergyStorage energyStorage = new IEnergyStorage() {
