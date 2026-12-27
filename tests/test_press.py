@@ -40,8 +40,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn('press_on', generator)
         self.assertIn('BooleanProperty LIT', block)
         self.assertIn('setValue(PressBlock.LIT', entity)
-        self.assertIn('metalcore:block/press_front_on', generator)
-        self.assertIn('metalcore:block/press_top_on', generator)
+        self.assertIn('"press_on", "press_front_on", "press_top_on"', generator)
 
     def test_press_block_is_registered_and_added_to_existing_industrial_tab(self):
         blocks = (JAVA / "ModBlocks.java").read_text(encoding="utf-8")
@@ -109,7 +108,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn('"press_arrow_full.png"', generator)
         self.assertIn('"press_energy_fill.png"', generator)
         self.assertIn("assets/metalcore/textures/gui", generator)
-        self.assertIn("assets/metalcore/models/block/press.json", generator)
+        self.assertIn('assets/metalcore/models/block/{model_name}.json', generator)
         self.assertIn("assets/metalcore/blockstates/press.json", generator)
         self.assertIn('"uv":[0,0,16,16]', generator)
 
