@@ -421,8 +421,8 @@ def load_mineral_catalogue(path=MINERAL_CATALOGUE_FILE):
         seen.add(ident)
         result.append({"id": ident, "ru": entry["ru"], "en": entry["en"]})
     return result
-def load_crystal_catalogue(path=CRYSTAL_CATALOGUE_FILE):
-    path = Path(path)
+def load_crystal_catalogue(path=None):
+    path = Path(path) if path is not None else CRYSTAL_CATALOGUE_FILE
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
