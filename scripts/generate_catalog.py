@@ -581,11 +581,17 @@ def gen_resources(data):
         press_variants["facing=" + facing] = variant
     write_json(OUT/"assets/metalcore/blockstates/press.json", {"variants": press_variants})
     write_json(OUT/"assets/metalcore/models/block/press.json", {
-        "parent": "minecraft:block/cube",
-        "textures": {"particle":"metalcore:block/press_side","down":"metalcore:block/press_side",
-                     "up":"metalcore:block/press_top","north":"metalcore:block/press_front",
-                     "south":"metalcore:block/press_back","east":"metalcore:block/press_side",
-                     "west":"metalcore:block/press_side"}})
+        "parent": "minecraft:block/block",
+        "textures": {"particle":"metalcore:block/press_side","side":"metalcore:block/press_side",
+                     "front":"metalcore:block/press_front","back":"metalcore:block/press_back",
+                     "top":"metalcore:block/press_top"},
+        "elements": [{"from":[0,0,0],"to":[16,16,16],"faces":{
+            "down":{"texture":"#side","uv":[0,0,16,16]},
+            "up":{"texture":"#top","uv":[0,0,16,16]},
+            "north":{"texture":"#front","uv":[0,0,32,32]},
+            "south":{"texture":"#back","uv":[0,0,16,16]},
+            "east":{"texture":"#side","uv":[0,0,16,16]},
+            "west":{"texture":"#side","uv":[0,0,16,16]}}}]})
     write_json(OUT/"assets/metalcore/models/item/press.json", {"parent":"metalcore:block/press"})
     press_gui_dir = OUT/"assets/metalcore/textures/gui"
     press_gui_dir.mkdir(parents=True, exist_ok=True)

@@ -61,16 +61,16 @@ class ArconPressTests(unittest.TestCase):
 
     def test_press_menu_uses_exact_3x3_and_output_slot_coordinates(self):
         menu = (JAVA / "PressMenu.java").read_text(encoding="utf-8")
-        self.assertIn("30 + column * 18", menu)
-        self.assertIn("24 + row * 18", menu)
-        self.assertIn("122, 34", menu)
+        self.assertIn("30+col*18", menu)
+        self.assertIn("24+row*18", menu)
+        self.assertIn("122,34", menu)
         self.assertIn("addDataSlots", menu)
         self.assertIn("quickMoveStack", menu)
 
     def test_press_screen_uses_supplied_panel_progress_and_energy_textures(self):
         screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
-        self.assertIn("PANEL_WIDTH = 176", screen)
-        self.assertIn("PANEL_HEIGHT = 86", screen)
+        self.assertIn("PANEL_WIDTH=176", screen)
+        self.assertIn("PANEL_HEIGHT=86", screen)
         self.assertIn("press_panel.png", screen)
         self.assertIn("press_arrow_full.png", screen)
         self.assertIn("press_energy_fill.png", screen)
@@ -87,6 +87,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("assets/metalcore/textures/gui", generator)
         self.assertIn("assets/metalcore/models/block/press.json", generator)
         self.assertIn("assets/metalcore/blockstates/press.json", generator)
+        self.assertIn('"uv":[0,0,32,32]', generator)
 
     def test_press_is_part_of_existing_fourteenth_creative_tab_without_new_tab(self):
         tabs = (JAVA / "ModCreativeTabs.java").read_text(encoding="utf-8")
