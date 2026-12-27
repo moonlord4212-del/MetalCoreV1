@@ -16,8 +16,10 @@
 - Press buffer 1,200 FE; consumption 4 FE/tick continuously; processing 240 ticks per operation.
 - Rear-only energy input; only `energy_cable` is accepted.
 - Server owns energy, inventory, progress and output state.
-- Current generator implementation uses the user's 9/6/3 frequency tiers and a deterministic 33/33/33 metal split; preserve it unless reviewed with the user.
-- Current 100+150 alloy pair list is deterministic output from the existing generator; preserve it unless reviewed with the user.
+- Current generator implements the user's 9/6/3 frequency tiers by ranking configured ore availability (`attempts / rarity`) and assigning 33 metals to each band; preserve unless reviewed with the user.
+- Current 100+150 alloy pair list is deterministic output from the existing generator; preserve unless reviewed with the user.
+- The generator and press accept only rear-facing energy-cable connections; all other pipe types are explicitly blocked from both machines.
+- Press recipe matching uses stack quantities across the 3×3 grid; exact ingredient quantities are consumed. A single stack may supply multiple repeated ingredients.
 - No PR merge without explicit user approval.
 
 ## Review Focus
@@ -90,10 +92,11 @@
 ## Current Status — 2026-12-27
 
 - Task 1: press registration, supplied static/animated art and idle/active blockstate implemented.
-- Task 2: press block entity, 1,200 FE buffer, 4 FE/t consumption, 240-tick processing, rear-only energy input, NBT persistence, and dedicated machine-only recipe type/serializer implemented. Generated press recipes live under `data/metalcore/recipes/press/`.
-- Task 3: 3×3 input menu, output slot, updated supplied GUI panel, progress and energy textures integrated.
-- Task 4: CI run #52092759345 passed all 168 tests, resource generation, Forge build, packaged-JAR validation, and dedicated Forge server startup; artifact uploaded.
-- Remaining: client-side in-game QA only. Do not claim visual animation, actual slot interactions, energy behavior or recipe matching has been manually verified until tested in a Minecraft client.
+- Task 2: press block entity, 1,200 FE buffer, 4 FE/t consumption, 240-tick processing, rear-only energy input, NBT persistence, dedicated machine-only recipe type/serializer and stack-aware ingredient consumption implemented.
+- Task 3: 3×3 input menu, output slot, supplied GUI panel, progress and energy textures integrated.
+- Task 4: generated 599 machine-only recipes (99 base-metal plates + 250 alloy products + 250 alloy plates); all alloy and alloy-plate items/models/textures are registered and Creative-accessible. Pipe compatibility excludes fluid, gas and item pipes from generator and press.
+- Latest CI run #52096537196 on commit `a9ed89f207c1563deeede3e171d0ed59afbb4d39` passed 172 tests, resource generation/validation, Forge build, packaged-JAR validation and dedicated Forge server startup. Artifact ID `17970962175`, expires 2027-01-26; digest `sha256:d611b5c4c949d0ad84ffc5ee800014eaf960e4769f1c5b78bc293a530779c079`.
+- Client-side in-game QA is the remaining gate. The press survival crafting recipe is intentionally deferred; crusher and sound work are not included.
 
 ## Completion Gate
-Tasks 1–4 must pass their code/CI criteria. The exact plate cost map and approved tier-1/tier-2 alloy pair catalogue remain explicit data blockers and must not be fabricated. Client-side rendering and gameplay require separate Minecraft QA.
+Code and CI tasks 1–4 are complete. Do not mark the press/generator milestone gameplay-verified until Minecraft client QA confirms generator fuel/heat/output, energy transfer through the cable network, plate/alloy processing, pipe exclusions, press GUI/animations/output/persistence, and AK first-/third-person visuals. Do not begin crusher or sound work until the user tests the generator and press together and directs continuation.
