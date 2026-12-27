@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "catalogue": "mineral_dusts",
+  "entries": [
+    {
+      "id": "sulfur",
+      "ru": "Сера",
+      "en": "Sulfur"
+    },
+    {
+      "id": "graphite",
+      "ru": "Графит",
+      "en": "Graphite"
+    },
+    {
+      "id": "bauxite",
+      "ru": "Боксит",
+      "en": "Bauxite"
+    },
+    {
+      "id": "hematite",
+      "ru": "Гематит",
+      "en": "Hematite"
+    },
+    {
+      "id": "magnetite",
+      "ru": "Магнетит",
+      "en": "Magnetite"
+    },
+    {
+      "id": "pyrite",
+      "ru": "Пирит",
+      "en": "Pyrite"
+    },
+    {
+      "id": "fluorite",
+      "ru": "Флюорит",
+      "en": "Fluorite"
+    },
+    {
+      "id": "apatite",
+      "ru": "Апатит",
+      "en": "Apatite"
+    },
+    {
+      "id": "barite",
+      "ru": "Барит",
+      "en": "Barite"
+    },
+    {
+      "id": "calcite",
+      "ru": "Кальцит",
+      "en": "Calcite"
+    },
+    {
+      "id": "borax",
+      "ru": "Бура",
+      "en": "Borax"
+    },
+    {
+      "id": "sylvite",
+      "ru": "Сильвин",
+      "en": "Sylvite"
+    },
+    {
+      "id": "rutile",
+      "ru": "Рутил",
+      "en": "Rutile"
+    },
+    {
+      "id": "ilmenite",
+      "ru": "Ильменит",
+      "en": "Ilmenite"
+    },
+    {
+      "id": "zircon_sand",
+      "ru": "Цирконовый минерал",
+      "en": "Zircon Mineral"
+    },
+    {
+      "id": "monazite",
+      "ru": "Монацит",
+      "en": "Monazite"
+    },
+    {
+      "id": "celestite",
+      "ru": "Целестин",
+      "en": "Celestite"
+    },
+    {
+      "id": "cryolite",
+      "ru": "Криолит",
+      "en": "Cryolite"
+    },
+    {
+      "id": "perchlorate",
+      "ru": "Перхлорат",
+      "en": "Perchlorate"
+    },
+    {
+      "id": "vanadinite",
+      "ru": "Ванадинит",
+      "en": "Vanadinite"
+    },
+    {
+      "id": "cinnabar",
+      "ru": "Киноварь",
+      "en": "Cinnabar"
+    },
+    {
+      "id": "realgar",
+      "ru": "Реальгар",
+      "en": "Realgar"
+    },
+    {
+      "id": "molybdenite",
+      "ru": "Молибденит",
+      "en": "Molybdenite"
+    },
+    {
+      "id": "chromite",
+      "ru": "Хромит",
+      "en": "Chromite"
+    }
+  ]
+}
