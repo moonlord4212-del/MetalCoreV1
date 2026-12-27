@@ -201,6 +201,8 @@ class ArconPressTests(unittest.TestCase):
         recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
+        self.assertIn("ingredient.test(stack)", recipe)
+        self.assertIn("if (!compatible) return null;", recipe)
         self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
         self.assertIn("consumeItems(consumptionPlan)", entity)
         self.assertIn("extractItem(i, amount, false)", entity)
