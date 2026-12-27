@@ -1,27 +1,77 @@
 # Arcon — agent and contributor instructions
 
 ## Source of truth
-- This repository is authoritative for code, assets, Gradle configuration, build workflows, and release artifacts.
-- Durable project decisions are maintained in the private Notion Engineering Home. Do not copy source code or full chat transcripts into Notion.
-- Project context: https://app.notion.com/p/43fe1977555e8103be78dc853c8ace26
+- Repository: this Git repository is authoritative for source code, assets, Gradle configuration, build workflows and release artifacts.
+- Durable project decisions and verified status: private Notion Engineering Home at https://app.notion.com/p/43fe1977555e8103be78dc853c8ace26.
+- Read this file before making repository changes. Treat historical milestone notes below as records, not current instructions.
+- Never treat generated output as canonical source when an authored input exists.
 
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.8.jar`.
+- Project name: Arcon; current project version: 0.5.9.
+- Current artifact name: `build/libs/Arcon-0.5.9.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.8 (press crash fix and one-way energy)
+## Current work — architecture foundation (2026-12-27)
+- Current architecture specification: draft PR [#67](https://github.com/moonlord4212-del/MetalCoreV1/pull/67).
+- Current repository/source map: draft PR [#68](https://github.com/moonlord4212-del/MetalCoreV1/pull/68), CI run [#52168117698](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52168117698) passed the automated workflow, including tests, resource generation, Forge build, packaged-JAR validation and dedicated-server startup.
+- Both PRs are intentionally unmerged. Never merge without explicit user approval.
+- Architecture target: a long-lived personal mega-collection with tens of thousands of logical items, very large numbers of machines/vehicles/models and interconnected mechanics. 100,000 items is optional stress-test headroom, not a required target.
+- The user must be able to revise display names, descriptions, textures, models, recipes and mechanics without unrelated systems needing rewrites. Preserve stable registry identities; display names and visual assets must not become identity keys.
+- Prefer small contracts and composition over concrete-class checks and universal base classes. Keep gameplay behavior separate from presentation and content data where Forge permits.
+- Keep source 3D assets and their exported Minecraft/Unreal representations distinct. Future asset manifests should record provenance, license, version, scale, pivots, materials and target platforms.
+- Build foundations for later profiling and optimization, but do not perform premature performance rewrites without measurements.
+- Preserve old-world saves and add explicit migrations when persistent formats or identifiers must change.
+- Work one independently verifiable block at a time. Do not start the next block until the current one has been implemented, tested, and reported.
 
-- Active branch: `fix/arcon-0.5.8-press-energy-direction`, based on `feature/arcon-0.5.7-industrial-press`. Draft PR #50 is open and unmerged. PR #49 and PR #48 are also open and unmerged. Never merge without explicit user approval.
-- Press server-tick crash fix: the machine now uses a standalone 3×3 `PressInputContainer extends SimpleContainer implements CraftingContainer`, including `getWidth()`, `getHeight()`, and `getItems()`. It does not construct a `TransientCraftingContainer` with a null menu owner.
-- Energy direction contract: generator produces energy only and rejects energy input; energy cable is a no-storage conduit and rejects energy input; press pulls energy from the cable into its own local buffer. Required direction is generator → energy cable → consumer. Consumer buffers must never feed energy back into the cable network or another generator.
-- Regression tests cover the standalone press crafting container and one-way energy capability contract. No pipe geometry, generator balance values, recipes, or unrelated features are changed in this patch.
-- CI run [#52107736133](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52107736133) on commit `ce21ba59d6ca06e5ff4f5018318a68c5a46d28a6` passed 174 Python tests, catalogue/resource generation, Forge build, packaged-JAR validation, dedicated Forge server startup reaching `Done`, checksum and artifact upload. Artifact `Arcon-0.5.8`, ID `17974873511`, expires 2027-01-26; artifact ZIP digest `sha256:89f0a1ace33913f29ff985a2d4b375787e33d802eb0b6aaba08585fb5166bee3`; packaged JAR SHA-256 `a6962efe15645060e405c81d65bf3307015b0bad9967eb0a18028dec77c4a680`.
-- Actual Minecraft client/world QA of the press crash fix and generator → cable → press energy behavior remains required. User QA on 2026-12-27 confirmed transport blocks drop correctly and pipes connect/join correctly; only their geometry size correction (approximately 0.2–0.4 Blockbench pixels smaller) remains planned and is not part of this patch.
-- Latest client feedback also flags generator GUI presentation and the modded copper/iron/gold material duplicates for the next scoped development patch. Do not fold those changes into 0.5.8.
+## Current architecture workflow
+1. Inspect the live branch, repository instructions, relevant source, tests and current Notion decisions before editing.
+2. Keep one canonical authored source for each kind of data. Generated files under `build/generated/**` are disposable outputs; never hand-edit them.
+3. Before extracting or changing a catalogue, define stable IDs, schema/version policy and migration behavior.
+4. For refactors, characterize existing behavior first. Use test-first development where practical and preserve output/behavior with regression tests.
+5. Keep contracts explicit between systems. A producer/consumer capability should be discovered through a shared contract, not hard-coded concrete machine classes.
+6. Keep Forge registration identity stable even when display names, localization, textures or models change.
+7. For save-data changes, include old-save fixtures or migration tests. Never assume a successful new-world build proves old-world compatibility.
+8. Verify with actual Gradle/CI output. Inspect packaged JARs when resources, registrations or generated content change.
+9. Clearly distinguish source checks, unit tests, compilation, packaging, dedicated-server startup and real Minecraft client/world QA.
+10. Do not claim a mechanic works in-game solely because CI or a dedicated server starts successfully.
 
-## Previous milestone — Arcon 0.5.7 (industrial press + generator/cable integration)
+## Product constraints to preserve
+- Direction: industrialization, automation, tactical combat, vehicles, endgame.
+- No raiders; no jewelry/rings/amulets as gameplay equipment.
+- No vehicle fuel or durability-wear system.
+- No chunk-loaded effects while no player is present.
+- Machine states: gray off, green active, white missing energy/materials, red error.
+- Smart station: 2×2×1, public, no tiers, consumes blueprints, FIFO queue 10.
+- Storage cell: 2,000,000 capacity.
+- Chunk anchor radii: 1/3/5 chunks.
+- Mob perception prioritizes hearing over vision.
+- Energy direction: generator → energy cable → consumer. Cables are conduits, not storage; consumers must not feed energy back into the network. Generator output is rear-only. Preserve loaded-chunk-only network traversal.
+
+## Build and verification
+Run from the repository root with JDK 17, Gradle 8.1.1, Python 3.12 and dependencies in `requirements-build.txt`:
+```bash
+python -m pip install -r requirements-build.txt
+python -m unittest discover -s tests -v
+python scripts/generate_catalog.py
+gradle --no-daemon build
+python scripts/validate_mod.py build/libs/Arcon-0.5.9.jar
+```
+The CI workflow additionally validates the packaged JAR, smoke-tests dedicated Forge server startup, creates a checksum and uploads an artifact. This does not replace Minecraft client/world QA.
+
+## Safety and delivery
+- Work on feature branches; do not silently rewrite the default branch.
+- Keep pull requests open for review. Never merge without explicit user approval.
+- Do not change repository visibility, permissions, collaborators, secrets or billing settings without explicit approval.
+- Never commit credentials, tokens, passwords, private keys or local machine data.
+- Report branch/PR, changed files, verification evidence, artifact and expiry if generated, and whether actual client/world testing occurred.
+
+## Historical milestone record
+The sections below preserve earlier implementation decisions and QA notes. They are historical snapshots, not declarations of the current active branch or milestone.
+
+## Historical milestone — Arcon 0.5.8 (press crash fix and one-way energy)
+
 
 - Active branch: `feature/arcon-0.5.7-industrial-press`, stacked on PR #48's thin-pipe branch. Draft PR #49 is open and unmerged; PR #48 is also open and unmerged. Never merge either without explicit user approval.
 - The press is registered in the existing 13th Creative tab, `Промышленные блоки`, alongside the coal generator. The press survival crafting recipe is intentionally deferred; the user wants it available in Creative for initial testing.
