@@ -92,6 +92,18 @@ class MineralCatalogueSourceTests(unittest.TestCase):
             blank["entries"][0]["ru"] = "  "
             with self.subTest(case="blank display name"), self.assertRaisesRegex(ValueError, "ru"):
                 loader(self._write_payload(temp, blank))
+            missing = copy.deepcopy(valid)
+            del missing["entries"][0]["en"]
+            with self.subTest(case="missing entry field"), self.assertRaisesRegex(ValueError, "missing fields"):
+                loader(self._write_payload(temp, missing))
+            non_string = copy.deepcopy(valid)
+            non_string["entries"][0]["id"] = 42
+            with self.subTest(case="non-string stable id"), self.assertRaisesRegex(ValueError, "field id"):
+                loader(self._write_payload(temp, non_string))
+            invalid_id = copy.deepcopy(valid)
+            invalid_id["entries"][0]["id"] = "Test Mineral"
+            with self.subTest(case="invalid stable id"), self.assertRaisesRegex(ValueError, "invalid stable id"):
+                loader(self._write_payload(temp, invalid_id))
 
     def test_cosmetic_name_changes_leave_non_localization_outputs_identical(self):
         original = generate_catalog.make_catalog()
