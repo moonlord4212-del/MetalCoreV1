@@ -486,8 +486,24 @@ def validate(data):
     for group in ("metals","mineral_dusts","crystals"):
         for ore in data[group]:
             if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or ore["vein_size_min"]!=1 or ore["vein_size_max"]!=8 or min(ore["attempts"],ore["rarity"])<1: raise ValueError("invalid ore worldgen: "+ore["id"])
-    for alloy in data["alloys"]:
-        if not alloy["composition"] or any(x["metal"] not in metal_ids or x["parts"]<1 for x in alloy["composition"]): raise ValueError("invalid alloy composition: "+alloy["id"])
+    for metal in data["metals"]:
+        if metal.get("plate_ingot_cost") not in (3, 6, 9):
+            raise ValueError("invalid plate ingot cost: " + metal["id"])
+    tier1=[a for a in data["alloys"] if a["tier"] == 1]
+    tier2=[a for a in data["alloys"] if a["tier"] == 2]
+    if len(tier1) != 100 or len(tier2) != 150:
+        raise ValueError("alloy catalogue must contain exactly 100 tier-1 and 150 tier-2 alloys")
+    first_pairs=[]
+    for alloy in tier1:
+        if len(alloy["composition"]) != 2 or any(x["metal"] not in metal_ids or x["parts"]<1 for x in alloy["composition"]):
+            raise ValueError("invalid tier-1 alloy composition: "+alloy["id"])
+        first_pairs.append(tuple(sorted(x["metal"] for x in alloy["composition"])))
+    if len(first_pairs) != len(set(first_pairs)):
+        raise ValueError("duplicate unordered tier-1 alloy pair")
+    first_ids={a["id"] for a in tier1}
+    for alloy in tier2:
+        if len(alloy["composition"]) != 2 or any(x["alloy"] not in first_ids or x["parts"]<1 for x in alloy["composition"]):
+            raise ValueError("invalid tier-2 alloy composition: "+alloy["id"])
 
 def make_java(data):
     def list_java(values): return ",\n        ".join('"'+x+'"' for x in values)
