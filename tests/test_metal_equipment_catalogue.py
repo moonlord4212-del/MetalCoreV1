@@ -131,7 +131,7 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
                 if parts[0] == "tin":
                     parts[0] = "tin_revised"
                 revised_rows.append("|".join(parts))
-            generate_catalog.METAL_ROWS = "\\n".join(revised_rows)
+            generate_catalog.METAL_ROWS = "\n".join(revised_rows)
             with tempfile.TemporaryDirectory() as directory:
                 path = Path(directory) / "metal_equipment.json"
                 path.write_text(json.dumps(payload), encoding="utf-8")
