@@ -591,23 +591,28 @@ def gen_resources(data):
 
     press_variants = {}
     for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-        variant = {"model": "metalcore:block/press"}
-        if rotation:
-            variant["y"] = rotation
-        press_variants["facing=" + facing] = variant
+        for lit, model in ((False, "press"), (True, "press_on")):
+            variant = {"model": "metalcore:block/" + model}
+            if rotation:
+                variant["y"] = rotation
+            press_variants["facing=" + facing + ",lit=" + str(lit).lower()] = variant
     write_json(OUT/"assets/metalcore/blockstates/press.json", {"variants": press_variants})
-    write_json(OUT/"assets/metalcore/models/block/press.json", {
-        "parent": "minecraft:block/block",
-        "textures": {"particle":"metalcore:block/press_side","side":"metalcore:block/press_side",
-                     "front":"metalcore:block/press_front","back":"metalcore:block/press_back",
-                     "top":"metalcore:block/press_top"},
-        "elements": [{"from":[0,0,0],"to":[16,16,16],"faces":{
-            "down":{"texture":"#side","uv":[0,0,16,16]},
-            "up":{"texture":"#top","uv":[0,0,16,16]},
-            "north":{"texture":"#front","uv":[0,0,16,16]},
-            "south":{"texture":"#back","uv":[0,0,16,16]},
-            "east":{"texture":"#side","uv":[0,0,16,16]},
-            "west":{"texture":"#side","uv":[0,0,16,16]}}}]})
+    press_faces = {
+        "down":{"texture":"#side","uv":[0,0,16,16]},
+        "up":{"texture":"#top","uv":[0,0,16,16]},
+        "north":{"texture":"#front","uv":[0,0,16,16]},
+        "south":{"texture":"#back","uv":[0,0,16,16]},
+        "east":{"texture":"#side","uv":[0,0,16,16]},
+        "west":{"texture":"#side","uv":[0,0,16,16]}}
+    for model_name, front_texture, top_texture in (
+        ("press", "press_front", "press_top"),
+        ("press_on", "press_front_on", "press_top_on")):
+        write_json(OUT/f"assets/metalcore/models/block/{model_name}.json", {
+            "parent": "minecraft:block/block",
+            "textures": {"particle":"metalcore:block/press_side","side":"metalcore:block/press_side",
+                         "front":"metalcore:block/"+front_texture,"back":"metalcore:block/press_back",
+                         "top":"metalcore:block/"+top_texture},
+            "elements": [{"from":[0,0,0],"to":[16,16,16],"faces":press_faces}]})
     write_json(OUT/"assets/metalcore/models/item/press.json", {"parent":"metalcore:block/press"})
     press_gui_dir = OUT/"assets/metalcore/textures/gui"
     press_gui_dir.mkdir(parents=True, exist_ok=True)
@@ -710,7 +715,8 @@ def gen_resources(data):
         "coal_generator_top.png","coal_generator_side.png","energy_cable.png",
         "fluid_pipe.png","gas_pipe.png","item_pipe.png",
         "energy_cable_joint.png","fluid_pipe_joint.png","gas_pipe_joint.png","item_pipe_joint.png",
-        "press_front.png","press_back.png","press_side.png","press_top.png")
+        "press_front.png","press_back.png","press_side.png","press_top.png",
+        "press_front_on.png","press_top_on.png")
     industrial_texture_dir=OUT/"assets/metalcore/textures/block"
     industrial_texture_dir.mkdir(parents=True,exist_ok=True)
     for texture_name in industrial_textures:
@@ -718,6 +724,11 @@ def gen_resources(data):
         if not source.is_file():
             raise FileNotFoundError("missing approved industrial texture source: "+str(source))
         shutil.copy2(source,industrial_texture_dir/texture_name)
+    for metadata_name in ("press_front_on.png.mcmeta","press_top_on.png.mcmeta"):
+        source=REF/"industrial"/metadata_name
+        if not source.is_file():
+            raise FileNotFoundError("missing approved press animation metadata: "+str(source))
+        shutil.copy2(source,industrial_texture_dir/metadata_name)
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
         genitive = METAL_GENITIVE_RU[i]
