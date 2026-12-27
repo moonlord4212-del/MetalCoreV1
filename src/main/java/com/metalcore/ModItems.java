@@ -27,7 +27,7 @@ public final class ModItems {
   register("bolt",()->new BoltItem(new Item.Properties()));
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
-   if (!VANILLA_BASE_METALS.contains(m)) { register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); }
+   if (!VANILLA_BASE_METALS.contains(m)) { register("raw_"+m+"_chunk"); register(m + "_ingot"); register(m+"_nugget"); }
    register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);
    register(m+"_helmet",()->new ArmorItem(armor,ArmorItem.Type.HELMET,new Item.Properties()));
@@ -50,7 +50,7 @@ public final class ModItems {
    case "iron" -> Ingredient.of(Items.IRON_INGOT);
    case "copper" -> Ingredient.of(Items.COPPER_INGOT);
    case "gold" -> Ingredient.of(Items.GOLD_INGOT);
-   default -> Ingredient.of(get(metal+"_ingot").get());
+   default -> Ingredient.of(get(metal + "_ingot").get());
   };
  }
  private static RegistryObject<Item> register(String id){
