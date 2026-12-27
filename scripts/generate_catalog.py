@@ -2,7 +2,10 @@
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
 import json, colorsys, shutil
 from pathlib import Path
-from catalogue_validation import load_catalogue_entries, validate_catalogue_entry, validate_ore_properties
+from catalogue_validation import (
+    load_catalogue_document, load_catalogue_entries, validate_catalogue_entry,
+    validate_ore_properties, validate_positive_finite_number,
+)
 from PIL import Image, ImageDraw
 from claude_armor import ARCHIVE_PATH, apply_claude_armor
 from claude_texture_packs import (
@@ -22,6 +25,7 @@ JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.j
 REF=ROOT/"assets/reference"
 MINERAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/mineral_dusts.json"
 CRYSTAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/crystals.json"
+ENCHANTMENT_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json"
 
 METAL_ROWS="""tin|Олово|Tin|overworld
 zinc|Цинк|Zinc|overworld
@@ -426,6 +430,76 @@ def load_crystal_catalogue(path=None):
     return result
 
 
+
+ENCHANTMENT_CATEGORIES = {
+    "armor", "shield", "bow", "crossbow", "melee",
+    "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod",
+}
+
+
+def load_enchantment_catalogue(path=None):
+    path = Path(path) if path is not None else ENCHANTMENT_CATALOGUE_FILE
+    root_fields = ("schema_version", "release", "max_level", "enchantments")
+    payload = load_catalogue_document(path, "enchantments", root_fields)
+
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(f"invalid enchantment catalogue {path}: schema_version must be integer 1")
+    if not isinstance(payload["release"], str) or not payload["release"].strip():
+        raise ValueError(f"invalid enchantment catalogue {path}: release must be a non-empty string")
+    root_max_level = payload["max_level"]
+    if type(root_max_level) is not int or root_max_level < 1:
+        raise ValueError(f"invalid enchantment catalogue {path}: max_level must be a positive integer")
+    entries = payload["enchantments"]
+    if not isinstance(entries, list):
+        raise ValueError(f"invalid enchantment catalogue {path}: enchantments must be a list")
+
+    required_fields = (
+        "id", "ru", "en", "category", "effect", "scale", "max_level",
+        "values", "negative", "description_ru", "description_en",
+    )
+    string_fields = (
+        "id", "ru", "en", "category", "effect", "description_ru", "description_en",
+    )
+    result = []
+    seen = set()
+    for index, entry in enumerate(entries):
+        ident = validate_catalogue_entry(
+            entry, path, "enchantments", index, required_fields, string_fields, seen,
+        )
+        if entry["category"] not in ENCHANTMENT_CATEGORIES:
+            raise ValueError(
+                f"invalid enchantment catalogue {path}: entry {ident} "
+                f"has unsupported category {entry['category']!r}"
+            )
+
+        max_level = entry["max_level"]
+        if type(max_level) is not int or max_level < 1 or max_level > root_max_level:
+            raise ValueError(
+                f"invalid enchantment catalogue {path}: entry {ident} "
+                f"max_level must be a positive integer no greater than {root_max_level}"
+            )
+        values = entry["values"]
+        if not isinstance(values, list) or len(values) != max_level:
+            raise ValueError(
+                f"invalid enchantment catalogue {path}: entry {ident} "
+                f"values must contain exactly max_level ({max_level}) entries"
+            )
+        validate_positive_finite_number(
+            entry["scale"], path, "enchantments", ident, "scale"
+        )
+        for value_index, value in enumerate(values):
+            validate_positive_finite_number(
+                value, path, "enchantments", ident, f"values[{value_index}]"
+            )
+        if type(entry["negative"]) is not bool:
+            raise ValueError(
+                f"invalid enchantment catalogue {path}: entry {ident} negative must be a boolean"
+            )
+        result.append(entry)
+    return result
+
+
+
 def colour(i,s=0.42,v=0.86):
     r,g,b=colorsys.hsv_to_rgb((i*0.61803398875)%1,s,v)
     return "#%02X%02X%02X"%(int(r*255),int(g*255),int(b*255))
@@ -550,8 +624,7 @@ def gen_resources(data):
     ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
     write_json(OUT/"data/minecraft/tags/items/arrows.json",{"replace":False,"values":["metalcore:bolt"]})
-    enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
-    for enchantment in enchantment_catalog["enchantments"]:
+    for enchantment in load_enchantment_catalogue():
         key="enchantment.metalcore."+enchantment["id"]
         en[key]=enchantment["en"]
         ru[key]=enchantment["ru"]
