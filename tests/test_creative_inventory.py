@@ -113,6 +113,12 @@ class ArconCreativeInventoryTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
+    def test_alloy_tab_contains_alloy_items_and_plates(self):
+        section = self.section("ALLOYS", "MELEE_WEAPONS")
+        self.assertIn('o.accept(ModItems.get(id + "_alloy").get())', section)
+        self.assertIn('o.accept(ModItems.get(id + "_alloy_plate").get())', section)
+        self.assertIn('register(m+"_alloy_plate")', self.items)
+
     def test_melee_weapons_have_a_dedicated_tab(self):
         section = self.section("MELEE_WEAPONS", "RANGED_WEAPONS")
         self.assertIn('register("melee_weapons"', section)
