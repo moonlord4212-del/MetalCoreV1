@@ -749,7 +749,7 @@ def gen_resources(data):
         block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
         ru["block.metalcore."+i+"_block"]="Блок "+genitive; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
         write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":200})
-        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":100})
+        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":100})
         write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_nugget",9))
         write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},ingot_result))
         write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_block"))
