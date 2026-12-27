@@ -34,7 +34,8 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                           'get("bolt")'):
             self.assertNotIn(forbidden, section)
         self.assertIn('if (!java.util.Set.of("iron", "copper", "gold").contains(m)) o.accept(ModItems.get(m + "_ingot").get());', section)
-        self.assertIn('for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());', section)
+        self.assertIn('if (!java.util.Set.of("iron", "copper", "gold").contains(m)) {', section)
+        self.assertIn('o.accept(ModItems.get(m + "_nugget").get());', section)
         self.assertNotIn('"_plate"', section)
         self.assertLess(section.index('m + "_ingot"'), section.index('m + "_nugget"'))
 
