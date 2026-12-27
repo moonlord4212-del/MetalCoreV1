@@ -8,10 +8,20 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.7.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.8.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.7 (industrial press + generator/cable integration)
+## Current active milestone — Arcon 0.5.8 (press crash fix and one-way energy)
+
+- Active branch: `fix/arcon-0.5.8-press-energy-direction`, based on `feature/arcon-0.5.7-industrial-press`. Draft PR #50 is open and unmerged. PR #49 and PR #48 are also open and unmerged. Never merge without explicit user approval.
+- Press server-tick crash fix: the machine now uses a standalone 3×3 `PressInputContainer extends SimpleContainer implements CraftingContainer`, including `getWidth()`, `getHeight()`, and `getItems()`. It does not construct a `TransientCraftingContainer` with a null menu owner.
+- Energy direction contract: generator produces energy only and rejects energy input; energy cable is a no-storage conduit and rejects energy input; press pulls energy from the cable into its own local buffer. Required direction is generator → energy cable → consumer. Consumer buffers must never feed energy back into the cable network or another generator.
+- Regression tests cover the standalone press crafting container and one-way energy capability contract. No pipe geometry, generator balance values, recipes, or unrelated features are changed in this patch.
+- CI run [#52107211538](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52107211538) on commit `13a1f0da66eba79434ad08fd406dda434145c34f` passed 174 Python tests, catalogue/resource generation, Forge build, packaged-JAR validation, dedicated Forge server startup reaching `Done`, checksum and artifact upload. That run produced a temporarily misnamed `Arcon-0.5.7` artifact because the project version was still 0.5.7; the version and workflow paths are now being aligned to 0.5.8, so use the new 0.5.8 artifact after its CI run passes.
+- Actual Minecraft client/world QA of the press crash fix and generator → cable → press energy behavior remains required. User QA on 2026-12-27 confirmed transport blocks drop correctly and pipes connect/join correctly; only their geometry size correction (approximately 0.2–0.4 Blockbench pixels smaller) remains planned and is not part of this patch.
+- Latest client feedback also flags generator GUI presentation and the modded copper/iron/gold material duplicates for the next scoped development patch. Do not fold those changes into 0.5.8.
+
+## Previous milestone — Arcon 0.5.7 (industrial press + generator/cable integration)
 
 - Active branch: `feature/arcon-0.5.7-industrial-press`, stacked on PR #48's thin-pipe branch. Draft PR #49 is open and unmerged; PR #48 is also open and unmerged. Never merge either without explicit user approval.
 - The press is registered in the existing 13th Creative tab, `Промышленные блоки`, alongside the coal generator. The press survival crafting recipe is intentionally deferred; the user wants it available in Creative for initial testing.
