@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemStackHandler;
 public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider, IEnergyNetworkConsumer {
     public static final int ENERGY_CAPACITY = 1680, ENERGY_PER_TICK = 7, ENERGY_INPUT_PER_TICK = 7, PROCESSING_TICKS = 240;
+    private static final int PRESS_LOGIC_VERSION = 1;
     private static final int INPUT_SLOTS = 9, OUTPUT_SLOT = 9;
     private final ItemStackHandler inventory = new ItemStackHandler(10) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
@@ -173,12 +174,21 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     @Override public Component getDisplayName(){return Component.translatable("block.metalcore.press");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new PressMenu(id,inv,this);}
     @Override protected void saveAdditional(CompoundTag tag){
-        super.saveAdditional(tag); tag.put("Inventory",inventory.serializeNBT());
-        tag.putInt("EnergyStored",energyStored); tag.putInt("Progress",progress);
+        super.saveAdditional(tag);
+        tag.putInt("PressLogicVersion", PRESS_LOGIC_VERSION);
+        tag.put("Inventory",inventory.serializeNBT());
+        tag.putInt("EnergyStored",energyStored);
+        tag.putInt("Progress",progress);
         if(activeRecipe!=null) tag.putString("ActiveRecipe",activeRecipe.toString());
     }
     @Override public void load(CompoundTag tag){
-        super.load(tag); if(tag.contains("Inventory")) inventory.deserializeNBT(tag.getCompound("Inventory"));
+        super.load(tag);
+        int logicVersion = tag.contains("PressLogicVersion") ? tag.getInt("PressLogicVersion") : 0;
+        if (logicVersion < 0 || logicVersion > PRESS_LOGIC_VERSION) {
+            throw new IllegalStateException("Unsupported press save logic version: " + logicVersion);
+        }
+        // Version 0 is the legacy unversioned format; its persisted field layout matches version 1.
+        if(tag.contains("Inventory")) inventory.deserializeNBT(tag.getCompound("Inventory"));
         energyStored=Math.max(0,Math.min(ENERGY_CAPACITY,tag.getInt("EnergyStored")));
         progress=Math.max(0,Math.min(PROCESSING_TICKS,tag.getInt("Progress")));
         activeRecipe=tag.contains("ActiveRecipe")?ResourceLocation.tryParse(tag.getString("ActiveRecipe")):null;
