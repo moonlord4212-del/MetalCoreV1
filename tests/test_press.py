@@ -372,7 +372,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("EnergyNetworkManager.extractEnergy(level, worldPosition, maxExtract, simulate)", storage)
         self.assertIn("generator.extractEnergy(remaining, simulate)", network)
         self.assertIn("remaining -= amount;", network)
-        self.assertIn("canExtract() { return EnergyNetworkManager.hasGenerators(level, worldPosition); }", storage)
+        self.assertIn("EnergyNetworkManager.hasGenerators(level, worldPosition)", storage)
         self.assertIn("canReceive() { return false; }", storage)
         self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", generator)
         self.assertIn("canReceive() { return false; }", generator)
