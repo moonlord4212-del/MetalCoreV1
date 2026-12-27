@@ -109,7 +109,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("if (recipe == null)", tick)
         self.assertIn("if (!press.canAcceptOutput(result))", tick)
         self.assertIn("press.energyStored -= ENERGY_PER_TICK;", tick)
-        self.assertLess(tick.index("if (found.isEmpty())"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
+        self.assertLess(tick.index("if (recipe == null)"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
         self.assertLess(tick.index("if (!press.canAcceptOutput(result))"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
 
     def test_press_energy_input_is_limited_to_seven_fe_per_tick(self):
