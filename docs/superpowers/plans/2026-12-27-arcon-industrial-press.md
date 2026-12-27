@@ -1,0 +1,86 @@
+# Arcon Industrial Press Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Add the industrial press with its supplied art, 3×3 inventory, output, progress UI, local energy buffer and server-authoritative 12-second processing.
+
+**Architecture:** Add a dedicated `PressBlock` and `PressBlockEntity`, following the existing coal-generator registration and energy-cable network patterns. Add a dedicated menu/screen using the supplied PNGs unchanged, and pull energy from the rear-adjacent energy cable into a 1,200 FE local buffer. Use shapeless 3×3 recipes and keep the recipe catalogue data-driven.
+
+**Tech Stack:** Minecraft 1.20.1, Forge 47.2.0, Java 17, Python unittest, generated catalogue resources.
+
+**Spec:** `docs/superpowers/specs/2026-12-27-arcon-industrial-press-design.md`
+
+## Global Constraints
+- Mod ID `metalcore`; Java package `com.metalcore`; Java 17; Minecraft 1.20.1; Forge 47.2.0.
+- Preserve all seven supplied PNG files byte-for-byte.
+- Press buffer 1,200 FE; consumption 4 FE/tick continuously; processing 240 ticks per operation.
+- Rear-only energy input; only `energy_cable` is accepted.
+- Server owns energy, inventory, progress and output state.
+- Do not invent per-metal 9/6/3 plate costs or the 100+150 alloy pair catalogue.
+- No PR merge without explicit user approval.
+
+## Review Focus
+- Press front orientation and rear cable side must agree in all horizontal directions.
+- Energy stored in the press must survive cable disconnection and save/reload.
+- Idle energy consumption is intentional; blocked output or invalid recipe must not consume input or advance a recipe.
+- Menu synchronization must not let client state authoritatively advance machine processing.
+- Full output slot, partial output stack, and changing recipes mid-progress must not duplicate or destroy items.
+
+---
+
+### Task 1: Register press block and preserve supplied assets
+
+**Files:**
+- Create: `src/main/java/com/metalcore/PressBlock.java`
+- Modify: `src/main/java/com/metalcore/ModBlocks.java`
+- Modify: `src/main/java/com/metalcore/ModCreativeTabs.java`
+- Modify: `scripts/generate_catalog.py`
+- Add: `assets/reference/industrial/press_front.png`, `press_back.png`, `press_side.png`, `press_top.png`
+- Test: `tests/test_press.py`
+
+- [ ] Add failing tests for registry/tab membership, placement facing, and exact source texture preservation.
+- [ ] Run the targeted tests and verify the failures are due to missing press support.
+- [ ] Implement block registration and generated cube models/blockstates with correct front/back/top/side textures.
+- [ ] Run the targeted tests and full Python suite.
+
+### Task 2: Server-authoritative press machine, energy buffer and recipe processing
+
+**Files:**
+- Create: `src/main/java/com/metalcore/PressBlockEntity.java`
+- Modify: `src/main/java/com/metalcore/ModBlockEntities.java`
+- Modify: `src/main/java/com/metalcore/ModBlocks.java`
+- Modify: `scripts/generate_catalog.py`
+- Test: `tests/test_press.py`
+
+- [ ] Add failing tests for 1,200 FE capacity, 4 FE/t continuous idle consumption, 240-tick processing, server-only ticking, output blocking, NBT persistence, and rear-only energy-cable input.
+- [ ] Verify the tests fail for missing press block entity behavior.
+- [ ] Implement energy pull from rear cable, local buffer, processing, output insertion and persistence.
+- [ ] Keep recipe lookup shapeless across all 9 input slots. Do not generate any unapproved 9/6/3 cost mapping or alloy-pair catalogue.
+- [ ] Run the targeted tests and full Python suite.
+
+### Task 3: Menu, synchronized GUI and supplied art
+
+**Files:**
+- Create: `src/main/java/com/metalcore/PressMenu.java`
+- Create: `src/main/java/com/metalcore/PressScreen.java`
+- Modify: `src/main/java/com/metalcore/ModMenuTypes.java`
+- Modify: `src/main/java/com/metalcore/ArconClientEvents.java`
+- Modify: `scripts/generate_catalog.py`
+- Add: `assets/reference/industrial/press_panel.png`, `press_arrow_full.png`, `press_energy_fill.png`
+- Test: `tests/test_press.py`
+
+- [ ] Add failing tests for all slot coordinates, panel dimensions, progress direction, energy-fill direction and client screen registration.
+- [ ] Verify the tests fail because press menu/screen/assets are missing.
+- [ ] Implement 9 input slots, one output slot, vanilla inventory below the panel, left-to-right progress and bottom-to-top energy fill. Preserve panel art unchanged.
+- [ ] Run the targeted tests and full Python suite.
+
+### Task 4: Full CI and artifact
+
+- [ ] Run catalogue/resource generation.
+- [ ] Run Forge build, JAR validation and dedicated server smoke test.
+- [ ] Review generated assets and packaged JAR entries.
+- [ ] Open a draft PR stacked on PR #48; do not merge.
+- [ ] Report in-game client QA separately from CI/server verification.
+
+## Completion Gate
+Tasks 1–4 must pass their code/CI criteria. The exact plate cost map and approved tier-1/tier-2 alloy pair catalogue remain explicit data blockers and must not be fabricated. Client-side rendering and gameplay require separate Minecraft QA.
