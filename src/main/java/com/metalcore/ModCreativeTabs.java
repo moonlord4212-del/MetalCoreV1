@@ -60,7 +60,7 @@ public final class ModCreativeTabs {
             .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "melee_weapons"))
             .title(Component.translatable("itemGroup.metalcore.alloys"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.ALLOYS.get(0) + "_alloy").get()))
-            .displayItems((p, o) -> GeneratedCatalog.ALLOYS.forEach(id -> o.accept(ModItems.get(id + "_alloy").get()))).build());
+            .displayItems((p, o) -> GeneratedCatalog.ALLOYS.forEach(id -> { o.accept(ModItems.get(id + "_alloy").get()); o.accept(ModItems.get(id + "_alloy_plate").get()); })).build());
 
     public static final RegistryObject<CreativeModeTab> MELEE_WEAPONS = CREATIVE_TABS.register("melee_weapons", () -> CreativeModeTab.builder()
             .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "ranged_weapons"))
