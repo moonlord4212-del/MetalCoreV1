@@ -148,6 +148,60 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("ModRecipes.RECIPE_TYPES.register(modBus)", main)
         self.assertIn("ModRecipes.RECIPE_SERIALIZERS.register(modBus)", main)
 
+    def test_generated_press_catalogue_contains_all_599_recipes_with_correct_ingredient_counts(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                data = generate_catalog.make_catalog()
+                generate_catalog.validate(data)
+                generate_catalog.gen_resources(data)
+                press_dir = generate_catalog.OUT / "data/metalcore/recipes/press"
+                recipes = {path.stem: json.loads(path.read_text(encoding="utf-8"))
+                           for path in press_dir.glob("*.json")}
+                self.assertEqual(len(recipes), 599)
+
+                for metal in data["metals"]:
+                    recipe = recipes[metal["id"] + "_plate"]
+                    self.assertEqual(recipe["type"], "metalcore:press")
+                    self.assertEqual(len(recipe["ingredients"]), metal["plate_ingot_cost"])
+                    self.assertTrue(all(x == {"item": "metalcore:" + metal["id"] + "_ingot"}
+                                        for x in recipe["ingredients"]))
+
+                for alloy in data["alloys"]:
+                    alloy_recipe = recipes[alloy["id"] + "_alloy"]
+                    plate_recipe = recipes[alloy["id"] + "_alloy_plate"]
+                    self.assertEqual(alloy_recipe["type"], "metalcore:press")
+                    self.assertEqual(plate_recipe["type"], "metalcore:press")
+                    self.assertEqual(len(alloy_recipe["ingredients"]), 6)
+                    self.assertEqual(len(plate_recipe["ingredients"]), 1)
+                    self.assertEqual(plate_recipe["ingredients"][0],
+                                     {"item": "metalcore:" + alloy["id"] + "_alloy"})
+
+                    if alloy["tier"] == 1:
+                        expected = []
+                        for component in alloy["composition"]:
+                            expected.extend([{"item": "metalcore:" + component["metal"] + "_plate"}] * 3)
+                    else:
+                        expected = []
+                        for component in alloy["composition"]:
+                            expected.extend([{"item": "metalcore:" + component["alloy"] + "_alloy_plate"}] * 3)
+                    self.assertCountEqual(alloy_recipe["ingredients"], expected)
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+    def test_press_recipe_matching_supports_multiple_items_per_input_slot(self):
+        recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
+        self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
+        self.assertIn("consumeItems(consumptionPlan)", entity)
+        self.assertIn("extractItem(i, amount, false)", entity)
+        self.assertNotIn("consumeOnePerOccupiedSlot", entity)
+
+
     def test_press_output_slot_rejects_external_item_insertion(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
