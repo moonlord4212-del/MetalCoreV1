@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_localizations
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +60,13 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class AlloyCatalogueValidatorTests(unittest.TestCase):
+    def test_validator_accepts_the_approved_100_plus_150_alloy_catalogue(self):
+        alloys = ([{"id": f"tier1_{i}", "tier": 1} for i in range(100)]
+                  + [{"id": f"tier2_{i}", "tier": 2} for i in range(150)])
+        self.assertEqual(validate_alloy_catalogue_counts(alloys), [])
 
 
 class PressAnimatedTextureValidatorTests(unittest.TestCase):
