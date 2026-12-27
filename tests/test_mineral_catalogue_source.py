@@ -54,7 +54,7 @@ class MineralCatalogueSourceTests(unittest.TestCase):
         self.assertTrue(CATALOGUE_PATH.is_file(), "authored mineral catalogue file is missing")
         payload = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(set(payload), {"schema_version", "catalogue", "entries"})
-        self.assertEqual(payload["schema_version"], 1)
+        self.assertEqual(payload["schema_version"], 2)
         self.assertEqual(payload["catalogue"], "mineral_dusts")
         self.assertEqual(len(payload["entries"]), 24)
         self.assertEqual(
@@ -74,10 +74,10 @@ class MineralCatalogueSourceTests(unittest.TestCase):
 
     def test_loader_rejects_unsupported_schema_duplicate_ids_and_unknown_fields(self):
         loader = self._loader()
-        valid = {"schema_version": 1, "catalogue": "mineral_dusts", "entries": [{"id": "test_mineral", "ru": "Тест", "en": "Test", "color": "#AABBCC", "attempts": 6, "rarity": 3, "tool_tier": "stone", "hardness": 2.8, "resistance": 4.0}]}
+        valid = {"schema_version": 2, "catalogue": "mineral_dusts", "entries": [{"id": "test_mineral", "ru": "Тест", "en": "Test", "color": "#AABBCC", "attempts": 6, "rarity": 3, "tool_tier": "stone", "hardness": 2.8, "resistance": 4.0}]}
         with tempfile.TemporaryDirectory() as temp:
             unsupported = copy.deepcopy(valid)
-            unsupported["schema_version"] = 2
+            unsupported["schema_version"] = 3
             with self.subTest(case="unsupported schema"), self.assertRaisesRegex(ValueError, "schema_version"):
                 loader(self._write_payload(temp, unsupported))
             duplicate = copy.deepcopy(valid)
@@ -374,7 +374,7 @@ class MineralCatalogueSourceTests(unittest.TestCase):
             ("invalid color", "color", "red"),
             ("invalid attempts", "attempts", 0),
             ("invalid rarity", "rarity", True),
-            ("invalid tool tier", "tool_tier", "wood"),
+            ("invalid tool tier", "tool_tier", "obsidian"),
             ("invalid hardness", "hardness", float("nan")),
             ("invalid resistance", "resistance", -1),
         ]
