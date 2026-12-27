@@ -200,6 +200,32 @@ def validate_alloy_catalogue_counts(alloys):
     return errors
 
 
+def validate_press_recipe_catalogue(archive, names, expected_count=599):
+    recipe_paths = sorted(
+        name for name in names
+        if name.startswith("data/metalcore/recipes/press/") and name.endswith(".json")
+    )
+    errors = []
+    if len(recipe_paths) != expected_count:
+        errors.append(f"press recipe catalogue must contain {expected_count} machine recipes, found {len(recipe_paths)}")
+    if any(name.startswith("data/metalcore/press_recipes/") for name in names):
+        errors.append("obsolete unloaded press_recipes folder must not be packaged")
+    for path in recipe_paths:
+        try:
+            recipe = json.loads(archive.read(path).decode("utf-8"))
+            if recipe.get("type") != "metalcore:press":
+                errors.append("press recipe has incorrect machine-only type: " + path)
+            ingredients = recipe.get("ingredients")
+            if not isinstance(ingredients, list) or not 1 <= len(ingredients) <= 9:
+                errors.append("press recipe must have 1–9 shapeless ingredients: " + path)
+            result = recipe.get("result")
+            if not isinstance(result, dict) or not isinstance(result.get("item"), str) or not result.get("item", "").startswith("metalcore:") or result.get("count", 1) < 1:
+                errors.append("press recipe has invalid result: " + path)
+        except Exception as e:
+            errors.append("invalid press recipe " + path + ": " + str(e))
+    return errors
+
+
 def validate(jar):
     jar=Path(jar); errors=[]
     if not jar.is_file(): return [f"JAR not found: {jar}"]
@@ -211,12 +237,13 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/PressBlock.class","com/metalcore/PressBlockEntity.class","com/metalcore/PressMenu.class","com/metalcore/PressScreen.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/block/press.json","assets/metalcore/models/block/press_on.json","assets/metalcore/models/item/press.json","assets/metalcore/blockstates/press.json","assets/metalcore/textures/block/press_front.png","assets/metalcore/textures/block/press_back.png","assets/metalcore/textures/block/press_side.png","assets/metalcore/textures/block/press_top.png","assets/metalcore/textures/block/press_front_on.png","assets/metalcore/textures/block/press_front_on.png.mcmeta","assets/metalcore/textures/block/press_top_on.png","assets/metalcore/textures/block/press_top_on.png.mcmeta","assets/metalcore/textures/gui/press_panel.png","assets/metalcore/textures/gui/press_arrow_full.png","assets/metalcore/textures/gui/press_energy_fill.png","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/PressBlock.class","com/metalcore/PressBlockEntity.class","com/metalcore/PressMenu.class","com/metalcore/PressScreen.class","com/metalcore/ModRecipes.class","com/metalcore/PressRecipe.class","com/metalcore/PressRecipeSerializer.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/block/press.json","assets/metalcore/models/block/press_on.json","assets/metalcore/models/item/press.json","assets/metalcore/blockstates/press.json","assets/metalcore/textures/block/press_front.png","assets/metalcore/textures/block/press_back.png","assets/metalcore/textures/block/press_side.png","assets/metalcore/textures/block/press_top.png","assets/metalcore/textures/block/press_front_on.png","assets/metalcore/textures/block/press_front_on.png.mcmeta","assets/metalcore/textures/block/press_top_on.png","assets/metalcore/textures/block/press_top_on.png.mcmeta","assets/metalcore/textures/gui/press_panel.png","assets/metalcore/textures/gui/press_arrow_full.png","assets/metalcore/textures/gui/press_energy_fill.png","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
                 try: json.loads(z.read(n).decode("utf-8"))
                 except Exception as e: errors.append(f"invalid JSON {n}: {e}")
+        errors.extend(validate_press_recipe_catalogue(z, names))
         try: data=json.loads(z.read("data/metalcore/catalog/resources.json").decode("utf-8"))
         except Exception as e:
             errors.append("missing or invalid packaged catalogue: "+str(e)); return errors
