@@ -18,6 +18,8 @@ public final class MetalCore {
         ArconMobEffects.EFFECTS.register(modBus);
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
         ModMenuTypes.MENU_TYPES.register(modBus);
+        ModRecipes.RECIPE_TYPES.register(modBus);
+        ModRecipes.RECIPE_SERIALIZERS.register(modBus);
         WeaponAttachmentLayouts.all(); // Load and validate bundled weapon mount layouts at startup.
         ArconNetwork.register();
     }
