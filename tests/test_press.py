@@ -103,5 +103,11 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn('ModItems.get("press")', industrial)
 
 
+    def test_press_output_slot_rejects_external_item_insertion(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
+        self.assertIn("if (slot == OUTPUT_SLOT) return false;", handler)
+
+
 if __name__ == "__main__":
     unittest.main()
