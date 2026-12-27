@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import generate_catalog
 
 CATALOGUE_PATH = ROOT / "src/main/resources/data/metalcore/catalog/crystals.json"
-EXPECTED = [["amethyst","Аметист","Amethyst","overworld","#E5D767",4,5,"iron",4,6],["ruby","Рубин","Ruby","overworld","#B267E5",5,6,"iron",4.6,6.9],["sapphire","Сапфир","Sapphire","overworld","#67E58D",6,7,"iron",5.2,7.8],["topaz","Топаз","Topaz","overworld","#E56867",7,8,"iron",5.8,8.7],["emeraldine","Изумрудный кристалл","Emerald Crystal","overworld","#678AE5",8,9,"diamond",6.4,9.6],["garnet","Гранат","Garnet","overworld","#AFE567",4,10,"diamond",4,6],["opal","Опал","Opal","overworld","#E567D4",5,11,"diamond",4.6,6.9],["tourmaline","Турмалин","Tourmaline","overworld","#67E5D1",6,12,"diamond",5.2,7.8],["zircon","Циркон","Zircon","overworld","#E5AD67",7,13,"diamond",5.8,8.7],["quartz_crystal","Горный хрусталь","Clear Quartz","overworld","#8867E5",8,14,"diamond",6.4,9.6],["void_crystal","Пустотный кристалл","Void Crystal","end","#6BE567",4,15,"diamond",4,6],["energy_crystal","Энергокристалл","Energy Crystal","end","#E56790",5,16,"diamond",4.6,6.9],["xenocrystal","Ксенокристалл","Xenocrystal","end","#67B4E5",6,17,"diamond",5.2,7.8],["luminite","Люминит","Luminite","end","#D9E567",7,18,"diamond",5.8,8.7],["heliodor","Гелиодор","Heliodor","moon","#CC67E5",8,5,"diamond",6.4,9.6],["selenite","Селенит","Selenite","moon","#67E5A7",4,6,"diamond",4,6],["mars_opal","Марсианский опал","Martian Opal","mars","#E58267",5,7,"diamond",4.6,6.9],["red_beryl","Красный берилл","Red Beryl","mars","#6770E5",6,8,"diamond",5.2,7.8],["sulfur_crystal","Серный кристалл","Sulfur Crystal","venus","#95E567",7,9,"diamond",5.8,8.7],["obsidian_crystal","Обсидиановый кристалл","Obsidian Crystal","nether","#E567BA",8,10,"diamond",6.4,9.6],["ice_crystal","Ледяной кристалл","Ice Crystal","moon","#67DFE5",4,11,"diamond",4,6],["iridescent_crystal","Иридесцентный кристалл","Iridescent Crystal","mercury","#E5C767",5,12,"diamond",4.6,6.9],["plasma_crystal","Плазменный кристалл","Plasma Crystal","mercury","#A267E5",6,13,"diamond",5.2,7.8],["deep_core_crystal","Глубинный кристалл","Deep Core Crystal","mars","#67E57D",7,14,"diamond",5.8,8.7]].replace("],[", "],\n    [")
+EXPECTED = [tuple(row) for row in json.loads(r'''[["amethyst","Аметист","Amethyst","overworld","#E5D767",4,5,"iron",4,6],["ruby","Рубин","Ruby","overworld","#B267E5",5,6,"iron",4.6,6.9],["sapphire","Сапфир","Sapphire","overworld","#67E58D",6,7,"iron",5.2,7.8],["topaz","Топаз","Topaz","overworld","#E56867",7,8,"iron",5.8,8.7],["emeraldine","Изумрудный кристалл","Emerald Crystal","overworld","#678AE5",8,9,"diamond",6.4,9.6],["garnet","Гранат","Garnet","overworld","#AFE567",4,10,"diamond",4,6],["opal","Опал","Opal","overworld","#E567D4",5,11,"diamond",4.6,6.9],["tourmaline","Турмалин","Tourmaline","overworld","#67E5D1",6,12,"diamond",5.2,7.8],["zircon","Циркон","Zircon","overworld","#E5AD67",7,13,"diamond",5.8,8.7],["quartz_crystal","Горный хрусталь","Clear Quartz","overworld","#8867E5",8,14,"diamond",6.4,9.6],["void_crystal","Пустотный кристалл","Void Crystal","end","#6BE567",4,15,"diamond",4,6],["energy_crystal","Энергокристалл","Energy Crystal","end","#E56790",5,16,"diamond",4.6,6.9],["xenocrystal","Ксенокристалл","Xenocrystal","end","#67B4E5",6,17,"diamond",5.2,7.8],["luminite","Люминит","Luminite","end","#D9E567",7,18,"diamond",5.8,8.7],["heliodor","Гелиодор","Heliodor","moon","#CC67E5",8,5,"diamond",6.4,9.6],["selenite","Селенит","Selenite","moon","#67E5A7",4,6,"diamond",4,6],["mars_opal","Марсианский опал","Martian Opal","mars","#E58267",5,7,"diamond",4.6,6.9],["red_beryl","Красный берилл","Red Beryl","mars","#6770E5",6,8,"diamond",5.2,7.8],["sulfur_crystal","Серный кристалл","Sulfur Crystal","venus","#95E567",7,9,"diamond",5.8,8.7],["obsidian_crystal","Обсидиановый кристалл","Obsidian Crystal","nether","#E567BA",8,10,"diamond",6.4,9.6],["ice_crystal","Ледяной кристалл","Ice Crystal","moon","#67DFE5",4,11,"diamond",4,6],["iridescent_crystal","Иридесцентный кристалл","Iridescent Crystal","mercury","#E5C767",5,12,"diamond",4.6,6.9],["plasma_crystal","Плазменный кристалл","Plasma Crystal","mercury","#A267E5",6,13,"diamond",5.2,7.8],["deep_core_crystal","Глубинный кристалл","Deep Core Crystal","mars","#67E57D",7,14,"diamond",5.8,8.7]]''')]
 
 
 class CrystalCatalogueSourceTests(unittest.TestCase):
@@ -156,13 +156,17 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
         self.assertEqual(changed_paths, expected_paths)
         self.assertEqual(after_java, baseline_java)
 
-    def test_reordering_entries_does_not_change_properties_attached_to_stable_ids(self):
-        original = generate_catalog.make_catalog()
-        reordered = copy.deepcopy(original)
-        reordered["crystals"].reverse()
-        before = {entry["id"]: self._signature(entry) for entry in original["crystals"]}
-        after = {entry["id"]: self._signature(entry) for entry in reordered["crystals"]}
-        self.assertEqual(after, before)
+    def test_reordering_authored_entries_does_not_change_properties_attached_to_stable_ids(self):
+        loader = self._loader()
+        payload = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+        reordered = copy.deepcopy(payload)
+        reordered["entries"].reverse()
+        with tempfile.TemporaryDirectory() as temp:
+            original_path = self._write_payload(temp, payload)
+            reordered_path = self._write_payload(temp, reordered)
+            original = {entry["id"]: self._signature(entry) for entry in loader(original_path)}
+            after = {entry["id"]: self._signature(entry) for entry in loader(reordered_path)}
+        self.assertEqual(after, original)
 
 
 if __name__ == "__main__":
