@@ -81,8 +81,9 @@ class ArconPressTests(unittest.TestCase):
     def test_press_energy_and_processing_balance_match_the_accepted_specification(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         for expected in (
-            "ENERGY_CAPACITY = 1200",
-            "ENERGY_PER_TICK = 4",
+            "ENERGY_CAPACITY = 1680",
+            "ENERGY_PER_TICK = 7",
+            "ENERGY_INPUT_PER_TICK = 7",
             "PROCESSING_TICKS = 240",
             "new ItemStackHandler(10)",
             "level.isClientSide",
@@ -92,6 +93,30 @@ class ArconPressTests(unittest.TestCase):
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, entity)
+
+    def test_one_generator_budget_matches_four_initial_press_consumers(self):
+        generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("OUTPUT_PER_TICK = 28", generator)
+        self.assertIn("ENERGY_PER_TICK = 7", press)
+        self.assertIn("ENERGY_INPUT_PER_TICK = 7", press)
+        self.assertEqual(4 * 7, 28, "four presses must exactly use one generator's 28 FE/tick")
+
+    def test_press_does_not_consume_energy_while_idle_or_when_output_is_blocked(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
+        self.assertIn("press.pullRearEnergy();", tick)
+        self.assertIn("if (found.isEmpty())", tick)
+        self.assertIn("if (!press.canAcceptOutput(result))", tick)
+        self.assertIn("press.energyStored -= ENERGY_PER_TICK;", tick)
+        self.assertLess(tick.index("if (found.isEmpty())"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
+        self.assertLess(tick.index("if (!press.canAcceptOutput(result))"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
+
+    def test_press_energy_input_is_limited_to_seven_fe_per_tick(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        pull = entity[entity.index("private void pullRearEnergy()"):entity.index("private static final class PressInputContainer")]
+        self.assertIn("Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored)", pull)
+        self.assertIn("storage.extractEnergy(maxInput, false)", pull)
 
     def test_press_menu_uses_exact_3x3_and_output_slot_coordinates(self):
         menu = (JAVA / "PressMenu.java").read_text(encoding="utf-8")
@@ -262,7 +287,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("canReceive() { return false; }", cable)
         self.assertIn("connectedGenerators()", cable)
         self.assertIn("press.pullRearEnergy()", press)
-        self.assertIn("storage.extractEnergy(ENERGY_CAPACITY - energyStored, false)", press)
+        self.assertIn("storage.extractEnergy(maxInput, false)", press)
         self.assertNotIn("receiveEnergy(", press)
 
 
