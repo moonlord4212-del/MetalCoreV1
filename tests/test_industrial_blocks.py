@@ -45,7 +45,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
     def test_generator_gui_has_dark_visual_hierarchy_and_live_status_bars(self):
-        screen = (JAVA / "CoalGeneratorScreen.java").read_text(encoding="utf-8")
+        screen = (ROOT / "src/main/java/com/metalcore/CoalGeneratorScreen.java").read_text(encoding="utf-8")
         for expected in (
             "PANEL_BASE = 0xFF090B0E",
             "PANEL_SURFACE = 0xFF141820",
