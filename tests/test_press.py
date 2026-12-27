@@ -187,8 +187,8 @@ class ArconPressTests(unittest.TestCase):
                     recipe = recipes[metal["id"] + "_plate"]
                     self.assertEqual(recipe["type"], "metalcore:press")
                     self.assertEqual(len(recipe["ingredients"]), metal["plate_ingot_cost"])
-                    self.assertTrue(all(x == {"item": "metalcore:" + metal["id"] + "_ingot"}
-                                        for x in recipe["ingredients"]))
+                    source_ingot = "minecraft:" + metal["id"] + "_ingot" if metal["id"] in {"iron", "copper", "gold"} else "metalcore:" + metal["id"] + "_ingot"
+                    self.assertTrue(all(x == {"item": source_ingot} for x in recipe["ingredients"]))
 
                 for alloy in data["alloys"]:
                     alloy_recipe = recipes[alloy["id"] + "_alloy"]
