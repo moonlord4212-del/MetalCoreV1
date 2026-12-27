@@ -50,7 +50,7 @@ class MineralCatalogueSourceTests(unittest.TestCase):
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return path
 
-    def test_authored_file_has_v1_schema_and_exact_ordered_roster(self):
+    def test_authored_file_has_v2_schema_and_exact_ordered_roster(self):
         self.assertTrue(CATALOGUE_PATH.is_file(), "authored mineral catalogue file is missing")
         payload = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(set(payload), {"schema_version", "catalogue", "entries"})
