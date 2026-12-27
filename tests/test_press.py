@@ -293,7 +293,7 @@ class ArconPressTests(unittest.TestCase):
         generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
         storage = cable_entity[
             cable_entity.index("private final class NetworkEnergyStorage"):
-            cable_entity.index("@Override\\n    public <T> LazyOptional<T> getCapability")
+            cable_entity.index("public <T> LazyOptional<T> getCapability")
         ]
         self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", storage)
         self.assertIn("generator.extractEnergy(remaining, simulate)", storage)
