@@ -41,33 +41,40 @@
 - The loader returns ordered records with exactly `id`, `ru`, and `en` string fields.
 - `make_catalog()` uses the loader; all derived mineral properties continue to be computed by the existing formula and constants.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 Add tests for the exact 24-entry roster/order, schema version 1, exact entry keys, loader output, malformed schema, duplicate IDs, blank fields and unknown fields.
 
 Add a regression test that generates resources for the current catalogue, changes only the 24 mineral `ru`/`en` display strings, regenerates resources and confirms every generated file except the two language files and `data/metalcore/catalog/resources.json` is byte-identical. Generate `GeneratedCatalog.java` for both catalogues and assert it is byte-identical.
 
-- [ ] **Step 2: Run the new tests and confirm RED**
+- [x] **Step 2: Run the new tests and confirm RED**
 
 Run: `python -m unittest tests.test_mineral_catalogue_source -v`
 Expected: fail because the authored JSON source and loader do not exist yet; no unrelated import or syntax error.
 
-- [ ] **Step 3: Add the versioned JSON source and loader**
+- [x] **Step 3: Add the versioned JSON source and loader**
 
 Create `mineral_dusts.json` with `schema_version: 1`, `catalogue: mineral_dusts`, and the 24 ordered entries. Implement strict shape/type/ID/uniqueness validation. Replace only the `MINERAL_ROWS` read in `make_catalog()` with the loader; preserve the existing property derivation formula unchanged.
 
-- [ ] **Step 4: Run focused tests GREEN**
+- [x] **Step 4: Run focused tests GREEN**
 
 Run: `python -m unittest tests.test_mineral_catalogue_source -v`
 Expected: all loader, roster and cosmetic-output-equivalence tests pass.
 
-- [ ] **Step 5: Run the complete repository verification**
+- [x] **Step 5: Run the complete repository verification**
 
 Run: `python -m unittest discover -s tests -v`
 Expected: all existing and new tests pass.
 
 CI must additionally pass catalogue/resource generation, Forge build, packaged-JAR validation and dedicated Forge server startup. Report client/world QA as not performed.
 
-- [ ] **Step 6: Commit the isolated implementation**
+- [x] **Step 6: Commit the isolated implementation**
 
 Commit only the three task files and this plan/design documentation on the feature branch. Do not merge the PR.
+
+## Completion evidence
+
+- Completed 2026-12-27 on `refactor/arcon-mineral-catalogue-pilot`.
+- TDD RED: run `52170447041` failed only because the new JSON source and loader were absent.
+- TDD GREEN: run `52170592100` passed all 202 Python tests, resource generation, Forge build, packaged-JAR validation and dedicated-server startup; checksum and artifact upload succeeded.
+- No Minecraft client/world QA was performed. PR #71 remains draft and unmerged.
