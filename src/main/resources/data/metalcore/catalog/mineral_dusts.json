@@ -5,122 +5,266 @@
     {
       "id": "sulfur",
       "ru": "Сера",
-      "en": "Sulfur"
+      "en": "Sulfur",
+      "color": "#D16872",
+      "attempts": 6,
+      "rarity": 3,
+      "tool_tier": "stone",
+      "hardness": 2.8,
+      "resistance": 4
     },
     {
       "id": "graphite",
       "ru": "Графит",
-      "en": "Graphite"
+      "en": "Graphite",
+      "color": "#6891D1",
+      "attempts": 7,
+      "rarity": 4,
+      "tool_tier": "stone",
+      "hardness": 3.25,
+      "resistance": 4.7
     },
     {
       "id": "bauxite",
       "ru": "Боксит",
-      "en": "Bauxite"
+      "en": "Bauxite",
+      "color": "#AFD168",
+      "attempts": 8,
+      "rarity": 5,
+      "tool_tier": "stone",
+      "hardness": 3.6999999999999997,
+      "resistance": 5.4
     },
     {
       "id": "hematite",
       "ru": "Гематит",
-      "en": "Hematite"
+      "en": "Hematite",
+      "color": "#D168CE",
+      "attempts": 9,
+      "rarity": 6,
+      "tool_tier": "stone",
+      "hardness": 4.15,
+      "resistance": 6.1
     },
     {
       "id": "magnetite",
       "ru": "Магнетит",
-      "en": "Magnetite"
+      "en": "Magnetite",
+      "color": "#68D1B5",
+      "attempts": 10,
+      "rarity": 7,
+      "tool_tier": "stone",
+      "hardness": 4.6,
+      "resistance": 6.8
     },
     {
       "id": "pyrite",
       "ru": "Пирит",
-      "en": "Pyrite"
+      "en": "Pyrite",
+      "color": "#D19668",
+      "attempts": 6,
+      "rarity": 8,
+      "tool_tier": "stone",
+      "hardness": 2.8,
+      "resistance": 4
     },
     {
       "id": "fluorite",
       "ru": "Флюорит",
-      "en": "Fluorite"
+      "en": "Fluorite",
+      "color": "#7868D1",
+      "attempts": 7,
+      "rarity": 9,
+      "tool_tier": "iron",
+      "hardness": 3.25,
+      "resistance": 4.7
     },
     {
       "id": "apatite",
       "ru": "Апатит",
-      "en": "Apatite"
+      "en": "Apatite",
+      "color": "#77D168",
+      "attempts": 8,
+      "rarity": 10,
+      "tool_tier": "iron",
+      "hardness": 3.6999999999999997,
+      "resistance": 5.4
     },
     {
       "id": "barite",
       "ru": "Барит",
-      "en": "Barite"
+      "en": "Barite",
+      "color": "#D16895",
+      "attempts": 9,
+      "rarity": 11,
+      "tool_tier": "iron",
+      "hardness": 4.15,
+      "resistance": 6.1
     },
     {
       "id": "calcite",
       "ru": "Кальцит",
-      "en": "Calcite"
+      "en": "Calcite",
+      "color": "#68B4D1",
+      "attempts": 10,
+      "rarity": 12,
+      "tool_tier": "iron",
+      "hardness": 4.6,
+      "resistance": 6.8
     },
     {
       "id": "borax",
       "ru": "Бура",
-      "en": "Borax"
+      "en": "Borax",
+      "color": "#D1CF68",
+      "attempts": 6,
+      "rarity": 13,
+      "tool_tier": "iron",
+      "hardness": 2.8,
+      "resistance": 4
     },
     {
       "id": "sylvite",
       "ru": "Сильвин",
-      "en": "Sylvite"
+      "en": "Sylvite",
+      "color": "#B068D1",
+      "attempts": 7,
+      "rarity": 14,
+      "tool_tier": "iron",
+      "hardness": 3.25,
+      "resistance": 4.7
     },
     {
       "id": "rutile",
       "ru": "Рутил",
-      "en": "Rutile"
+      "en": "Rutile",
+      "color": "#68D192",
+      "attempts": 8,
+      "rarity": 3,
+      "tool_tier": "iron",
+      "hardness": 3.6999999999999997,
+      "resistance": 5.4
     },
     {
       "id": "ilmenite",
       "ru": "Ильменит",
-      "en": "Ilmenite"
+      "en": "Ilmenite",
+      "color": "#D17368",
+      "attempts": 9,
+      "rarity": 4,
+      "tool_tier": "iron",
+      "hardness": 4.15,
+      "resistance": 6.1
     },
     {
       "id": "zircon_sand",
       "ru": "Цирконовый минерал",
-      "en": "Zircon Mineral"
+      "en": "Zircon Mineral",
+      "color": "#687BD1",
+      "attempts": 10,
+      "rarity": 5,
+      "tool_tier": "iron",
+      "hardness": 4.6,
+      "resistance": 6.8
     },
     {
       "id": "monazite",
       "ru": "Монацит",
-      "en": "Monazite"
+      "en": "Monazite",
+      "color": "#9AD168",
+      "attempts": 6,
+      "rarity": 6,
+      "tool_tier": "iron",
+      "hardness": 2.8,
+      "resistance": 4
     },
     {
       "id": "celestite",
       "ru": "Целестин",
-      "en": "Celestite"
+      "en": "Celestite",
+      "color": "#D168B8",
+      "attempts": 7,
+      "rarity": 7,
+      "tool_tier": "iron",
+      "hardness": 3.25,
+      "resistance": 4.7
     },
     {
       "id": "cryolite",
       "ru": "Криолит",
-      "en": "Cryolite"
+      "en": "Cryolite",
+      "color": "#68D1CB",
+      "attempts": 8,
+      "rarity": 8,
+      "tool_tier": "iron",
+      "hardness": 3.6999999999999997,
+      "resistance": 5.4
     },
     {
       "id": "perchlorate",
       "ru": "Перхлорат",
-      "en": "Perchlorate"
+      "en": "Perchlorate",
+      "color": "#D1AC68",
+      "attempts": 9,
+      "rarity": 9,
+      "tool_tier": "iron",
+      "hardness": 4.15,
+      "resistance": 6.1
     },
     {
       "id": "vanadinite",
       "ru": "Ванадинит",
-      "en": "Vanadinite"
+      "en": "Vanadinite",
+      "color": "#8E68D1",
+      "attempts": 10,
+      "rarity": 10,
+      "tool_tier": "iron",
+      "hardness": 4.6,
+      "resistance": 6.8
     },
     {
       "id": "cinnabar",
       "ru": "Киноварь",
-      "en": "Cinnabar"
+      "en": "Cinnabar",
+      "color": "#68D16F",
+      "attempts": 6,
+      "rarity": 11,
+      "tool_tier": "iron",
+      "hardness": 2.8,
+      "resistance": 4
     },
     {
       "id": "realgar",
       "ru": "Реальгар",
-      "en": "Realgar"
+      "en": "Realgar",
+      "color": "#D16880",
+      "attempts": 7,
+      "rarity": 12,
+      "tool_tier": "iron",
+      "hardness": 3.25,
+      "resistance": 4.7
     },
     {
       "id": "molybdenite",
       "ru": "Молибденит",
-      "en": "Molybdenite"
+      "en": "Molybdenite",
+      "color": "#689ED1",
+      "attempts": 8,
+      "rarity": 13,
+      "tool_tier": "iron",
+      "hardness": 3.6999999999999997,
+      "resistance": 5.4
     },
     {
       "id": "chromite",
       "ru": "Хромит",
-      "en": "Chromite"
+      "en": "Chromite",
+      "color": "#BDD168",
+      "attempts": 9,
+      "rarity": 14,
+      "tool_tier": "iron",
+      "hardness": 4.15,
+      "resistance": 6.1
     }
   ]
 }
