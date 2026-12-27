@@ -336,11 +336,11 @@ def validate(jar):
         if isinstance(en,dict) and isinstance(ru,dict):
             if en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
                 errors.append("missing or incorrect bolt localization")
-        # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
+        # Every recipe must be expected. Press-only plate and alloy recipes are intentionally data-gated.
         recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
         expected=set()
         for m in metal_ids:
-            expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
+            expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots"})
         expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
         expected.update(m["id"]+"_ore_smelting" for m in minerals+crystals)
         expected.add("coal_generator")
