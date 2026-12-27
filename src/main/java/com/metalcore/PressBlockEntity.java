@@ -1,6 +1,7 @@
 package com.metalcore;
 import java.util.ArrayList;
 import java.util.List;
+import com.metalcore.energy.EnergyNetworkManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -111,7 +112,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         BlockEntity cable = level.getBlockEntity(cablePos);
         if (cable instanceof EnergyCableBlockEntity energyCable) {
             int maxInput = Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored);
-            int amount = energyCable.extractEnergyForPress(worldPosition, maxInput);
+            int amount = EnergyNetworkManager.extractEnergyForPress(level, cablePos, worldPosition, maxInput);
             if (amount > 0) {
                 energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount);
                 setChanged();
