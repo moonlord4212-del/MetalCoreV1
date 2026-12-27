@@ -312,13 +312,14 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("queue.add(startPos);", network)
         self.assertIn("if (!level.hasChunkAt(next)) continue;", network)
         self.assertIn("if (visited.add(next)) queue.add(next);", network)
-        self.assertIn("generator.isConnectedAtRear(cablePos)", network)
+        self.assertIn("producer.isConnectedAtRear(cablePos)", network)
 
     def test_press_energy_is_shared_fairly_across_all_connected_non_full_presses(self):
         network = (JAVA / "energy/EnergyNetworkManager.java").read_text(encoding="utf-8")
         press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         for expected in (
-            "extractEnergyForConsumer(Level level, BlockPos cablePos, IEnergyNetworkConsumer consumer, int maxExtract)",
+            "extractEnergyForConsumer(Level level, BlockPos cablePos,",
+            "IEnergyNetworkConsumer consumer, int maxExtract)",
             "private static final Map<Level, Map<BlockPos, FairAllocationState>> FAIR_ALLOCATIONS",
             "allocation.gameTime != gameTime",
             "allocation.quotas.clear()",
