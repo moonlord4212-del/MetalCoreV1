@@ -17,6 +17,7 @@ Implement the Arcon press block, its exact supplied block/GUI art, server-author
 - Local energy buffer: 1,200 FE. Consumption: 4 FE/tick (80 FE/s), continuously even while idle. One operation takes 240 ticks (12 seconds) and consumes 960 FE. If disconnected from cable, stored energy remains and processing continues until the buffer is depleted.
 - Press pulls energy from an adjacent energy cable on its rear side; no other pipe type connects.
 - Recipes are shapeless across the 3×3 input grid and output one item per completed operation. Inputs are consumed only when processing completes and output can accept the result.
+- Machine-only recipes use the dedicated `metalcore:press` recipe type and serializer, stored under `data/metalcore/recipes/press/`. They must never be vanilla `minecraft:crafting_shapeless` recipes or appear in the crafting table.
 
 ## Recipe requirements and explicit hold
 - Base metal plate recipes consume 9, 6, or 3 matching ingots depending on each metal's measured world-generation frequency. The exact per-metal mapping is not present in the accepted specification or current repository. Do not assign arbitrary counts or infer rarity thresholds. Keep the recipe implementation data-driven and do not invent the mapping.
