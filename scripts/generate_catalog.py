@@ -973,6 +973,14 @@ def make_catalog():
             dust=True,world="overworld",biome_tag=biome,host_tag=host,
             y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,
             tool_tier=metal_tool_tier(ident),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
+    # Plate cost follows relative ore availability: abundant ores are more expensive,
+    # rare ores are cheaper. Rank by configured attempts/rarity; vein-size distribution
+    # is shared by all metal ores, so it does not change their relative ordering.
+    by_frequency=sorted(metals,key=lambda m:(-(m["attempts"]/m["rarity"]),m["id"]))
+    frequent={m["id"] for m in by_frequency[:33]}
+    medium={m["id"] for m in by_frequency[33:66]}
+    for metal in metals:
+        metal["plate_ingot_cost"]=9 if metal["id"] in frequent else 6 if metal["id"] in medium else 3
     mineral_src=rows(MINERAL_ROWS)
     minerals=[]
     for i,(ident,ru,en,_old_world) in enumerate(mineral_src):
@@ -1006,13 +1014,13 @@ def make_catalog():
         ("chemical_resistant","Химически стойкий","Chemical-resistant")]
     alloys=[]
     metal_pairs=set(); cursor=0; metal_count=min(len(metals),90)
-    while len(metal_pairs)<400:
+    while len(metal_pairs)<100:
         ai=(cursor*37+7)%metal_count
         bi=(ai+1+(cursor*53+13)%(metal_count-1))%metal_count
         metal_pairs.add(tuple(sorted((ai,bi))))
         cursor+=1
-    # Keep the already-established 0.5.0 alloy composition set stable while the 99-metal base roster is introduced.
-    # The user will direct any future expansion of alloy combinations separately.
+    # Preserve the existing deterministic alloy naming/composition scheme, but use
+    # the approved catalogue size: 100 tier-1 pairs and 150 tier-2 pairs.
     pairs=[(metals[a],metals[b]) for a,b in sorted(metal_pairs)]
     for i,(a,b) in enumerate(pairs):
         fid,fru,fen=families[i%len(families)]
@@ -1023,16 +1031,16 @@ def make_catalog():
             tier=1,family=fid,composition=[
                 dict(metal=a["id"],parts=ratio[0]),dict(metal=b["id"],parts=ratio[1])]))
     candidates=[]
-    for ai,bi in combinations(range(400),2):
+    for ai,bi in combinations(range(100),2):
         a_metals={x["metal"] for x in alloys[ai]["composition"]}
         b_metals={x["metal"] for x in alloys[bi]["composition"]}
         if a_metals.intersection(b_metals): candidates.append((ai,bi))
-    if len(candidates)<600: raise ValueError("not enough shared-metal pairs for second-stage alloys")
-    step=max(1,len(candidates)//600)
-    used=candidates[::step][:600]
-    if len(used)<600:
+    if len(candidates)<150: raise ValueError("not enough shared-metal pairs for second-stage alloys")
+    step=max(1,len(candidates)//150)
+    used=candidates[::step][:150]
+    if len(used)<150:
         selected=set(used)
-        used += [pair for pair in candidates if pair not in selected][:600-len(used)]
+        used += [pair for pair in candidates if pair not in selected][:150-len(used)]
     for i,(ai,bi) in enumerate(used):
         a,b=alloys[ai],alloys[bi]
         fid,fru,fen=families[(i+5)%len(families)]
