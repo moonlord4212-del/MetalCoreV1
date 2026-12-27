@@ -13,5 +13,8 @@ public final class ModMenuTypes {
     public static final RegistryObject<MenuType<CoalGeneratorMenu>> COAL_GENERATOR =
             MENU_TYPES.register("coal_generator", () -> IForgeMenuType.create(CoalGeneratorMenu::new));
 
+    public static final RegistryObject<MenuType<PressMenu>> PRESS =
+            MENU_TYPES.register("press", () -> IForgeMenuType.create(PressMenu::new));
+
     private ModMenuTypes() {}
 }

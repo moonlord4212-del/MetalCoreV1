@@ -155,7 +155,10 @@ public final class ModCreativeTabs {
     public static final RegistryObject<CreativeModeTab> INDUSTRIAL_BLOCKS = CREATIVE_TABS.register("industrial_blocks", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.metalcore.industrial_blocks"))
             .icon(() -> new ItemStack(ModItems.get("coal_generator").get()))
-            .displayItems((p, o) -> o.accept(ModItems.get("coal_generator").get()))
+            .displayItems((p, o) -> {
+                o.accept(ModItems.get("coal_generator").get());
+                o.accept(ModItems.get("press").get());
+            })
             .build());
 
     public static final RegistryObject<CreativeModeTab> PIPES = CREATIVE_TABS.register("pipes", () -> CreativeModeTab.builder()
