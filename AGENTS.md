@@ -8,10 +8,27 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.6.jar`.
+- Project/release name: Arcon; current target artifact: `build/libs/Arcon-0.5.7.jar`.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
-## Current active milestone — Arcon 0.5.6 (coal generator and transport blocks)
+## Current active milestone — Arcon 0.5.7 (industrial press + generator/cable integration)
+
+- Active branch: `feature/arcon-0.5.7-industrial-press`, stacked on PR #48's thin-pipe branch. Draft PR #49 is open and unmerged; PR #48 is also open and unmerged. Never merge either without explicit user approval.
+- The press is registered in the existing 13th Creative tab, `Промышленные блоки`, alongside the coal generator. The press survival crafting recipe is intentionally deferred; the user wants it available in Creative for initial testing.
+- Press runtime: 1,200 FE local buffer; continuous 4 FE/tick draw (80 FE/s), including idle; 240 ticks (12 seconds) per operation; one output per completed operation. Energy input is only from a directly adjacent `energy_cable` on the rear face. Buffered energy survives cable disconnection and NBT save/load.
+- Press recipes use the dedicated `metalcore:press` type and serializer, loaded from `data/metalcore/recipes/press/`; they must never appear in the vanilla crafting table. Current generated catalogue has 599 machine recipes: 99 base-metal plates + 250 alloy products + 250 alloy plates.
+- Plate cost uses the user's frequency tiers: frequent ores cost 9 ingots, medium-frequency ores 6, rare ores 3. Current generator ranks the 99 metals by configured ore availability (`attempts / rarity`), assigning 33 to each band with metal ID as deterministic tie-breaker.
+- Tier-1 alloy recipe: 3 plates of each of two different base metals -> 1 alloy. Tier-2: 3 plates of each of two different tier-1 alloy plates -> 1 alloy. Each alloy item can be rolled into one matching alloy plate. All 250 alloy items and 250 alloy plates are registered, have generated models/textures, and appear in the existing Alloys Creative tab.
+- Press recipe matching counts item quantities across stacks in the 3×3 input grid. A stack of 9 ingots in one slot works; ingredients may also be distributed across slots. The press consumes exact required quantities and rejects unrelated items.
+- Energy cable connects to the generator and press only at their rear faces. Fluid, gas, and item pipes are explicitly prevented from connecting to either machine. This is required because the generator exposes its fuel inventory as an item capability on top; do not remove the explicit pipe exclusion.
+- Generator output is 28 FE/tick (560 FE/second) at full heat while fuel burns; the generator has no internal energy buffer and unextracted energy is discarded. Only the rear energy cable is accepted.
+- Current generator source defaults are heat-up 40 seconds, coal burn 80 seconds, coal-block burn 260 seconds, output ramp-up 6 seconds and ramp-down 4 seconds. These durations/ramp values are NOT user-approved. The user explicitly approved only generator output 560 FE/s and press consumption 80 FE/s; do not treat the current durations as final or silently change them.
+- Current AK-47 item model has synchronized first-person and third-person right-hand transforms in `ak47.json` and `ak47.bbmodel`; the display-only tests check both. Rendering uses Minecraft item-model display transforms, not a separate Java AK renderer. Actual first-/third-person client appearance still requires visual QA.
+- CI run #52096537196 on commit `a9ed89f207c1563deeede3e171d0ed59afbb4d39` passed: 172 Python tests, resource generation/validation, Forge build, packaged-JAR validation, dedicated Forge server startup reaching `Done`, checksum and artifact upload. Artifact `Arcon-0.5.7`, ID `17970962175`, expires 2027-01-26; digest `sha256:d611b5c4c949d0ad84ffc5ee800014eaf960e4769f1c5b78bc293a530779c079`.
+- Client/world QA is now the next gate: test generator fuel/heat/output, generator → energy cable → press power transfer, 9/6/3 plates, both alloy tiers, alloy plates, pipe exclusions, press GUI/animations/output blocking/persistence, and AK first-/third-person visuals. CI/server success is not client gameplay verification.
+- Crusher and sound work are not included. Do not begin them until the user has tested the generator and press together and directed continuation.
+
+## Previous milestone — Arcon 0.5.6 (coal generator and transport blocks)
 
 - Active branch: `feature/arcon-0.5.6-coal-generator-pipes`, based on `feature/arcon-0.5.5-ak47-attachment-mounts). Draft PR #41 remains open and unmerged. Never merge without explicit user approval.
 - The final two Creative tabs are appended after the existing twelve: 13) `Промышленные блоки`, 14) `Трубы`. The industrial tab contains the coal generator and is represented by the generator icon. The pipes tab contains `energy_cable`, `fluid_pipe`, `gas_pipe`, and `item_pipe`.
