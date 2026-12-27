@@ -78,6 +78,12 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("energy", screen.lower())
         self.assertIn("MenuScreens.register(ModMenuTypes.PRESS", (JAVA / "ArconClientEvents.java").read_text(encoding="utf-8"))
 
+    def test_energy_cable_connects_to_press_only_at_its_rear_face(self):
+        cable = (JAVA / "EnergyCableBlock.java").read_text(encoding="utf-8")
+        self.assertIn('neighbor.is(ModBlocks.get("press").get())', cable)
+        self.assertIn("neighbor.hasProperty(PressBlock.FACING)", cable)
+        self.assertIn("neighbor.getValue(PressBlock.FACING) == direction", cable)
+
     def test_press_assets_are_generated_into_metalcore_namespace(self):
         generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
         self.assertIn('"press_front.png"', generator)
