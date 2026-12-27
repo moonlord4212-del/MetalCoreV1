@@ -156,6 +156,8 @@ class Arcon052CatalogueTests(unittest.TestCase):
             for group in ("metals", "mineral_dusts", "crystals"):
                 for ore in self.catalogue[group]:
                     ident = ore["id"]
+                    if group == "metals" and ident in generate_catalog.VANILLA_BASE_METALS:
+                        continue
                     base = output / "data/metalcore/worldgen/configured_feature"
                     selector = json.loads((base / f"ore_{ident}.json").read_text(encoding="utf-8"))
                     self.assertEqual(selector["type"], "minecraft:random_selector", ident)
@@ -199,6 +201,9 @@ class Arcon052CatalogueTests(unittest.TestCase):
             for metal in self.catalogue["metals"]:
                 ident = metal["id"]
                 recipe_path = output / "data/metalcore/recipes" / f"{ident}_ore_smelting.json"
+                if ident in generate_catalog.VANILLA_BASE_METALS:
+                    self.assertFalse(recipe_path.exists(), f"Arcon must not duplicate vanilla ore: {ident}")
+                    continue
                 self.assertTrue(recipe_path.is_file(), f"missing intact ore smelting recipe: {ident}")
                 recipe = json.loads(recipe_path.read_text(encoding="utf-8"))
                 self.assertEqual(recipe["type"], "minecraft:smelting", ident)
