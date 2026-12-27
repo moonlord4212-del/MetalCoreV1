@@ -572,44 +572,90 @@ def gen_resources(data):
             }
         })
     write_json(OUT/"assets/metalcore/models/item/coal_generator.json",{"parent":"metalcore:block/coal_generator"})
-    # Energy cable uses a thin, connection-aware multipart model instead of a full cube.
-    cable_faces = {face: {"texture": "#cable", "uv": [0, 0, 16, 16]}
-                   for face in ("down", "up", "north", "south", "west", "east")}
-    cable_bounds = {
-        "core": ([6, 0, 6], [10, 4, 10]),
-        "north": ([6, 0, 0], [10, 4, 8]),
-        "east": ([8, 0, 6], [16, 4, 10]),
-        "south": ([6, 0, 8], [10, 4, 16]),
-        "west": ([0, 0, 6], [8, 4, 10]),
-        "vertical": ([6, 0, 6], [10, 16, 10]),
-    }
-    for model_name, (start, end) in cable_bounds.items():
-        write_json(OUT/f"assets/metalcore/models/block/energy_cable_{model_name}.json", {
-            "textures": {"cable": "metalcore:block/energy_cable", "particle": "metalcore:block/energy_cable"},
-            "elements": [{"from": start, "to": end, "faces": cable_faces}]
+    # Directional network models are based on FIX_PROVODA_modeli.zip.
+    # The archive uses the old "arcon" namespace; all generated resources use this mod's "metalcore" ID.
+    for ident, width in (("energy_cable", 4), ("fluid_pipe", 6), ("gas_pipe", 6), ("item_pipe", 6)):
+        half = width // 2
+        textures = {
+            "p": "metalcore:block/" + ident,
+            "j": "metalcore:block/" + ident + "_joint",
+            "particle": "metalcore:block/" + ident,
+        }
+        core_faces = {
+            face: {"uv": [0, 0, width, width], "texture": "#p"}
+            for face in ("north", "south", "east", "west", "up", "down")
+        }
+        write_json(OUT/f"assets/metalcore/models/block/{ident}_core.json", {
+            "parent": "block/block",
+            "textures": textures,
+            "elements": [{
+                "from": [8-half, 8-half, 8-half],
+                "to": [8+half, 8+half, 8+half],
+                "faces": core_faces,
+            }],
         })
-    cable_parts = [{"apply": {"model": "metalcore:block/energy_cable_core"}}]
-    for direction in ("north", "east", "south", "west"):
-        cable_parts.append({"when": {direction: "true"},
-                            "apply": {"model": f"metalcore:block/energy_cable_{direction}"}})
-    for direction in ("up", "down"):
-        cable_parts.append({"when": {direction: "true"},
-                            "apply": {"model": "metalcore:block/energy_cable_vertical"}})
-    write_json(OUT/"assets/metalcore/blockstates/energy_cable.json", {"multipart": cable_parts})
-    inventory_elements = [
-        {"from": start, "to": end, "faces": cable_faces}
-        for start, end in (cable_bounds["core"], cable_bounds["north"], cable_bounds["east"],
-                           cable_bounds["south"], cable_bounds["west"])
-    ]
-    write_json(OUT/"assets/metalcore/models/block/energy_cable_inventory.json", {
-        "textures": {"cable": "metalcore:block/energy_cable", "particle": "metalcore:block/energy_cable"},
-        "elements": inventory_elements
-    })
-    write_json(OUT/"assets/metalcore/models/item/energy_cable.json", {
-        "parent": "metalcore:block/energy_cable_inventory"
-    })
-    for ident in ("fluid_pipe","gas_pipe","item_pipe"):
-        block_model(ident)
+
+        side_depth = 5 if width == 4 else 4
+        arm_uv = {
+            "north": [0, 0, width, width],
+            "south": [0, 0, width, width],
+            "east": [0, 0, side_depth, width],
+            "west": [0, 0, side_depth, width],
+            "up": [0, 0, width, side_depth],
+            "down": [0, 0, width, side_depth],
+        }
+        joint_uv = {
+            "north": [0, 0, width, width],
+            "south": [0, 0, width, width],
+            "east": [0, 0, 1, width],
+            "west": [0, 0, 1, width],
+            "up": [0, 0, width, 1],
+            "down": [0, 0, width, 1],
+        }
+        write_json(OUT/f"assets/metalcore/models/block/{ident}_arm.json", {
+            "parent": "block/block",
+            "textures": textures,
+            "elements": [
+                {
+                    "from": [8-half, 8-half, 1],
+                    "to": [8+half, 8+half, 8-half],
+                    "faces": {face: {"uv": uv, "texture": "#p"} for face, uv in arm_uv.items()},
+                },
+                {
+                    "from": [8-half, 8-half, 0],
+                    "to": [8+half, 8+half, 1],
+                    "faces": {face: {"uv": uv, "texture": "#j"} for face, uv in joint_uv.items()},
+                },
+            ],
+        })
+
+        item_uv = {
+            "north": [0, 0, width, width],
+            "south": [0, 0, width, width],
+            "east": [0, 0, 16, width],
+            "west": [0, 0, 16, width],
+            "up": [0, 0, width, 16],
+            "down": [0, 0, width, 16],
+        }
+        write_json(OUT/f"assets/metalcore/models/item/{ident}.json", {
+            "parent": "block/block",
+            "textures": textures,
+            "elements": [{
+                "from": [8-half, 8-half, 0],
+                "to": [8+half, 8+half, 16],
+                "faces": {face: {"uv": uv, "texture": "#p"} for face, uv in item_uv.items()},
+            }],
+        })
+
+        multipart = [{"apply": {"model": f"metalcore:block/{ident}_core"}}]
+        for direction, rotation in (
+            ("north", {}), ("east", {"y": 90}), ("south", {"y": 180}),
+            ("west", {"y": 270}), ("up", {"x": 270}), ("down", {"x": 90}),
+        ):
+            apply = {"model": f"metalcore:block/{ident}_arm"}
+            apply.update(rotation)
+            multipart.append({"when": {direction: "true"}, "apply": apply})
+        write_json(OUT/f"assets/metalcore/blockstates/{ident}.json", {"multipart": multipart})
     write_json(OUT/"data/metalcore/recipes/coal_generator.json",shaped(
         ["IOI","OBO","COC"],
         {"I":{"item":"minecraft:iron_block"},"O":{"item":"minecraft:obsidian"},
@@ -618,7 +664,8 @@ def gen_resources(data):
     industrial_textures=(
         "coal_generator_front.png","coal_generator_front_on.png","coal_generator_back.png",
         "coal_generator_top.png","coal_generator_side.png","energy_cable.png",
-        "fluid_pipe.png","gas_pipe.png","item_pipe.png")
+        "fluid_pipe.png","gas_pipe.png","item_pipe.png",
+        "energy_cable_joint.png","fluid_pipe_joint.png","gas_pipe_joint.png","item_pipe_joint.png")
     industrial_texture_dir=OUT/"assets/metalcore/textures/block"
     industrial_texture_dir.mkdir(parents=True,exist_ok=True)
     for texture_name in industrial_textures:

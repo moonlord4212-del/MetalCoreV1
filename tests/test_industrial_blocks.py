@@ -132,7 +132,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             "BlockStateProperties.UP", "BlockStateProperties.DOWN",
             "getCollisionShape", "updateShape", "getStateForPlacement",
             "Block.box(6, 6, 6, 10, 10, 10)",
-            "Block.box(6, 6, 0, 10, 10, 8)",
+            "Block.box(6, 6, 0, 10, 10, 6)",
             "ModBlocks.get(\"energy_cable\")",
             "ModBlocks.get(\"coal_generator\")",
             "CoalGeneratorBlock.FACING", "noOcclusion()",

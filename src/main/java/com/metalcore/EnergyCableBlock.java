@@ -29,12 +29,13 @@ public final class EnergyCableBlock extends BaseEntityBlock {
     private static final BooleanProperty UP = BlockStateProperties.UP;
     private static final BooleanProperty DOWN = BlockStateProperties.DOWN;
 
-    private static final VoxelShape CORE = Block.box(6, 0, 6, 10, 4, 10);
-    private static final VoxelShape NORTH_ARM = Block.box(6, 0, 0, 10, 4, 8);
-    private static final VoxelShape EAST_ARM = Block.box(8, 0, 6, 16, 4, 10);
-    private static final VoxelShape SOUTH_ARM = Block.box(6, 0, 8, 10, 4, 16);
-    private static final VoxelShape WEST_ARM = Block.box(0, 0, 6, 8, 4, 10);
-    private static final VoxelShape VERTICAL_ARM = Block.box(6, 0, 6, 10, 16, 10);
+    private static final VoxelShape CORE = Block.box(6, 6, 6, 10, 10, 10);
+    private static final VoxelShape NORTH_ARM = Block.box(6, 6, 0, 10, 10, 6);
+    private static final VoxelShape EAST_ARM = Block.box(10, 6, 6, 16, 10, 10);
+    private static final VoxelShape SOUTH_ARM = Block.box(6, 6, 10, 10, 10, 16);
+    private static final VoxelShape WEST_ARM = Block.box(0, 6, 6, 6, 10, 10);
+    private static final VoxelShape UP_ARM = Block.box(6, 10, 6, 10, 16, 10);
+    private static final VoxelShape DOWN_ARM = Block.box(6, 0, 6, 10, 6, 10);
 
     public EnergyCableBlock() {
         super(BlockBehaviour.Properties.of().strength(2.0F, 3.0F)
@@ -95,7 +96,8 @@ public final class EnergyCableBlock extends BaseEntityBlock {
         if (state.getValue(EAST)) shape = Shapes.or(shape, EAST_ARM);
         if (state.getValue(SOUTH)) shape = Shapes.or(shape, SOUTH_ARM);
         if (state.getValue(WEST)) shape = Shapes.or(shape, WEST_ARM);
-        if (state.getValue(UP) || state.getValue(DOWN)) shape = Shapes.or(shape, VERTICAL_ARM);
+        if (state.getValue(UP)) shape = Shapes.or(shape, UP_ARM);
+        if (state.getValue(DOWN)) shape = Shapes.or(shape, DOWN_ARM);
         return shape;
     }
 

@@ -25,9 +25,9 @@ public final class ModBlocks {
         }
         registerCustom("coal_generator", CoalGeneratorBlock::new);
         registerCustom("energy_cable", EnergyCableBlock::new);
-        register("fluid_pipe", false, 2.0F, 3.0F);
-        register("gas_pipe", false, 2.0F, 3.0F);
-        register("item_pipe", false, 2.0F, 3.0F);
+        registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
+        registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
+        registerCustom("item_pipe", () -> new TransportPipeBlock("item_pipe"));
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
