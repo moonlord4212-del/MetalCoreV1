@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, validate, validate_ak47_display, validate_localizations
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_localizations
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +60,14 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class PressAnimatedTextureValidatorTests(unittest.TestCase):
+    def test_validator_accepts_eight_frame_press_animation_sprite_sheets(self):
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/block/press_front_on.png", {}), (32, 256))
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/block/press_top_on.png", {}), (16, 128))
 
 
 class AK47DisplayValidatorTests(unittest.TestCase):
