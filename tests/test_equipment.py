@@ -12,37 +12,35 @@ import generate_catalog
 class Arcon041EquipmentTests(unittest.TestCase):
     def test_base_metal_ore_harvest_tier_matches_its_pickaxe(self):
         catalogue = generate_catalog.make_catalog()
-        stone = generate_catalog.STONE_TOOL_METALS
-        diamond = generate_catalog.DIAMOND_TOOL_METALS
         for metal in catalogue["metals"]:
-            expected = "stone" if metal["id"] in stone else ("diamond" if metal["id"] in diamond else "iron")
+            level = metal["equipment"]["harvest_level"]
+            expected = {1: "stone", 2: "iron", 3: "diamond"}[level]
             self.assertEqual(metal["tool_tier"], expected, metal["id"])
-            self.assertEqual(
-                {"stone": 1, "iron": 2, "diamond": 3}[metal["tool_tier"]],
-                {"stone": 1, "iron": 2, "diamond": 3}[expected],
-            )
 
-    def test_java_pickaxe_tier_mapping_matches_catalogue_groups(self):
+    def test_java_equipment_adapter_uses_generated_profiles_not_metal_ids(self):
         java = (Path(__file__).resolve().parents[1] /
                 "src/main/java/com/metalcore/MetalEquipment.java").read_text(encoding="utf-8")
-        for metal in generate_catalog.STONE_TOOL_METALS | generate_catalog.DIAMOND_TOOL_METALS:
-            self.assertIn(f'"{metal}"', java, metal)
-        level_method = java.split("public int getLevel()", 1)[1].split("}", 1)[0]
-        self.assertIn("return s.harvestLevel;", level_method)
-        self.assertNotIn("metal.equals", level_method)
-        self.assertIn("STONE_TOOL_METALS.contains(metal)", java)
-        self.assertIn("DIAMOND_TOOL_METALS.contains(metal)", java)
-        stone_match = re.search(r"STONE_TOOL_METALS = java.util.Set.of\((.*?)\);", java, re.S)
-        diamond_match = re.search(r"DIAMOND_TOOL_METALS = java.util.Set.of\((.*?)\);", java, re.S)
-        self.assertIsNotNone(stone_match)
-        self.assertIsNotNone(diamond_match)
-        stone_ids = set(re.findall(r'"([a-z0-9_]+)"', stone_match.group(1)))
-        diamond_ids = set(re.findall(r'"([a-z0-9_]+)"', diamond_match.group(1)))
-        self.assertEqual(stone_ids, generate_catalog.STONE_TOOL_METALS)
-        self.assertEqual(diamond_ids, generate_catalog.DIAMOND_TOOL_METALS)
-        stats_harvest_levels = re.findall(r"new Stats\(([^,]+),", java)
-        self.assertTrue(stats_harvest_levels)
-        self.assertEqual(set(stats_harvest_levels), {"harvestLevel(metal)"})
+        self.assertIn("GeneratedCatalog.METAL_EQUIPMENT.get(metal)", java)
+        self.assertIn("return stats.harvestLevel();", java)
+        self.assertNotIn("hashCode()", java)
+        self.assertNotIn("STONE_TOOL_METALS", java)
+        self.assertNotIn("DIAMOND_TOOL_METALS", java)
+        self.assertNotIn("metal.equals", java)
+
+    def test_generated_java_contains_one_explicit_equipment_entry_per_metal(self):
+        catalogue = generate_catalog.make_catalog()
+        old_java = generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                generate_catalog.JAVA = Path(directory) / "GeneratedCatalog.java"
+                generate_catalog.make_java(catalogue)
+                generated = generate_catalog.JAVA.read_text(encoding="utf-8")
+                self.assertIn("Map<String, EquipmentStats> METAL_EQUIPMENT", generated)
+                self.assertEqual(generated.count("Map.entry("), 99)
+                for metal in catalogue["metals"]:
+                    self.assertIn(f'Map.entry("{metal["id"]}"', generated)
+        finally:
+            generate_catalog.JAVA = old_java
 
     def test_all_99_metals_generate_nine_equipment_items(self):
         catalogue = generate_catalog.make_catalog()
