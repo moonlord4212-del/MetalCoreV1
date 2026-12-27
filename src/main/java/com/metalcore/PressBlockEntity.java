@@ -17,7 +17,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.ItemStackHandler;
 public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
     public static final int ENERGY_CAPACITY = 1680, ENERGY_PER_TICK = 7, ENERGY_INPUT_PER_TICK = 7, PROCESSING_TICKS = 240;
@@ -110,11 +109,14 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         BlockPos cablePos = worldPosition.relative(rear);
         if (!level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get()) || energyStored >= ENERGY_CAPACITY) return;
         BlockEntity cable = level.getBlockEntity(cablePos);
-        if (cable != null) cable.getCapability(ForgeCapabilities.ENERGY, front).ifPresent(storage -> {
+        if (cable instanceof EnergyCableBlockEntity energyCable) {
             int maxInput = Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored);
-            int amount = storage.extractEnergy(maxInput, false);
-            if (amount > 0) { energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount); setChanged(); }
-        });
+            int amount = energyCable.extractEnergyForPress(worldPosition, maxInput);
+            if (amount > 0) {
+                energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount);
+                setChanged();
+            }
+        }
     }
     public static final class PressInputContainer extends SimpleContainer implements CraftingContainer {
         public PressInputContainer() { super(INPUT_SLOTS); }
@@ -155,6 +157,12 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     public ItemStackHandler getInventory(){return inventory;}
     public ContainerData getContainerData(){return data;}
     public int getEnergyStored(){return energyStored;}
+    public boolean isConnectedAtRear(BlockPos cablePos) {
+        if (level == null || !getBlockState().hasProperty(PressBlock.FACING)) return false;
+        Direction rear = getBlockState().getValue(PressBlock.FACING).getOpposite();
+        return worldPosition.relative(rear).equals(cablePos)
+                && level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get());
+    }
     public int getProgress(){return progress;}
     public SimpleContainer getInventoryForDrops(){
         SimpleContainer c=new SimpleContainer(inventory.getSlots());
