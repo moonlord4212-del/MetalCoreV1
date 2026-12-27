@@ -26,7 +26,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     private static final int INPUT_SLOTS = 9, OUTPUT_SLOT = 9;
     private final ItemStackHandler inventory = new ItemStackHandler(10) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
-            if (slot == OUTPUT_SLOT) return true;
+            if (slot == OUTPUT_SLOT) return false;
             String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
             return path.endsWith("_ingot") || path.endsWith("_plate") || path.endsWith("_alloy");
         }
