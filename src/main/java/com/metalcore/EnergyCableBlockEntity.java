@@ -60,7 +60,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
             for (Direction direction : Direction.values()) {
                 BlockPos next = cablePos.relative(direction);
                 if (!level.hasChunkAt(next)) continue;
-                if (level.getBlockState(next).is(ModBlocks.get("energy_cable").get())) {
+                if (level.getBlockState(next).is(ModBlocks.ENERGY_CABLE.get())) {
                     if (visited.add(next)) queue.add(next);
                     continue;
                 }
