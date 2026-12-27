@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil
+import json, colorsys, shutil, math
 from pathlib import Path
 from catalogue_validation import (
     load_catalogue_document, load_catalogue_entries, validate_catalogue_entry,
@@ -26,6 +26,7 @@ REF=ROOT/"assets/reference"
 MINERAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/mineral_dusts.json"
 CRYSTAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/crystals.json"
 ENCHANTMENT_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json"
+METAL_EQUIPMENT_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/metal_equipment.json"
 
 METAL_ROWS="""tin|Олово|Tin|overworld
 zinc|Цинк|Zinc|overworld
@@ -431,6 +432,80 @@ def load_crystal_catalogue(path=None):
 
 
 
+
+def load_metal_equipment_catalogue(path=None):
+    """Load explicit per-metal equipment profiles and their stable-ID assignments."""
+    path = Path(path) if path is not None else METAL_EQUIPMENT_CATALOGUE_FILE
+    root_fields = ("schema_version", "catalogue", "profiles", "assignments")
+    payload = load_catalogue_document(path, "metal_equipment", root_fields)
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(f"invalid metal_equipment catalogue {path}: schema_version must be integer 1")
+    if payload["catalogue"] != "metal_equipment":
+        raise ValueError(f"invalid metal_equipment catalogue {path}: catalogue must be 'metal_equipment'")
+    if not isinstance(payload["profiles"], list) or not isinstance(payload["assignments"], list):
+        raise ValueError(f"invalid metal_equipment catalogue {path}: profiles and assignments must be lists")
+
+    profile_fields = (
+        "id", "harvest_level", "enchantability", "armor_multiplier", "durability",
+        "mining_speed", "attack_bonus", "toughness", "knockback", "defense",
+    )
+    profiles = {}
+    seen_profiles = set()
+    for index, entry in enumerate(payload["profiles"]):
+        ident = validate_catalogue_entry(
+            entry, path, "metal_equipment profiles", index, profile_fields, ("id",), seen_profiles,
+        )
+        harvest = entry["harvest_level"]
+        if type(harvest) is not int or harvest not in (1, 2, 3):
+            raise ValueError(f"invalid metal_equipment catalogue {path}: profile {ident} harvest_level must be 1, 2 or 3")
+        for field in ("enchantability", "armor_multiplier", "durability"):
+            value = entry[field]
+            if type(value) is not int or value < 1:
+                raise ValueError(f"invalid metal_equipment catalogue {path}: profile {ident} {field} must be a positive integer")
+        for field in ("mining_speed", "attack_bonus"):
+            value = entry[field]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"invalid metal_equipment catalogue {path}: profile {ident} {field} must be a positive finite number")
+        for field in ("toughness", "knockback"):
+            value = entry[field]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"invalid metal_equipment catalogue {path}: profile {ident} {field} must be a non-negative finite number")
+        defense = entry["defense"]
+        if (not isinstance(defense, list) or len(defense) != 4
+                or any(type(value) is not int or value < 0 for value in defense)):
+            raise ValueError(f"invalid metal_equipment catalogue {path}: profile {ident} defense must contain four non-negative integers")
+        profiles[ident] = {field: entry[field] for field in profile_fields if field != "id"}
+
+    assignment_fields = ("metal", "profile")
+    assignments = {}
+    used_profiles = set()
+    seen_metals = set()
+    for index, entry in enumerate(payload["assignments"]):
+        prefix = f"invalid metal_equipment catalogue {path}: assignment {index}"
+        if not isinstance(entry, dict) or set(entry) != set(assignment_fields):
+            raise ValueError(f"{prefix} must contain exactly metal and profile")
+        identity = validate_catalogue_entry(
+            {"id": entry["metal"], "profile": entry["profile"]},
+            path, "metal_equipment assignments", index, ("id", "profile"), ("id", "profile"), seen_metals,
+        )
+        profile_id = entry["profile"]
+        if profile_id not in profiles:
+            raise ValueError(f"{prefix} references unknown profile {profile_id!r}")
+        assignments[identity] = profile_id
+        used_profiles.add(profile_id)
+
+    expected_metals = {row[0] for row in rows(METAL_ROWS)}
+    actual_metals = set(assignments)
+    if actual_metals != expected_metals:
+        missing = sorted(expected_metals - actual_metals)
+        unknown = sorted(actual_metals - expected_metals)
+        raise ValueError(f"invalid metal_equipment catalogue {path}: missing metals={missing}, unknown metals={unknown}")
+    unused_profiles = sorted(set(profiles) - used_profiles)
+    if unused_profiles:
+        raise ValueError(f"invalid metal_equipment catalogue {path}: unused profiles={unused_profiles}")
+    return {"profiles": profiles, "assignments": assignments}
+
+
 ENCHANTMENT_CATEGORIES = {
     "armor", "shield", "bow", "crossbow", "melee",
     "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod",
@@ -583,7 +658,20 @@ def validate(data):
 
 def make_java(data):
     def list_java(values): return ",\n        ".join('"'+x+'"' for x in values)
+    def java_float(value): return f"{float(value):.8g}F"
     metals=[x["id"] for x in data["metals"]]
+    equipment_rows=[]
+    for metal in data["metals"]:
+        stats=metal["equipment"]
+        defense=stats["defense"]
+        values=(stats["harvest_level"],stats["enchantability"],stats["armor_multiplier"],stats["durability"],
+                java_float(stats["mining_speed"]),java_float(stats["attack_bonus"]),
+                java_float(stats["toughness"]),java_float(stats["knockback"]),
+                defense[0],defense[1],defense[2],defense[3])
+        equipment_rows.append('Map.entry("%s", new EquipmentStats(%s))' % (
+            metal["id"], ", ".join(str(value) for value in values)
+        ))
+    equipment_java=",\n        ".join(equipment_rows)
     metal_dusts=[x["id"] for x in data["metals"] if x["dust"]]
     minerals=[x["id"] for x in data["mineral_dusts"]]
     crystals=[x["id"] for x in data["crystals"]]
@@ -599,9 +687,15 @@ def make_java(data):
     JAVA.parent.mkdir(parents=True,exist_ok=True)
     JAVA.write_text("""package com.metalcore;
 import java.util.List;
+import java.util.Map;
 /** Generated from the Arcon catalogue. */
 public final class GeneratedCatalog {
  public record Ore(String blockId,String dropId,float hardness,float resistance,String toolTier) {}
+ public record EquipmentStats(int harvestLevel,int enchantability,int armorMultiplier,int durability,
+     float miningSpeed,float attackBonus,float toughness,float knockback,
+     int helmetDefense,int chestplateDefense,int leggingsDefense,int bootsDefense) {}
+ public static final Map<String, EquipmentStats> METAL_EQUIPMENT=Map.ofEntries(
+        """+equipment_java+""");
  public static final List<String> METALS=List.of(
         """+list_java(metals)+""");
  public static final List<String> METAL_DUSTS=List.of(
@@ -1091,37 +1185,19 @@ def make_textures(data):
 # Arcon 0.4.0 catalogue correction: larger planetary catalogue and two-tier alloys.
 from itertools import combinations
 
-# Keep base-ore harvest requirements in lockstep with MetalEquipment.tool().
-STONE_TOOL_METALS = {
-    "iron", "copper", "tin", "zinc", "aluminum", "lead", "lithium",
-    "magnesium", "potassium", "sodium", "calcium", "bismuth", "gallium",
-    "indium", "silicon", "boron",
-}
-DIAMOND_TOOL_METALS = {
-    "titanium", "cobalt", "chromium", "vanadium", "zirconium", "niobium",
-    "tungsten", "iridium", "osmium", "platinum", "rhenium", "tantalum",
-    "ruthenium", "rhodium", "hafnium", "scandium", "yttrium", "uranium",
-    "thorium", "neptunium", "plutonium", "americium", "curium",
-    "berkelium", "californium", "einsteinium", "fermium", "mendelevium",
-    "nobelium", "lawrencium", "actinium", "protactinium", "polonium",
-    "rutherfordium", "dubnium", "seaborgium", "bohrium", "hassium",
-}
-
-def metal_tool_tier(ident):
-    if ident in STONE_TOOL_METALS:
-        return "stone"
-    if ident in DIAMOND_TOOL_METALS:
-        return "diamond"
-    return "iron"
-
 def make_catalog():
+    equipment_catalogue = load_metal_equipment_catalogue()
+    harvest_tiers = {1: "stone", 2: "iron", 3: "diamond"}
     metals=[]
     for i,(ident,ru,en,_old_world) in enumerate(rows(METAL_ROWS)):
         biome,host,y0,y1=WORLD["overworld"]
+        profile_id = equipment_catalogue["assignments"][ident]
+        equipment = equipment_catalogue["profiles"][profile_id]
         metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
             dust=True,world="overworld",biome_tag=biome,host_tag=host,
             y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,
-            tool_tier=metal_tool_tier(ident),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
+            tool_tier=harvest_tiers[equipment["harvest_level"]],equipment_profile=profile_id,
+            equipment=equipment,hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
     # Plate cost follows relative ore availability: abundant ores are more expensive,
     # rare ores are cheaper. Rank by configured attempts/rarity; vein-size distribution
     # is shared by all metal ores, so it does not change their relative ordering.
