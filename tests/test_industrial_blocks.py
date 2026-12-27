@@ -84,7 +84,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
 
     def test_generator_runtime_contract_has_fuel_heat_rear_output_and_networked_cable(self):
         generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
-        cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlockEntity.java").read_text(encoding="utf-8")
+        network = (ROOT / "src/main/java/com/metalcore/energy/EnergyNetworkManager.java").read_text(encoding="utf-8")
         block = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlock.java").read_text(encoding="utf-8")
         for expected in (
             "Items.COAL", "Items.COAL_BLOCK",
@@ -112,8 +112,8 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             generator,
             "a missing cable must not pause generator heat or output progression",
         )
-        self.assertIn("new ArrayDeque", cable)
-        self.assertIn("isConnectedAtRear", cable)
+        self.assertIn("new ArrayDeque", network)
+        self.assertIn("isConnectedAtRear", network)
         self.assertIn("NetworkHooks.openScreen", block)
 
     def test_generator_burns_coal_for_20_seconds_and_coal_blocks_for_50_seconds(self):
