@@ -364,6 +364,7 @@ def validate(jar):
         for m in metal_ids: ordinary += ["raw_"+m+"_chunk",m+"_ingot",m+"_nugget",m+"_plate"]
         ordinary += [m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"]]
         ordinary += [m+"_dust" for m in mineral_ids]+[m+"_crystal" for m in crystal_ids]+[m+"_alloy" for m in alloy_ids]
+        ordinary += [m+"_alloy_plate" for m in alloy_ids]
         equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
         equipment_ids=[m["id"]+"_"+part for m in metals for part in equipment_parts]
         ordinary += equipment_ids + ["ak47"]
