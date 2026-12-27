@@ -85,8 +85,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         });
     }
     private CraftingContainer createInputContainer() {
-        // A ticking machine has no owning player menu. TransientCraftingContainer
-        // requires one and crashes when setItem() notifies its null menu.
+        // Machine ticks have no player-owned menu; use a standalone 3x3 container.
         CraftingContainer container = new SimpleContainer(INPUT_SLOTS) {
             @Override public int getWidth() { return 3; }
             @Override public int getHeight() { return 3; }
