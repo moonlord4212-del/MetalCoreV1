@@ -623,8 +623,8 @@ def gen_resources(data):
 
     # Directional network models are based on FIX_PROVODA_modeli.zip.
     # The archive uses the old "arcon" namespace; all generated resources use this mod's "metalcore" ID.
-    for ident, width in (("energy_cable", 4), ("fluid_pipe", 6), ("gas_pipe", 6), ("item_pipe", 6)):
-        half = width // 2
+    for ident, width in (("energy_cable", 4), ("fluid_pipe", 5.6), ("gas_pipe", 5.6), ("item_pipe", 5.6)):
+        half = width // 2 if ident == "energy_cable" else width / 2
         textures = {
             "p": "metalcore:block/" + ident,
             "j": "metalcore:block/" + ident + "_joint",

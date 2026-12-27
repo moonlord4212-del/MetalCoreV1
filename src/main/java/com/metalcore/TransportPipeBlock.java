@@ -31,13 +31,15 @@ public final class TransportPipeBlock extends Block {
     private static final BooleanProperty UP = BlockStateProperties.UP;
     private static final BooleanProperty DOWN = BlockStateProperties.DOWN;
 
-    private static final VoxelShape CORE = Block.box(5, 5, 5, 11, 11, 11);
-    private static final VoxelShape NORTH_ARM = Block.box(5, 5, 0, 11, 11, 5);
-    private static final VoxelShape EAST_ARM = Block.box(11, 5, 5, 16, 11, 11);
-    private static final VoxelShape SOUTH_ARM = Block.box(5, 5, 11, 11, 11, 16);
-    private static final VoxelShape WEST_ARM = Block.box(0, 5, 5, 5, 11, 11);
-    private static final VoxelShape UP_ARM = Block.box(5, 11, 5, 11, 16, 11);
-    private static final VoxelShape DOWN_ARM = Block.box(5, 0, 5, 11, 5, 11);
+    // Reduce only the three ordinary transport pipes by 0.4 px total.
+    // The energy cable uses its own block class and geometry and is untouched.
+    private static final VoxelShape CORE = Block.box(5.2, 5.2, 5.2, 10.8, 10.8, 10.8);
+    private static final VoxelShape NORTH_ARM = Block.box(5.2, 5.2, 0, 10.8, 10.8, 5.2);
+    private static final VoxelShape EAST_ARM = Block.box(10.8, 5.2, 5.2, 16, 10.8, 10.8);
+    private static final VoxelShape SOUTH_ARM = Block.box(5.2, 5.2, 10.8, 10.8, 10.8, 16);
+    private static final VoxelShape WEST_ARM = Block.box(0, 5.2, 5.2, 5.2, 10.8, 10.8);
+    private static final VoxelShape UP_ARM = Block.box(5.2, 10.8, 5.2, 10.8, 16, 10.8);
+    private static final VoxelShape DOWN_ARM = Block.box(5.2, 0, 5.2, 10.8, 5.2, 10.8);
 
     private final String networkId;
 
