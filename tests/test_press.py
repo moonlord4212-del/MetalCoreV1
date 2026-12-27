@@ -106,15 +106,15 @@ class ArconPressTests(unittest.TestCase):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
         self.assertIn("press.pullRearEnergy();", tick)
-        self.assertIn("if (found.isEmpty())", tick)
+        self.assertIn("if (recipe == null)", tick)
         self.assertIn("if (!press.canAcceptOutput(result))", tick)
         self.assertIn("press.energyStored -= ENERGY_PER_TICK;", tick)
-        self.assertLess(tick.index("if (found.isEmpty())"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
+        self.assertLess(tick.index("if (recipe == null)"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
         self.assertLess(tick.index("if (!press.canAcceptOutput(result))"), tick.index("press.energyStored -= ENERGY_PER_TICK;"))
 
     def test_press_energy_input_is_limited_to_seven_fe_per_tick(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
-        pull = entity[entity.index("private void pullRearEnergy()"):entity.index("private static final class PressInputContainer")]
+        pull = entity[entity.index("private void pullRearEnergy()"):entity.index("public static final class PressInputContainer")]
         self.assertIn("Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored)", pull)
         self.assertIn("storage.extractEnergy(maxInput, false)", pull)
 
@@ -185,21 +185,38 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn('ModItems.get("coal_generator")', industrial)
         self.assertIn('ModItems.get("press")', industrial)
 
-    def test_press_uses_a_dedicated_machine_only_recipe_type(self):
-        recipes = (JAVA / "ModRecipes.java").read_text(encoding="utf-8")
+    def test_press_recipes_are_discoverable_in_vanilla_book_but_not_craftable_at_table(self):
         recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
-        serializer = (JAVA / "PressRecipeSerializer.java").read_text(encoding="utf-8")
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        block = (JAVA / "PressBlock.java").read_text(encoding="utf-8")
+        serializer = (JAVA / "PressRecipeSerializer.java").read_text(encoding="utf-8")
         main = (JAVA / "MetalCore.java").read_text(encoding="utf-8")
-        self.assertIn("RecipeType<PressRecipe>", recipes)
-        self.assertIn("RecipeSerializer<PressRecipe>", recipes)
         self.assertIn("implements CraftingRecipe", recipe)
+        self.assertIn("return RecipeType.CRAFTING;", recipe)
+        self.assertIn("container instanceof PressBlockEntity.PressInputContainer", recipe)
+        self.assertIn("getRecipesFor(RecipeType.CRAFTING, inputs, level)", entity)
+        self.assertIn("PressRecipe.class::isInstance", entity)
+        self.assertIn("awardRecipes(pressRecipes)", block)
+        self.assertIn("getAllRecipesFor(RecipeType.CRAFTING)", block)
         self.assertIn("Ingredient.fromJson", serializer)
         self.assertIn("CraftingHelper.getItemStack", serializer)
-        self.assertIn("ModRecipes.PRESS.get()", entity)
-        self.assertNotIn("RecipeType.CRAFTING", entity)
-        self.assertIn("ModRecipes.RECIPE_TYPES.register(modBus)", main)
         self.assertIn("ModRecipes.RECIPE_SERIALIZERS.register(modBus)", main)
+        self.assertNotIn("RECIPE_TYPES.register", main)
+
+    def test_jei_lists_press_recipes_and_uses_the_press_as_catalyst(self):
+        plugin = (JAVA / "compat/jei/ArconJeiPlugin.java").read_text(encoding="utf-8")
+        category = (JAVA / "compat/jei/PressJeiCategory.java").read_text(encoding="utf-8")
+        build = (ROOT / "build.gradle").read_text(encoding="utf-8")
+        mods = (ROOT / "src/main/resources/META-INF/mods.toml").read_text(encoding="utf-8")
+        self.assertIn("@JeiPlugin", plugin)
+        self.assertIn("registration.addRecipes(PressJeiCategory.TYPE, recipes)", plugin)
+        self.assertIn("registration.addRecipeCatalyst", plugin)
+        self.assertIn("RecipeIngredientRole.INPUT", category)
+        self.assertIn("RecipeIngredientRole.OUTPUT", category)
+        self.assertIn("getIngredients()", category)
+        self.assertIn("jei-1.20.1-forge-api", build)
+        self.assertIn('modId="jei"', mods)
+        self.assertIn("mandatory=false", mods)
 
     def test_generated_press_catalogue_contains_all_599_recipes_with_correct_ingredient_counts(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA

@@ -29,7 +29,9 @@ public final class PressRecipe implements CraftingRecipe {
 
     @Override
     public boolean matches(CraftingContainer container, Level level) {
-        return getConsumptionPlan(container) != null;
+        // Expose recipes to the vanilla recipe book without making them craftable at a crafting table.
+        return container instanceof PressBlockEntity.PressInputContainer
+                && getConsumptionPlan(container) != null;
     }
 
     /**
@@ -142,7 +144,7 @@ public final class PressRecipe implements CraftingRecipe {
 
     @Override
     public RecipeType<?> getType() {
-        return ModRecipes.PRESS.get();
+        return RecipeType.CRAFTING;
     }
 
     @Override
