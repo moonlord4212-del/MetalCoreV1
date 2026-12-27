@@ -100,6 +100,21 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         self.assertIn("isConnectedAtRear", cable)
         self.assertIn("NetworkHooks.openScreen", block)
 
+    def test_generator_output_reaches_zero_in_exactly_four_seconds_after_heat_hits_zero(self):
+        generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("OUTPUT_RAMP_DOWN_TICKS = 20 * 4", generator)
+        self.assertIn("if (generator.heatTicks == 0 && generator.outputPower > 0)", generator)
+        self.assertIn("generator.advanceOutputRampDown();", generator)
+        self.assertIn("outputRampDownTicks = Math.min(OUTPUT_RAMP_DOWN_TICKS, outputRampDownTicks + 1);", generator)
+        self.assertIn("outputPower = outputRampDownStartPower", generator)
+        self.assertIn("(OUTPUT_RAMP_DOWN_TICKS - outputRampDownTicks)", generator)
+        self.assertIn("if (outputRampDownTicks >= OUTPUT_RAMP_DOWN_TICKS)", generator)
+        self.assertIn("outputPower = 0;", generator)
+        tick = generator[generator.index("public static void serverTick"):generator.index("private void advanceOutputRampDown")]
+        cooling = tick.index("generator.heatTicks = Math.max(0, generator.heatTicks - cooling);")
+        rundown = tick.index("if (generator.heatTicks == 0 && generator.outputPower > 0)")
+        self.assertGreater(rundown, cooling, "the 4-second rundown starts on the same tick cooling reaches 0%")
+
     def test_original_generator_and_pipe_textures_are_copied_into_generated_resources(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
