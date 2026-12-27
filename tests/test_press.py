@@ -231,7 +231,9 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("int getWidth() { return 3; }", entity)
         self.assertIn("int getHeight() { return 3; }", entity)
         self.assertIn("List<ItemStack> getItems()", entity)
+        self.assertIn("new ArrayList<>(getContainerSize())", entity)
         self.assertIn("items.add(getItem(slot))", entity)
+        self.assertIn("return items;", entity)
         self.assertNotIn("TransientCraftingContainer", entity)
 
     def test_energy_flow_is_one_way_generator_to_consumers_only(self):
