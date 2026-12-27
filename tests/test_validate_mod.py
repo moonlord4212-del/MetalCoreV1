@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -5,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations, validate_press_recipe_catalogue
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +61,20 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class PressRecipeCatalogueValidatorTests(unittest.TestCase):
+    def test_validator_accepts_machine_only_press_recipe_json(self):
+        path = "data/metalcore/recipes/press/tin_plate.json"
+        recipe = {
+            "type": "metalcore:press",
+            "ingredients": [{"item": "metalcore:tin_ingot"}] * 9,
+            "result": {"item": "metalcore:tin_plate", "count": 1},
+        }
+        with zipfile.ZipFile(self.jar, "w") as archive:
+            archive.writestr(path, json.dumps(recipe))
+            with zipfile.ZipFile(self.jar, "r") as readback:
+                self.assertEqual(validate_press_recipe_catalogue(readback, [path], expected_count=1), [])
 
 
 class AlloyCatalogueValidatorTests(unittest.TestCase):
