@@ -57,7 +57,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             'Component.literal("ВЫХОД")',
             "menu.getHeatPercent()",
             "menu.getOutputPerTick()",
-            "0xFFE6E9EB",
+            "0xFFFFFFFF",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, screen)
