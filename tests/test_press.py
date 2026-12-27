@@ -306,8 +306,8 @@ class ArconPressTests(unittest.TestCase):
     def test_energy_cable_network_traverses_only_loaded_cables_and_rear_connected_generators(self):
         cable_entity = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
         network = cable_entity[
-            cable_entity.index("private List<CoalGeneratorBlockEntity> connectedGenerators()"):
-            cable_entity.index("private final class NetworkEnergyStorage")
+            cable_entity.index("private NetworkSnapshot scanNetwork()"):
+            cable_entity.index("private List<CoalGeneratorBlockEntity> connectedGenerators()")
         ]
         self.assertIn("Queue<BlockPos> queue = new ArrayDeque<>();", network)
         self.assertIn("queue.add(worldPosition);", network)
