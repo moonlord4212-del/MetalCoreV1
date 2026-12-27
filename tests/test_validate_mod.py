@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations, validate_press_recipe_catalogue
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations, validate_press_recipe_catalogue, validate_recipe_sets
 
 
 class ValidateModTests(unittest.TestCase):
@@ -61,6 +61,21 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class RecipeSetValidatorTests(unittest.TestCase):
+    def test_validator_separates_vanilla_recipes_from_machine_only_alloy_recipes(self):
+        metals = [{"id": "tin", "dust": True}]
+        alloys = [{"id": "bronze"}]
+        vanilla = [
+            "tin_ore_smelting", "tin_raw_chunk_smelting", "tin_raw_chunk_blasting",
+            "tin_ingot_to_nuggets", "tin_nuggets_to_ingot", "tin_ingots_to_block",
+            "tin_block_to_ingots", "tin_dust", "coal_generator", "tin_helmet",
+        ]
+        press = ["tin_plate", "bronze_alloy", "bronze_alloy_plate"]
+        names = [f"data/metalcore/recipes/{name}.json" for name in vanilla]
+        names += [f"data/metalcore/recipes/press/{name}.json" for name in press]
+        self.assertEqual(validate_recipe_sets(names, metals, [], [], ["helmet"], alloys), [])
 
 
 class PressRecipeCatalogueValidatorTests(unittest.TestCase):
