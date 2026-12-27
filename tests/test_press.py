@@ -103,8 +103,8 @@ class ArconPressTests(unittest.TestCase):
 
     def test_press_screen_uses_supplied_panel_progress_and_energy_textures(self):
         screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
-        self.assertIn("PANEL_WIDTH=176", screen)
-        self.assertIn("PANEL_HEIGHT=86", screen)
+        self.assertIn("PANEL_WIDTH = 176", screen)
+        self.assertIn("PANEL_HEIGHT = 86", screen)
         self.assertIn("press_panel.png", screen)
         self.assertIn("press_arrow_full.png", screen)
         self.assertIn("press_energy_fill.png", screen)
