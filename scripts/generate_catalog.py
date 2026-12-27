@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil, re, math
+import json, colorsys, shutil
 from pathlib import Path
 from catalogue_validation import load_catalogue_entries, validate_catalogue_entry, validate_ore_properties
 from PIL import Image, ImageDraw
