@@ -48,6 +48,9 @@
 
 **Files:**
 - Create: `src/main/java/com/metalcore/PressBlockEntity.java`
+- Create: `src/main/java/com/metalcore/ModRecipes.java`
+- Create: `src/main/java/com/metalcore/PressRecipe.java`
+- Create: `src/main/java/com/metalcore/PressRecipeSerializer.java`
 - Modify: `src/main/java/com/metalcore/ModBlockEntities.java`
 - Modify: `src/main/java/com/metalcore/ModBlocks.java`
 - Modify: `scripts/generate_catalog.py`
