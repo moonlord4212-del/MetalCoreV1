@@ -276,6 +276,43 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("return items;", entity)
         self.assertNotIn("TransientCraftingContainer", entity)
 
+    def test_energy_cable_network_traverses_only_loaded_cables_and_rear_connected_generators(self):
+        cable_entity = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
+        network = cable_entity[
+            cable_entity.index("private List<CoalGeneratorBlockEntity> connectedGenerators()"):
+            cable_entity.index("private final class NetworkEnergyStorage")
+        ]
+        self.assertIn("Queue<BlockPos> queue = new ArrayDeque<>();", network)
+        self.assertIn("queue.add(worldPosition);", network)
+        self.assertIn("if (!level.hasChunkAt(next)) continue;", network)
+        self.assertIn("if (visited.add(next)) queue.add(next);", network)
+        self.assertIn("generator.isConnectedAtRear(cablePos)", network)
+
+    def test_energy_cable_storage_is_extract_only_and_never_feeds_generators_back(self):
+        cable_entity = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
+        generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        storage = cable_entity[
+            cable_entity.index("private final class NetworkEnergyStorage"):
+            cable_entity.index("public <T> LazyOptional<T> getCapability")
+        ]
+        self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", storage)
+        self.assertIn("generator.extractEnergy(remaining, simulate)", storage)
+        self.assertIn("remaining -= amount;", storage)
+        self.assertIn("canExtract() { return !connectedGenerators().isEmpty(); }", storage)
+        self.assertIn("canReceive() { return false; }", storage)
+        self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", generator)
+        self.assertIn("canReceive() { return false; }", generator)
+
+    def test_energy_cable_visual_connections_are_rear_only_for_generator_and_press(self):
+        cable = (JAVA / "EnergyCableBlock.java").read_text(encoding="utf-8")
+        generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("neighbor.getValue(CoalGeneratorBlock.FACING) == direction", cable)
+        self.assertIn("neighbor.getValue(PressBlock.FACING) == direction", cable)
+        self.assertIn("worldPosition.relative(rear)", generator)
+        self.assertIn("worldPosition.relative(rear)", press)
+        self.assertIn("generator.hasRearEnergyCable() ? generatedThisTick : 0", generator)
+
     def test_energy_flow_is_one_way_generator_to_consumers_only(self):
         generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
         cable = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
