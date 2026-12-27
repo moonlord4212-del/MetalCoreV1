@@ -26,7 +26,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
 
     private static final class FairAllocationState {
         private long gameTime = Long.MIN_VALUE;
-        private List<BlockPos> consumers = List.of();
+        private final Map<BlockPos, Integer> quotas = new HashMap<>();
         private final Set<BlockPos> served = new HashSet<>();
     }
 
@@ -109,24 +109,35 @@ public final class EnergyCableBlockEntity extends BlockEntity {
             if (allocation.gameTime != gameTime) {
                 allocation.gameTime = gameTime;
                 allocation.served.clear();
-                allocation.consumers = network.presses().stream()
+                allocation.quotas.clear();
+
+                List<BlockPos> consumers = network.presses().stream()
                         .filter(press -> press.getEnergyStored() < PressBlockEntity.ENERGY_CAPACITY)
                         .map(press -> press.getBlockPos().immutable())
                         .sorted()
                         .toList();
+                if (!consumers.isEmpty()) {
+                    int availableEnergy = network.generators().stream()
+                            .mapToInt(CoalGeneratorBlockEntity::getAvailableEnergy)
+                            .sum();
+                    int totalBudget = Math.min(availableEnergy,
+                            consumers.size() * PressBlockEntity.ENERGY_INPUT_PER_TICK);
+                    int baseShare = totalBudget / consumers.size();
+                    int remainder = totalBudget % consumers.size();
+                    int rotation = (int) Math.floorMod(gameTime, consumers.size());
+
+                    for (int priority = 0; priority < consumers.size(); priority++) {
+                        int consumerIndex = (rotation + priority) % consumers.size();
+                        int quota = baseShare + (priority < remainder ? 1 : 0);
+                        allocation.quotas.put(consumers.get(consumerIndex), quota);
+                    }
+                }
             }
 
             BlockPos consumerPos = pressPos.immutable();
-            if (!allocation.consumers.contains(consumerPos) || !allocation.served.add(consumerPos)) return 0;
+            if (!allocation.quotas.containsKey(consumerPos) || !allocation.served.add(consumerPos)) return 0;
 
-            int remainingConsumers = allocation.consumers.size() - allocation.served.size() + 1;
-            int availableEnergy = network.generators().stream()
-                    .mapToInt(CoalGeneratorBlockEntity::getAvailableEnergy)
-                    .sum();
-            if (remainingConsumers <= 0 || availableEnergy <= 0) return 0;
-
-            int fairShare = (availableEnergy + remainingConsumers - 1) / remainingConsumers;
-            int budget = Math.min(maxExtract, fairShare);
+            int budget = Math.min(maxExtract, allocation.quotas.get(consumerPos));
             return extractFromGenerators(network.generators(), budget);
         }
     }
