@@ -27,7 +27,8 @@ public final class ModItems {
   register("bolt",()->new BoltItem(new Item.Properties()));
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
-   if (!VANILLA_BASE_METALS.contains(m)) { register("raw_"+m+"_chunk"); register(m + "_ingot"); register(m+"_nugget"); }
+   boolean vanillaBase = VANILLA_BASE_METALS.contains(m);
+   if (!vanillaBase) { register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); }
    register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);
    register(m+"_helmet",()->new ArmorItem(armor,ArmorItem.Type.HELMET,new Item.Properties()));
