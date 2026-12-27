@@ -137,6 +137,15 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("energy", screen.lower())
         self.assertIn("MenuScreens.register(ModMenuTypes.PRESS", (JAVA / "ArconClientEvents.java").read_text(encoding="utf-8"))
 
+    def test_press_panel_texture_uses_its_actual_176_by_86_dimensions(self):
+        screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
+        self.assertIn(
+            "g.blit(PANEL, leftPos, topPos, 0, 0, PANEL_WIDTH, PANEL_HEIGHT, PANEL_WIDTH, PANEL_HEIGHT);",
+            screen,
+        )
+        self.assertIn("PANEL_WIDTH = 176", screen)
+        self.assertIn("PANEL_HEIGHT = 86", screen)
+
     def test_press_gui_is_scaled_to_60_percent_and_pointer_coordinates_are_remapped(self):
         screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
         self.assertIn("GUI_SCALE = 0.60F", screen)
