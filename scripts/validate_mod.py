@@ -167,6 +167,28 @@ def validate_localizations(en, ru, required_keys):
                 errors.append("EN/RU format placeholders differ: "+key)
     return errors
 
+def expected_texture_size(name, claude_texture_dimensions):
+    if name in claude_texture_dimensions:
+        return claude_texture_dimensions[name]
+    if "/textures/models/armor/" in name:
+        return (64, 32)
+    if "/textures/mob_effect/" in name:
+        return (18, 18)
+    if name.endswith("/textures/item/ak47.png") or name.endswith("/textures/block/press_front.png"):
+        return (32, 32)
+    if name.endswith("/textures/block/press_front_on.png"):
+        return (32, 256)
+    if name.endswith("/textures/block/press_top_on.png"):
+        return (16, 128)
+    if name.endswith("/textures/gui/press_panel.png"):
+        return (176, 86)
+    if name.endswith("/textures/gui/press_arrow_full.png"):
+        return (22, 15)
+    if name.endswith("/textures/gui/press_energy_fill.png"):
+        return (8, 53)
+    return (16, 16)
+
+
 def validate(jar):
     jar=Path(jar); errors=[]
     if not jar.is_file(): return [f"JAR not found: {jar}"]
@@ -178,7 +200,7 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/PressBlock.class","com/metalcore/PressBlockEntity.class","com/metalcore/PressMenu.class","com/metalcore/PressScreen.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/block/press.json","assets/metalcore/models/item/press.json","assets/metalcore/blockstates/press.json","assets/metalcore/textures/block/press_front.png","assets/metalcore/textures/block/press_back.png","assets/metalcore/textures/block/press_side.png","assets/metalcore/textures/block/press_top.png","assets/metalcore/textures/gui/press_panel.png","assets/metalcore/textures/gui/press_arrow_full.png","assets/metalcore/textures/gui/press_energy_fill.png","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/PressBlock.class","com/metalcore/PressBlockEntity.class","com/metalcore/PressMenu.class","com/metalcore/PressScreen.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/block/press.json","assets/metalcore/models/block/press_on.json","assets/metalcore/models/item/press.json","assets/metalcore/blockstates/press.json","assets/metalcore/textures/block/press_front.png","assets/metalcore/textures/block/press_back.png","assets/metalcore/textures/block/press_side.png","assets/metalcore/textures/block/press_top.png","assets/metalcore/textures/block/press_front_on.png","assets/metalcore/textures/block/press_front_on.png.mcmeta","assets/metalcore/textures/block/press_top_on.png","assets/metalcore/textures/block/press_top_on.png.mcmeta","assets/metalcore/textures/gui/press_panel.png","assets/metalcore/textures/gui/press_arrow_full.png","assets/metalcore/textures/gui/press_energy_fill.png","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
@@ -645,27 +667,25 @@ def validate(jar):
                     errors.append("Claude "+key+" archive SHA-256 does not match the approved source")
         except Exception as e:
             errors.append("missing or invalid Claude texture manifest: "+str(e))
+        expected_press_animation_metadata = {
+            "assets/metalcore/textures/block/press_front_on.png.mcmeta":
+                {"animation": {"frametime": 3, "interpolate": True}},
+            "assets/metalcore/textures/block/press_top_on.png.mcmeta":
+                {"animation": {"frametime": 3, "interpolate": False}},
+        }
+        for metadata_path, expected_metadata in expected_press_animation_metadata.items():
+            try:
+                actual_metadata=json.loads(z.read(metadata_path).decode("utf-8"))
+                if actual_metadata != expected_metadata:
+                    errors.append("press animation metadata differs from approved source: "+metadata_path)
+            except Exception as e:
+                errors.append("invalid press animation metadata "+metadata_path+": "+str(e))
         # Inventory, ore, dust and tool sprites are 16x16; storage blocks are 32x32.
         for n in names:
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    if n in claude_texture_dimensions:
-                        expected_size=claude_texture_dimensions[n]
-                    elif "/textures/models/armor/" in n:
-                        expected_size=(64,32)
-                    elif "/textures/mob_effect/" in n:
-                        expected_size=(18,18)
-                    elif n.endswith("/textures/item/ak47.png") or n.endswith("/textures/block/press_front.png"):
-                        expected_size=(32,32)
-                    elif n.endswith("/textures/gui/press_panel.png"):
-                        expected_size=(176,86)
-                    elif n.endswith("/textures/gui/press_arrow_full.png"):
-                        expected_size=(22,15)
-                    elif n.endswith("/textures/gui/press_energy_fill.png"):
-                        expected_size=(8,53)
-                    else:
-                        expected_size=(16,16)
+                    expected_size=expected_texture_size(n,claude_texture_dimensions)
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
                     if n.endswith("/textures/item/ak47.png"):
