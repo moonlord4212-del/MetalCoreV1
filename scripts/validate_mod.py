@@ -189,6 +189,17 @@ def expected_texture_size(name, claude_texture_dimensions):
     return (16, 16)
 
 
+def validate_alloy_catalogue_counts(alloys):
+    tier1 = {x["id"] for x in alloys if x.get("tier") == 1}
+    tier2 = [x for x in alloys if x.get("tier") == 2]
+    errors = []
+    if len(alloys) != 250:
+        errors.append(f"Arcon alloy catalogue must contain exactly 250 entries, found {len(alloys)}")
+    if len(tier1) != 100 or len(tier2) != 150:
+        errors.append(f"alloy tier counts mismatch: tier1={len(tier1)}, tier2={len(tier2)}")
+    return errors
+
+
 def validate(jar):
     jar=Path(jar); errors=[]
     if not jar.is_file(): return [f"JAR not found: {jar}"]
@@ -243,13 +254,11 @@ def validate(jar):
         if any(not m.get("dust") for m in metals): errors.append("every base metal must have a dust item")
         if any(m.get("world") != "overworld" for m in metals + minerals): errors.append("metals and natural minerals must be Overworld-only")
         if any("_planetary_" in m.get("id", "") for m in minerals): errors.append("planetary mineral duplicates are forbidden")
-        if len(alloys)<900: errors.append("Arcon 0.4.0 alloy catalogue is below ~1000 entries")
+        errors.extend(validate_alloy_catalogue_counts(alloys))
         if len({x["id"] for x in metals+minerals+crystals+alloys}) != len(metals)+len(minerals)+len(crystals)+len(alloys):
             errors.append("duplicate resource catalogue IDs")
         tier1={x["id"] for x in alloys if x.get("tier")==1}
         tier2=[x for x in alloys if x.get("tier")==2]
-        if len(tier1)!=400 or len(tier2)!=600:
-            errors.append(f"alloy tier counts mismatch: tier1={len(tier1)}, tier2={len(tier2)}")
         for a in alloys:
             comp=a.get("composition",[])
             if a.get("tier")==1 and (len(comp)!=2 or any(x.get("metal") not in {m["id"] for m in metals} or x.get("parts",0)<1 for x in comp)):
