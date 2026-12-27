@@ -232,7 +232,7 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
         if (!worldPosition.relative(getBlockState().getValue(CoalGeneratorBlock.FACING).getOpposite()).equals(cablePos)) {
             return false;
         }
-        return level != null && level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get());
+        return level != null && level.getBlockState(cablePos).is(ModBlocks.ENERGY_CABLE.get());
     }
 
     public int extractEnergy(int maxExtract, boolean simulate) {
