@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 public final class PressScreen extends AbstractContainerScreen<PressMenu> {
     private static final int PANEL_WIDTH = 176;
     private static final int PANEL_HEIGHT = 86;
-    private static final float GUI_SCALE = 0.60F;
+    private static final float GUI_SCALE = 0.72F;
     private static final ResourceLocation PANEL = new ResourceLocation(MetalCore.MOD_ID, "textures/gui/press_panel.png");
     private static final ResourceLocation ARROW = new ResourceLocation(MetalCore.MOD_ID, "textures/gui/press_arrow_full.png");
     private static final ResourceLocation ENERGY = new ResourceLocation(MetalCore.MOD_ID, "textures/gui/press_energy_fill.png");
@@ -19,6 +19,7 @@ public final class PressScreen extends AbstractContainerScreen<PressMenu> {
         super(menu, inv, title);
         imageWidth = PANEL_WIDTH;
         imageHeight = 182;
+        inventoryLabelX = 8;
         inventoryLabelY = 92;
     }
 
@@ -75,6 +76,6 @@ public final class PressScreen extends AbstractContainerScreen<PressMenu> {
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, Component.translatable("container.inventory"),
-                inventoryLabelX, inventoryLabelY, 0xFF202020, false);
+                8, 92, 0xFF30343A, false);
     }
 }

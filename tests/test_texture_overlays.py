@@ -1,0 +1,60 @@
+import hashlib
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import generate_catalog
+from texture_overlays import apply_texture_overlays
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TextureOverlayTests(unittest.TestCase):
+    def test_real_archives_overlay_all_599_textures_byte_for_byte(self):
+        catalogue = generate_catalog.make_catalog()
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            report = apply_texture_overlays(
+                ROOT / "assets/texture_packs/arcon_pressed.zip",
+                ROOT / "assets/texture_packs/ARCON_SPLAVY_250.zip",
+                output,
+                catalogue["metals"],
+                catalogue["alloys"],
+            )
+            self.assertEqual(report["pressed_metal_textures"], 99)
+            self.assertEqual(report["alloy_source_textures"], 250)
+            self.assertEqual(report["alloy_item_textures"], 250)
+            self.assertEqual(report["alloy_plate_textures"], 250)
+            self.assertTrue(report["textures_preserved_byte_for_byte"])
+
+            with zipfile.ZipFile(ROOT / "assets/texture_packs/arcon_pressed.zip") as archive:
+                for name in archive.namelist():
+                    self.assertEqual(
+                        (output / "assets/metalcore/textures/item" / name).read_bytes(),
+                        archive.read(name),
+                    )
+
+            with zipfile.ZipFile(ROOT / "assets/texture_packs/ARCON_SPLAVY_250.zip") as archive:
+                from texture_overlays import _build_alloy_mapping
+                mapping = _build_alloy_mapping(
+                    archive.read("spisok.txt").decode("utf-8"),
+                    catalogue["metals"],
+                    catalogue["alloys"],
+                )
+                for source_name, registry_id in mapping.items():
+                    source = archive.read(source_name)
+                    for suffix in ("_alloy.png", "_alloy_plate.png"):
+                        target = output / "assets/metalcore/textures/item" / f"{registry_id}{suffix}"
+                        self.assertEqual(target.read_bytes(), source)
+                        self.assertEqual(
+                            hashlib.sha256(target.read_bytes()).hexdigest(),
+                            hashlib.sha256(source).hexdigest(),
+                        )
+
+
+if __name__ == "__main__":
+    unittest.main()

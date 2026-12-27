@@ -9,12 +9,12 @@ public final class CoalGeneratorScreen extends AbstractContainerScreen<CoalGener
     private static final int PANEL_WIDTH = 176;
     private static final int PANEL_HEIGHT = 78;
 
-    private static final int PANEL_BASE = 0xFF090B0E;
-    private static final int PANEL_SURFACE = 0xFF141820;
-    private static final int PANEL_INSET = 0xFF0D1117;
-    private static final int PANEL_EDGE = 0xFF303640;
-    private static final int PANEL_ACCENT = 0xFF5A456F;
-    private static final int TEXT_MAIN = 0xFFE6E9EB;
+    private static final int PANEL_BASE = 0xFF07080B;
+    private static final int PANEL_SURFACE = 0xFF10131A;
+    private static final int PANEL_INSET = 0xFF0A0D12;
+    private static final int PANEL_EDGE = 0xFF3B3446;
+    private static final int PANEL_ACCENT = 0xFF80619A;
+    private static final int TEXT_MAIN = 0xFFFFFFFF;
     private static final int TEXT_MUTED = 0xFF9AA3AE;
     private static final int HEAT_COLOR = 0xFFFF9A35;
     private static final int OUTPUT_COLOR = 0xFFFFD84A;
@@ -38,47 +38,36 @@ public final class CoalGeneratorScreen extends AbstractContainerScreen<CoalGener
         graphics.fill(x + 2, y + PANEL_HEIGHT - 3, x + PANEL_WIDTH - 2, y + PANEL_HEIGHT - 2, PANEL_BASE);
         graphics.fill(x + 81, y + 8, x + 82, y + 70, PANEL_EDGE);
 
-        // Separate recessed status cards keep the readouts visually distinct.
+        // Two compact readout cards mirror the approved fuel / heat / output layout.
         graphics.fill(x + 86, y + 8, x + 168, y + 36, PANEL_INSET);
         graphics.fill(x + 86, y + 42, x + 168, y + 70, PANEL_INSET);
         graphics.fill(x + 86, y + 8, x + 88, y + 36, PANEL_ACCENT);
         graphics.fill(x + 86, y + 42, x + 88, y + 70, PANEL_ACCENT);
+        graphics.fill(x + 88, y + 8, x + 168, y + 9, PANEL_EDGE);
+        graphics.fill(x + 88, y + 69, x + 168, y + 70, PANEL_EDGE);
 
-        // One recessed fuel slot on the left.
-        graphics.drawString(font, Component.literal("ТОПЛИВО"), x + 22, y + 15, TEXT_MUTED, false);
+        // One recessed fuel slot on the left; no additional controls or slots.
+        graphics.drawString(font, Component.literal("ТОПЛИВО"), x + 22, y + 15, TEXT_MAIN, false);
         graphics.fill(x + 29, y + 28, x + 49, y + 48, PANEL_BASE);
         graphics.fill(x + 30, y + 29, x + 48, y + 47, PANEL_INSET);
         graphics.fill(x + 30, y + 29, x + 48, y + 30, PANEL_EDGE);
         graphics.fill(x + 30, y + 46, x + 48, y + 47, PANEL_EDGE);
 
-        // Heat: crisp flame, live percentage and a 0–100% bar.
+        // Heat: flame icon and the live 0–100% value.
         drawFire(graphics, x + 92, y + 15);
-        graphics.drawString(font, Component.literal("ТЕПЛО"), x + 107, y + 10, TEXT_MUTED, false);
-        graphics.drawString(font, Component.literal(menu.getHeatPercent() + "%"), x + 107, y + 19, TEXT_MAIN, false);
-        drawProgressBar(graphics, x + 107, y + 30, 54, 4, menu.getHeatPercent(), 100, HEAT_COLOR);
+        graphics.drawString(font, Component.literal("ТЕПЛО"), x + 107, y + 11, TEXT_MUTED, false);
+        graphics.drawString(font, Component.literal(menu.getHeatPercent() + "%"), x + 107, y + 21, TEXT_MAIN, false);
 
-        // Output: crisp lightning, live FE/s and a bar against the 560 FE/s ceiling.
+        // Output: lightning icon and live generated power, not stored energy.
         drawLightning(graphics, x + 92, y + 48);
-        graphics.drawString(font, Component.literal("ВЫХОД"), x + 107, y + 44, TEXT_MUTED, false);
-        graphics.drawString(font, Component.literal(menu.getOutputPerTick() + " FE/s"), x + 107, y + 53, TEXT_MAIN, false);
-        drawProgressBar(graphics, x + 107, y + 64, 54, 4, menu.getOutputPerTick(), 560, OUTPUT_COLOR);
+        graphics.drawString(font, Component.literal("ВЫХОД"), x + 107, y + 45, TEXT_MUTED, false);
+        graphics.drawString(font, Component.literal(menu.getOutputPerTick() + " FE/s"), x + 107, y + 55, TEXT_MAIN, false);
 
         // Recessed inventory backing is local to this screen; slot rendering remains vanilla.
         graphics.fill(x, y + PANEL_HEIGHT, x + PANEL_WIDTH, y + imageHeight, PANEL_BASE);
         graphics.fill(x + 1, y + PANEL_HEIGHT + 1, x + PANEL_WIDTH - 1, y + imageHeight - 1, PANEL_SURFACE);
         graphics.fill(x + 2, y + PANEL_HEIGHT + 2, x + PANEL_WIDTH - 2, y + PANEL_HEIGHT + 3, PANEL_ACCENT);
         graphics.fill(x + 2, y + imageHeight - 3, x + PANEL_WIDTH - 2, y + imageHeight - 2, PANEL_BASE);
-    }
-
-    private static void drawProgressBar(GuiGraphics graphics, int x, int y, int width, int height,
-                                        int value, int maximum, int fillColor) {
-        graphics.fill(x, y, x + width, y + height, PANEL_EDGE);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, PANEL_BASE);
-        int clamped = Math.max(0, Math.min(value, maximum));
-        int fillWidth = maximum <= 0 ? 0 : (width - 2) * clamped / maximum;
-        if (fillWidth > 0) {
-            graphics.fill(x + 1, y + 1, x + 1 + fillWidth, y + height - 1, fillColor);
-        }
     }
 
     private static void drawFire(GuiGraphics graphics, int x, int y) {

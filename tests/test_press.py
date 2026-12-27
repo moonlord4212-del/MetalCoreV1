@@ -147,9 +147,9 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("PANEL_WIDTH = 176", screen)
         self.assertIn("PANEL_HEIGHT = 86", screen)
 
-    def test_press_gui_is_scaled_to_60_percent_and_pointer_coordinates_are_remapped(self):
+    def test_press_gui_is_scaled_to_72_percent_and_pointer_coordinates_are_remapped(self):
         screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
-        self.assertIn("GUI_SCALE = 0.60F", screen)
+        self.assertIn("GUI_SCALE = 0.72F", screen)
         self.assertIn("graphics.pose().scale(GUI_SCALE, GUI_SCALE, 1.0F)", screen)
         self.assertIn("toLogicalX(mouseX)", screen)
         self.assertIn("toLogicalY(mouseY)", screen)
@@ -160,6 +160,9 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("dragY / GUI_SCALE", screen)
         self.assertIn("imageWidth = PANEL_WIDTH", screen)
         self.assertIn("imageHeight = 182", screen)
+        self.assertIn("inventoryLabelX = 8", screen)
+        self.assertIn("inventoryLabelY = 92", screen)
+        self.assertIn("8, 92, 0xFF30343A", screen)
         self.assertIn("new SlotItemHandler(press.getInventory()", (JAVA / "PressMenu.java").read_text(encoding="utf-8"))
 
     def test_energy_cable_connects_to_press_only_at_its_rear_face(self):

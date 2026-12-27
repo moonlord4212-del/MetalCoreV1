@@ -176,6 +176,12 @@ def expected_texture_size(name, claude_texture_dimensions):
         return (18, 18)
     if name.endswith("/textures/item/ak47.png") or name.endswith("/textures/block/press_front.png"):
         return (32, 32)
+    # User-supplied pressed-metal and alloy inventory sprites are intentionally 32x32.
+    # Preserve the source PNG bytes; do not resize them to the legacy 16x16 convention.
+    if "/textures/item/" in name:
+        filename = name.rsplit("/", 1)[-1]
+        if filename.endswith("_plate.png") or filename.endswith("_alloy.png") or filename.endswith("_alloy_plate.png"):
+            return (32, 32)
     if name.endswith("/textures/block/press_front_on.png"):
         return (32, 256)
     if name.endswith("/textures/block/press_top_on.png"):
