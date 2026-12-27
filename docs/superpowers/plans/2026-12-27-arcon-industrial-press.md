@@ -35,12 +35,13 @@
 - Modify: `src/main/java/com/metalcore/ModBlocks.java`
 - Modify: `src/main/java/com/metalcore/ModCreativeTabs.java`
 - Modify: `scripts/generate_catalog.py`
-- Add: `assets/reference/industrial/press_front.png`, `press_back.png`, `press_side.png`, `press_top.png`
+- Add/replace: `assets/reference/industrial/press_front.png`, `press_back.png`, `press_side.png`, `press_top.png`, `press_front_on.png`, `press_top_on.png`, `press_front_on.png.mcmeta`, `press_top_on.png.mcmeta`
 - Test: `tests/test_press.py`
 
 - [ ] Add failing tests for registry/tab membership, placement facing, and exact source texture preservation.
 - [ ] Run the targeted tests and verify the failures are due to missing press support.
 - [ ] Implement block registration and generated cube models/blockstates with correct front/back/top/side textures.
+- [ ] Add a synchronized `lit` blockstate: static art while idle; supplied animated front/top sprite sheets while processing.
 - [ ] Run the targeted tests and full Python suite.
 
 ### Task 2: Server-authoritative press machine, energy buffer and recipe processing
@@ -66,7 +67,7 @@
 - Modify: `src/main/java/com/metalcore/ModMenuTypes.java`
 - Modify: `src/main/java/com/metalcore/ArconClientEvents.java`
 - Modify: `scripts/generate_catalog.py`
-- Add: `assets/reference/industrial/press_panel.png`, `press_arrow_full.png`, `press_energy_fill.png`
+- Add/replace: `assets/reference/industrial/press_panel.png`, `press_arrow_full.png`, `press_energy_fill.png`
 - Test: `tests/test_press.py`
 
 - [ ] Add failing tests for all slot coordinates, panel dimensions, progress direction, energy-fill direction and client screen registration.
