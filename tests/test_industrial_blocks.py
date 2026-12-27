@@ -78,8 +78,8 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             "getOpposite()", "ForgeCapabilities.ENERGY",
             "generator.heatCooldownRemainder += HEAT_UP_TICKS",
             "generator.outputRampUpRemainder += MAX_OUTPUT_POWER",
-            "generator.outputRampDownStartPower = generator.outputPower",
-            "generator.outputPower = generator.outputRampDownStartPower",
+            "outputRampDownStartPower = outputPower",
+            "outputPower = outputRampDownStartPower",
             "generator.hasRearEnergyCable() ? generatedThisTick : 0",
             'tag.putInt("GeneratorLogicVersion", OUTPUT_RAMP_DOWN_NBT_VERSION)',
         ):
@@ -87,9 +87,9 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
                 self.assertIn(expected, generator)
 
         self.assertLess(
-            generator.index("else if (generator.heatTicks > 0)"),
-            generator.index("else if (generator.outputPower > 0)"),
-            "output rundown must begin only after heat has reached zero",
+            generator.index("generator.heatTicks = Math.max(0, generator.heatTicks - cooling);"),
+            generator.index("if (generator.heatTicks == 0 && generator.outputPower > 0)"),
+            "output rundown must begin on the tick heat reaches zero",
         )
         self.assertNotIn(
             "&& cableConnected",
