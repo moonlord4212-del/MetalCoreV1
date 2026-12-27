@@ -31,7 +31,7 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ingot").get()))
             .displayItems((p, o) -> {
                 // Keep all ingots together, followed by all nuggets; plates remain outside this tab.
-                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_ingot").get());
+                for (String m : GeneratedCatalog.METALS) { if (!java.util.Set.of("iron", "copper", "gold").contains(m)) o.accept(ModItems.get(m + "_ingot").get()); }
                 for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());
             }).build());
 
