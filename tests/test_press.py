@@ -132,6 +132,22 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn('ModItems.get("press")', industrial)
 
 
+    def test_press_uses_a_dedicated_machine_only_recipe_type(self):
+        recipes = (JAVA / "ModRecipes.java").read_text(encoding="utf-8")
+        recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
+        serializer = (JAVA / "PressRecipeSerializer.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        main = (JAVA / "MetalCore.java").read_text(encoding="utf-8")
+        self.assertIn("RecipeType<PressRecipe>", recipes)
+        self.assertIn("RecipeSerializer<PressRecipe>", recipes)
+        self.assertIn("implements CraftingRecipe", recipe)
+        self.assertIn("Ingredient.fromJson", serializer)
+        self.assertIn("CraftingHelper.getItemStack", serializer)
+        self.assertIn("ModRecipes.PRESS.get()", entity)
+        self.assertNotIn("RecipeType.CRAFTING", entity)
+        self.assertIn("ModRecipes.RECIPE_TYPES.register(modBus)", main)
+        self.assertIn("ModRecipes.RECIPE_SERIALIZERS.register(modBus)", main)
+
     def test_press_output_slot_rejects_external_item_insertion(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
