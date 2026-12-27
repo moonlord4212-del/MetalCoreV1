@@ -394,7 +394,7 @@ def load_mineral_catalogue(path=None):
         unknown = sorted(set(payload) - {"schema_version", "catalogue", "entries"})
         missing = sorted({"schema_version", "catalogue", "entries"} - set(payload))
         raise ValueError(f"invalid mineral catalogue {path}: unknown fields={unknown}, missing fields={missing}")
-    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 2:
         raise ValueError(f"invalid mineral catalogue {path}: unsupported schema_version {payload['schema_version']!r}")
     if payload["catalogue"] != "mineral_dusts":
         raise ValueError(f"invalid mineral catalogue {path}: catalogue must be 'mineral_dusts'")
