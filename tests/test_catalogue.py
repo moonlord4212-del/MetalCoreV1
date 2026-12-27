@@ -76,12 +76,14 @@ class Arcon052CatalogueTests(unittest.TestCase):
         alloys = self.catalogue["alloys"]
         first = [a for a in alloys if a["tier"] == 1]
         second = [a for a in alloys if a["tier"] == 2]
-        self.assertEqual(len(first), 400)
-        self.assertEqual(len(second), 600)
+        self.assertEqual(len(first), 100)
+        self.assertEqual(len(second), 150)
         first_ids = {a["id"] for a in first}
         base_ids = {m["id"] for m in self.catalogue["metals"]}
         used_base_ids = {x["metal"] for alloy in first for x in alloy["composition"]}
         self.assertEqual(used_base_ids, {m["id"] for m in self.catalogue["metals"][:90]})
+        unordered_pairs = [tuple(sorted(x["metal"] for x in alloy["composition"])) for alloy in first]
+        self.assertEqual(len(unordered_pairs), len(set(unordered_pairs)))
         first_by_id = {a["id"]: a for a in first}
         for alloy in first:
             self.assertEqual(len(alloy["composition"]), 2)
@@ -93,6 +95,47 @@ class Arcon052CatalogueTests(unittest.TestCase):
             left = {x["metal"] for x in first_by_id[alloy["composition"][0]["alloy"]]["composition"]}
             right = {x["metal"] for x in first_by_id[alloy["composition"][1]["alloy"]]["composition"]}
             self.assertTrue(left.intersection(right))
+
+    def test_plate_costs_follow_ore_frequency_and_generate_press_recipes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            by_frequency = sorted(self.catalogue["metals"],
+                                  key=lambda m: (-(m["attempts"] / m["rarity"]), m["id"]))
+            expected = {m["id"]: (9 if i < 33 else 6 if i < 66 else 3)
+                        for i, m in enumerate(by_frequency)}
+            for metal in self.catalogue["metals"]:
+                ident = metal["id"]
+                self.assertEqual(metal["plate_ingot_cost"], expected[ident])
+                path = output / "data/metalcore/recipes" / f"{ident}_plate.json"
+                recipe = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
+                self.assertEqual(len(recipe["ingredients"]), expected[ident])
+                self.assertTrue(all(x == {"item": f"metalcore:{ident}_ingot"}
+                                    for x in recipe["ingredients"]))
+                self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_plate", "count": 1})
+
+    def test_all_250_alloy_press_recipes_and_alloy_plate_recipes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            with patch.object(generate_catalog, "OUT", output):
+                generate_catalog.gen_resources(self.catalogue)
+            first = {a["id"]: a for a in self.catalogue["alloys"] if a["tier"] == 1}
+            for alloy in self.catalogue["alloys"]:
+                ident = alloy["id"]
+                recipe = json.loads((output / "data/metalcore/recipes" / f"{ident}_alloy.json").read_text(encoding="utf-8"))
+                self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
+                self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_alloy", "count": 1})
+                self.assertEqual(len(recipe["ingredients"]), 6)
+                if alloy["tier"] == 1:
+                    expected = [f"metalcore:{x['metal']}_plate" for x in alloy["composition"] for _ in range(3)]
+                else:
+                    expected = [f"metalcore:{x['alloy']}_alloy_plate" for x in alloy["composition"] for _ in range(3)]
+                self.assertEqual(sorted(x["item"] for x in recipe["ingredients"]), sorted(expected))
+                plate = json.loads((output / "data/metalcore/recipes" / f"{ident}_alloy_plate.json").read_text(encoding="utf-8"))
+                self.assertEqual(plate["ingredients"], [{"item": f"metalcore:{ident}_alloy"}])
+                self.assertEqual(plate["result"], {"item": f"metalcore:{ident}_alloy_plate", "count": 1})
 
     def test_all_resource_ids_are_unique(self):
         ids = [x["id"] for group in ("metals", "mineral_dusts", "crystals", "alloys") for x in self.catalogue[group]]
