@@ -72,10 +72,19 @@ public final class PressRecipe implements CraftingRecipe {
             }
         }
 
-        // Every occupied input slot must contribute to the recipe. Extra
-        // quantity in a contributing stack is allowed and remains in the slot.
+        // Occupied slots may contain extra items of a recipe ingredient;
+        // incompatible items must never be silently ignored by the machine.
         for (int slot = 0; slot < container.getContainerSize(); slot++) {
-            if (!container.getItem(slot).isEmpty() && consumption[slot] == 0) return null;
+            ItemStack stack = container.getItem(slot);
+            if (stack.isEmpty()) continue;
+            boolean compatible = false;
+            for (Ingredient ingredient : ingredients) {
+                if (ingredient.test(stack)) {
+                    compatible = true;
+                    break;
+                }
+            }
+            if (!compatible) return null;
         }
         return consumption;
     }
