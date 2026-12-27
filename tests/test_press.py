@@ -184,6 +184,11 @@ class ArconPressTests(unittest.TestCase):
                     self.assertEqual(len(plate_recipe["ingredients"]), 1)
                     self.assertEqual(plate_recipe["ingredients"][0],
                                      {"item": "metalcore:" + alloy["id"] + "_alloy"})
+                    for suffix in ("_alloy", "_alloy_plate"):
+                        self.assertTrue((generate_catalog.OUT / "assets/metalcore/models/item" /
+                                         (alloy["id"] + suffix + ".json")).is_file())
+                        self.assertTrue((generate_catalog.OUT / "assets/metalcore/textures/item" /
+                                         (alloy["id"] + suffix + ".png")).is_file())
 
                     if alloy["tier"] == 1:
                         expected = []
@@ -196,6 +201,12 @@ class ArconPressTests(unittest.TestCase):
                     self.assertCountEqual(alloy_recipe["ingredients"], expected)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+    def test_alloy_items_and_plates_are_registered_and_displayed_in_the_alloys_tab(self):
+        items = (JAVA / "ModItems.java").read_text(encoding="utf-8")
+        tabs = (JAVA / "ModCreativeTabs.java").read_text(encoding="utf-8")
+        self.assertIn('register(m+"_alloy"); register(m+"_alloy_plate");', items)
+        self.assertIn('o.accept(ModItems.get(id + "_alloy_plate").get())', tabs)
 
     def test_press_recipe_matching_supports_multiple_items_per_input_slot(self):
         recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
