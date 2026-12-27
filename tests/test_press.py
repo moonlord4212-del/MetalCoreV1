@@ -1,4 +1,6 @@
 import hashlib
+import json
+import struct
 import unittest
 from pathlib import Path
 
@@ -28,6 +30,16 @@ class ArconPressTests(unittest.TestCase):
                 path = ASSETS / name
                 self.assertTrue(path.is_file(), f"missing supplied press asset: {name}")
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected_hash)
+        panel_size = struct.unpack(">II", (ASSETS / "press_panel.png").read_bytes()[16:24])
+        front_size = struct.unpack(">II", (ASSETS / "press_front_on.png").read_bytes()[16:24])
+        top_size = struct.unpack(">II", (ASSETS / "press_top_on.png").read_bytes()[16:24])
+        self.assertEqual(panel_size, (176, 86))
+        self.assertEqual(front_size, (32, 256))
+        self.assertEqual(top_size, (16, 128))
+        self.assertEqual(json.loads((ASSETS / "press_front_on.png.mcmeta").read_text())["animation"],
+                         {"frametime": 3, "interpolate": True})
+        self.assertEqual(json.loads((ASSETS / "press_top_on.png.mcmeta").read_text())["animation"],
+                         {"frametime": 3, "interpolate": False})
 
     def test_updated_press_animation_assets_are_generated_and_lit_state_uses_them(self):
         generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
