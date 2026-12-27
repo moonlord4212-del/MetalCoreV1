@@ -208,5 +208,13 @@ class ArconCreativeInventoryTests(unittest.TestCase):
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
 
+    def test_vanilla_iron_copper_gold_ingots_are_not_registered_by_arcon(self):
+        for ident in ("iron", "copper", "gold"):
+            with self.subTest(metal=ident):
+                self.assertIn(f'if (!java.util.Set.of("iron", "copper", "gold").contains(m)) register(m+"_ingot");', self.items)
+                self.assertNotIn(f'register("{ident}_ingot")', self.items)
+                self.assertNotIn(f'ModItems.get("{ident}_ingot")', self.tabs)
+
+
 if __name__ == "__main__":
     unittest.main()
