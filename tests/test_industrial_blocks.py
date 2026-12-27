@@ -44,28 +44,21 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
-    def test_generator_gui_uses_vanilla_font_black_text_and_localized_labels(self):
+    def test_generator_gui_is_custom_compact_panel_with_fuel_time_and_live_output(self):
         screen = (ROOT / "src/main/java/com/metalcore/CoalGeneratorScreen.java").read_text(encoding="utf-8")
-        self.assertIn("drawString(font", screen)
-        self.assertIn("0x000000", screen)
-        self.assertIn("screen.metalcore.coal_generator.heat", screen)
-        self.assertIn("screen.metalcore.coal_generator.output", screen)
-
-        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
-        try:
-            with tempfile.TemporaryDirectory() as temp:
-                root = Path(temp)
-                generate_catalog.OUT = root / "resources"
-                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
-                generate_catalog.gen_resources(generate_catalog.make_catalog())
-                en = json.loads((generate_catalog.OUT / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
-                ru = json.loads((generate_catalog.OUT / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
-                self.assertEqual(en["screen.metalcore.coal_generator.heat"], "Heat: %s%%")
-                self.assertEqual(ru["screen.metalcore.coal_generator.heat"], "Нагрев: %s%%")
-                self.assertEqual(en["screen.metalcore.coal_generator.output"], "Output: %s FE/s")
-                self.assertEqual(ru["screen.metalcore.coal_generator.output"], "Выработка: %s FE/с")
-        finally:
-            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+        menu = (ROOT / "src/main/java/com/metalcore/CoalGeneratorMenu.java").read_text(encoding="utf-8")
+        self.assertNotIn("minecraft:textures/gui/container/furnace.png", screen)
+        self.assertIn("PANEL_WIDTH = 176", screen)
+        self.assertIn("PANEL_HEIGHT = 78", screen)
+        self.assertIn("drawFire(graphics", screen)
+        self.assertIn("drawLightning(graphics", screen)
+        self.assertIn("menu.getBurnTimeDisplay()", screen)
+        self.assertIn("menu.getOutputPerTick() + \" FE/s\"", screen)
+        self.assertIn("getBurnTicksRemaining() { return data.get(1); }", menu)
+        self.assertIn("getOutputPerTick() { return data.get(3) * 20; }", menu)
+        self.assertIn("new SlotItemHandler(generator.getFuelHandler(), 0, 31, 30)", menu)
+        self.assertIn("102 + row * 18", menu)
+        self.assertIn("8 + column * 18, 160", menu)
 
     def test_generator_runtime_contract_has_fuel_heat_rear_output_and_networked_cable(self):
         generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
