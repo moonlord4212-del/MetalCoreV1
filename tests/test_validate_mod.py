@@ -71,9 +71,11 @@ class PressRecipeCatalogueValidatorTests(unittest.TestCase):
             "ingredients": [{"item": "metalcore:tin_ingot"}] * 9,
             "result": {"item": "metalcore:tin_plate", "count": 1},
         }
-        with zipfile.ZipFile(self.jar, "w") as archive:
-            archive.writestr(path, json.dumps(recipe))
-            with zipfile.ZipFile(self.jar, "r") as readback:
+        with tempfile.TemporaryDirectory() as temp:
+            jar_path = Path(temp) / "press-recipes.jar"
+            with zipfile.ZipFile(jar_path, "w") as archive:
+                archive.writestr(path, json.dumps(recipe))
+            with zipfile.ZipFile(jar_path, "r") as readback:
                 self.assertEqual(validate_press_recipe_catalogue(readback, [path], expected_count=1), [])
 
 
