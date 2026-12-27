@@ -47,11 +47,6 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
     }
 
     public int getHeatPercent() { return data.get(0) * 100 / CoalGeneratorBlockEntity.HEAT_UP_TICKS; }
-    public int getBurnTicksRemaining() { return data.get(1); }
-    public String getBurnTimeDisplay() {
-        int totalSeconds = (getBurnTicksRemaining() + 19) / 20;
-        return String.format("%d:%02d", totalSeconds / 60, totalSeconds % 60);
-    }
     public int getOutputPerTick() { return data.get(4) * 20; }
 
     @Override
