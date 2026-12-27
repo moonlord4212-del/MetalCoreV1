@@ -47,6 +47,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
     def test_generator_gui_is_custom_compact_panel_with_fuel_time_and_live_output(self):
         screen = (ROOT / "src/main/java/com/metalcore/CoalGeneratorScreen.java").read_text(encoding="utf-8")
         menu = (ROOT / "src/main/java/com/metalcore/CoalGeneratorMenu.java").read_text(encoding="utf-8")
+        generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
         self.assertNotIn("minecraft:textures/gui/container/furnace.png", screen)
         self.assertIn("PANEL_WIDTH = 176", screen)
         self.assertIn("PANEL_HEIGHT = 78", screen)
