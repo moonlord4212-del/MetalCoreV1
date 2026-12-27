@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.ItemStackHandler;
 public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
-    public static final int ENERGY_CAPACITY = 1200, ENERGY_PER_TICK = 4, PROCESSING_TICKS = 240;
+    public static final int ENERGY_CAPACITY = 1680, ENERGY_PER_TICK = 7, ENERGY_INPUT_PER_TICK = 7, PROCESSING_TICKS = 240;
     private static final int INPUT_SLOTS = 9, OUTPUT_SLOT = 9;
     private final ItemStackHandler inventory = new ItemStackHandler(10) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
@@ -44,27 +44,54 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     public static void serverTick(Level level, BlockPos pos, BlockState state, PressBlockEntity press) {
         if (level.isClientSide) return;
         press.pullRearEnergy();
-        if (press.energyStored < ENERGY_PER_TICK) { press.setLit(false); press.setChanged(); return; }
-        press.energyStored -= ENERGY_PER_TICK; // Continuous idle consumption is intentional.
+
         CraftingContainer inputs = press.createInputContainer();
         Optional<PressRecipe> found = level.getRecipeManager().getRecipeFor(ModRecipes.PRESS.get(), inputs, level);
         if (found.isEmpty()) {
-            press.progress = 0; press.activeRecipe = null; press.setLit(false); press.setChanged(); return;
+            press.progress = 0;
+            press.activeRecipe = null;
+            press.setLit(false);
+            press.setChanged();
+            return;
         }
+
         PressRecipe recipe = found.get();
         int[] consumptionPlan = recipe.getConsumptionPlan(inputs);
         if (consumptionPlan == null) {
-            press.progress = 0; press.activeRecipe = null; press.setLit(false); press.setChanged(); return;
+            press.progress = 0;
+            press.activeRecipe = null;
+            press.setLit(false);
+            press.setChanged();
+            return;
         }
-        if (!recipe.getId().equals(press.activeRecipe)) { press.activeRecipe = recipe.getId(); press.progress = 0; }
+
+        if (!recipe.getId().equals(press.activeRecipe)) {
+            press.activeRecipe = recipe.getId();
+            press.progress = 0;
+        }
+
         ItemStack result = recipe.assemble(inputs, level.registryAccess());
-        if (!press.canAcceptOutput(result)) { press.setLit(false); press.setChanged(); return; }
+        if (!press.canAcceptOutput(result)) {
+            press.setLit(false);
+            press.setChanged();
+            return;
+        }
+
+        if (press.energyStored < ENERGY_PER_TICK) {
+            press.setLit(false);
+            press.setChanged();
+            return;
+        }
+
+        press.energyStored -= ENERGY_PER_TICK;
         press.progress++;
         press.setLit(true);
         if (press.progress >= PROCESSING_TICKS) {
             press.consumeItems(consumptionPlan);
             press.insertOutput(result);
-            press.progress = 0; press.activeRecipe = null; press.setLit(false);
+            press.progress = 0;
+            press.activeRecipe = null;
+            press.setLit(false);
         }
         press.setChanged();
     }
@@ -82,7 +109,8 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if (!level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get()) || energyStored >= ENERGY_CAPACITY) return;
         BlockEntity cable = level.getBlockEntity(cablePos);
         if (cable != null) cable.getCapability(ForgeCapabilities.ENERGY, front).ifPresent(storage -> {
-            int amount = storage.extractEnergy(ENERGY_CAPACITY - energyStored, false);
+            int maxInput = Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored);
+            int amount = storage.extractEnergy(maxInput, false);
             if (amount > 0) { energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount); setChanged(); }
         });
     }
