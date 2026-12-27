@@ -20,11 +20,17 @@ Implement the Arcon press block, its exact supplied block/GUI art, server-author
 - Machine-only recipes use the dedicated `metalcore:press` recipe type and serializer, stored under `data/metalcore/recipes/press/`. They must never be vanilla `minecraft:crafting_shapeless` recipes or appear in the crafting table.
 
 ## Recipe requirements and explicit hold
-- Base metal plate recipes consume 9, 6, or 3 matching ingots depending on each metal's measured world-generation frequency. The exact per-metal mapping is not present in the accepted specification or current repository. Do not assign arbitrary counts or infer rarity thresholds. Keep the recipe implementation data-driven and do not invent the mapping.
+- User direction: frequent base-metal ores cost 9 matching ingots per plate, medium-frequency ores cost 6, and rare ores cost 3. The current generator deterministically ranks the 99 base metals by configured ore frequency score (`attempts / rarity`), splits them into 33 per group, and breaks ties by metal ID. This is the current implemented mapping, not a separately hand-curated per-metal list; do not silently change it.
 - Tier-1 alloy recipe: 3 plates of metal A + 3 plates of a different metal B -> 1 tier-1 alloy.
 - Tier-2 alloy recipe: 3 plates of tier-1 alloy A + 3 plates of a different tier-1 alloy B -> 1 tier-2 alloy.
-- Pair order is irrelevant; self-pairs and duplicate unordered pairs are forbidden. Target catalogue is 100 tier-1 and 150 tier-2 alloys. Use the approved catalogue mapping when supplied/confirmed; do not generate arbitrary pairings or names.
+- Pair order is irrelevant; self-pairs and duplicate unordered pairs are forbidden. Target catalogue is 100 tier-1 and 150 tier-2 alloys. The current 250 entries are selected deterministically by the existing generator from the established family/composition rules; the user confirmed the 250 target, while the exact pair list is an implementation artifact rather than a separately curated user-provided table. Preserve it unless reviewed with the user.
 - Remove/disable obsolete direct crafting-table plate recipes when press recipes are added.
+
+## Current implementation status — 2026-12-27
+- Supplied updated press art, GUI, active sprite sheets and animation metadata are integrated. The block has idle/active variants driven by the server-side `lit` state.
+- Machine-only recipe type/serializer are implemented. The 599 press recipes load from `data/metalcore/recipes/press/`; the press queries only `metalcore:press`, and the vanilla crafting table does not receive these recipes.
+- CI run #52092759345 passed: 168 Python tests, resource generation, Forge build, packaged-JAR validation and dedicated Forge server startup. Artifact is available from the GitHub Actions run.
+- Client-side in-game QA remains outstanding: visuals, slot behavior, energy flow, recipe matching and animation timing need a real Minecraft client session.
 
 ## Technical constraints
 - Minecraft 1.20.1, Forge 47.2.0, Java 17, mod ID `metalcore`, package `com.metalcore`.
