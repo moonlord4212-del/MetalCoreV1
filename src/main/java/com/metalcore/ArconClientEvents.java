@@ -66,6 +66,9 @@ public final class ArconClientEvents {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(ModMenuTypes.COAL_GENERATOR.get(), CoalGeneratorScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(ModMenuTypes.COAL_GENERATOR.get(), CoalGeneratorScreen::new);
+            MenuScreens.register(ModMenuTypes.PRESS.get(), PressScreen::new);
+        });
     }
 }

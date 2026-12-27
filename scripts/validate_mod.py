@@ -167,6 +167,117 @@ def validate_localizations(en, ru, required_keys):
                 errors.append("EN/RU format placeholders differ: "+key)
     return errors
 
+def expected_texture_size(name, claude_texture_dimensions):
+    if name in claude_texture_dimensions:
+        return claude_texture_dimensions[name]
+    if "/textures/models/armor/" in name:
+        return (64, 32)
+    if "/textures/mob_effect/" in name:
+        return (18, 18)
+    if name.endswith("/textures/item/ak47.png") or name.endswith("/textures/block/press_front.png"):
+        return (32, 32)
+    if name.endswith("/textures/block/press_front_on.png"):
+        return (32, 256)
+    if name.endswith("/textures/block/press_top_on.png"):
+        return (16, 128)
+    if name.endswith("/textures/gui/press_panel.png"):
+        return (176, 86)
+    if name.endswith("/textures/gui/press_arrow_full.png"):
+        return (22, 15)
+    if name.endswith("/textures/gui/press_energy_fill.png"):
+        return (8, 53)
+    return (16, 16)
+
+
+def validate_alloy_catalogue_counts(alloys):
+    tier1 = {x["id"] for x in alloys if x.get("tier") == 1}
+    tier2 = [x for x in alloys if x.get("tier") == 2]
+    errors = []
+    if len(alloys) != 250:
+        errors.append(f"Arcon alloy catalogue must contain exactly 250 entries, found {len(alloys)}")
+    if len(tier1) != 100 or len(tier2) != 150:
+        errors.append(f"alloy tier counts mismatch: tier1={len(tier1)}, tier2={len(tier2)}")
+    return errors
+
+
+def validate_press_recipe_catalogue(archive, names, expected_count=599):
+    recipe_paths = sorted(
+        name for name in names
+        if name.startswith("data/metalcore/recipes/press/") and name.endswith(".json")
+    )
+    errors = []
+    if len(recipe_paths) != expected_count:
+        errors.append(f"press recipe catalogue must contain {expected_count} machine recipes, found {len(recipe_paths)}")
+    if any(name.startswith("data/metalcore/press_recipes/") for name in names):
+        errors.append("obsolete unloaded press_recipes folder must not be packaged")
+    for path in recipe_paths:
+        try:
+            recipe = json.loads(archive.read(path).decode("utf-8"))
+            if recipe.get("type") != "metalcore:press":
+                errors.append("press recipe has incorrect machine-only type: " + path)
+            ingredients = recipe.get("ingredients")
+            if not isinstance(ingredients, list) or not 1 <= len(ingredients) <= 9:
+                errors.append("press recipe must have 1–9 shapeless ingredients: " + path)
+            result = recipe.get("result")
+            if not isinstance(result, dict) or not isinstance(result.get("item"), str) or not result.get("item", "").startswith("metalcore:") or result.get("count", 1) < 1:
+                errors.append("press recipe has invalid result: " + path)
+        except Exception as e:
+            errors.append("invalid press recipe " + path + ": " + str(e))
+    return errors
+
+
+def validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, alloys):
+    recipe_prefix = "data/metalcore/recipes/"
+    vanilla_recipe_ids = {
+        name.rsplit("/", 1)[-1][:-5]
+        for name in names
+        if name.startswith(recipe_prefix)
+        and "/" not in name[len(recipe_prefix):]
+        and name.endswith(".json")
+    }
+    press_recipe_ids = {
+        name.rsplit("/", 1)[-1][:-5]
+        for name in names
+        if name.startswith(recipe_prefix + "press/")
+        and name.endswith(".json")
+    }
+
+    expected_vanilla = set()
+    for metal in metals:
+        ident = metal["id"]
+        expected_vanilla.update({
+            f"{ident}_ore_smelting", f"{ident}_raw_chunk_smelting",
+            f"{ident}_raw_chunk_blasting", f"{ident}_ingot_to_nuggets",
+            f"{ident}_nuggets_to_ingot", f"{ident}_ingots_to_block",
+            f"{ident}_block_to_ingots",
+        })
+        if metal.get("dust"):
+            expected_vanilla.add(ident + "_dust")
+    expected_vanilla.update(ore["id"] + "_ore_smelting" for ore in minerals + crystals)
+    expected_vanilla.add("coal_generator")
+    expected_vanilla.update(metal["id"] + "_" + part for metal in metals for part in equipment_parts)
+
+    expected_press = {metal["id"] + "_plate" for metal in metals}
+    expected_press.update(alloy["id"] + "_alloy" for alloy in alloys)
+    expected_press.update(alloy["id"] + "_alloy_plate" for alloy in alloys)
+
+    errors = []
+    if vanilla_recipe_ids != expected_vanilla:
+        errors.append(
+            f"recipe set mismatch; missing={sorted(expected_vanilla - vanilla_recipe_ids)[:10]}, "
+            f"unexpected={sorted(vanilla_recipe_ids - expected_vanilla)[:10]}"
+        )
+    if press_recipe_ids != expected_press:
+        errors.append(
+            f"press recipe set mismatch; missing={sorted(expected_press - press_recipe_ids)[:10]}, "
+            f"unexpected={sorted(press_recipe_ids - expected_press)[:10]}"
+        )
+    for alloy in alloys:
+        if alloy["id"] + "_alloy" in vanilla_recipe_ids or alloy["id"] + "_alloy_plate" in vanilla_recipe_ids:
+            errors.append("alloy recipes must remain machine-only: " + alloy["id"])
+    return errors
+
+
 def validate(jar):
     jar=Path(jar); errors=[]
     if not jar.is_file(): return [f"JAR not found: {jar}"]
@@ -178,12 +289,13 @@ def validate(jar):
         for name in names:
             if name in seen: errors.append("duplicate ZIP entry: "+name)
             seen.add(name)
-        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
+        for n in ("META-INF/mods.toml","pack.mcmeta","com/metalcore/MetalCore.class","com/metalcore/ModItems.class","com/metalcore/ModBlocks.class","com/metalcore/ModCreativeTabs.class","com/metalcore/ArconEnchantment.class","com/metalcore/ModEnchantments.class","com/metalcore/ArconEnchantmentEvents.class","com/metalcore/ArconPickaxeEnchantments.class","com/metalcore/mixin/DiggerItemMixin.class","com/metalcore/mixin/BlockDropResourcesMixin.class","com/metalcore/ArconBowEnchantments.class","com/metalcore/ArconCrossbowEnchantments.class","com/metalcore/ArconDamageOverTimeEffect.class","com/metalcore/ArconMobEffects.class","com/metalcore/mixin/BowItemMixin.class","com/metalcore/mixin/CrossbowItemMixin.class","com/metalcore/mixin/AbstractArrowMixin.class","com/metalcore/GeneratedCatalog.class","com/metalcore/ArconRunnerZombie.class","com/metalcore/ModEntities.class","com/metalcore/ArconClientEvents.class","com/metalcore/BoltItem.class","com/metalcore/ArconBoltEntity.class","com/metalcore/ArconBoltRenderer.class","com/metalcore/AttachmentFamily.class","com/metalcore/AttachmentMountType.class","com/metalcore/AttachmentMountPoint.class","com/metalcore/WeaponAttachmentLayout.class","com/metalcore/WeaponAttachmentLayouts.class","com/metalcore/CoalGeneratorBlock.class","com/metalcore/CoalGeneratorBlockEntity.class","com/metalcore/PressBlock.class","com/metalcore/PressBlockEntity.class","com/metalcore/PressMenu.class","com/metalcore/PressScreen.class","com/metalcore/ModRecipes.class","com/metalcore/PressRecipe.class","com/metalcore/PressRecipeSerializer.class","com/metalcore/EnergyCableBlock.class","com/metalcore/EnergyCableBlockEntity.class","com/metalcore/ModBlockEntities.class","com/metalcore/CoalGeneratorMenu.class","com/metalcore/CoalGeneratorScreen.class","com/metalcore/ModMenuTypes.class","assets/metalcore/models/block/press.json","assets/metalcore/models/block/press_on.json","assets/metalcore/models/item/press.json","assets/metalcore/blockstates/press.json","assets/metalcore/textures/block/press_front.png","assets/metalcore/textures/block/press_back.png","assets/metalcore/textures/block/press_side.png","assets/metalcore/textures/block/press_top.png","assets/metalcore/textures/block/press_front_on.png","assets/metalcore/textures/block/press_front_on.png.mcmeta","assets/metalcore/textures/block/press_top_on.png","assets/metalcore/textures/block/press_top_on.png.mcmeta","assets/metalcore/textures/gui/press_panel.png","assets/metalcore/textures/gui/press_arrow_full.png","assets/metalcore/textures/gui/press_energy_fill.png","assets/metalcore/models/item/bolt.json","assets/metalcore/models/item/ak47.json","data/metalcore/weapon_attachments/ak47.json","assets/metalcore/textures/item/ak47.png","data/minecraft/tags/items/arrows.json","assets/metalcore/textures/item/bolt.png","data/metalcore/loot_tables/entities/runner_zombie.json","data/metalcore/catalog/claude_texture_manifest.json","data/metalcore/catalog/claude_full_texture_manifest.json"):
             if n not in have: errors.append("missing required entry: "+n)
         for n in names:
             if n.endswith(".json") or n=="pack.mcmeta":
                 try: json.loads(z.read(n).decode("utf-8"))
                 except Exception as e: errors.append(f"invalid JSON {n}: {e}")
+        errors.extend(validate_press_recipe_catalogue(z, names))
         try: data=json.loads(z.read("data/metalcore/catalog/resources.json").decode("utf-8"))
         except Exception as e:
             errors.append("missing or invalid packaged catalogue: "+str(e)); return errors
@@ -221,13 +333,11 @@ def validate(jar):
         if any(not m.get("dust") for m in metals): errors.append("every base metal must have a dust item")
         if any(m.get("world") != "overworld" for m in metals + minerals): errors.append("metals and natural minerals must be Overworld-only")
         if any("_planetary_" in m.get("id", "") for m in minerals): errors.append("planetary mineral duplicates are forbidden")
-        if len(alloys)<900: errors.append("Arcon 0.4.0 alloy catalogue is below ~1000 entries")
+        errors.extend(validate_alloy_catalogue_counts(alloys))
         if len({x["id"] for x in metals+minerals+crystals+alloys}) != len(metals)+len(minerals)+len(crystals)+len(alloys):
             errors.append("duplicate resource catalogue IDs")
         tier1={x["id"] for x in alloys if x.get("tier")==1}
         tier2=[x for x in alloys if x.get("tier")==2]
-        if len(tier1)!=400 or len(tier2)!=600:
-            errors.append(f"alloy tier counts mismatch: tier1={len(tier1)}, tier2={len(tier2)}")
         for a in alloys:
             comp=a.get("composition",[])
             if a.get("tier")==1 and (len(comp)!=2 or any(x.get("metal") not in {m["id"] for m in metals} or x.get("parts",0)<1 for x in comp)):
@@ -254,6 +364,7 @@ def validate(jar):
         for m in metal_ids: ordinary += ["raw_"+m+"_chunk",m+"_ingot",m+"_nugget",m+"_plate"]
         ordinary += [m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"]]
         ordinary += [m+"_dust" for m in mineral_ids]+[m+"_crystal" for m in crystal_ids]+[m+"_alloy" for m in alloy_ids]
+        ordinary += [m+"_alloy_plate" for m in alloy_ids]
         equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
         equipment_ids=[m["id"]+"_"+part for m in metals for part in equipment_parts]
         ordinary += equipment_ids + ["ak47"]
@@ -336,16 +447,8 @@ def validate(jar):
         if isinstance(en,dict) and isinstance(ru,dict):
             if en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
                 errors.append("missing or incorrect bolt localization")
-        # Every recipe must be expected; no alloy recipes are allowed in 4.0.0.
-        recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
-        expected=set()
-        for m in metal_ids:
-            expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots",f"{m}_plate"})
-        expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
-        expected.update(m["id"]+"_ore_smelting" for m in minerals+crystals)
-        expected.add("coal_generator")
-        expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
-        if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
+        # Vanilla crafting and machine-only press recipes are validated separately.
+        errors.extend(validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, alloys))
         generator_recipe_path="data/metalcore/recipes/coal_generator.json"
         if generator_recipe_path in have:
             try:
@@ -645,30 +748,33 @@ def validate(jar):
                     errors.append("Claude "+key+" archive SHA-256 does not match the approved source")
         except Exception as e:
             errors.append("missing or invalid Claude texture manifest: "+str(e))
+        expected_press_animation_metadata = {
+            "assets/metalcore/textures/block/press_front_on.png.mcmeta":
+                {"animation": {"frametime": 3, "interpolate": True}},
+            "assets/metalcore/textures/block/press_top_on.png.mcmeta":
+                {"animation": {"frametime": 3, "interpolate": False}},
+        }
+        for metadata_path, expected_metadata in expected_press_animation_metadata.items():
+            try:
+                actual_metadata=json.loads(z.read(metadata_path).decode("utf-8"))
+                if actual_metadata != expected_metadata:
+                    errors.append("press animation metadata differs from approved source: "+metadata_path)
+            except Exception as e:
+                errors.append("invalid press animation metadata "+metadata_path+": "+str(e))
         # Inventory, ore, dust and tool sprites are 16x16; storage blocks are 32x32.
         for n in names:
             if n.startswith("assets/metalcore/textures/") and n.endswith(".png"):
                 try:
                     h=z.read(n)[:24]
-                    if n in claude_texture_dimensions:
-                        expected_size=claude_texture_dimensions[n]
-                    elif "/textures/models/armor/" in n:
-                        expected_size=(64,32)
-                    elif "/textures/mob_effect/" in n:
-                        expected_size=(18,18)
-                    elif n.endswith("/textures/item/ak47.png"):
-                        expected_size=(32,32)
-                    else:
-                        expected_size=(16,16)
+                    expected_size=expected_texture_size(n,claude_texture_dimensions)
                     if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
                         errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
                     if n.endswith("/textures/item/ak47.png"):
                         with Image.open(BytesIO(z.read(n))) as ak47_texture:
                             ak47_texture.verify()
                 except Exception: errors.append("invalid texture: "+n)
-        # Alloy records are metadata only: no recipes and no natural ore blocks.
+        # Alloys are machine products, never natural ore blocks or vanilla crafting-table recipes.
         for a in alloys:
-            if any(a["id"] in r for r in recipes): errors.append("alloy recipe is forbidden: "+a["id"])
             if a["id"]+"_ore" in ore_blocks: errors.append("alloy cannot be a natural ore: "+a["id"])
     return errors
 

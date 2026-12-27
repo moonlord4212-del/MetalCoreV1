@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -5,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, validate, validate_ak47_display, validate_localizations
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations, validate_press_recipe_catalogue, validate_recipe_sets
 
 
 class ValidateModTests(unittest.TestCase):
@@ -60,6 +61,52 @@ class ValidateModTests(unittest.TestCase):
         self.write_zip(required)
         errors = validate(self.jar)
         self.assertTrue(any("missing or invalid packaged catalogue" in error for error in errors))
+
+
+class RecipeSetValidatorTests(unittest.TestCase):
+    def test_validator_separates_vanilla_recipes_from_machine_only_alloy_recipes(self):
+        metals = [{"id": "tin", "dust": True}]
+        alloys = [{"id": "bronze"}]
+        vanilla = [
+            "tin_ore_smelting", "tin_raw_chunk_smelting", "tin_raw_chunk_blasting",
+            "tin_ingot_to_nuggets", "tin_nuggets_to_ingot", "tin_ingots_to_block",
+            "tin_block_to_ingots", "tin_dust", "coal_generator", "tin_helmet",
+        ]
+        press = ["tin_plate", "bronze_alloy", "bronze_alloy_plate"]
+        names = [f"data/metalcore/recipes/{name}.json" for name in vanilla]
+        names += [f"data/metalcore/recipes/press/{name}.json" for name in press]
+        self.assertEqual(validate_recipe_sets(names, metals, [], [], ["helmet"], alloys), [])
+
+
+class PressRecipeCatalogueValidatorTests(unittest.TestCase):
+    def test_validator_accepts_machine_only_press_recipe_json(self):
+        path = "data/metalcore/recipes/press/tin_plate.json"
+        recipe = {
+            "type": "metalcore:press",
+            "ingredients": [{"item": "metalcore:tin_ingot"}] * 9,
+            "result": {"item": "metalcore:tin_plate", "count": 1},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            jar_path = Path(temp) / "press-recipes.jar"
+            with zipfile.ZipFile(jar_path, "w") as archive:
+                archive.writestr(path, json.dumps(recipe))
+            with zipfile.ZipFile(jar_path, "r") as readback:
+                self.assertEqual(validate_press_recipe_catalogue(readback, [path], expected_count=1), [])
+
+
+class AlloyCatalogueValidatorTests(unittest.TestCase):
+    def test_validator_accepts_the_approved_100_plus_150_alloy_catalogue(self):
+        alloys = ([{"id": f"tier1_{i}", "tier": 1} for i in range(100)]
+                  + [{"id": f"tier2_{i}", "tier": 2} for i in range(150)])
+        self.assertEqual(validate_alloy_catalogue_counts(alloys), [])
+
+
+class PressAnimatedTextureValidatorTests(unittest.TestCase):
+    def test_validator_accepts_eight_frame_press_animation_sprite_sheets(self):
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/block/press_front_on.png", {}), (32, 256))
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/block/press_top_on.png", {}), (16, 128))
 
 
 class AK47DisplayValidatorTests(unittest.TestCase):

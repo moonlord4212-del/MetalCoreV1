@@ -435,8 +435,8 @@ def write_json(path,obj):
 def item_ref(i): return {"item":"metalcore:"+i}
 def shaped(pattern,key,result,count=1):
     return {"type":"minecraft:crafting_shaped","pattern":pattern,"key":key,"result":{"item":"metalcore:"+result,"count":count}}
-def shapeless(inputs,result,count=1):
-    return {"type":"minecraft:crafting_shapeless","ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
+def shapeless(inputs,result,count=1,recipe_type="minecraft:crafting_shapeless"):
+    return {"type":recipe_type,"ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
 def item_model(i):
     # Vanilla generated sprites use Minecraft's default display transforms.
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
@@ -486,8 +486,24 @@ def validate(data):
     for group in ("metals","mineral_dusts","crystals"):
         for ore in data[group]:
             if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or ore["vein_size_min"]!=1 or ore["vein_size_max"]!=8 or min(ore["attempts"],ore["rarity"])<1: raise ValueError("invalid ore worldgen: "+ore["id"])
-    for alloy in data["alloys"]:
-        if not alloy["composition"] or any(x["metal"] not in metal_ids or x["parts"]<1 for x in alloy["composition"]): raise ValueError("invalid alloy composition: "+alloy["id"])
+    for metal in data["metals"]:
+        if metal.get("plate_ingot_cost") not in (3, 6, 9):
+            raise ValueError("invalid plate ingot cost: " + metal["id"])
+    tier1=[a for a in data["alloys"] if a["tier"] == 1]
+    tier2=[a for a in data["alloys"] if a["tier"] == 2]
+    if len(tier1) != 100 or len(tier2) != 150:
+        raise ValueError("alloy catalogue must contain exactly 100 tier-1 and 150 tier-2 alloys")
+    first_pairs=[]
+    for alloy in tier1:
+        if len(alloy["composition"]) != 2 or any(x["metal"] not in metal_ids or x["parts"]<1 for x in alloy["composition"]):
+            raise ValueError("invalid tier-1 alloy composition: "+alloy["id"])
+        first_pairs.append(tuple(sorted(x["metal"] for x in alloy["composition"])))
+    if len(first_pairs) != len(set(first_pairs)):
+        raise ValueError("duplicate unordered tier-1 alloy pair")
+    first_ids={a["id"] for a in tier1}
+    for alloy in tier2:
+        if len(alloy["composition"]) != 2 or any(x["alloy"] not in first_ids or x["parts"]<1 for x in alloy["composition"]):
+            raise ValueError("invalid tier-2 alloy composition: "+alloy["id"])
 
 def make_java(data):
     def list_java(values): return ",\n        ".join('"'+x+'"' for x in values)
@@ -526,8 +542,8 @@ public final class GeneratedCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s"}
-    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с"}
+    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press"}
+    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
     write_json(OUT/"data/minecraft/tags/items/arrows.json",{"replace":False,"values":["metalcore:bolt"]})
     enchantment_catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
@@ -540,12 +556,12 @@ def gen_resources(data):
         ru[description_key]=enchantment["description_ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     # Industrial blocks are authored here so generated resources stay reproducible.
-    industrial_ids=("coal_generator","energy_cable","fluid_pipe","gas_pipe","item_pipe")
+    industrial_ids=("coal_generator","press","energy_cable","fluid_pipe","gas_pipe","item_pipe")
     for ident in industrial_ids:
         blocks.append(ident)
         loot(ident,ident)
-        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба"}[ident]
-        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe"}[ident]
+        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс"}[ident]
+        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press"}[ident]
     # The generator has distinct front/back/top/side artwork and horizontal facing.
     for lit, model in ((False,"coal_generator"),(True,"coal_generator_on")):
         variants={}
@@ -572,6 +588,39 @@ def gen_resources(data):
             }
         })
     write_json(OUT/"assets/metalcore/models/item/coal_generator.json",{"parent":"metalcore:block/coal_generator"})
+
+    press_variants = {}
+    for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for lit, model in ((False, "press"), (True, "press_on")):
+            variant = {"model": "metalcore:block/" + model}
+            if rotation:
+                variant["y"] = rotation
+            press_variants["facing=" + facing + ",lit=" + str(lit).lower()] = variant
+    write_json(OUT/"assets/metalcore/blockstates/press.json", {"variants": press_variants})
+    press_faces = {
+        "down":{"texture":"#side","uv":[0,0,16,16]},
+        "up":{"texture":"#top","uv":[0,0,16,16]},
+        "north":{"texture":"#front","uv":[0,0,16,16]},
+        "south":{"texture":"#back","uv":[0,0,16,16]},
+        "east":{"texture":"#side","uv":[0,0,16,16]},
+        "west":{"texture":"#side","uv":[0,0,16,16]}}
+    for model_name, front_texture, top_texture in (
+        ("press", "press_front", "press_top"),
+        ("press_on", "press_front_on", "press_top_on")):
+        write_json(OUT/f"assets/metalcore/models/block/{model_name}.json", {
+            "parent": "minecraft:block/block",
+            "textures": {"particle":"metalcore:block/press_side","side":"metalcore:block/press_side",
+                         "front":"metalcore:block/"+front_texture,"back":"metalcore:block/press_back",
+                         "top":"metalcore:block/"+top_texture},
+            "elements": [{"from":[0,0,0],"to":[16,16,16],"faces":press_faces}]})
+    write_json(OUT/"assets/metalcore/models/item/press.json", {"parent":"metalcore:block/press"})
+    press_gui_dir = OUT/"assets/metalcore/textures/gui"
+    press_gui_dir.mkdir(parents=True, exist_ok=True)
+    for texture_name in ("press_panel.png","press_arrow_full.png","press_energy_fill.png"):
+        source = REF/"industrial"/texture_name
+        if not source.is_file(): raise FileNotFoundError("missing approved press GUI texture: "+str(source))
+        shutil.copy2(source, press_gui_dir/texture_name)
+
     # Directional network models are based on FIX_PROVODA_modeli.zip.
     # The archive uses the old "arcon" namespace; all generated resources use this mod's "metalcore" ID.
     for ident, width in (("energy_cable", 4), ("fluid_pipe", 6), ("gas_pipe", 6), ("item_pipe", 6)):
@@ -665,7 +714,9 @@ def gen_resources(data):
         "coal_generator_front.png","coal_generator_front_on.png","coal_generator_back.png",
         "coal_generator_top.png","coal_generator_side.png","energy_cable.png",
         "fluid_pipe.png","gas_pipe.png","item_pipe.png",
-        "energy_cable_joint.png","fluid_pipe_joint.png","gas_pipe_joint.png","item_pipe_joint.png")
+        "energy_cable_joint.png","fluid_pipe_joint.png","gas_pipe_joint.png","item_pipe_joint.png",
+        "press_front.png","press_back.png","press_side.png","press_top.png",
+        "press_front_on.png","press_top_on.png")
     industrial_texture_dir=OUT/"assets/metalcore/textures/block"
     industrial_texture_dir.mkdir(parents=True,exist_ok=True)
     for texture_name in industrial_textures:
@@ -673,11 +724,20 @@ def gen_resources(data):
         if not source.is_file():
             raise FileNotFoundError("missing approved industrial texture source: "+str(source))
         shutil.copy2(source,industrial_texture_dir/texture_name)
+    for metadata_name in ("press_front_on.png.mcmeta","press_top_on.png.mcmeta"):
+        source=REF/"industrial"/metadata_name
+        if not source.is_file():
+            raise FileNotFoundError("missing approved press animation metadata: "+str(source))
+        shutil.copy2(source,industrial_texture_dir/metadata_name)
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
         genitive = METAL_GENITIVE_RU[i]
         for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+genitive,"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+genitive,m["en"]+" Ingot"),(i+"_nugget","Самородок "+genitive,m["en"]+" Nugget"),(i+"_plate","Пластина "+genitive,m["en"]+" Plate")]:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
+        # Base-metal plates are industrial-press products: 9/6/3 ingots
+        # according to configured ore availability (frequent/medium/rare).
+        write_json(OUT/"data/metalcore/recipes/press"/f"{i}_plate.json",
+                   shapeless([i+"_ingot"] * m["plate_ingot_cost"], i+"_plate", recipe_type="metalcore:press"))
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
@@ -692,8 +752,7 @@ def gen_resources(data):
         write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},i+"_ingot"))
         write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_block"))
         write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([i+"_block"],i+"_ingot",9))
-        write_json(OUT/f"data/metalcore/recipes/{i}_plate.json",shaped(["II","II"],{"I":item_ref(i+"_ingot")},i+"_plate"))
-        # Temporary 0.5.2 placeholder: replace with the dedicated block station later.
+        # Plate recipes are produced by the industrial press; no crafting-table placeholder recipe.
         worldgen(m,block)
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
         for ore in group:
@@ -736,7 +795,26 @@ def gen_resources(data):
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
     for a in data["alloys"]:
-        i=a["id"]; item_model(i+"_alloy"); en["item.metalcore."+i+"_alloy"]=a["en"]; ru["item.metalcore."+i+"_alloy"]=a["ru"]
+        i=a["id"]
+        item_model(i+"_alloy")
+        en["item.metalcore."+i+"_alloy"]=a["en"]
+        ru["item.metalcore."+i+"_alloy"]=a["ru"]
+        # Every alloy can be rolled into a plate for the next alloy tier.
+        item_model(i+"_alloy_plate")
+        en["item.metalcore."+i+"_alloy_plate"]=a["en"]+" Plate"
+        ru["item.metalcore."+i+"_alloy_plate"]="Пластина: "+a["ru"]
+        write_json(OUT/"data/metalcore/recipes/press"/f"{i}_alloy_plate.json",
+                   shapeless([i+"_alloy"], i+"_alloy_plate", recipe_type="metalcore:press"))
+        if a["tier"] == 1:
+            ingredients=[]
+            for component in a["composition"]:
+                ingredients.extend([component["metal"]+"_plate"] * 3)
+        else:
+            ingredients=[]
+            for component in a["composition"]:
+                ingredients.extend([component["alloy"]+"_alloy_plate"] * 3)
+        write_json(OUT/"data/metalcore/recipes/press"/f"{i}_alloy.json",
+                   shapeless(ingredients, i+"_alloy", recipe_type="metalcore:press"))
     for planet in ("moon","mars","venus","mercury"):
         write_json(OUT/f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",{"replace":False,"values":[]})
         write_json(OUT/f"data/metalcore/tags/blocks/planet/{planet}_host.json",{"replace":False,"values":[]})
@@ -908,7 +986,9 @@ def make_textures(data):
         dust(m["color"]).save(item_dir/f"{m['id']}_dust.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
     for m in data["crystals"]:
         tint(crystal,m["color"]).save(item_dir/f"{m['id']}_crystal.png"); ore_tint(m["color"]).save(block_dir/f"{m['id']}_ore.png")
-    for a in data["alloys"]: plate(a["color"]).save(item_dir/f"{a['id']}_alloy.png")
+    for a in data["alloys"]:
+        plate(a["color"]).save(item_dir/f"{a['id']}_alloy.png")
+        plate(a["color"]).save(item_dir/f"{a['id']}_alloy_plate.png")
 
 
 # Arcon 0.4.0 catalogue correction: larger planetary catalogue and two-tier alloys.
@@ -945,6 +1025,14 @@ def make_catalog():
             dust=True,world="overworld",biome_tag=biome,host_tag=host,
             y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,
             tool_tier=metal_tool_tier(ident),hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
+    # Plate cost follows relative ore availability: abundant ores are more expensive,
+    # rare ores are cheaper. Rank by configured attempts/rarity; vein-size distribution
+    # is shared by all metal ores, so it does not change their relative ordering.
+    by_frequency=sorted(metals,key=lambda m:(-(m["attempts"]/m["rarity"]),m["id"]))
+    frequent={m["id"] for m in by_frequency[:33]}
+    medium={m["id"] for m in by_frequency[33:66]}
+    for metal in metals:
+        metal["plate_ingot_cost"]=9 if metal["id"] in frequent else 6 if metal["id"] in medium else 3
     mineral_src=rows(MINERAL_ROWS)
     minerals=[]
     for i,(ident,ru,en,_old_world) in enumerate(mineral_src):
@@ -978,13 +1066,13 @@ def make_catalog():
         ("chemical_resistant","Химически стойкий","Chemical-resistant")]
     alloys=[]
     metal_pairs=set(); cursor=0; metal_count=min(len(metals),90)
-    while len(metal_pairs)<400:
+    while len(metal_pairs)<100:
         ai=(cursor*37+7)%metal_count
         bi=(ai+1+(cursor*53+13)%(metal_count-1))%metal_count
         metal_pairs.add(tuple(sorted((ai,bi))))
         cursor+=1
-    # Keep the already-established 0.5.0 alloy composition set stable while the 99-metal base roster is introduced.
-    # The user will direct any future expansion of alloy combinations separately.
+    # Preserve the existing deterministic alloy naming/composition scheme, but use
+    # the approved catalogue size: 100 tier-1 pairs and 150 tier-2 pairs.
     pairs=[(metals[a],metals[b]) for a,b in sorted(metal_pairs)]
     for i,(a,b) in enumerate(pairs):
         fid,fru,fen=families[i%len(families)]
@@ -995,16 +1083,16 @@ def make_catalog():
             tier=1,family=fid,composition=[
                 dict(metal=a["id"],parts=ratio[0]),dict(metal=b["id"],parts=ratio[1])]))
     candidates=[]
-    for ai,bi in combinations(range(400),2):
+    for ai,bi in combinations(range(100),2):
         a_metals={x["metal"] for x in alloys[ai]["composition"]}
         b_metals={x["metal"] for x in alloys[bi]["composition"]}
         if a_metals.intersection(b_metals): candidates.append((ai,bi))
-    if len(candidates)<600: raise ValueError("not enough shared-metal pairs for second-stage alloys")
-    step=max(1,len(candidates)//600)
-    used=candidates[::step][:600]
-    if len(used)<600:
+    if len(candidates)<150: raise ValueError("not enough shared-metal pairs for second-stage alloys")
+    step=max(1,len(candidates)//150)
+    used=candidates[::step][:150]
+    if len(used)<150:
         selected=set(used)
-        used += [pair for pair in candidates if pair not in selected][:600-len(used)]
+        used += [pair for pair in candidates if pair not in selected][:150-len(used)]
     for i,(ai,bi) in enumerate(used):
         a,b=alloys[ai],alloys[bi]
         fid,fru,fen=families[(i+5)%len(families)]
@@ -1035,11 +1123,15 @@ def validate(data):
         raise ValueError("current metal and natural mineral rosters must be Overworld-only")
     if any("_planetary_" in ore["id"] for ore in data["mineral_dusts"]):
         raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.3")
-    if len(data["alloys"])<900: raise ValueError("alloy catalogue is below ~1000 entries")
+    if len(data["alloys"]) != 250:
+        raise ValueError(f"Arcon alloy catalogue requires exactly 250 entries, found {len(data['alloys'])}")
     metal_ids={x["id"] for x in data["metals"]}
+    if any(m.get("plate_ingot_cost") not in (3, 6, 9) for m in data["metals"]):
+        raise ValueError("every metal must have a 3/6/9 ingot plate cost")
     tier1={x["id"] for x in data["alloys"] if x.get("tier")==1}
     tier2=[x for x in data["alloys"] if x.get("tier")==2]
-    if len(tier1)<350 or len(tier2)<500: raise ValueError("two-stage alloy catalogue is incomplete")
+    if len(tier1)!=100 or len(tier2)!=150:
+        raise ValueError("two-stage alloy catalogue must contain exactly 100 tier-1 and 150 tier-2 entries")
     for group in ("metals","mineral_dusts","crystals"):
         for ore in data[group]:
             if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or ore["vein_size_min"]!=1 or ore["vein_size_max"]!=8 or min(ore["attempts"],ore["rarity"])<1:

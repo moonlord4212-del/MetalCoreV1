@@ -1,0 +1,231 @@
+import hashlib
+import json
+import struct
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import generate_catalog
+
+JAVA = ROOT / "src/main/java/com/metalcore"
+ASSETS = ROOT / "assets/reference/industrial"
+
+PRESS_ASSET_SHA256 = {
+    "press_front.png": "d149eea28bed7b701a75c7dea9c30651a752a4ba93b0ca6fd0b64f5a33b15fe9",
+    "press_side.png": "7e5f29eb5f5de1407ababf287ac91bb4e7df1b75d275bc864e05398deed85d4d",
+    "press_top.png": "b6e339dc58190faceb3df70444b8cf628e5d27a3454bb3c6291e7bfddebc91e6",
+    "press_back.png": "45ecfb16ba1cde0999a16d56142f8bda2b4af4735bcae5d70b5aff71232c56d4",
+    "press_panel.png": "cac0093546eaaa0df07d4af30fb9c790977105720a8efa6df8ba2100c53e4877",
+    "press_arrow_full.png": "a89e24faf1a5e0077345c28c7e0aa812799dc0a698dda596dfc9d6ea14cf0980",
+    "press_energy_fill.png": "7428890d7c07fdf4dfded6b48e0ec395f83753dd3f0a738f3c16d6c93f9be3fc",
+    "press_front_on.png": "ba1236c7889c098a1dae430d7fbf1d84d927cafa81ce77225381c1718d713c72",
+    "press_front_on.png.mcmeta": "0476a5c396e06e18f6268c70cad7b2dd46d1cafa946d33590da7b5562d0ffda7",
+    "press_top_on.png": "0b8ce78b293a6b8a591020bd72c09bcc37bbd07a73b83cc92691c51ffbb35225",
+    "press_top_on.png.mcmeta": "4027deac6708e0c18164efb8f06b518d1dfe6393d5e2a655ba82ca67544f9d26",
+}
+
+
+class ArconPressTests(unittest.TestCase):
+    def test_all_supplied_press_assets_are_preserved_byte_for_byte(self):
+        for name, expected_hash in PRESS_ASSET_SHA256.items():
+            with self.subTest(asset=name):
+                path = ASSETS / name
+                self.assertTrue(path.is_file(), f"missing supplied press asset: {name}")
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected_hash)
+        panel_size = struct.unpack(">II", (ASSETS / "press_panel.png").read_bytes()[16:24])
+        front_size = struct.unpack(">II", (ASSETS / "press_front_on.png").read_bytes()[16:24])
+        top_size = struct.unpack(">II", (ASSETS / "press_top_on.png").read_bytes()[16:24])
+        self.assertEqual(panel_size, (176, 86))
+        self.assertEqual(front_size, (32, 256))
+        self.assertEqual(top_size, (16, 128))
+        self.assertEqual(json.loads((ASSETS / "press_front_on.png.mcmeta").read_text())["animation"],
+                         {"frametime": 3, "interpolate": True})
+        self.assertEqual(json.loads((ASSETS / "press_top_on.png.mcmeta").read_text())["animation"],
+                         {"frametime": 3, "interpolate": False})
+
+    def test_updated_press_animation_assets_are_generated_and_lit_state_uses_them(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        block = (JAVA / "PressBlock.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn('"press_front_on.png"', generator)
+        self.assertIn('"press_top_on.png"', generator)
+        self.assertIn('"press_front_on.png.mcmeta"', generator)
+        self.assertIn('"press_top_on.png.mcmeta"', generator)
+        self.assertIn('press_on', generator)
+        self.assertIn('BooleanProperty LIT', block)
+        self.assertIn('setValue(PressBlock.LIT', entity)
+        self.assertIn('"press_on", "press_front_on", "press_top_on"', generator)
+
+    def test_press_block_is_registered_and_added_to_existing_industrial_tab(self):
+        blocks = (JAVA / "ModBlocks.java").read_text(encoding="utf-8")
+        tabs = (JAVA / "ModCreativeTabs.java").read_text(encoding="utf-8")
+        self.assertIn('registerCustom("press", PressBlock::new)', blocks)
+        industrial = tabs.split("INDUSTRIAL_BLOCKS", 1)[1].split("PIPES", 1)[0]
+        self.assertIn('ModItems.get("press")', industrial)
+        self.assertNotIn('register("press"', tabs)
+
+    def test_press_faces_player_on_placement_and_accepts_only_rear_energy_cable(self):
+        block = (JAVA / "PressBlock.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("HORIZONTAL_FACING", block)
+        self.assertIn("context.getHorizontalDirection().getOpposite()", block)
+        self.assertIn("NetworkHooks.openScreen", block)
+        self.assertIn("ForgeCapabilities.ENERGY", entity)
+        self.assertIn('ModBlocks.get("energy_cable")', entity)
+        self.assertIn("getOpposite()", entity)
+        self.assertIn("rear", entity.lower())
+
+    def test_press_energy_and_processing_balance_match_the_accepted_specification(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        for expected in (
+            "ENERGY_CAPACITY = 1200",
+            "ENERGY_PER_TICK = 4",
+            "PROCESSING_TICKS = 240",
+            "new ItemStackHandler(10)",
+            "level.isClientSide",
+            "saveAdditional",
+            "load(CompoundTag",
+            "setChanged()",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, entity)
+
+    def test_press_menu_uses_exact_3x3_and_output_slot_coordinates(self):
+        menu = (JAVA / "PressMenu.java").read_text(encoding="utf-8")
+        self.assertIn("30+col*18", menu)
+        self.assertIn("24+row*18", menu)
+        self.assertIn("122,34", menu)
+        self.assertIn("addDataSlots", menu)
+        self.assertIn("quickMoveStack", menu)
+
+    def test_press_screen_uses_supplied_panel_progress_and_energy_textures(self):
+        screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
+        self.assertIn("PANEL_WIDTH=176", screen)
+        self.assertIn("PANEL_HEIGHT=86", screen)
+        self.assertIn("press_panel.png", screen)
+        self.assertIn("press_arrow_full.png", screen)
+        self.assertIn("press_energy_fill.png", screen)
+        self.assertIn("progress", screen.lower())
+        self.assertIn("energy", screen.lower())
+        self.assertIn("MenuScreens.register(ModMenuTypes.PRESS", (JAVA / "ArconClientEvents.java").read_text(encoding="utf-8"))
+
+    def test_energy_cable_connects_to_press_only_at_its_rear_face(self):
+        cable = (JAVA / "EnergyCableBlock.java").read_text(encoding="utf-8")
+        self.assertIn('neighbor.is(ModBlocks.get("press").get())', cable)
+        self.assertIn("neighbor.hasProperty(PressBlock.FACING)", cable)
+        self.assertIn("neighbor.getValue(PressBlock.FACING) == direction", cable)
+
+    def test_press_assets_are_generated_into_metalcore_namespace(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn('"press_front.png"', generator)
+        self.assertIn('"press_panel.png"', generator)
+        self.assertIn('"press_arrow_full.png"', generator)
+        self.assertIn('"press_energy_fill.png"', generator)
+        self.assertIn("assets/metalcore/textures/gui", generator)
+        self.assertIn('assets/metalcore/models/block/{model_name}.json', generator)
+        self.assertIn("assets/metalcore/blockstates/press.json", generator)
+        self.assertIn('"uv":[0,0,16,16]', generator)
+
+    def test_press_is_part_of_existing_fourteenth_creative_tab_without_new_tab(self):
+        tabs = (JAVA / "ModCreativeTabs.java").read_text(encoding="utf-8")
+        self.assertEqual(tabs.count('CREATIVE_TABS.register('), 14)
+        industrial = tabs.split("INDUSTRIAL_BLOCKS", 1)[1].split("PIPES", 1)[0]
+        self.assertIn('ModItems.get("coal_generator")', industrial)
+        self.assertIn('ModItems.get("press")', industrial)
+
+
+    def test_press_uses_a_dedicated_machine_only_recipe_type(self):
+        recipes = (JAVA / "ModRecipes.java").read_text(encoding="utf-8")
+        recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
+        serializer = (JAVA / "PressRecipeSerializer.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        main = (JAVA / "MetalCore.java").read_text(encoding="utf-8")
+        self.assertIn("RecipeType<PressRecipe>", recipes)
+        self.assertIn("RecipeSerializer<PressRecipe>", recipes)
+        self.assertIn("implements CraftingRecipe", recipe)
+        self.assertIn("Ingredient.fromJson", serializer)
+        self.assertIn("CraftingHelper.getItemStack", serializer)
+        self.assertIn("ModRecipes.PRESS.get()", entity)
+        self.assertNotIn("RecipeType.CRAFTING", entity)
+        self.assertIn("ModRecipes.RECIPE_TYPES.register(modBus)", main)
+        self.assertIn("ModRecipes.RECIPE_SERIALIZERS.register(modBus)", main)
+
+    def test_generated_press_catalogue_contains_all_599_recipes_with_correct_ingredient_counts(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                data = generate_catalog.make_catalog()
+                generate_catalog.validate(data)
+                generate_catalog.gen_resources(data)
+                generate_catalog.make_textures(data)
+                press_dir = generate_catalog.OUT / "data/metalcore/recipes/press"
+                recipes = {path.stem: json.loads(path.read_text(encoding="utf-8"))
+                           for path in press_dir.glob("*.json")}
+                self.assertEqual(len(recipes), 599)
+
+                for metal in data["metals"]:
+                    recipe = recipes[metal["id"] + "_plate"]
+                    self.assertEqual(recipe["type"], "metalcore:press")
+                    self.assertEqual(len(recipe["ingredients"]), metal["plate_ingot_cost"])
+                    self.assertTrue(all(x == {"item": "metalcore:" + metal["id"] + "_ingot"}
+                                        for x in recipe["ingredients"]))
+
+                for alloy in data["alloys"]:
+                    alloy_recipe = recipes[alloy["id"] + "_alloy"]
+                    plate_recipe = recipes[alloy["id"] + "_alloy_plate"]
+                    self.assertEqual(alloy_recipe["type"], "metalcore:press")
+                    self.assertEqual(plate_recipe["type"], "metalcore:press")
+                    self.assertEqual(len(alloy_recipe["ingredients"]), 6)
+                    self.assertEqual(len(plate_recipe["ingredients"]), 1)
+                    self.assertEqual(plate_recipe["ingredients"][0],
+                                     {"item": "metalcore:" + alloy["id"] + "_alloy"})
+                    for suffix in ("_alloy", "_alloy_plate"):
+                        self.assertTrue((generate_catalog.OUT / "assets/metalcore/models/item" /
+                                         (alloy["id"] + suffix + ".json")).is_file())
+                        self.assertTrue((generate_catalog.OUT / "assets/metalcore/textures/item" /
+                                         (alloy["id"] + suffix + ".png")).is_file())
+
+                    if alloy["tier"] == 1:
+                        expected = []
+                        for component in alloy["composition"]:
+                            expected.extend([{"item": "metalcore:" + component["metal"] + "_plate"}] * 3)
+                    else:
+                        expected = []
+                        for component in alloy["composition"]:
+                            expected.extend([{"item": "metalcore:" + component["alloy"] + "_alloy_plate"}] * 3)
+                    self.assertCountEqual(alloy_recipe["ingredients"], expected)
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+    def test_alloy_items_and_plates_are_registered_and_displayed_in_the_alloys_tab(self):
+        items = (JAVA / "ModItems.java").read_text(encoding="utf-8")
+        tabs = (JAVA / "ModCreativeTabs.java").read_text(encoding="utf-8")
+        self.assertIn('register(m+"_alloy"); register(m+"_alloy_plate");', items)
+        self.assertIn('o.accept(ModItems.get(id + "_alloy_plate").get())', tabs)
+
+    def test_press_recipe_matching_supports_multiple_items_per_input_slot(self):
+        recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
+        self.assertIn("ingredient.test(stack)", recipe)
+        self.assertIn("if (!compatible) return null;", recipe)
+        self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
+        self.assertIn("consumeItems(consumptionPlan)", entity)
+        self.assertIn("extractItem(i, amount, false)", entity)
+        self.assertNotIn("consumeOnePerOccupiedSlot", entity)
+
+
+    def test_press_output_slot_rejects_external_item_insertion(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
+        self.assertIn("if (slot == OUTPUT_SLOT) return false;", handler)
+
+
+if __name__ == "__main__":
+    unittest.main()

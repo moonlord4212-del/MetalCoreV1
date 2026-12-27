@@ -24,6 +24,7 @@ public final class ModBlocks {
             register(metal + "_block", true, 5.0F, 6.0F);
         }
         registerCustom("coal_generator", CoalGeneratorBlock::new);
+        registerCustom("press", PressBlock::new);
         registerCustom("energy_cable", EnergyCableBlock::new);
         registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
         registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
