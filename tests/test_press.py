@@ -279,7 +279,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("canReceive() { return false; }", cable)
         self.assertIn("connectedGenerators()", cable)
         self.assertIn("press.pullRearEnergy()", press)
-        self.assertIn("storage.extractEnergy(ENERGY_CAPACITY - energyStored, false)", press)
+        self.assertIn("storage.extractEnergy(maxInput, false)", press)
         self.assertNotIn("receiveEnergy(", press)
 
 
