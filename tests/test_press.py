@@ -112,6 +112,21 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("energy", screen.lower())
         self.assertIn("MenuScreens.register(ModMenuTypes.PRESS", (JAVA / "ArconClientEvents.java").read_text(encoding="utf-8"))
 
+    def test_press_gui_is_scaled_to_60_percent_and_pointer_coordinates_are_remapped(self):
+        screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
+        self.assertIn("GUI_SCALE = 0.60F", screen)
+        self.assertIn("graphics.pose().scale(GUI_SCALE, GUI_SCALE, 1.0F)", screen)
+        self.assertIn("toLogicalX(mouseX)", screen)
+        self.assertIn("toLogicalY(mouseY)", screen)
+        for event in ("mouseClicked", "mouseReleased", "mouseDragged", "mouseScrolled"):
+            with self.subTest(event=event):
+                self.assertIn("boolean " + event + "(", screen)
+        self.assertIn("dragX / GUI_SCALE", screen)
+        self.assertIn("dragY / GUI_SCALE", screen)
+        self.assertIn("imageWidth = PANEL_WIDTH", screen)
+        self.assertIn("imageHeight = 182", screen)
+        self.assertIn("new SlotItemHandler(press.getInventory()", (JAVA / "PressMenu.java").read_text(encoding="utf-8"))
+
     def test_energy_cable_connects_to_press_only_at_its_rear_face(self):
         cable = (JAVA / "EnergyCableBlock.java").read_text(encoding="utf-8")
         self.assertIn('neighbor.is(ModBlocks.get("press").get())', cable)
