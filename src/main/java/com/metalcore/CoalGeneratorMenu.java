@@ -52,7 +52,7 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
         int totalSeconds = (getBurnTicksRemaining() + 19) / 20;
         return String.format("%d:%02d", totalSeconds / 60, totalSeconds % 60);
     }
-    public int getOutputPerTick() { return data.get(3) * 20; }
+    public int getOutputPerTick() { return data.get(4) * 20; }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
