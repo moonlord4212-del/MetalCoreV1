@@ -400,7 +400,8 @@ def load_mineral_catalogue(path=None):
         raise ValueError(f"invalid mineral catalogue {path}: catalogue must be 'mineral_dusts'")
     if not isinstance(payload["entries"], list):
         raise ValueError(f"invalid mineral catalogue {path}: entries must be a list")
-    required = {"id", "ru", "en", "color", "attempts", "rarity", "tool_tier", "hardness", "resistance"}
+    required_fields = ("id", "ru", "en", "color", "attempts", "rarity", "tool_tier", "hardness", "resistance")
+    required = set(required_fields)
     valid_tool_tiers = {"wood", "stone", "iron", "diamond", "netherite"}
     result = []
     seen = set()
@@ -432,7 +433,7 @@ def load_mineral_catalogue(path=None):
             value = entry[field]
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
                 raise ValueError(f"invalid mineral catalogue {path}: entry {ident} field {field} must be a positive finite number")
-        result.append({field: entry[field] for field in required})
+        result.append({field: entry[field] for field in required_fields})
     return result
 def load_crystal_catalogue(path=None):
     path = Path(path) if path is not None else CRYSTAL_CATALOGUE_FILE
