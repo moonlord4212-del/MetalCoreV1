@@ -154,7 +154,7 @@ public final class PressRecipe implements CraftingRecipe {
 
     @Override
     public ItemStack getToastSymbol() {
-        return new ItemStack(ModBlocks.get("press").get());
+        return new ItemStack(ModBlocks.PRESS.get());
     }
 
     @Override
