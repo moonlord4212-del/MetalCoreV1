@@ -9,8 +9,9 @@ Implement the Arcon press block, its exact supplied block/GUI art, server-author
 ## Accepted behavior
 - Registry ID: `press`; add to the existing final Creative tab `Промышленные блоки`, alongside `coal_generator`. Do not create a new tab.
 - Placement: front faces the player. Rear is opposite front and is the only energy input side; only `energy_cable` may connect.
-- Textures are copied byte-for-byte from the supplied archive: `press_front.png`, `press_back.png`, `press_side.png`, `press_top.png`. Front uses the front texture, rear the back texture, top the top texture, and other faces the side texture.
-- GUI background `press_panel.png` is 176×86 and must be drawn unchanged. Player inventory remains the vanilla 3-row + hotbar layout below the panel.
+- Textures are copied byte-for-byte from the updated `NEW_PRESS (1).zip` archive: `press_front.png`, `press_back.png`, `press_side.png`, `press_top.png`, `press_front_on.png`, `press_top_on.png`, and their two matching `.mcmeta` files. Front uses the front texture, rear the back texture, top the top texture, and other faces the side texture.
+- While the press is actively advancing a valid recipe, its blockstate sets `lit=true`: the front and top switch to the supplied animated sprite sheets. The front uses 3 ticks/frame with interpolation; the top uses 3 ticks/frame without interpolation. When idle, starved of energy, blocked by output, or finished, the static black front/top textures are shown.
+- Updated GUI background `press_panel.png` from `NEW_PRESS (1).zip` is 176×86 and must be drawn unchanged. The archive's separate coal-generator panel/template are not part of this press GUI change. Player inventory remains the vanilla 3-row + hotbar layout below the panel.
 - Nine input slots: first slot (30,24), 18 px spacing, 3×3. Output slot (122,34). Progress image `press_arrow_full.png` at (91,35), revealed left-to-right. Energy image `press_energy_fill.png` at (151,23), filled bottom-to-top.
 - All machine state is authoritative on the server and synchronized through menu data.
 - Local energy buffer: 1,200 FE. Consumption: 4 FE/tick (80 FE/s), continuously even while idle. One operation takes 240 ticks (12 seconds) and consumes 960 FE. If disconnected from cable, stored energy remains and processing continues until the buffer is depleted.
