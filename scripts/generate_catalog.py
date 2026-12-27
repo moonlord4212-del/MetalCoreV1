@@ -16,7 +16,6 @@ from claude_full_texture_pack import (
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
-PRESS_RECIPES=OUT/"data/metalcore/press_recipes"
 JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
 REF=ROOT/"assets/reference"
 
@@ -726,7 +725,7 @@ def gen_resources(data):
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         # Base-metal plates are industrial-press products: 9/6/3 ingots
         # according to configured ore availability (frequent/medium/rare).
-        write_json(PRESS_RECIPES/f"{i}_plate.json",
+        write_json(OUT/"data/metalcore/press_recipes"/f"{i}_plate.json",
                    shapeless([i+"_ingot"] * m["plate_ingot_cost"], i+"_plate"))
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
@@ -793,7 +792,7 @@ def gen_resources(data):
         item_model(i+"_alloy_plate")
         en["item.metalcore."+i+"_alloy_plate"]=a["en"]+" Plate"
         ru["item.metalcore."+i+"_alloy_plate"]="Пластина: "+a["ru"]
-        write_json(PRESS_RECIPES/f"{i}_alloy_plate.json",
+        write_json(OUT/"data/metalcore/press_recipes"/f"{i}_alloy_plate.json",
                    shapeless([i+"_alloy"], i+"_alloy_plate"))
         if a["tier"] == 1:
             ingredients=[]
@@ -803,7 +802,7 @@ def gen_resources(data):
             ingredients=[]
             for component in a["composition"]:
                 ingredients.extend([component["alloy"]+"_alloy_plate"] * 3)
-        write_json(PRESS_RECIPES/f"{i}_alloy.json",
+        write_json(OUT/"data/metalcore/press_recipes"/f"{i}_alloy.json",
                    shapeless(ingredients, i+"_alloy"))
     for planet in ("moon","mars","venus","mercury"):
         write_json(OUT/f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",{"replace":False,"values":[]})
