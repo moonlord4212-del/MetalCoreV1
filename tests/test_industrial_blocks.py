@@ -44,6 +44,20 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
+    def test_generator_gui_has_dark_visual_hierarchy_and_live_status_bars(self):
+        screen = (ROOT / "src/main/java/com/metalcore/CoalGeneratorScreen.java").read_text(encoding="utf-8")
+        for expected in (
+            "PANEL_BASE = 0xFF090B0E",
+            "PANEL_SURFACE = 0xFF141820",
+            "PANEL_ACCENT = 0xFF5A456F",
+            "drawProgressBar",
+            "menu.getHeatPercent()",
+            "menu.getOutputPerTick()",
+            "0xFFE6E9EB",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, screen)
+
     def test_generator_gui_is_custom_compact_panel_with_fuel_time_and_live_output(self):
         screen = (ROOT / "src/main/java/com/metalcore/CoalGeneratorScreen.java").read_text(encoding="utf-8")
         menu = (ROOT / "src/main/java/com/metalcore/CoalGeneratorMenu.java").read_text(encoding="utf-8")
