@@ -13,6 +13,7 @@ from claude_full_texture_pack import (
     EXPECTED_SHA256 as FULL_TEXTURE_ARCHIVE_SHA256,
     apply_full_texture_pack,
 )
+from texture_overlays import apply_texture_overlays
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
@@ -1200,5 +1201,10 @@ def main():
         {m["id"] for m in data["crystals"]},
         expected_sha256=FULL_TEXTURE_ARCHIVE_SHA256,
     )
-    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report},ensure_ascii=False))
+    texture_overlay_report=apply_texture_overlays(
+        ROOT/"assets/texture_packs/arcon_pressed.zip",
+        ROOT/"assets/texture_packs/ARCON_SPLAVY_250.zip",
+        OUT, data["metals"], data["alloys"],
+    )
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report,"texture_overlays":texture_overlay_report},ensure_ascii=False))
 if __name__=="__main__": main()
