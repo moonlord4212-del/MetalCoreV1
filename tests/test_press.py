@@ -75,7 +75,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("NetworkHooks.openScreen", block)
         self.assertIn("EnergyCableBlockEntity", entity)
         self.assertIn("extractEnergyForPress(worldPosition, maxInput)", entity)
-        self.assertIn('ModBlocks.get("energy_cable")', entity)
+        self.assertIn('ModBlocks.ENERGY_CABLE.get()', entity)
         self.assertIn("getOpposite()", entity)
         self.assertIn("rear", entity.lower())
 
@@ -167,7 +167,7 @@ class ArconPressTests(unittest.TestCase):
 
     def test_energy_cable_connects_to_press_only_at_its_rear_face(self):
         cable = (JAVA / "EnergyCableBlock.java").read_text(encoding="utf-8")
-        self.assertIn('neighbor.is(ModBlocks.get("press").get())', cable)
+        self.assertIn('neighbor.is(ModBlocks.PRESS.get())', cable)
         self.assertIn("neighbor.hasProperty(PressBlock.FACING)", cable)
         self.assertIn("neighbor.getValue(PressBlock.FACING) == direction", cable)
 
