@@ -707,6 +707,10 @@ def gen_resources(data):
         genitive = METAL_GENITIVE_RU[i]
         for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+genitive,"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+genitive,m["en"]+" Ingot"),(i+"_nugget","Самородок "+genitive,m["en"]+" Nugget"),(i+"_plate","Пластина "+genitive,m["en"]+" Plate")]:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
+        # Base-metal plates are industrial-press products: 9/6/3 ingots
+        # according to configured ore availability (frequent/medium/rare).
+        write_json(OUT/f"data/metalcore/recipes/{i}_plate.json",
+                   shapeless([i+"_ingot"] * m["plate_ingot_cost"], i+"_plate"))
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
@@ -764,7 +768,26 @@ def gen_resources(data):
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
     for a in data["alloys"]:
-        i=a["id"]; item_model(i+"_alloy"); en["item.metalcore."+i+"_alloy"]=a["en"]; ru["item.metalcore."+i+"_alloy"]=a["ru"]
+        i=a["id"]
+        item_model(i+"_alloy")
+        en["item.metalcore."+i+"_alloy"]=a["en"]
+        ru["item.metalcore."+i+"_alloy"]=a["ru"]
+        # Every alloy can be rolled into a plate for the next alloy tier.
+        item_model(i+"_alloy_plate")
+        en["item.metalcore."+i+"_alloy_plate"]=a["en"]+" Plate"
+        ru["item.metalcore."+i+"_alloy_plate"]="Пластина: "+a["ru"]
+        write_json(OUT/f"data/metalcore/recipes/{i}_alloy_plate.json",
+                   shapeless([i+"_alloy"], i+"_alloy_plate"))
+        if a["tier"] == 1:
+            ingredients=[]
+            for component in a["composition"]:
+                ingredients.extend([component["metal"]+"_plate"] * 3)
+        else:
+            ingredients=[]
+            for component in a["composition"]:
+                ingredients.extend([component["alloy"]+"_alloy_plate"] * 3)
+        write_json(OUT/f"data/metalcore/recipes/{i}_alloy.json",
+                   shapeless(ingredients, i+"_alloy"))
     for planet in ("moon","mars","venus","mercury"):
         write_json(OUT/f"data/metalcore/tags/worldgen/biome/planet/{planet}.json",{"replace":False,"values":[]})
         write_json(OUT/f"data/metalcore/tags/blocks/planet/{planet}_host.json",{"replace":False,"values":[]})
