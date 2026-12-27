@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -82,7 +83,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         });
     }
     private CraftingContainer createInputContainer() {
-        CraftingContainer c = new CraftingContainer(null, 3, 3) {
+        CraftingContainer c = new TransientCraftingContainer(null, 3, 3) {
             @Override public void setChanged() { }
         };
         for (int i=0;i<INPUT_SLOTS;i++) c.setItem(i, inventory.getStackInSlot(i).copy());
