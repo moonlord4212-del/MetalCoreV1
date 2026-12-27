@@ -116,6 +116,35 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
             legacy_equipment_stats("tin"),
         )
 
+    def test_renaming_metal_id_and_updating_assignment_preserves_its_profile(self):
+        payload = json.loads(self.source.read_text(encoding="utf-8"))
+        assignment = next(entry for entry in payload["assignments"] if entry["metal"] == "tin")
+        original_profile_id = assignment["profile"]
+        assignment["metal"] = "tin_revised"
+
+        old_rows = generate_catalog.METAL_ROWS
+        old_path = generate_catalog.METAL_EQUIPMENT_CATALOGUE_FILE
+        try:
+            revised_rows = []
+            for line in old_rows.splitlines():
+                parts = line.split("|")
+                if parts[0] == "tin":
+                    parts[0] = "tin_revised"
+                revised_rows.append("|".join(parts))
+            generate_catalog.METAL_ROWS = "\\n".join(revised_rows)
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "metal_equipment.json"
+                path.write_text(json.dumps(payload), encoding="utf-8")
+                generate_catalog.METAL_EQUIPMENT_CATALOGUE_FILE = path
+                catalogue = generate_catalog.make_catalog()
+        finally:
+            generate_catalog.METAL_ROWS = old_rows
+            generate_catalog.METAL_EQUIPMENT_CATALOGUE_FILE = old_path
+
+        revised_metal = next(item for item in catalogue["metals"] if item["id"] == "tin_revised")
+        self.assertEqual(revised_metal["equipment_profile"], original_profile_id)
+        self.assertEqual(revised_metal["equipment"], legacy_equipment_stats("tin"))
+
     def test_unknown_or_missing_metal_assignment_is_rejected(self):
         payload = json.loads(self.source.read_text(encoding="utf-8"))
         payload["assignments"].pop()
