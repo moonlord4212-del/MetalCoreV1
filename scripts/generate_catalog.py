@@ -955,8 +955,13 @@ def make_textures(data):
         return out
     for m in data["metals"]:
         i=m["id"]; c=m["color"]
-        tint(raw,c).save(item_dir/f"raw_{i}_chunk.png"); tint(ingot,c).save(item_dir/f"{i}_ingot.png"); tint(nugget,c).save(item_dir/f"{i}_nugget.png")
-        plate(c).save(item_dir/f"{i}_plate.png"); block(c).save(block_dir/f"{i}_block.png"); ore_tint(c).save(block_dir/f"{i}_ore.png")
+        if i not in VANILLA_BASE_METALS:
+            tint(raw,c).save(item_dir/f"raw_{i}_chunk.png")
+            tint(ingot,c).save(item_dir/f"{i}_ingot.png")
+            tint(nugget,c).save(item_dir/f"{i}_nugget.png")
+            block(c).save(block_dir/f"{i}_block.png")
+            ore_tint(c).save(block_dir/f"{i}_ore.png")
+        plate(c).save(item_dir/f"{i}_plate.png")
         if m["dust"]: dust(c).save(item_dir/f"{i}_dust.png")
         # Small clean 16x16 inventory icons; working surfaces are metal, handles stay wood.
         base=tuple(int(c[j:j+2],16) for j in (1,3,5))
