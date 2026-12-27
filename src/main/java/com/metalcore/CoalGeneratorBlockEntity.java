@@ -1,5 +1,6 @@
 package com.metalcore;
 
+import com.metalcore.energy.IEnergyNetworkProducer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -19,7 +20,7 @@ import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
-public final class CoalGeneratorBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
+public final class CoalGeneratorBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider, IEnergyNetworkProducer {
     public static final int HEAT_UP_TICKS = 20 * 10;
     public static final int REFUEL_GRACE_TICKS = 20 * 20;
     public static final int HEAT_COOLDOWN_TICKS = 20 * 10;
@@ -244,7 +245,8 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
         return extracted;
     }
 
-    public int getAvailableEnergy() { return availableEnergy; }
+    @Override public int getAvailableEnergy() { return availableEnergy; }
+    @Override public int getMaxEnergyOutputPerTick() { return OUTPUT_PER_TICK; }
     public int getHeatPercent() { return heatTicks * 100 / HEAT_UP_TICKS; }
     public ItemStackHandler getFuelHandler() { return fuel; }
     public ContainerData getContainerData() { return data; }
