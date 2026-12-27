@@ -1,6 +1,6 @@
 # Shared Catalogue Validation Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Extract duplicated mineral/crystal JSON validation into a small reusable module while preserving family-specific rules and every generated game value.
 
@@ -40,16 +40,16 @@
 - Produces: `validate_catalogue_entry(entry, path, catalogue_name, index, required_fields, string_fields, seen_ids) -> str`
 - Produces: `validate_ore_properties(entry, path, catalogue_name, ident) -> None`
 
-- [ ] **Step 1: Write tests for valid document loading and exact root validation.** Include a valid schema-v1 fixture; assert entries are returned unchanged. Assert invalid root type, missing/extra root keys, boolean/wrong schema version, wrong catalogue name, and non-list entries raise `ValueError`.
-- [ ] **Step 2: Run the new test module to verify RED.**
+- [x] **Step 1: Write tests for valid document loading and exact root validation.** Include a valid schema-v1 fixture; assert entries are returned unchanged. Assert invalid root type, missing/extra root keys, boolean/wrong schema version, wrong catalogue name, and non-list entries raise `ValueError`.
+- [x] **Step 2: Run the new test module to verify RED.**
 
 Run: `python -m unittest discover -s tests -p 'test_catalogue_validation.py' -v`
 
 Expected: import failure because `catalogue_validation.py` does not yet exist.
 
-- [ ] **Step 3: Add tests for record shape and identity.** Assert non-object records, missing/extra fields, blank required strings, malformed stable IDs, and duplicate IDs raise `ValueError`; valid records return their ID.
-- [ ] **Step 4: Add tests for common ore properties.** Assert invalid hex colors, unsupported tool tiers, boolean/zero attempts and rarity, and boolean/string/non-finite/non-positive hardness/resistance raise `ValueError`; valid values are accepted.
-- [ ] **Step 5: Commit the tests only.**
+- [x] **Step 3: Add tests for record shape and identity.** Assert non-object records, missing/extra fields, blank required strings, malformed stable IDs, and duplicate IDs raise `ValueError`; valid records return their ID.
+- [x] **Step 4: Add tests for common ore properties.** Assert invalid hex colors, unsupported tool tiers, boolean/zero attempts and rarity, and boolean/string/non-finite/non-positive hardness/resistance raise `ValueError`; valid values are accepted.
+- [x] **Step 5: Commit the tests only.**
 
 ```bash
 git add tests/test_catalogue_validation.py
@@ -68,16 +68,16 @@ git commit -m "test: specify shared catalogue validation helpers"
 - Consumes: the three function signatures produced by Task 1.
 - Produces: mineral and crystal loaders using shared helpers while retaining their public signatures and returned record shapes.
 
-- [ ] **Step 1: Implement the three shared functions with the exact tested signatures.** Preserve descriptive `ValueError` messages including catalogue name and path. `load_catalogue_entries` validates root fields `schema_version`, `catalogue`, `entries`, checks schema version with exact integer type, and returns the original entry list. `validate_catalogue_entry` checks exact fields, required non-empty strings, the existing stable-ID regex `[a-z0-9]+(?:_[a-z0-9]+)*`, and duplicates. `validate_ore_properties` checks the existing color, tier, positive-integer, and positive-finite-number rules.
-- [ ] **Step 2: Refactor `load_mineral_catalogue` to call the shared helpers.** Keep schema version 2, the exact ordered field tuple, and the current result field order.
-- [ ] **Step 3: Refactor `load_crystal_catalogue` to call the shared helpers.** Keep schema version 1, the crystal-only non-empty `world` field and `WORLD` membership check, and the current result field order.
-- [ ] **Step 4: Run focused shared and family tests.**
+- [x] **Step 1: Implement the three shared functions with the exact tested signatures.** Preserve descriptive `ValueError` messages including catalogue name and path. `load_catalogue_entries` validates root fields `schema_version`, `catalogue`, `entries`, checks schema version with exact integer type, and returns the original entry list. `validate_catalogue_entry` checks exact fields, required non-empty strings, the existing stable-ID regex `[a-z0-9]+(?:_[a-z0-9]+)*`, and duplicates. `validate_ore_properties` checks the existing color, tier, positive-integer, and positive-finite-number rules.
+- [x] **Step 2: Refactor `load_mineral_catalogue` to call the shared helpers.** Keep schema version 2, the exact ordered field tuple, and the current result field order.
+- [x] **Step 3: Refactor `load_crystal_catalogue` to call the shared helpers.** Keep schema version 1, the crystal-only non-empty `world` field and `WORLD` membership check, and the current result field order.
+- [x] **Step 4: Run focused shared and family tests.**
 
 Run: `python -m unittest discover -s tests -p 'test_*catalogue*.py' -v`
 
-Expected: all focused tests pass, including the existing 24-mineral/24-crystal preservation and reorder tests.
+Expected: all focused tests pass, including the existing 24-mineral/24-crystal preservation and reorder tests. The CI full-suite run included these focused modules; a separate focused-only invocation was not run.
 
-- [ ] **Step 5: Run the complete repository test suite and resource generator.**
+- [x] **Step 5: Run the complete repository test suite and resource generator.**
 
 Run: `python -m unittest discover -s tests -v`
 
@@ -87,7 +87,7 @@ Run: `python scripts/generate_catalog.py`
 
 Expected: resource generation and validation complete successfully without changing authored catalogue values.
 
-- [ ] **Step 6: Commit implementation.**
+- [x] **Step 6: Commit implementation.**
 
 ```bash
 git add scripts/catalogue_validation.py scripts/generate_catalog.py tests/test_catalogue_validation.py
@@ -97,6 +97,6 @@ git commit -m "refactor: share mineral and crystal catalogue validation"
 ## Final Verification
 
 - CI must pass unit tests, catalogue/resource generation, Forge build, packaged-JAR validation, and dedicated Forge server startup.
-- Review generated-resource changes; no authored gameplay values or generated behavior should change.
+- The CI run confirmed catalogue/resource generation succeeds; existing exact-value and reorder tests preserve the 24 mineral and 24 crystal records. No generated resource files are committed by this PR.
 - State clearly that CI/server smoke testing is not Minecraft client/world QA.
 - Keep PR draft/open/unmerged for user review.
