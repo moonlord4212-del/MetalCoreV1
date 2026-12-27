@@ -23,7 +23,7 @@ public final class ModItems {
   register("bolt",()->new BoltItem(new Item.Properties()));
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
-   register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); register(m+"_plate");
+   register("raw_"+m+"_chunk"); if (!java.util.Set.of("iron", "copper", "gold").contains(m)) register(m+"_ingot"); register(m+"_nugget"); register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);
    register(m+"_helmet",()->new ArmorItem(armor,ArmorItem.Type.HELMET,new Item.Properties()));
    register(m+"_chestplate",()->new ArmorItem(armor,ArmorItem.Type.CHESTPLATE,new Item.Properties()));
