@@ -7,13 +7,17 @@ JAVA = ROOT / "src/main/java/com/metalcore"
 ASSETS = ROOT / "assets/reference/industrial"
 
 PRESS_ASSET_SHA256 = {
-    "press_front.png": "4b0923ea1719112dae6e31628381c584408fac212c04a7d494376aa6ddebabbd",
-    "press_side.png": "3a8210560de78aa63916c7ac0524b399a67d392fea48ff3e01e8279882f47be7",
-    "press_top.png": "c436a3bdd8a3ddaca120a73e467a67ec9963a91e7a8bd0ee62fd3103d4d9338d",
-    "press_back.png": "6df567ca7f78cb779aa7322149c63a7ca594e5ac1da407b453e522bcdbbdc6f1",
-    "press_panel.png": "076134266b0205924ff6843c1b97bc746fe72b19afe1e5e4e6642d6b25ae8ef6",
+    "press_front.png": "d149eea28bed7b701a75c7dea9c30651a752a4ba93b0ca6fd0b64f5a33b15fe9",
+    "press_side.png": "7e5f29eb5f5de1407ababf287ac91bb4e7df1b75d275bc864e05398deed85d4d",
+    "press_top.png": "b6e339dc58190faceb3df70444b8cf628e5d27a3454bb3c6291e7bfddebc91e6",
+    "press_back.png": "45ecfb16ba1cde0999a16d56142f8bda2b4af4735bcae5d70b5aff71232c56d4",
+    "press_panel.png": "cac0093546eaaa0df07d4af30fb9c790977105720a8efa6df8ba2100c53e4877",
     "press_arrow_full.png": "a89e24faf1a5e0077345c28c7e0aa812799dc0a698dda596dfc9d6ea14cf0980",
     "press_energy_fill.png": "7428890d7c07fdf4dfded6b48e0ec395f83753dd3f0a738f3c16d6c93f9be3fc",
+    "press_front_on.png": "ba1236c7889c098a1dae430d7fbf1d84d927cafa81ce77225381c1718d713c72",
+    "press_front_on.png.mcmeta": "0476a5c396e06e18f6268c70cad7b2dd46d1cafa946d33590da7b5562d0ffda7",
+    "press_top_on.png": "0b8ce78b293a6b8a591020bd72c09bcc37bbd07a73b83cc92691c51ffbb35225",
+    "press_top_on.png.mcmeta": "4027deac6708e0c18164efb8f06b518d1dfe6393d5e2a655ba82ca67544f9d26",
 }
 
 
@@ -24,6 +28,20 @@ class ArconPressTests(unittest.TestCase):
                 path = ASSETS / name
                 self.assertTrue(path.is_file(), f"missing supplied press asset: {name}")
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected_hash)
+
+    def test_updated_press_animation_assets_are_generated_and_lit_state_uses_them(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        block = (JAVA / "PressBlock.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn('"press_front_on.png"', generator)
+        self.assertIn('"press_top_on.png"', generator)
+        self.assertIn('"press_front_on.png.mcmeta"', generator)
+        self.assertIn('"press_top_on.png.mcmeta"', generator)
+        self.assertIn('press_on', generator)
+        self.assertIn('BooleanProperty LIT', block)
+        self.assertIn('setValue(PressBlock.LIT', entity)
+        self.assertIn('metalcore:block/press_front_on', generator)
+        self.assertIn('metalcore:block/press_top_on', generator)
 
     def test_press_block_is_registered_and_added_to_existing_industrial_tab(self):
         blocks = (JAVA / "ModBlocks.java").read_text(encoding="utf-8")
