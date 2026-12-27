@@ -43,7 +43,7 @@
 - [ ] **Step 1: Write tests for valid document loading and exact root validation.** Include a valid schema-v1 fixture; assert entries are returned unchanged. Assert invalid root type, missing/extra root keys, boolean/wrong schema version, wrong catalogue name, and non-list entries raise `ValueError`.
 - [ ] **Step 2: Run the new test module to verify RED.**
 
-Run: `python -m unittest tests.test_catalogue_validation -v`
+Run: `python -m unittest discover -s tests -p 'test_catalogue_validation.py' -v`
 
 Expected: import failure because `catalogue_validation.py` does not yet exist.
 
@@ -73,7 +73,7 @@ git commit -m "test: specify shared catalogue validation helpers"
 - [ ] **Step 3: Refactor `load_crystal_catalogue` to call the shared helpers.** Keep schema version 1, the crystal-only non-empty `world` field and `WORLD` membership check, and the current result field order.
 - [ ] **Step 4: Run focused shared and family tests.**
 
-Run: `python -m unittest tests.test_catalogue_validation tests.test_mineral_catalogue_source tests.test_mineral_catalogue_property_validation tests.test_crystal_catalogue_source -v`
+Run: `python -m unittest discover -s tests -p 'test_*catalogue*.py' -v`
 
 Expected: all focused tests pass, including the existing 24-mineral/24-crystal preservation and reorder tests.
 
