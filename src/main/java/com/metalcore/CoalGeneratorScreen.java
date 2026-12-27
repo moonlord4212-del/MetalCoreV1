@@ -63,11 +63,11 @@ public final class CoalGeneratorScreen extends AbstractContainerScreen<CoalGener
         graphics.drawString(font, Component.literal(menu.getOutputPerTick() + " FE/s"), x + 107, y + 53, TEXT_MAIN, false);
         drawProgressBar(graphics, x + 107, y + 64, 54, 4, menu.getOutputPerTick(), 560, OUTPUT_COLOR);
 
-        // Keep the vanilla inventory texture local to this screen; no global UI changes.
+        // Recessed inventory backing is local to this screen; slot rendering remains vanilla.
         graphics.fill(x, y + PANEL_HEIGHT, x + PANEL_WIDTH, y + imageHeight, PANEL_BASE);
-        graphics.blit(net.minecraft.client.gui.screens.inventory.InventoryScreen.INVENTORY_LOCATION,
-            x, y + PANEL_HEIGHT, 0, 126, PANEL_WIDTH, 96, 256, 256);
-        graphics.fill(x + 1, y + PANEL_HEIGHT, x + PANEL_WIDTH - 1, y + PANEL_HEIGHT + 1, PANEL_ACCENT);
+        graphics.fill(x + 1, y + PANEL_HEIGHT + 1, x + PANEL_WIDTH - 1, y + imageHeight - 1, PANEL_SURFACE);
+        graphics.fill(x + 2, y + PANEL_HEIGHT + 2, x + PANEL_WIDTH - 2, y + PANEL_HEIGHT + 3, PANEL_ACCENT);
+        graphics.fill(x + 2, y + imageHeight - 3, x + PANEL_WIDTH - 2, y + imageHeight - 2, PANEL_BASE);
     }
 
     private static void drawProgressBar(GuiGraphics graphics, int x, int y, int width, int height,
