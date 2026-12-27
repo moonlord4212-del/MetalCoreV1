@@ -230,7 +230,6 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("int getWidth() { return 3; }", entity)
         self.assertIn("int getHeight() { return 3; }", entity)
         self.assertNotIn("TransientCraftingContainer", entity)
-        self.assertNotIn("TransientCraftingContainer(null", entity)
 
     def test_energy_flow_is_one_way_generator_to_consumers_only(self):
         generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
@@ -245,7 +244,6 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("press.pullRearEnergy()", press)
         self.assertIn("storage.extractEnergy(ENERGY_CAPACITY - energyStored, false)", press)
         self.assertNotIn("receiveEnergy(", press)
-        self.assertNotIn("extractEnergy(", press)
 
 
 if __name__ == "__main__":
