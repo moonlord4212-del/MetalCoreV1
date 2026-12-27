@@ -77,7 +77,7 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             "COAL_BLOCK_BURN_TICKS = 20 * 50",
             "OUTPUT_PER_TICK = 28",
             "getOpposite()", "ForgeCapabilities.ENERGY",
-            "generator.refuelGraceTicksRemaining = REFUEL_GRACE_TICKS",
+            "refuelGraceTicksRemaining = REFUEL_GRACE_TICKS",
             "generator.advanceShutdown()",
             "outputPower = shutdownStartPower",
             "generator.hasRearEnergyCable() ? generatedThisTick : 0",
