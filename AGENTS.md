@@ -72,6 +72,14 @@ The sections below preserve earlier implementation decisions and QA notes. They 
 
 ## Historical milestone — Arcon 0.5.8 (press crash fix and one-way energy)
 
+This is a historical snapshot. Its branch/PR status and artifact paths are not current instructions.
+
+- The press server-tick crash fix used a standalone 3×3 `PressInputContainer extends SimpleContainer implements CraftingContainer`, including `getWidth()`, `getHeight()` and `getItems()`; it avoided constructing a `TransientCraftingContainer` with a null menu owner.
+- One-way energy contract: generator produces only and rejects energy input; energy cable is a no-storage conduit and rejects energy input; press pulls energy from the cable into its local buffer. Required direction is generator → cable → consumer.
+- CI run [#52107736133](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52107736133) passed 174 Python tests, resource generation, Forge build, packaged-JAR validation, dedicated-server startup, checksum and artifact upload. The artifact and checksums below are historical records only.
+- Actual Minecraft client/world QA for press crash and energy transfer was still required at that milestone. User QA then confirmed transport blocks dropped and connected correctly; a small geometry adjustment remained pending. Generator GUI presentation and duplicate vanilla/modded copper, iron and gold materials were also recorded as follow-up issues.
+
+## Historical milestone — Arcon 0.5.7 (industrial press + generator/cable integration)
 
 - Active branch: `feature/arcon-0.5.7-industrial-press`, stacked on PR #48's thin-pipe branch. Draft PR #49 is open and unmerged; PR #48 is also open and unmerged. Never merge either without explicit user approval.
 - The press is registered in the existing 13th Creative tab, `Промышленные блоки`, alongside the coal generator. The press survival crafting recipe is intentionally deferred; the user wants it available in Creative for initial testing.
