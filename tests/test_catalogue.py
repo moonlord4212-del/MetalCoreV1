@@ -186,7 +186,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 path = output / "data/metalcore/recipes" / f"{ident}_dust.json"
                 self.assertTrue(path.is_file(), f"missing metal dust recipe: {ident}")
                 recipe = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(recipe["type"], "metalcore:press")
+                self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
                 self.assertEqual(recipe["ingredients"], [{"item": f"metalcore:{ident}_ingot"}])
                 self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_dust", "count": 1})
 
