@@ -16,9 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.ItemStackHandler;
 public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
@@ -49,11 +46,11 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if (press.energyStored < ENERGY_PER_TICK) { press.setLit(false); press.setChanged(); return; }
         press.energyStored -= ENERGY_PER_TICK; // Continuous idle consumption is intentional.
         CraftingContainer inputs = press.createInputContainer();
-        Optional<CraftingRecipe> found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, inputs, level);
-        if (found.isEmpty() || !press.isPressRecipe(found.get())) {
+        Optional<PressRecipe> found = level.getRecipeManager().getRecipeFor(ModRecipes.PRESS.get(), inputs, level);
+        if (found.isEmpty()) {
             press.progress = 0; press.activeRecipe = null; press.setLit(false); press.setChanged(); return;
         }
-        CraftingRecipe recipe = found.get();
+        PressRecipe recipe = found.get();
         if (!recipe.getId().equals(press.activeRecipe)) { press.activeRecipe = recipe.getId(); press.progress = 0; }
         ItemStack result = recipe.assemble(inputs, level.registryAccess());
         if (!press.canAcceptOutput(result)) { press.setLit(false); press.setChanged(); return; }
@@ -72,12 +69,6 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if (current.getValue(PressBlock.LIT) != lit) {
             level.setBlock(worldPosition, current.setValue(PressBlock.LIT, lit), 3);
         }
-    }
-    private boolean isPressRecipe(CraftingRecipe recipe) {
-        if (!(recipe instanceof ShapelessRecipe)) return false;
-        if (!MetalCore.MOD_ID.equals(recipe.getId().getNamespace())) return false;
-        String output = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(recipe.getResultItem(level.registryAccess()).getItem()).getPath();
-        return output.endsWith("_plate") || output.endsWith("_alloy");
     }
     private void pullRearEnergy() {
         if (level == null || !getBlockState().hasProperty(PressBlock.FACING)) return;
