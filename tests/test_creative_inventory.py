@@ -34,7 +34,8 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                           'get("bolt")'):
             self.assertNotIn(forbidden, section)
         self.assertIn('if (!java.util.Set.of("iron", "copper", "gold").contains(m)) o.accept(ModItems.get(m + "_ingot").get());', section)
-        self.assertIn('for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());', section)
+        self.assertIn('if (!java.util.Set.of("iron", "copper", "gold").contains(m)) {', section)
+        self.assertIn('o.accept(ModItems.get(m + "_nugget").get());', section)
         self.assertNotIn('"_plate"', section)
         self.assertLess(section.index('m + "_ingot"'), section.index('m + "_nugget"'))
 
@@ -82,8 +83,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 generate_catalog.gen_resources(generate_catalog.make_catalog())
                 model_dir = generate_catalog.OUT / "assets/metalcore/models/item"
                 for item_id in (
-                    "iron_ingot", "iron_nugget", "iron_dust",
-                    "amethyst_crystal", "iron_plate",
+                    "iron_dust", "amethyst_crystal", "iron_plate",
                 ):
                     with self.subTest(item=item_id):
                         model = json.loads((model_dir / f"{item_id}.json").read_text(encoding="utf-8"))
@@ -211,10 +211,51 @@ class ArconCreativeInventoryTests(unittest.TestCase):
     def test_vanilla_iron_copper_gold_ingots_are_not_registered_by_arcon(self):
         for ident in ("iron", "copper", "gold"):
             with self.subTest(metal=ident):
-                self.assertIn(f'if (!java.util.Set.of("iron", "copper", "gold").contains(m)) register(m+"_ingot");', self.items)
+                self.assertIn('if (!vanillaBase) { register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); }', self.items)
                 self.assertNotIn(f'register("{ident}_ingot")', self.items)
+                self.assertNotIn(f'register("{ident}_nugget")', self.items)
+                self.assertNotIn(f'register("raw_{ident}_chunk")', self.items)
                 self.assertNotIn(f'ModItems.get("{ident}_ingot")', self.tabs)
+                self.assertNotIn(f'ModItems.get("{ident}_nugget")', self.tabs)
+                self.assertNotIn(f'ModItems.get("raw_{ident}_chunk")', self.tabs)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_vanilla_base_metal_duplicates_are_not_generated_but_dust_and_pressed_plates_remain(self):
+        old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                generate_catalog.OUT = root / "resources"
+                generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
+                generate_catalog.gen_resources(generate_catalog.make_catalog())
+                resources = generate_catalog.OUT
+                generated_java = generate_catalog.JAVA.read_text(encoding="utf-8")
+                for ident in ("iron", "copper", "gold"):
+                    with self.subTest(metal=ident):
+                        for item in (f"raw_{ident}_chunk", f"{ident}_ingot", f"{ident}_nugget"):
+                            self.assertFalse((resources / f"assets/metalcore/models/item/{item}.json").exists(), item)
+                        for recipe in (
+                            f"{ident}_ore_smelting.json", f"{ident}_raw_chunk_smelting.json",
+                            f"{ident}_raw_chunk_blasting.json", f"{ident}_ingot_to_nuggets.json",
+                            f"{ident}_nuggets_to_ingot.json", f"{ident}_ingots_to_block.json",
+                            f"{ident}_block_to_ingots.json",
+                        ):
+                            self.assertFalse((resources / f"data/metalcore/recipes/{recipe}").exists(), recipe)
+                        for block in (f"{ident}_ore", f"{ident}_block"):
+                            self.assertFalse((resources / f"assets/metalcore/models/block/{block}.json").exists(), block)
+                            self.assertFalse((resources / f"data/metalcore/loot_tables/blocks/{block}.json").exists(), block)
+                            self.assertNotIn(f'"{block}"', generated_java)
+                        self.assertTrue((resources / f"assets/metalcore/models/item/{ident}_dust.json").exists())
+                        self.assertTrue((resources / f"assets/metalcore/models/item/{ident}_plate.json").exists())
+                        self.assertTrue((resources / f"data/metalcore/recipes/{ident}_dust.json").exists())
+                        self.assertTrue((resources / f"data/metalcore/recipes/press/{ident}_plate.json").exists())
+                        plate_recipe = json.loads((resources / f"data/metalcore/recipes/press/{ident}_plate.json").read_text(encoding="utf-8"))
+                        self.assertTrue(all(x == {"item": f"minecraft:{ident}_ingot"} for x in plate_recipe["ingredients"]))
+                        dust_recipe = json.loads((resources / f"data/metalcore/recipes/{ident}_dust.json").read_text(encoding="utf-8"))
+                        self.assertEqual(dust_recipe["ingredients"], [{"item": f"minecraft:{ident}_ingot"}])
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java

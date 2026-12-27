@@ -245,12 +245,13 @@ def validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, all
     expected_vanilla = set()
     for metal in metals:
         ident = metal["id"]
-        expected_vanilla.update({
-            f"{ident}_ore_smelting", f"{ident}_raw_chunk_smelting",
-            f"{ident}_raw_chunk_blasting", f"{ident}_ingot_to_nuggets",
-            f"{ident}_nuggets_to_ingot", f"{ident}_ingots_to_block",
-            f"{ident}_block_to_ingots",
-        })
+        if ident not in {"iron", "copper", "gold"}:
+            expected_vanilla.update({
+                f"{ident}_ore_smelting", f"{ident}_raw_chunk_smelting",
+                f"{ident}_raw_chunk_blasting", f"{ident}_ingot_to_nuggets",
+                f"{ident}_nuggets_to_ingot", f"{ident}_ingots_to_block",
+                f"{ident}_block_to_ingots",
+            })
         if metal.get("dust"):
             expected_vanilla.add(ident + "_dust")
     expected_vanilla.update(ore["id"] + "_ore_smelting" for ore in minerals + crystals)
@@ -345,10 +346,12 @@ def validate(jar):
             if a.get("tier")==2 and (len(comp)!=2 or any(x.get("alloy") not in tier1 or x.get("parts",0)<1 for x in comp) or len({x.get("alloy") for x in comp})!=2):
                 errors.append("invalid second-stage alloy composition: "+a["id"])
 
-        # Every base-metal ore must use the same tier as its corresponding metal pickaxe.
+        # Every Arcon-generated base-metal ore must use the same tier as its corresponding metal pickaxe.
         tier_entries = {tier: set(json.loads(z.read(f"data/minecraft/tags/blocks/needs_{tier}_tool.json")).get("values", []))
                         for tier in ("stone", "iron", "diamond")}
         for metal in metals:
+            if metal["id"] in {"iron", "copper", "gold"}:
+                continue
             expected_tier = metal.get("tool_tier")
             if expected_tier not in tier_entries:
                 errors.append("invalid base metal harvest tier: " + metal["id"])
@@ -358,10 +361,14 @@ def validate(jar):
                 if other_tier != expected_tier and "metalcore:" + metal["id"] + "_ore" in values:
                     errors.append("base metal ore appears in conflicting harvest tier: " + metal["id"])
         metal_ids=[m["id"] for m in metals]; mineral_ids=[m["id"] for m in minerals]; crystal_ids=[m["id"] for m in crystals]; alloy_ids=[m["id"] for m in alloys]
-        ore_ids=metal_ids+mineral_ids+crystal_ids
-        ore_blocks=[x+"_ore" for x in ore_ids]; storage=[x+"_block" for x in metal_ids]
+        arcon_metal_ids=[m for m in metal_ids if m not in {"iron", "copper", "gold"}]
+        ore_ids=arcon_metal_ids+mineral_ids+crystal_ids
+        ore_blocks=[x+"_ore" for x in ore_ids]; storage=[x+"_block" for x in arcon_metal_ids]
         ordinary=[]
-        for m in metal_ids: ordinary += ["raw_"+m+"_chunk",m+"_ingot",m+"_nugget",m+"_plate"]
+        for m in metal_ids:
+            ordinary.append(m+"_plate")
+            if m not in {"iron", "copper", "gold"}:
+                ordinary += ["raw_"+m+"_chunk",m+"_ingot",m+"_nugget"]
         ordinary += [m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"]]
         ordinary += [m+"_dust" for m in mineral_ids]+[m+"_crystal" for m in crystal_ids]+[m+"_alloy" for m in alloy_ids]
         ordinary += [m+"_alloy_plate" for m in alloy_ids]
@@ -470,7 +477,8 @@ def validate(jar):
                 errors.append("missing industrial texture: "+texture)
         for m in metal_ids:
             expected_ingot = ("minecraft:" if m in {"iron", "copper", "gold"} else "metalcore:") + m + "_ingot"
-            for suffix in ("ore_smelting","raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
+            suffixes = ("plate",) if m in {"iron", "copper", "gold"} else ("ore_smelting","raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate")
+            for suffix in suffixes:
                 name=f"data/metalcore/recipes/{m}_{suffix}.json"
                 if name not in have: continue
                 try: r=json.loads(z.read(name))
@@ -540,10 +548,11 @@ def validate(jar):
                 texture=f"assets/metalcore/textures/models/armor/{ident}_layer_{layer}.png"
                 if texture not in have: errors.append("missing armor layer texture: "+texture)
         # One configured feature, placed feature, modifier and loot drop per ore.
-        drops={m["id"]+"_ore":"raw_"+m["id"]+"_chunk" for m in metals}
+        drops={m["id"]+"_ore":"raw_"+m["id"]+"_chunk" for m in metals if m["id"] not in {"iron", "copper", "gold"}}
         drops.update({m["id"]+"_ore":m["id"]+"_dust" for m in minerals})
         drops.update({m["id"]+"_ore":m["id"]+"_crystal" for m in crystals})
-        for ore in metals+minerals+crystals:
+        generated_ores=[m for m in metals if m["id"] not in {"iron", "copper", "gold"}]+minerals+crystals
+        for ore in generated_ores:
             ident=ore["id"]; block=ident+"_ore"
             root_path=f"data/metalcore/worldgen/configured_feature/ore_{ident}.json"
             placed_path=f"data/metalcore/worldgen/placed_feature/ore_{ident}.json"

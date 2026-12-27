@@ -22,7 +22,11 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ore").get()))
             .displayItems((p, o) -> {
                 for (GeneratedCatalog.Ore ore : GeneratedCatalog.ORES) o.accept(ModItems.get(ore.blockId()).get());
-                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get("raw_" + m + "_chunk").get());
+                for (String m : GeneratedCatalog.METALS) {
+                    if (!java.util.Set.of("iron", "copper", "gold").contains(m)) {
+                        o.accept(ModItems.get("raw_" + m + "_chunk").get());
+                    }
+                }
             }).build());
 
     public static final RegistryObject<CreativeModeTab> INGOTS = CREATIVE_TABS.register("ingots", () -> CreativeModeTab.builder()
@@ -32,7 +36,11 @@ public final class ModCreativeTabs {
             .displayItems((p, o) -> {
                 // Keep all ingots together, followed by all nuggets; plates remain outside this tab.
                 for (String m : GeneratedCatalog.METALS) { if (!java.util.Set.of("iron", "copper", "gold").contains(m)) o.accept(ModItems.get(m + "_ingot").get()); }
-                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());
+                for (String m : GeneratedCatalog.METALS) {
+                    if (!java.util.Set.of("iron", "copper", "gold").contains(m)) {
+                        o.accept(ModItems.get(m + "_nugget").get());
+                    }
+                }
             }).build());
 
     public static final RegistryObject<CreativeModeTab> DUST = CREATIVE_TABS.register("dust", () -> CreativeModeTab.builder()
@@ -54,7 +62,9 @@ public final class ModCreativeTabs {
             .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "alloys"))
             .title(Component.translatable("itemGroup.metalcore.blocks"))
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_block").get()))
-            .displayItems((p, o) -> GeneratedCatalog.METALS.forEach(id -> o.accept(ModItems.get(id + "_block").get()))).build());
+            .displayItems((p, o) -> GeneratedCatalog.METALS.stream()
+                    .filter(id -> !java.util.Set.of("iron", "copper", "gold").contains(id))
+                    .forEach(id -> o.accept(ModItems.get(id + "_block").get()))).build());
 
     public static final RegistryObject<CreativeModeTab> ALLOYS = CREATIVE_TABS.register("alloys", () -> CreativeModeTab.builder()
             .withTabsBefore(new ResourceLocation(MetalCore.MOD_ID, "melee_weapons"))

@@ -21,7 +21,9 @@ public final class ModBlocks {
             register(ore.blockId(), false, ore.hardness(), ore.resistance());
         }
         for (String metal : GeneratedCatalog.METALS) {
-            register(metal + "_block", true, 5.0F, 6.0F);
+            if (!java.util.Set.of("iron", "copper", "gold").contains(metal)) {
+                register(metal + "_block", true, 5.0F, 6.0F);
+            }
         }
         registerCustom("coal_generator", CoalGeneratorBlock::new);
         registerCustom("press", PressBlock::new);
