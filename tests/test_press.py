@@ -94,6 +94,14 @@ class ArconPressTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 self.assertIn(expected, entity)
 
+    def test_one_generator_budget_matches_four_initial_press_consumers(self):
+        generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("OUTPUT_PER_TICK = 28", generator)
+        self.assertIn("ENERGY_PER_TICK = 7", press)
+        self.assertIn("ENERGY_INPUT_PER_TICK = 7", press)
+        self.assertEqual(4 * 7, 28, "four presses must exactly use one generator's 28 FE/tick")
+
     def test_press_does_not_consume_energy_while_idle_or_when_output_is_blocked(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
