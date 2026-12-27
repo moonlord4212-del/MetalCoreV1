@@ -46,24 +46,32 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     public static void serverTick(Level level, BlockPos pos, BlockState state, PressBlockEntity press) {
         if (level.isClientSide) return;
         press.pullRearEnergy();
-        if (press.energyStored < ENERGY_PER_TICK) { press.setChanged(); return; }
+        if (press.energyStored < ENERGY_PER_TICK) { press.setLit(false); press.setChanged(); return; }
         press.energyStored -= ENERGY_PER_TICK; // Continuous idle consumption is intentional.
         CraftingContainer inputs = press.createInputContainer();
         Optional<CraftingRecipe> found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, inputs, level);
         if (found.isEmpty() || !press.isPressRecipe(found.get())) {
-            press.progress = 0; press.activeRecipe = null; press.setChanged(); return;
+            press.progress = 0; press.activeRecipe = null; press.setLit(false); press.setChanged(); return;
         }
         CraftingRecipe recipe = found.get();
         if (!recipe.getId().equals(press.activeRecipe)) { press.activeRecipe = recipe.getId(); press.progress = 0; }
         ItemStack result = recipe.assemble(inputs, level.registryAccess());
-        if (!press.canAcceptOutput(result)) { press.setChanged(); return; }
+        if (!press.canAcceptOutput(result)) { press.setLit(false); press.setChanged(); return; }
         press.progress++;
+        press.setLit(true);
         if (press.progress >= PROCESSING_TICKS) {
             press.consumeOnePerOccupiedSlot();
             press.insertOutput(result);
-            press.progress = 0; press.activeRecipe = null;
+            press.progress = 0; press.activeRecipe = null; press.setLit(false);
         }
         press.setChanged();
+    }
+    private void setLit(boolean lit) {
+        if (level == null || level.isClientSide || !getBlockState().hasProperty(PressBlock.LIT)) return;
+        BlockState current = getBlockState();
+        if (current.getValue(PressBlock.LIT) != lit) {
+            level.setBlock(worldPosition, current.setValue(PressBlock.LIT, lit), 3);
+        }
     }
     private boolean isPressRecipe(CraftingRecipe recipe) {
         if (!(recipe instanceof ShapelessRecipe)) return false;
