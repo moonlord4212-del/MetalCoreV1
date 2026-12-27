@@ -68,29 +68,25 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         block = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlock.java").read_text(encoding="utf-8")
         for expected in (
             "Items.COAL", "Items.COAL_BLOCK",
-            "HEAT_UP_TICKS = 20 * 40",
-            "COOLDOWN_TICKS = 20 * 6",
+            "HEAT_UP_TICKS = 20 * 10",
+            "REFUEL_GRACE_TICKS = 20 * 20",
+            "HEAT_COOLDOWN_TICKS = 20 * 10",
             "OUTPUT_RAMP_UP_TICKS = 20 * 6",
             "OUTPUT_RAMP_DOWN_TICKS = 20 * 4",
-            "COAL_BURN_TICKS = 20 * 80",
-            "COAL_BLOCK_BURN_TICKS = 20 * 260",
+            "COAL_BURN_TICKS = 20 * 20",
+            "COAL_BLOCK_BURN_TICKS = 20 * 50",
             "OUTPUT_PER_TICK = 28",
             "getOpposite()", "ForgeCapabilities.ENERGY",
-            "generator.heatCooldownRemainder += HEAT_UP_TICKS",
-            "generator.outputRampUpRemainder += MAX_OUTPUT_POWER",
-            "outputRampDownStartPower = outputPower",
-            "outputPower = outputRampDownStartPower",
+            "generator.refuelGraceTicksRemaining = REFUEL_GRACE_TICKS",
+            "generator.advanceShutdown()",
+            "outputPower = shutdownStartPower",
             "generator.hasRearEnergyCable() ? generatedThisTick : 0",
-            'tag.putInt("GeneratorLogicVersion", OUTPUT_RAMP_DOWN_NBT_VERSION)',
+            'tag.putInt("GeneratorLogicVersion", GENERATOR_LOGIC_VERSION)',
+            'tag.putBoolean("RefuelGraceActive", refuelGraceActive)',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, generator)
 
-        self.assertLess(
-            generator.index("generator.heatTicks = Math.max(0, generator.heatTicks - cooling);"),
-            generator.index("if (generator.heatTicks == 0 && generator.outputPower > 0)"),
-            "output rundown must begin on the tick heat reaches zero",
-        )
         self.assertNotIn(
             "&& cableConnected",
             generator,
@@ -100,20 +96,41 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         self.assertIn("isConnectedAtRear", cable)
         self.assertIn("NetworkHooks.openScreen", block)
 
-    def test_generator_output_reaches_zero_in_exactly_four_seconds_after_heat_hits_zero(self):
+    def test_generator_burns_coal_for_20_seconds_and_coal_blocks_for_50_seconds(self):
         generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("COAL_BURN_TICKS = 20 * 20", generator)
+        self.assertIn("COAL_BLOCK_BURN_TICKS = 20 * 50", generator)
+        self.assertIn("burnTicksRemaining--;", generator)
+        self.assertIn("if (burnTicksRemaining == 0 && !hasFuelInSlot())", generator)
+
+    def test_generator_holds_for_20_second_refuel_grace_then_shuts_down(self):
+        generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("REFUEL_GRACE_TICKS = 20 * 20", generator)
+        self.assertIn("refuelGraceActive = true;", generator)
+        self.assertIn("refuelGraceTicksRemaining = REFUEL_GRACE_TICKS;", generator)
+        self.assertIn("if (generator.refuelGraceTicksRemaining > 0)", generator)
+        self.assertIn("if (generator.startFuel())", generator)
+        self.assertIn("generator.advanceShutdown();", generator)
+
+    def test_generator_heat_and_output_rundown_are_parallel_and_finish_at_10_and_4_seconds(self):
+        generator = (ROOT / "src/main/java/com/metalcore/CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("HEAT_COOLDOWN_TICKS = 20 * 10", generator)
         self.assertIn("OUTPUT_RAMP_DOWN_TICKS = 20 * 4", generator)
-        self.assertIn("if (generator.heatTicks == 0 && generator.outputPower > 0)", generator)
-        self.assertIn("generator.advanceOutputRampDown();", generator)
-        self.assertIn("outputRampDownTicks = Math.min(OUTPUT_RAMP_DOWN_TICKS, outputRampDownTicks + 1);", generator)
-        self.assertIn("outputPower = outputRampDownStartPower", generator)
-        self.assertIn("(OUTPUT_RAMP_DOWN_TICKS - outputRampDownTicks)", generator)
-        self.assertIn("if (outputRampDownTicks >= OUTPUT_RAMP_DOWN_TICKS)", generator)
+        self.assertIn("shutdownTicksElapsed = Math.min(HEAT_COOLDOWN_TICKS, shutdownTicksElapsed + 1);", generator)
+        self.assertIn("heatTicks = shutdownStartHeat", generator)
+        self.assertIn("int outputElapsed = Math.min(OUTPUT_RAMP_DOWN_TICKS, shutdownTicksElapsed);", generator)
+        self.assertIn("outputPower = shutdownStartPower", generator)
+        self.assertIn("(OUTPUT_RAMP_DOWN_TICKS - outputElapsed)", generator)
+        self.assertIn("if (shutdownTicksElapsed >= HEAT_COOLDOWN_TICKS)", generator)
+        self.assertIn("heatTicks = 0;", generator)
         self.assertIn("outputPower = 0;", generator)
-        tick = generator[generator.index("public static void serverTick"):generator.index("private void advanceOutputRampDown")]
-        cooling = tick.index("generator.heatTicks = Math.max(0, generator.heatTicks - cooling);")
-        rundown = tick.index("if (generator.heatTicks == 0 && generator.outputPower > 0)")
-        self.assertGreater(rundown, cooling, "the 4-second rundown starts on the same tick cooling reaches 0%")
+
+        shutdown = generator[generator.index("private void advanceShutdown()"):generator.index("private void resetShutdown()")]
+        self.assertLess(
+            shutdown.index("heatTicks = shutdownStartHeat"),
+            shutdown.index("outputPower = shutdownStartPower"),
+            "heat and power must be advanced in the same shutdown tick",
+        )
 
     def test_original_generator_and_pipe_textures_are_copied_into_generated_resources(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
