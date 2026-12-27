@@ -21,8 +21,8 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
         self.assertIsNotNone(loader, "generate_catalog.load_crystal_catalogue is not implemented")
         return loader
 
-    def _write_payload(self, directory, payload):
-        path = Path(directory) / "crystals.json"
+    def _write_payload(self, directory, payload, filename="crystals.json"):
+        path = Path(directory) / filename
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return path
 
@@ -162,8 +162,8 @@ class CrystalCatalogueSourceTests(unittest.TestCase):
         reordered = copy.deepcopy(payload)
         reordered["entries"].reverse()
         with tempfile.TemporaryDirectory() as temp:
-            original_path = self._write_payload(temp, payload)
-            reordered_path = self._write_payload(temp, reordered)
+            original_path = self._write_payload(temp, payload, "original.json")
+            reordered_path = self._write_payload(temp, reordered, "reordered.json")
             original = {entry["id"]: self._signature(entry) for entry in loader(original_path)}
             after = {entry["id"]: self._signature(entry) for entry in loader(reordered_path)}
         self.assertEqual(after, original)
