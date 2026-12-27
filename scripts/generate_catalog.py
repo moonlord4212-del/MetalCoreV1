@@ -447,6 +447,8 @@ def block_model(i):
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
     write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
+VANILLA_BASE_METALS = {"iron", "copper", "gold"}
+
 ORE_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
 
 def loot(i,drop,weighted_counts=None):
@@ -515,6 +517,8 @@ def make_java(data):
     ore_rows=[]
     for group,drop_suffix in ((data["metals"],"raw_chunk"),(data["mineral_dusts"],"dust"),(data["crystals"],"crystal")):
         for ore in group:
+            if group is data["metals"] and ore["id"] in VANILLA_BASE_METALS:
+                continue
             drop=("raw_"+ore["id"]+"_chunk") if drop_suffix=="raw_chunk" else ore["id"]+"_"+drop_suffix
             ore_rows.append((ore["id"]+"_ore",drop,ore["hardness"],ore["resistance"],ore["tool_tier"]))
     ore_java=",\n        ".join('new Ore("%s", "%s", %.2fF, %.2fF, "%s")'%x for x in ore_rows)
@@ -730,11 +734,21 @@ def gen_resources(data):
             raise FileNotFoundError("missing approved press animation metadata: "+str(source))
         shutil.copy2(source,industrial_texture_dir/metadata_name)
     for m in data["metals"]:
-        i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
-        ingot_item = "minecraft:"+i+"_ingot" if i in {"iron", "copper", "gold"} else i+"_ingot"
-        ingot_result = "minecraft:"+i+"_ingot" if i in {"iron", "copper", "gold"} else "metalcore:"+i+"_ingot"
-        genitive = METAL_GENITIVE_RU[i]
-        for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+genitive,"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+genitive,m["en"]+" Ingot"),(i+"_nugget","Самородок "+genitive,m["en"]+" Nugget"),(i+"_plate","Пластина "+genitive,m["en"]+" Plate")]:
+        i=m["id"]; block=i+"_ore"; genitive = METAL_GENITIVE_RU[i]
+        is_vanilla_base = i in VANILLA_BASE_METALS
+        ingot_item = "minecraft:"+i+"_ingot" if is_vanilla_base else "metalcore:"+i+"_ingot"
+        ingot_result = ingot_item
+        # Vanilla already owns iron, copper and gold raw chunks, ingots, nuggets,
+        # ores and storage blocks. Arcon keeps only its unique dust and pressed plate.
+        item_forms = []
+        if not is_vanilla_base:
+            item_forms.extend([
+                ("raw_"+i+"_chunk","Кусок "+genitive,"Raw "+m["en"]+" Chunk"),
+                (i+"_ingot","Слиток "+genitive,m["en"]+" Ingot"),
+                (i+"_nugget","Самородок "+genitive,m["en"]+" Nugget"),
+            ])
+        item_forms.append((i+"_plate","Пластина "+genitive,m["en"]+" Plate"))
+        for suffix,ru_name,en_name in item_forms:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         # Base-metal plates are industrial-press products: 9/6/3 ingots
         # according to configured ore availability (frequent/medium/rare).
@@ -743,19 +757,22 @@ def gen_resources(data):
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([ingot_item],i+"_dust"))
-        block_model(block); loot(block,"raw_"+i+"_chunk")
-        write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
-        ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
-        block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
-        ru["block.metalcore."+i+"_block"]="Блок "+genitive; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
-        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":200})
-        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":100})
-        write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_nugget",9))
-        write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},ingot_result))
-        write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_block"))
-        write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([i+"_block"],ingot_result,9))
-        # Plate recipes are produced by the industrial press; no crafting-table placeholder recipe.
-        worldgen(m,block)
+        if not is_vanilla_base:
+            blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
+            block_model(block); loot(block,"raw_"+i+"_chunk")
+            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
+            ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
+            storage_block=i+"_block"
+            block_model(storage_block); loot(storage_block,storage_block); blocks.append(storage_block); tool[m["tool_tier"]].append("metalcore:"+storage_block)
+            ru["block.metalcore."+storage_block]="Блок "+genitive; en["block.metalcore."+storage_block]=m["en"]+" Block"
+            write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":200})
+            write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":100})
+            write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_nugget",9))
+            write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},ingot_result))
+            write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},storage_block))
+            write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([storage_block],ingot_result,9))
+            # Plate recipes are produced by the industrial press; no crafting-table placeholder recipe.
+            worldgen(m,block)
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
         for ore in group:
             i=ore["id"]; block=i+"_ore"; drop=i+"_"+drop_suffix; blocks.append(block); tool[ore["tool_tier"]].append("metalcore:"+block)
