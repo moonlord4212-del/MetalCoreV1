@@ -118,28 +118,20 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
                 generator.outputPower = Math.min(MAX_OUTPUT_POWER, generator.outputPower + increase);
             }
             generator.burnTicksRemaining--;
-        } else if (generator.heatTicks > 0) {
-            // The current fuel item has finished burning and the fuel slot is empty.
-            // Retain the current output while heat decays; output rundown starts only at 0% heat.
-            generator.outputRampDownTicks = 0;
-            generator.outputRampDownStartPower = 0;
-            generator.heatCooldownRemainder += HEAT_UP_TICKS;
-            int cooling = generator.heatCooldownRemainder / COOLDOWN_TICKS;
-            generator.heatCooldownRemainder %= COOLDOWN_TICKS;
-            generator.heatTicks = Math.max(0, generator.heatTicks - cooling);
-        } else if (generator.outputPower > 0) {
-            // Start the separate 4-second output rundown only after heat has reached zero.
-            if (generator.outputRampDownTicks == 0) {
-                generator.outputRampDownStartPower = generator.outputPower;
+        } else {
+            if (generator.heatTicks > 0) {
+                // Heat cools for six seconds after fuel is exhausted. Output is held
+                // only while residual heat remains.
+                generator.heatCooldownRemainder += HEAT_UP_TICKS;
+                int cooling = generator.heatCooldownRemainder / COOLDOWN_TICKS;
+                generator.heatCooldownRemainder %= COOLDOWN_TICKS;
+                generator.heatTicks = Math.max(0, generator.heatTicks - cooling);
             }
-            generator.outputRampDownTicks++;
-            generator.outputPower = generator.outputRampDownStartPower
-                    * (OUTPUT_RAMP_DOWN_TICKS - generator.outputRampDownTicks)
-                    / OUTPUT_RAMP_DOWN_TICKS;
-            if (generator.outputRampDownTicks >= OUTPUT_RAMP_DOWN_TICKS) {
-                generator.outputPower = 0;
-                generator.outputRampDownTicks = 0;
-                generator.outputRampDownStartPower = 0;
+
+            // The four-second rundown begins on the exact tick heat reaches 0%,
+            // not one tick later. It is a linear fade from the current output to 0.
+            if (generator.heatTicks == 0 && generator.outputPower > 0) {
+                generator.advanceOutputRampDown();
             }
         }
 
@@ -153,6 +145,21 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
             level.setBlock(pos, state.setValue(CoalGeneratorBlock.LIT, lit), 3);
         }
         generator.setChanged();
+    }
+
+    private void advanceOutputRampDown() {
+        if (outputRampDownTicks == 0) {
+            outputRampDownStartPower = outputPower;
+        }
+        outputRampDownTicks = Math.min(OUTPUT_RAMP_DOWN_TICKS, outputRampDownTicks + 1);
+        outputPower = outputRampDownStartPower
+                * (OUTPUT_RAMP_DOWN_TICKS - outputRampDownTicks)
+                / OUTPUT_RAMP_DOWN_TICKS;
+        if (outputRampDownTicks >= OUTPUT_RAMP_DOWN_TICKS) {
+            outputPower = 0;
+            outputRampDownTicks = 0;
+            outputRampDownStartPower = 0;
+        }
     }
 
     private void startFuel() {
