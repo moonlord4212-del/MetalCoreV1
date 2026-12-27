@@ -1110,11 +1110,15 @@ def validate(data):
         raise ValueError("current metal and natural mineral rosters must be Overworld-only")
     if any("_planetary_" in ore["id"] for ore in data["mineral_dusts"]):
         raise ValueError("planetary mineral-dust duplicate IDs are not allowed in Arcon 0.5.3")
-    if len(data["alloys"])<900: raise ValueError("alloy catalogue is below ~1000 entries")
+    if len(data["alloys"]) != 250:
+        raise ValueError(f"Arcon alloy catalogue requires exactly 250 entries, found {len(data['alloys'])}")
     metal_ids={x["id"] for x in data["metals"]}
+    if any(m.get("plate_ingot_cost") not in (3, 6, 9) for m in data["metals"]):
+        raise ValueError("every metal must have a 3/6/9 ingot plate cost")
     tier1={x["id"] for x in data["alloys"] if x.get("tier")==1}
     tier2=[x for x in data["alloys"] if x.get("tier")==2]
-    if len(tier1)<350 or len(tier2)<500: raise ValueError("two-stage alloy catalogue is incomplete")
+    if len(tier1)!=100 or len(tier2)!=150:
+        raise ValueError("two-stage alloy catalogue must contain exactly 100 tier-1 and 150 tier-2 entries")
     for group in ("metals","mineral_dusts","crystals"):
         for ore in data[group]:
             if ore["world"] not in WORLD or ore["y_min"]>=ore["y_max"] or ore["vein_size_min"]!=1 or ore["vein_size_max"]!=8 or min(ore["attempts"],ore["rarity"])<1:
