@@ -161,7 +161,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if (level == null || !getBlockState().hasProperty(PressBlock.FACING)) return false;
         Direction rear = getBlockState().getValue(PressBlock.FACING).getOpposite();
         return worldPosition.relative(rear).equals(cablePos)
-                && level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get());
+                && level.getBlockState(cablePos).is(ModBlocks.ENERGY_CABLE.get());
     }
     public int getProgress(){return progress;}
     public SimpleContainer getInventoryForDrops(){
