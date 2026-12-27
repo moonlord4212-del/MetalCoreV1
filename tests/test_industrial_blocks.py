@@ -237,6 +237,10 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
                         core = json.loads((assets / f"models/block/{ident}_core.json").read_text(encoding="utf-8"))
                         self.assertEqual(core["elements"][0]["from"], [8-width/2, 8-width/2, 8-width/2])
                         self.assertEqual(core["elements"][0]["to"], [8+width/2, 8+width/2, 8+width/2])
+                        if ident == "energy_cable":
+                            self.assertEqual(core["elements"][0]["from"], [6, 6, 6])
+                            self.assertEqual(core["elements"][0]["to"], [10, 10, 10])
+                            self.assertTrue(all(type(value) is int for value in core["elements"][0]["from"] + core["elements"][0]["to"]))
                         arm = json.loads((assets / f"models/block/{ident}_arm.json").read_text(encoding="utf-8"))
                         self.assertEqual(len(arm["elements"]), 2)
                         self.assertEqual(arm["elements"][1]["from"][2], 0)
