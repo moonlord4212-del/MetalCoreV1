@@ -1,4 +1,6 @@
 package com.metalcore;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,7 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -85,12 +86,25 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             if (amount > 0) { energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount); setChanged(); }
         });
     }
+    private static final class PressInputContainer extends SimpleContainer implements CraftingContainer {
+        private PressInputContainer() { super(INPUT_SLOTS); }
+        @Override public int getWidth() { return 3; }
+        @Override public int getHeight() { return 3; }
+        @Override public List<ItemStack> getItems() {
+            List<ItemStack> items = new ArrayList<>(getContainerSize());
+            for (int slot = 0; slot < getContainerSize(); slot++) {
+                items.add(getItem(slot));
+            }
+            return items;
+        }
+    }
     private CraftingContainer createInputContainer() {
-        CraftingContainer c = new TransientCraftingContainer(null, 3, 3) {
-            @Override public void setChanged() { }
-        };
-        for (int i=0;i<INPUT_SLOTS;i++) c.setItem(i, inventory.getStackInSlot(i).copy());
-        return c;
+        // Machine ticks have no player-owned menu; use a standalone 3x3 container.
+        CraftingContainer container = new PressInputContainer();
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            container.setItem(i, inventory.getStackInSlot(i).copy());
+        }
+        return container;
     }
     private boolean canAcceptOutput(ItemStack result) {
         ItemStack out=inventory.getStackInSlot(OUTPUT_SLOT);

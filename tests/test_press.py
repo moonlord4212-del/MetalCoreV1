@@ -136,7 +136,6 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn('ModItems.get("coal_generator")', industrial)
         self.assertIn('ModItems.get("press")', industrial)
 
-
     def test_press_uses_a_dedicated_machine_only_recipe_type(self):
         recipes = (JAVA / "ModRecipes.java").read_text(encoding="utf-8")
         recipe = (JAVA / "PressRecipe.java").read_text(encoding="utf-8")
@@ -220,11 +219,36 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("extractItem(i, amount, false)", entity)
         self.assertNotIn("consumeOnePerOccupiedSlot", entity)
 
-
     def test_press_output_slot_rejects_external_item_insertion(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
         self.assertIn("if (slot == OUTPUT_SLOT) return false;", handler)
+
+    def test_machine_tick_uses_standalone_crafting_container_not_null_menu(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("PressInputContainer extends SimpleContainer implements CraftingContainer", entity)
+        self.assertIn("new PressInputContainer()", entity)
+        self.assertIn("int getWidth() { return 3; }", entity)
+        self.assertIn("int getHeight() { return 3; }", entity)
+        self.assertIn("List<ItemStack> getItems()", entity)
+        self.assertIn("new ArrayList<>(getContainerSize())", entity)
+        self.assertIn("items.add(getItem(slot))", entity)
+        self.assertIn("return items;", entity)
+        self.assertNotIn("TransientCraftingContainer", entity)
+
+    def test_energy_flow_is_one_way_generator_to_consumers_only(self):
+        generator = (JAVA / "CoalGeneratorBlockEntity.java").read_text(encoding="utf-8")
+        cable = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
+        press = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", generator)
+        self.assertIn("canReceive() { return false; }", generator)
+        self.assertIn("generator.extractEnergy(remaining, simulate)", cable)
+        self.assertIn("receiveEnergy(int maxReceive, boolean simulate) { return 0; }", cable)
+        self.assertIn("canReceive() { return false; }", cable)
+        self.assertIn("connectedGenerators()", cable)
+        self.assertIn("press.pullRearEnergy()", press)
+        self.assertIn("storage.extractEnergy(ENERGY_CAPACITY - energyStored, false)", press)
+        self.assertNotIn("receiveEnergy(", press)
 
 
 if __name__ == "__main__":
