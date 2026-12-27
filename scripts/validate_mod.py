@@ -469,21 +469,22 @@ def validate(jar):
             if "assets/metalcore/textures/block/"+texture not in have:
                 errors.append("missing industrial texture: "+texture)
         for m in metal_ids:
+            expected_ingot = ("minecraft:" if m in {"iron", "copper", "gold"} else "metalcore:") + m + "_ingot"
             for suffix in ("ore_smelting","raw_chunk_smelting","raw_chunk_blasting","ingot_to_nuggets","nuggets_to_ingot","ingots_to_block","block_to_ingots","plate"):
                 name=f"data/metalcore/recipes/{m}_{suffix}.json"
                 if name not in have: continue
                 try: r=json.loads(z.read(name))
                 except Exception: continue
                 if suffix=="ore_smelting":
-                    if r.get("type")!="minecraft:smelting" or r.get("ingredient",{}).get("item")!="metalcore:"+m+"_ore" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect intact ore smelting recipe: "+name)
+                    if r.get("type")!="minecraft:smelting" or r.get("ingredient",{}).get("item")!="metalcore:"+m+"_ore" or r.get("result")!=expected_ingot: errors.append("incorrect intact ore smelting recipe: "+name)
                 elif suffix in ("raw_chunk_smelting","raw_chunk_blasting"):
-                    if r.get("ingredient",{}).get("item")!="metalcore:raw_"+m+"_chunk" or r.get("result")!="metalcore:"+m+"_ingot": errors.append("incorrect smelting recipe: "+name)
+                    if r.get("ingredient",{}).get("item")!="metalcore:raw_"+m+"_chunk" or r.get("result")!=expected_ingot: errors.append("incorrect smelting recipe: "+name)
                 elif suffix=="plate":
                     if r.get("pattern")!=["II","II"] or r.get("key",{}).get("I",{}).get("item")!="metalcore:"+m+"_ingot" or r.get("result",{}).get("item")!="metalcore:"+m+"_plate": errors.append("incorrect temporary 2x2 plate recipe: "+name)
                 elif suffix=="ingot_to_nuggets":
                     if r.get("pattern")!=["III","III","III"] or r.get("result",{}).get("item")!="metalcore:"+m+"_nugget" or r.get("result",{}).get("count")!=9: errors.append("incorrect nugget recipe: "+name)
                 elif suffix=="nuggets_to_ingot":
-                    if r.get("pattern")!=["NNN","NNN","NNN"] or r.get("result",{}).get("item")!="metalcore:"+m+"_ingot": errors.append("incorrect reverse nugget recipe: "+name)
+                    if r.get("pattern")!=["NNN","NNN","NNN"] or r.get("result",{}).get("item")!=expected_ingot: errors.append("incorrect reverse nugget recipe: "+name)
                 elif suffix=="ingots_to_block":
                     if r.get("result",{}).get("item")!="metalcore:"+m+"_block": errors.append("incorrect storage block recipe: "+name)
                 elif suffix=="block_to_ingots":
@@ -530,7 +531,7 @@ def validate(jar):
                     recipe=json.loads(z.read(name))
                     if recipe.get("result",{}).get("item")!="metalcore:"+ident+"_"+part:
                         errors.append("incorrect equipment recipe output: "+name)
-                    if recipe.get("key",{}).get("I",{}).get("item")!="metalcore:"+ident+"_ingot":
+                    if recipe.get("key",{}).get("I",{}).get("item")!=(("minecraft:" if ident in {"iron", "copper", "gold"} else "metalcore:")+ident+"_ingot"):
                         errors.append("equipment recipe does not use matching metal ingot: "+name)
                     if part in ("sword","pickaxe","axe","shovel","hoe") and recipe.get("key",{}).get("S",{}).get("item")!="minecraft:stick":
                         errors.append("tool recipe does not use vanilla stick: "+name)
