@@ -432,11 +432,11 @@ def colour(i,s=0.42,v=0.86):
 def write_json(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-def item_ref(i): return {"item":"metalcore:"+i}
+def item_ref(i): return {"item":i if ":" in i else "metalcore:"+i}
 def shaped(pattern,key,result,count=1):
-    return {"type":"minecraft:crafting_shaped","pattern":pattern,"key":key,"result":{"item":"metalcore:"+result,"count":count}}
+    return {"type":"minecraft:crafting_shaped","pattern":pattern,"key":key,"result":{"item":result if ":" in result else "metalcore:"+result,"count":count}}
 def shapeless(inputs,result,count=1,recipe_type="minecraft:crafting_shapeless"):
-    return {"type":recipe_type,"ingredients":[item_ref(x) for x in inputs],"result":{"item":"metalcore:"+result,"count":count}}
+    return {"type":recipe_type,"ingredients":[item_ref(x) for x in inputs],"result":{"item":result if ":" in result else "metalcore:"+result,"count":count}}
 def item_model(i):
     # Vanilla generated sprites use Minecraft's default display transforms.
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{
@@ -731,27 +731,29 @@ def gen_resources(data):
         shutil.copy2(source,industrial_texture_dir/metadata_name)
     for m in data["metals"]:
         i=m["id"]; block=i+"_ore"; blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
+        ingot_item = "minecraft:"+i+"_ingot" if i in {"iron", "copper", "gold"} else i+"_ingot"
+        ingot_result = "minecraft:"+i+"_ingot" if i in {"iron", "copper", "gold"} else "metalcore:"+i+"_ingot"
         genitive = METAL_GENITIVE_RU[i]
         for suffix,ru_name,en_name in [("raw_"+i+"_chunk","Кусок "+genitive,"Raw "+m["en"]+" Chunk"),(i+"_ingot","Слиток "+genitive,m["en"]+" Ingot"),(i+"_nugget","Самородок "+genitive,m["en"]+" Nugget"),(i+"_plate","Пластина "+genitive,m["en"]+" Plate")]:
             item_model(suffix); ru["item.metalcore."+suffix]=ru_name; en["item.metalcore."+suffix]=en_name
         # Base-metal plates are industrial-press products: 9/6/3 ingots
         # according to configured ore availability (frequent/medium/rare).
         write_json(OUT/"data/metalcore/recipes/press"/f"{i}_plate.json",
-                   shapeless([i+"_ingot"] * m["plate_ingot_cost"], i+"_plate", recipe_type="metalcore:press"))
+                   shapeless([ingot_item] * m["plate_ingot_cost"], i+"_plate", recipe_type="metalcore:press"))
         if m["dust"]:
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
-            write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([i+"_ingot"],i+"_dust"))
+            write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([ingot_item],i+"_dust"))
         block_model(block); loot(block,"raw_"+i+"_chunk")
-        write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
+        write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
         ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
         block_model(i+"_block"); loot(i+"_block",i+"_block"); blocks.append(i+"_block"); tool[m["tool_tier"]].append("metalcore:"+i+"_block")
         ru["block.metalcore."+i+"_block"]="Блок "+genitive; en["block.metalcore."+i+"_block"]=m["en"]+" Block"
-        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":200})
-        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":"metalcore:"+i+"_ingot","experience":0.7,"cookingtime":100})
-        write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_nugget",9))
-        write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},i+"_ingot"))
-        write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(i+"_ingot")},i+"_block"))
-        write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([i+"_block"],i+"_ingot",9))
+        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":200})
+        write_json(OUT/f"data/metalcore/recipes/{i}_raw_chunk_blasting.json",{"type":"minecraft:blasting","ingredient":item_ref("raw_"+i+"_chunk"),"result":ingot_result,"experience":0.7,"cookingtime":100})
+        write_json(OUT/f"data/metalcore/recipes/{i}_ingot_to_nuggets.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_nugget",9))
+        write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},ingot_result))
+        write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},i+"_block"))
+        write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([i+"_block"],ingot_result,9))
         # Plate recipes are produced by the industrial press; no crafting-table placeholder recipe.
         worldgen(m,block)
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
@@ -791,7 +793,7 @@ def gen_resources(data):
                 item_model(item_id)
             en["item.metalcore."+item_id]=metal["en"]+" "+suffix.title()
             ru["item.metalcore."+item_id]=adjective_form_ru(ident,suffix).capitalize()+" "+ru_parts[suffix]
-            key={"I":item_ref(ident+"_ingot")}
+            key={"I":item_ref("minecraft:"+ident+"_ingot" if ident in {"iron", "copper", "gold"} else ident+"_ingot")}
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
     for a in data["alloys"]:

@@ -103,14 +103,29 @@ class ArconPressTests(unittest.TestCase):
 
     def test_press_screen_uses_supplied_panel_progress_and_energy_textures(self):
         screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
-        self.assertIn("PANEL_WIDTH=176", screen)
-        self.assertIn("PANEL_HEIGHT=86", screen)
+        self.assertIn("PANEL_WIDTH = 176", screen)
+        self.assertIn("PANEL_HEIGHT = 86", screen)
         self.assertIn("press_panel.png", screen)
         self.assertIn("press_arrow_full.png", screen)
         self.assertIn("press_energy_fill.png", screen)
         self.assertIn("progress", screen.lower())
         self.assertIn("energy", screen.lower())
         self.assertIn("MenuScreens.register(ModMenuTypes.PRESS", (JAVA / "ArconClientEvents.java").read_text(encoding="utf-8"))
+
+    def test_press_gui_is_scaled_to_60_percent_and_pointer_coordinates_are_remapped(self):
+        screen = (JAVA / "PressScreen.java").read_text(encoding="utf-8")
+        self.assertIn("GUI_SCALE = 0.60F", screen)
+        self.assertIn("graphics.pose().scale(GUI_SCALE, GUI_SCALE, 1.0F)", screen)
+        self.assertIn("toLogicalX(mouseX)", screen)
+        self.assertIn("toLogicalY(mouseY)", screen)
+        for event in ("mouseClicked", "mouseReleased", "mouseDragged", "mouseScrolled"):
+            with self.subTest(event=event):
+                self.assertIn("boolean " + event + "(", screen)
+        self.assertIn("dragX / GUI_SCALE", screen)
+        self.assertIn("dragY / GUI_SCALE", screen)
+        self.assertIn("imageWidth = PANEL_WIDTH", screen)
+        self.assertIn("imageHeight = 182", screen)
+        self.assertIn("new SlotItemHandler(press.getInventory()", (JAVA / "PressMenu.java").read_text(encoding="utf-8"))
 
     def test_energy_cable_connects_to_press_only_at_its_rear_face(self):
         cable = (JAVA / "EnergyCableBlock.java").read_text(encoding="utf-8")
@@ -172,8 +187,8 @@ class ArconPressTests(unittest.TestCase):
                     recipe = recipes[metal["id"] + "_plate"]
                     self.assertEqual(recipe["type"], "metalcore:press")
                     self.assertEqual(len(recipe["ingredients"]), metal["plate_ingot_cost"])
-                    self.assertTrue(all(x == {"item": "metalcore:" + metal["id"] + "_ingot"}
-                                        for x in recipe["ingredients"]))
+                    source_ingot = "minecraft:" + metal["id"] + "_ingot" if metal["id"] in {"iron", "copper", "gold"} else "metalcore:" + metal["id"] + "_ingot"
+                    self.assertTrue(all(x == {"item": source_ingot} for x in recipe["ingredients"]))
 
                 for alloy in data["alloys"]:
                     alloy_recipe = recipes[alloy["id"] + "_alloy"]

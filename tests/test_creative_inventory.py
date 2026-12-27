@@ -33,7 +33,7 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                           '"_sword"', '"_pickaxe"', '"_axe"', '"_shovel"', '"_hoe"',
                           'get("bolt")'):
             self.assertNotIn(forbidden, section)
-        self.assertIn('for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_ingot").get());', section)
+        self.assertIn('if (!java.util.Set.of("iron", "copper", "gold").contains(m)) o.accept(ModItems.get(m + "_ingot").get());', section)
         self.assertIn('for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get(m + "_nugget").get());', section)
         self.assertNotIn('"_plate"', section)
         self.assertLess(section.index('m + "_ingot"'), section.index('m + "_nugget"'))
@@ -206,6 +206,14 @@ class ArconCreativeInventoryTests(unittest.TestCase):
                 self.assertEqual(ru["item.metalcore.ak47"], "АК-47")
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
+
+
+    def test_vanilla_iron_copper_gold_ingots_are_not_registered_by_arcon(self):
+        for ident in ("iron", "copper", "gold"):
+            with self.subTest(metal=ident):
+                self.assertIn(f'if (!java.util.Set.of("iron", "copper", "gold").contains(m)) register(m+"_ingot");', self.items)
+                self.assertNotIn(f'register("{ident}_ingot")', self.items)
+                self.assertNotIn(f'ModItems.get("{ident}_ingot")', self.tabs)
 
 
 if __name__ == "__main__":

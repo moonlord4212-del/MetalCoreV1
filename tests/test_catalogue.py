@@ -112,8 +112,8 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 recipe = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(recipe["type"], "metalcore:press")
                 self.assertEqual(len(recipe["ingredients"]), expected[ident])
-                self.assertTrue(all(x == {"item": f"metalcore:{ident}_ingot"}
-                                    for x in recipe["ingredients"]))
+                source_ingot = f"minecraft:{ident}_ingot" if ident in {"iron", "copper", "gold"} else f"metalcore:{ident}_ingot"
+                self.assertTrue(all(x == {"item": source_ingot} for x in recipe["ingredients"]))
                 self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_plate", "count": 1})
 
     def test_all_250_alloy_press_recipes_and_alloy_plate_recipes(self):
@@ -187,7 +187,8 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"missing metal dust recipe: {ident}")
                 recipe = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
-                self.assertEqual(recipe["ingredients"], [{"item": f"metalcore:{ident}_ingot"}])
+                source_ingot = f"minecraft:{ident}_ingot" if ident in {"iron", "copper", "gold"} else f"metalcore:{ident}_ingot"
+                self.assertEqual(recipe["ingredients"], [{"item": source_ingot}])
                 self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_dust", "count": 1})
 
     def test_every_base_metal_ore_smelt_directly_to_one_ingot(self):
@@ -202,7 +203,8 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 recipe = json.loads(recipe_path.read_text(encoding="utf-8"))
                 self.assertEqual(recipe["type"], "minecraft:smelting", ident)
                 self.assertEqual(recipe["ingredient"], {"item": f"metalcore:{ident}_ore"}, ident)
-                self.assertEqual(recipe["result"], f"metalcore:{ident}_ingot", ident)
+                expected_ingot = f"minecraft:{ident}_ingot" if ident in {"iron", "copper", "gold"} else f"metalcore:{ident}_ingot"
+                self.assertEqual(recipe["result"], expected_ingot, ident)
 
 
     def test_every_natural_mineral_ore_smelt_guarantees_one_matching_dust(self):
