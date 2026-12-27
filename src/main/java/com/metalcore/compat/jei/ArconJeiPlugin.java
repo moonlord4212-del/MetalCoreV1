@@ -41,6 +41,6 @@ public final class ArconJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.get("press").get()), PressJeiCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PRESS.get()), PressJeiCategory.TYPE);
     }
 }
