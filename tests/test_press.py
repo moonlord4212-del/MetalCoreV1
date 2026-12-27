@@ -321,11 +321,14 @@ class ArconPressTests(unittest.TestCase):
             "extractEnergyForPress(BlockPos pressPos, int maxExtract)",
             "private static final Map<Level, Map<BlockPos, FairAllocationState>> FAIR_ALLOCATIONS",
             "allocation.gameTime != gameTime",
-            "allocation.consumers = network.presses().stream()",
+            "allocation.quotas.clear()",
             "press.getEnergyStored() < PressBlockEntity.ENERGY_CAPACITY",
+            "int totalBudget = Math.min(availableEnergy",
+            "int baseShare = totalBudget / consumers.size()",
+            "int remainder = totalBudget % consumers.size()",
+            "int rotation = (int) Math.floorMod(gameTime, consumers.size())",
+            "allocation.quotas.put(consumers.get(consumerIndex), quota)",
             "allocation.served.add(consumerPos)",
-            "int fairShare = (availableEnergy + remainingConsumers - 1) / remainingConsumers",
-            "Math.min(maxExtract, fairShare)",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, cable)
@@ -334,16 +337,15 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("public boolean isConnectedAtRear(BlockPos cablePos)", press)
 
     def test_fair_energy_quota_reaches_six_presses_without_exceeding_generator_budget(self):
-        def allocate(available, consumers, per_press_cap=7):
-            allocations = []
-            remaining = available
-            for index in range(consumers):
-                remaining_consumers = consumers - index
-                share = (remaining + remaining_consumers - 1) // remaining_consumers
-                amount = min(per_press_cap, share, remaining)
-                allocations.append(amount)
-                remaining -= amount
-            return allocations
+        def allocate(available, consumers, game_time=0, per_press_cap=7):
+            total_budget = min(available, consumers * per_press_cap)
+            base_share, remainder = divmod(total_budget, consumers)
+            rotation = game_time % consumers
+            quotas = [0] * consumers
+            for priority in range(consumers):
+                consumer_index = (rotation + priority) % consumers
+                quotas[consumer_index] = base_share + (1 if priority < remainder else 0)
+            return quotas
 
         self.assertEqual(allocate(28, 4), [7, 7, 7, 7])
         six_press_allocation = allocate(28, 6)
@@ -351,6 +353,12 @@ class ArconPressTests(unittest.TestCase):
         self.assertEqual(sum(six_press_allocation), 28)
         self.assertLessEqual(max(six_press_allocation) - min(six_press_allocation), 1)
         self.assertEqual(sum(allocate(28, 5)), 28)
+
+        low_output_totals = [0] * 6
+        for tick in range(6):
+            for index, quota in enumerate(allocate(3, 6, tick)):
+                low_output_totals[index] += quota
+        self.assertEqual(low_output_totals, [3, 3, 3, 3, 3, 3])
 
     def test_energy_cable_storage_is_extract_only_and_never_feeds_generators_back(self):
         cable_entity = (JAVA / "EnergyCableBlockEntity.java").read_text(encoding="utf-8")
