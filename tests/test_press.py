@@ -326,7 +326,7 @@ class ArconPressTests(unittest.TestCase):
             "int totalBudget = Math.min(availableEnergy",
             "int totalInputLimit = activeConsumers.stream()",
             "int remaining = totalBudget",
-            "int rotation = (int) Math.floorMod(gameTime, consumers.size())",
+            "int rotation = (int) Math.floorMod(gameTime, activeConsumers.size())",
             "allocation.quotas.put(candidatePos, currentQuota + 1)",
             "allocation.served.add(consumerPos)",
         ):
