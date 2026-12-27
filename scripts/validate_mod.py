@@ -226,6 +226,58 @@ def validate_press_recipe_catalogue(archive, names, expected_count=599):
     return errors
 
 
+def validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, alloys):
+    recipe_prefix = "data/metalcore/recipes/"
+    vanilla_recipe_ids = {
+        name.rsplit("/", 1)[-1][:-5]
+        for name in names
+        if name.startswith(recipe_prefix)
+        and "/" not in name[len(recipe_prefix):]
+        and name.endswith(".json")
+    }
+    press_recipe_ids = {
+        name.rsplit("/", 1)[-1][:-5]
+        for name in names
+        if name.startswith(recipe_prefix + "press/")
+        and name.endswith(".json")
+    }
+
+    expected_vanilla = set()
+    for metal in metals:
+        ident = metal["id"]
+        expected_vanilla.update({
+            f"{ident}_ore_smelting", f"{ident}_raw_chunk_smelting",
+            f"{ident}_raw_chunk_blasting", f"{ident}_ingot_to_nuggets",
+            f"{ident}_nuggets_to_ingot", f"{ident}_ingots_to_block",
+            f"{ident}_block_to_ingots",
+        })
+        if metal.get("dust"):
+            expected_vanilla.add(ident + "_dust")
+    expected_vanilla.update(ore["id"] + "_ore_smelting" for ore in minerals + crystals)
+    expected_vanilla.add("coal_generator")
+    expected_vanilla.update(metal["id"] + "_" + part for metal in metals for part in equipment_parts)
+
+    expected_press = {metal["id"] + "_plate" for metal in metals}
+    expected_press.update(alloy["id"] + "_alloy" for alloy in alloys)
+    expected_press.update(alloy["id"] + "_alloy_plate" for alloy in alloys)
+
+    errors = []
+    if vanilla_recipe_ids != expected_vanilla:
+        errors.append(
+            f"recipe set mismatch; missing={sorted(expected_vanilla - vanilla_recipe_ids)[:10]}, "
+            f"unexpected={sorted(vanilla_recipe_ids - expected_vanilla)[:10]}"
+        )
+    if press_recipe_ids != expected_press:
+        errors.append(
+            f"press recipe set mismatch; missing={sorted(expected_press - press_recipe_ids)[:10]}, "
+            f"unexpected={sorted(press_recipe_ids - expected_press)[:10]}"
+        )
+    for alloy in alloys:
+        if alloy["id"] + "_alloy" in vanilla_recipe_ids or alloy["id"] + "_alloy_plate" in vanilla_recipe_ids:
+            errors.append("alloy recipes must remain machine-only: " + alloy["id"])
+    return errors
+
+
 def validate(jar):
     jar=Path(jar); errors=[]
     if not jar.is_file(): return [f"JAR not found: {jar}"]
@@ -394,16 +446,8 @@ def validate(jar):
         if isinstance(en,dict) and isinstance(ru,dict):
             if en.get("item.metalcore.bolt") != "Crossbow Bolt" or ru.get("item.metalcore.bolt") != "Арбалетный болт":
                 errors.append("missing or incorrect bolt localization")
-        # Every recipe must be expected. Press-only plate and alloy recipes are intentionally data-gated.
-        recipes={n.rsplit("/",1)[-1][:-5] for n in names if n.startswith("data/metalcore/recipes/") and n.endswith(".json")}
-        expected=set()
-        for m in metal_ids:
-            expected.update({f"{m}_ore_smelting",f"{m}_raw_chunk_smelting",f"{m}_raw_chunk_blasting",f"{m}_ingot_to_nuggets",f"{m}_nuggets_to_ingot",f"{m}_ingots_to_block",f"{m}_block_to_ingots"})
-        expected.update(m+"_dust" for m in metal_ids if next(x for x in metals if x["id"]==m)["dust"])
-        expected.update(m["id"]+"_ore_smelting" for m in minerals+crystals)
-        expected.add("coal_generator")
-        expected.update(m["id"]+"_"+part for m in metals for part in equipment_parts)
-        if recipes!=expected: errors.append(f"recipe set mismatch; missing={sorted(expected-recipes)[:10]}, unexpected={sorted(recipes-expected)[:10]}")
+        # Vanilla crafting and machine-only press recipes are validated separately.
+        errors.extend(validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, alloys))
         generator_recipe_path="data/metalcore/recipes/coal_generator.json"
         if generator_recipe_path in have:
             try:
@@ -728,9 +772,8 @@ def validate(jar):
                         with Image.open(BytesIO(z.read(n))) as ak47_texture:
                             ak47_texture.verify()
                 except Exception: errors.append("invalid texture: "+n)
-        # Alloy records are metadata only: no recipes and no natural ore blocks.
+        # Alloys are machine products, never natural ore blocks or vanilla crafting-table recipes.
         for a in alloys:
-            if any(a["id"] in r for r in recipes): errors.append("alloy recipe is forbidden: "+a["id"])
             if a["id"]+"_ore" in ore_blocks: errors.append("alloy cannot be a natural ore: "+a["id"])
     return errors
 
