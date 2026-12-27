@@ -11,15 +11,15 @@ public final class ModBlockEntities {
 
     public static final RegistryObject<BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR =
             BLOCK_ENTITIES.register("coal_generator", () -> BlockEntityType.Builder
-                    .of(CoalGeneratorBlockEntity::new, ModBlocks.get("coal_generator").get()).build(null));
+                    .of(CoalGeneratorBlockEntity::new, ModBlocks.COAL_GENERATOR.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<PressBlockEntity>> PRESS =
             BLOCK_ENTITIES.register("press", () -> BlockEntityType.Builder
-                    .of(PressBlockEntity::new, ModBlocks.get("press").get()).build(null));
+                    .of(PressBlockEntity::new, ModBlocks.PRESS.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<EnergyCableBlockEntity>> ENERGY_CABLE =
             BLOCK_ENTITIES.register("energy_cable", () -> BlockEntityType.Builder
-                    .of(EnergyCableBlockEntity::new, ModBlocks.get("energy_cable").get()).build(null));
+                    .of(EnergyCableBlockEntity::new, ModBlocks.ENERGY_CABLE.get()).build(null));
 
     private ModBlockEntities() {}
 }
