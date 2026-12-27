@@ -4,7 +4,7 @@
 
 **Goal:** Add the industrial press with its supplied art, 3×3 inventory, output, progress UI, local energy buffer and server-authoritative 12-second processing.
 
-**Architecture:** Add a dedicated `PressBlock` and `PressBlockEntity`, following the existing coal-generator registration and energy-cable network patterns. Add a dedicated menu/screen using the supplied PNGs unchanged, and pull energy from the rear-adjacent energy cable into a 1,200 FE local buffer. Use shapeless 3×3 recipes and keep the recipe catalogue data-driven.
+**Architecture:** Add a dedicated `PressBlock` and `PressBlockEntity`, following the existing coal-generator registration and energy-cable network patterns. Add a dedicated menu/screen using the supplied PNGs unchanged, and pull energy from the rear-adjacent energy cable into a 1,680 FE local buffer, capped at 7 FE/tick. Use shapeless 3×3 recipes and keep the recipe catalogue data-driven.
 
 **Tech Stack:** Minecraft 1.20.1, Forge 47.2.0, Java 17, Python unittest, generated catalogue resources.
 
@@ -13,7 +13,7 @@
 ## Global Constraints
 - Mod ID `metalcore`; Java package `com.metalcore`; Java 17; Minecraft 1.20.1; Forge 47.2.0.
 - Preserve all seven supplied PNG files byte-for-byte.
-- Press buffer 1,200 FE; consumption 4 FE/tick continuously; processing 240 ticks per operation.
+- Press buffer 1,680 FE; active processing draw 7 FE/tick; cable input cap 7 FE/tick; processing 240 ticks per operation. No idle draw and no draw while output is blocked or no valid recipe exists.
 - Rear-only energy input; only `energy_cable` is accepted.
 - Server owns energy, inventory, progress and output state.
 - Current generator implements the user's 9/6/3 frequency tiers by ranking configured ore availability (`attempts / rarity`) and assigning 33 metals to each band; preserve unless reviewed with the user.
@@ -25,7 +25,7 @@
 ## Review Focus
 - Press front orientation and rear cable side must agree in all horizontal directions.
 - Energy stored in the press must survive cable disconnection and save/reload.
-- Idle energy consumption is intentional; blocked output or invalid recipe must not consume input or advance a recipe.
+- No idle energy consumption; no energy draw or progress while output is blocked or no valid recipe exists.
 - Menu synchronization must not let client state authoritatively advance machine processing.
 - Full output slot, partial output stack, and changing recipes mid-progress must not duplicate or destroy items.
 
@@ -59,7 +59,7 @@
 - Modify: `scripts/generate_catalog.py`
 - Test: `tests/test_press.py`
 
-- [ ] Add failing tests for 1,200 FE capacity, 4 FE/t continuous idle consumption, 240-tick processing, server-only ticking, output blocking, NBT persistence, and rear-only energy-cable input.
+- [x] Add regression tests for 1,680 FE capacity, 7 FE/t active processing draw, 7 FE/t input cap, no idle draw, 240-tick processing, output blocking, NBT persistence, and rear-only energy-cable input.
 - [ ] Verify the tests fail for missing press block entity behavior.
 - [ ] Implement energy pull from rear cable, local buffer, processing, output insertion and persistence.
 - [ ] Keep recipe lookup shapeless across all 9 input slots. Do not generate any unapproved 9/6/3 cost mapping or alloy-pair catalogue.
@@ -92,11 +92,11 @@
 ## Current Status — 2026-12-27
 
 - Task 1: press registration, supplied static/animated art and idle/active blockstate implemented.
-- Task 2: press block entity, 1,200 FE buffer, 4 FE/t consumption, 240-tick processing, rear-only energy input, NBT persistence, dedicated machine-only recipe type/serializer and stack-aware ingredient consumption implemented.
+- Task 2: press block entity uses a 1,680 FE buffer, 7 FE/t active processing draw, 7 FE/t input cap, no idle draw, 240-tick processing, rear-only energy input, NBT persistence, dedicated machine-only recipe type/serializer and stack-aware ingredient consumption.
 - Task 3: 3×3 input menu, output slot, supplied GUI panel, progress and energy textures integrated.
 - Task 4: generated 599 machine-only recipes (99 base-metal plates + 250 alloy products + 250 alloy plates); all alloy and alloy-plate items/models/textures are registered and Creative-accessible. Pipe compatibility excludes fluid, gas and item pipes from generator and press.
-- Latest CI run #52096537196 on commit `a9ed89f207c1563deeede3e171d0ed59afbb4d39` passed 172 tests, resource generation/validation, Forge build, packaged-JAR validation and dedicated Forge server startup. Artifact ID `17970962175`, expires 2027-01-26; digest `sha256:d611b5c4c949d0ad84ffc5ee800014eaf960e4769f1c5b78bc293a530779c079`.
-- Client-side in-game QA is the remaining gate. The press survival crafting recipe is intentionally deferred; crusher and sound work are not included.
+- Initial press CI run #52096537196 on commit `a9ed89f207c1563deeede3e171d0ed59afbb4d39` passed 172 tests and all build/server checks. The updated energy-balance PR #54 CI run #52130226561 on commit `c7257ac14aab6546f69470b00e9785823b822311` passed 182 Python tests, resource generation, Forge build, packaged-JAR validation, dedicated Forge server startup, checksum and artifact upload. Artifact ID `17984512540`, named `Arcon-0.5.8` pending the final version bump; expires 2027-01-26; artifact ZIP digest `sha256:bdd25e5360e3c53b8059a6f3e2160524aab7d46c0bfb96af6f5bf0c084f998ae`.
+- Press GUI remains scaled to 60% with pointer remapping, but its visual fit still needs client QA because the user previously reported cropping. Client-side energy/recipe/output/persistence QA is also outstanding. The press survival crafting recipe is intentionally deferred; crusher and sound work are not included.
 
 ## Completion Gate
 Code and CI tasks 1–4 are complete. Do not mark the press/generator milestone gameplay-verified until Minecraft client QA confirms generator fuel/heat/output, energy transfer through the cable network, plate/alloy processing, pipe exclusions, press GUI/animations/output/persistence, and AK first-/third-person visuals. Do not begin crusher or sound work until the user tests the generator and press together and directs continuation.
