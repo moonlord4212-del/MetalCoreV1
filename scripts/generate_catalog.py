@@ -382,8 +382,8 @@ def adjective_form_ru(ident, suffix):
 def rows(source):
     return [line.split("|") for line in source.strip().splitlines() if line.strip()]
 
-def load_mineral_catalogue(path=MINERAL_CATALOGUE_FILE):
-    path = Path(path)
+def load_mineral_catalogue(path=None):
+    path = Path(path) if path is not None else MINERAL_CATALOGUE_FILE
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -394,22 +394,25 @@ def load_mineral_catalogue(path=MINERAL_CATALOGUE_FILE):
         unknown = sorted(set(payload) - {"schema_version", "catalogue", "entries"})
         missing = sorted({"schema_version", "catalogue", "entries"} - set(payload))
         raise ValueError(f"invalid mineral catalogue {path}: unknown fields={unknown}, missing fields={missing}")
-    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 2:
         raise ValueError(f"invalid mineral catalogue {path}: unsupported schema_version {payload['schema_version']!r}")
     if payload["catalogue"] != "mineral_dusts":
         raise ValueError(f"invalid mineral catalogue {path}: catalogue must be 'mineral_dusts'")
     if not isinstance(payload["entries"], list):
         raise ValueError(f"invalid mineral catalogue {path}: entries must be a list")
+    required_fields = ("id", "ru", "en", "color", "attempts", "rarity", "tool_tier", "hardness", "resistance")
+    required = set(required_fields)
+    valid_tool_tiers = {"wood", "stone", "iron", "diamond", "netherite"}
     result = []
     seen = set()
     for index, entry in enumerate(payload["entries"]):
         if not isinstance(entry, dict):
             raise ValueError(f"invalid mineral catalogue {path}: entry {index} must be an object")
-        if set(entry) != {"id", "ru", "en"}:
-            unknown = sorted(set(entry) - {"id", "ru", "en"})
-            missing = sorted({"id", "ru", "en"} - set(entry))
+        if set(entry) != required:
+            unknown = sorted(set(entry) - required)
+            missing = sorted(required - set(entry))
             raise ValueError(f"invalid mineral catalogue {path}: entry {index} unknown fields={unknown}, missing fields={missing}")
-        for field in ("id", "ru", "en"):
+        for field in ("id", "ru", "en", "color", "tool_tier"):
             value = entry[field]
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"invalid mineral catalogue {path}: entry {index} field {field} must be a non-empty string")
@@ -419,7 +422,18 @@ def load_mineral_catalogue(path=MINERAL_CATALOGUE_FILE):
         if ident in seen:
             raise ValueError(f"invalid mineral catalogue {path}: duplicate id {ident!r}")
         seen.add(ident)
-        result.append({"id": ident, "ru": entry["ru"], "en": entry["en"]})
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", entry["color"]):
+            raise ValueError(f"invalid mineral catalogue {path}: entry {ident} has invalid color {entry['color']!r}")
+        if entry["tool_tier"] not in valid_tool_tiers:
+            raise ValueError(f"invalid mineral catalogue {path}: entry {ident} has invalid tool_tier {entry['tool_tier']!r}")
+        for field in ("attempts", "rarity"):
+            if type(entry[field]) is not int or entry[field] < 1:
+                raise ValueError(f"invalid mineral catalogue {path}: entry {ident} field {field} must be a positive integer")
+        for field in ("hardness", "resistance"):
+            value = entry[field]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"invalid mineral catalogue {path}: entry {ident} field {field} must be a positive finite number")
+        result.append({field: entry[field] for field in required_fields})
     return result
 def load_crystal_catalogue(path=None):
     path = Path(path) if path is not None else CRYSTAL_CATALOGUE_FILE
@@ -1111,13 +1125,12 @@ def make_catalog():
         metal["plate_ingot_cost"]=9 if metal["id"] in frequent else 6 if metal["id"] in medium else 3
     mineral_src=load_mineral_catalogue()
     minerals=[]
-    for i,entry in enumerate(mineral_src):
-        ident,ru,en=entry["id"],entry["ru"],entry["en"]
+    for entry in mineral_src:
         biome,host,y0,y1=WORLD["overworld"]
-        minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
+        minerals.append(dict(id=entry["id"],ru=entry["ru"],en=entry["en"],color=entry["color"],
             world="overworld",biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,
-            tool_tier=("stone" if i<6 else "iron"),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
+            vein_size_min=1,vein_size_max=8,attempts=entry["attempts"],rarity=entry["rarity"],
+            tool_tier=entry["tool_tier"],hardness=entry["hardness"],resistance=entry["resistance"]))
     crystal_src=load_crystal_catalogue()
     crystals=[]
     for entry in crystal_src:
