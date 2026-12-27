@@ -18,16 +18,15 @@ class MachineSaveCompatibilityContractTests(unittest.TestCase):
 
     def test_registered_machine_block_entity_ids_remain_stable(self):
         registrations = read_java("ModBlockEntities.java")
-        blocks = read_java("ModBlocks.java")
         expected = {
-            "coal_generator": ("COAL_GENERATOR", "COAL_GENERATOR"),
-            "press": ("PRESS", "PRESS"),
-            "energy_cable": ("ENERGY_CABLE", "ENERGY_CABLE"),
+            "coal_generator": "COAL_GENERATOR",
+            "press": "PRESS",
+            "energy_cable": "ENERGY_CABLE",
         }
-        for registry_id, (field, block_field) in expected.items():
+        for registry_id, field in expected.items():
             with self.subTest(registry_id=registry_id):
                 self.assertIn(f'BLOCK_ENTITIES.register("{registry_id}"', registrations)
-                self.assertIn(f"ModBlocks.{block_field}.get()", registrations)
+                self.assertIn(f"ModBlocks.{field}.get()", registrations)
 
     def test_generator_persisted_fields_are_written_and_read(self):
         source = read_java("CoalGeneratorBlockEntity.java")
@@ -50,6 +49,8 @@ class MachineSaveCompatibilityContractTests(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertIn(write, save)
                 self.assertIn(read, load)
+        self.assertNotIn('"AvailableEnergy"', save, "per-tick output must not be duplicated across a world reload")
+        self.assertIn("availableEnergy = 0;", load)
 
     def test_generator_logic_version_and_legacy_migration_remain_explicit(self):
         source = read_java("CoalGeneratorBlockEntity.java")
@@ -94,11 +95,31 @@ class MachineSaveCompatibilityContractTests(unittest.TestCase):
         )
         self.assertIn("legacy unversioned", load.lower())
 
+    def test_press_rejects_unknown_save_versions_instead_of_silently_reinterpreting_them(self):
+        source = read_java("PressBlockEntity.java")
+        load = source[source.index("public void load(CompoundTag tag)"):]
+        self.assertIn("logicVersion < 0 || logicVersion > PRESS_LOGIC_VERSION", load)
+        self.assertIn("Unsupported press save logic version", load)
+
     def test_energy_cable_block_entity_has_no_machine_state_to_migrate(self):
         source = read_java("EnergyCableBlockEntity.java")
         self.assertNotIn("saveAdditional(CompoundTag", source)
         self.assertNotIn("load(CompoundTag", source)
         self.assertNotIn("CompoundTag", source)
+
+    def test_persistence_contract_document_records_versions_and_limitations(self):
+        document = (ROOT / "docs/architecture/arcon-machine-persistence-contract.md").read_text(encoding="utf-8")
+        for expected in (
+            "coal_generator",
+            "GeneratorLogicVersion",
+            "PressLogicVersion",
+            "legacy unversioned",
+            "energy_cable",
+            "real old-world fixture",
+            "not a real NBT round-trip test",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, document)
 
 
 if __name__ == "__main__":
