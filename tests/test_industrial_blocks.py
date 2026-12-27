@@ -176,6 +176,20 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
 
 
 
+    def test_machine_blocks_use_typed_registry_handles(self):
+        blocks = (ROOT / "src/main/java/com/metalcore/ModBlocks.java").read_text(encoding="utf-8")
+        entities = (ROOT / "src/main/java/com/metalcore/ModBlockEntities.java").read_text(encoding="utf-8")
+        for expected in (
+            "COAL_GENERATOR = registerCustom(\"coal_generator\"",
+            "PRESS = registerCustom(\"press\"",
+            "ENERGY_CABLE = registerCustom(\"energy_cable\"",
+            "ModBlocks.COAL_GENERATOR.get()",
+            "ModBlocks.PRESS.get()",
+            "ModBlocks.ENERGY_CABLE.get()",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, blocks + entities)
+
     def test_energy_cable_has_archive_geometry_and_directional_connection_state(self):
         cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlock.java").read_text(encoding="utf-8")
         for expected in (
@@ -185,8 +199,8 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
             "getCollisionShape", "updateShape", "getStateForPlacement",
             "Block.box(6, 6, 6, 10, 10, 10)",
             "Block.box(6, 6, 0, 10, 10, 6)",
-            "ModBlocks.get(\"energy_cable\")",
-            "ModBlocks.get(\"coal_generator\")",
+            "ModBlocks.ENERGY_CABLE.get()",
+            "ModBlocks.COAL_GENERATOR.get()",
             "CoalGeneratorBlock.FACING", "noOcclusion()",
         ):
             with self.subTest(expected=expected):
@@ -229,8 +243,8 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
 
     def test_non_energy_pipes_never_connect_to_generator_or_press(self):
         pipe = (ROOT / "src/main/java/com/metalcore/TransportPipeBlock.java").read_text(encoding="utf-8")
-        guard = 'neighbor.is(ModBlocks.get("coal_generator").get())'
-        press_guard = 'neighbor.is(ModBlocks.get("press").get())'
+        guard = 'neighbor.is(ModBlocks.COAL_GENERATOR.get())'
+        press_guard = 'neighbor.is(ModBlocks.PRESS.get())'
         self.assertIn(guard, pipe)
         self.assertIn(press_guard, pipe)
         self.assertIn("return false;", pipe[pipe.index(guard):pipe.index("BlockEntity machine", pipe.index(guard))])

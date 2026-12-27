@@ -82,15 +82,15 @@ public final class EnergyCableBlock extends BaseEntityBlock {
 
     private static boolean canConnectTo(LevelReader level, BlockPos pos, Direction direction) {
         BlockState neighbor = level.getBlockState(pos.relative(direction));
-        if (neighbor.is(ModBlocks.get("energy_cable").get())) {
+        if (neighbor.is(ModBlocks.ENERGY_CABLE.get())) {
             return true;
         }
-        if (neighbor.is(ModBlocks.get("coal_generator").get())
+        if (neighbor.is(ModBlocks.COAL_GENERATOR.get())
                 && neighbor.hasProperty(CoalGeneratorBlock.FACING)
                 && neighbor.getValue(CoalGeneratorBlock.FACING) == direction) {
             return true;
         }
-        return neighbor.is(ModBlocks.get("press").get())
+        return neighbor.is(ModBlocks.PRESS.get())
                 && neighbor.hasProperty(PressBlock.FACING)
                 && neighbor.getValue(PressBlock.FACING) == direction;
     }

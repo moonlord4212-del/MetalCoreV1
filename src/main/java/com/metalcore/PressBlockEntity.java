@@ -107,7 +107,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if (level == null || !getBlockState().hasProperty(PressBlock.FACING)) return;
         Direction front = getBlockState().getValue(PressBlock.FACING), rear = front.getOpposite();
         BlockPos cablePos = worldPosition.relative(rear);
-        if (!level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get()) || energyStored >= ENERGY_CAPACITY) return;
+        if (!level.getBlockState(cablePos).is(ModBlocks.ENERGY_CABLE.get()) || energyStored >= ENERGY_CAPACITY) return;
         BlockEntity cable = level.getBlockEntity(cablePos);
         if (cable instanceof EnergyCableBlockEntity energyCable) {
             int maxInput = Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored);
@@ -161,7 +161,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if (level == null || !getBlockState().hasProperty(PressBlock.FACING)) return false;
         Direction rear = getBlockState().getValue(PressBlock.FACING).getOpposite();
         return worldPosition.relative(rear).equals(cablePos)
-                && level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get());
+                && level.getBlockState(cablePos).is(ModBlocks.ENERGY_CABLE.get());
     }
     public int getProgress(){return progress;}
     public SimpleContainer getInventoryForDrops(){

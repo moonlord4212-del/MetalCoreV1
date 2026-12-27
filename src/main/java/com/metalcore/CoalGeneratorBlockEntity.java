@@ -225,14 +225,14 @@ public final class CoalGeneratorBlockEntity extends BlockEntity implements net.m
     private boolean hasRearEnergyCable() {
         if (level == null || !(getBlockState().hasProperty(CoalGeneratorBlock.FACING))) return false;
         Direction rear = getBlockState().getValue(CoalGeneratorBlock.FACING).getOpposite();
-        return level.getBlockState(worldPosition.relative(rear)).is(ModBlocks.get("energy_cable").get());
+        return level.getBlockState(worldPosition.relative(rear)).is(ModBlocks.ENERGY_CABLE.get());
     }
 
     public boolean isConnectedAtRear(BlockPos cablePos) {
         if (!worldPosition.relative(getBlockState().getValue(CoalGeneratorBlock.FACING).getOpposite()).equals(cablePos)) {
             return false;
         }
-        return level != null && level.getBlockState(cablePos).is(ModBlocks.get("energy_cable").get());
+        return level != null && level.getBlockState(cablePos).is(ModBlocks.ENERGY_CABLE.get());
     }
 
     public int extractEnergy(int maxExtract, boolean simulate) {
