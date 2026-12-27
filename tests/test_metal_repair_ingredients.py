@@ -22,8 +22,9 @@ class MetalRepairIngredientContractTests(unittest.TestCase):
             source,
             r'VANILLA_BASE_METALS\s*=\s*Set\.of\("iron",\s*"copper",\s*"gold"\)',
         )
-        self.assertIn("if (!VANILLA_BASE_METALS.contains(m))", source)
-        self.assertIn('register(m + "_ingot")', source)
+        self.assertIn("boolean vanillaBase = VANILLA_BASE_METALS.contains(m);", source)
+        self.assertIn("if (!vanillaBase)", source)
+        self.assertIn('register(m+"_ingot")', source)
 
     def test_vanilla_base_metals_resolve_to_vanilla_ingots(self):
         source = read_java("ModItems.java")
