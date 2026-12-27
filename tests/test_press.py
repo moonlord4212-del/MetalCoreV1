@@ -163,6 +163,7 @@ class ArconPressTests(unittest.TestCase):
                 data = generate_catalog.make_catalog()
                 generate_catalog.validate(data)
                 generate_catalog.gen_resources(data)
+                generate_catalog.make_textures(data)
                 press_dir = generate_catalog.OUT / "data/metalcore/recipes/press"
                 recipes = {path.stem: json.loads(path.read_text(encoding="utf-8"))
                            for path in press_dir.glob("*.json")}
