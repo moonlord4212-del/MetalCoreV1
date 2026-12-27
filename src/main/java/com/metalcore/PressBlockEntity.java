@@ -51,13 +51,17 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             press.progress = 0; press.activeRecipe = null; press.setLit(false); press.setChanged(); return;
         }
         PressRecipe recipe = found.get();
+        int[] consumptionPlan = recipe.getConsumptionPlan(inputs);
+        if (consumptionPlan == null) {
+            press.progress = 0; press.activeRecipe = null; press.setLit(false); press.setChanged(); return;
+        }
         if (!recipe.getId().equals(press.activeRecipe)) { press.activeRecipe = recipe.getId(); press.progress = 0; }
         ItemStack result = recipe.assemble(inputs, level.registryAccess());
         if (!press.canAcceptOutput(result)) { press.setLit(false); press.setChanged(); return; }
         press.progress++;
         press.setLit(true);
         if (press.progress >= PROCESSING_TICKS) {
-            press.consumeOnePerOccupiedSlot();
+            press.consumeItems(consumptionPlan);
             press.insertOutput(result);
             press.progress = 0; press.activeRecipe = null; press.setLit(false);
         }
@@ -98,8 +102,11 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         if(out.isEmpty()) inventory.setStackInSlot(OUTPUT_SLOT,result.copy());
         else { ItemStack merged=out.copy(); merged.grow(result.getCount()); inventory.setStackInSlot(OUTPUT_SLOT,merged); }
     }
-    private void consumeOnePerOccupiedSlot() {
-        for(int i=0;i<INPUT_SLOTS;i++) if(!inventory.getStackInSlot(i).isEmpty()) inventory.extractItem(i,1,false);
+    private void consumeItems(int[] consumptionPlan) {
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            int amount = consumptionPlan[i];
+            if (amount > 0) inventory.extractItem(i, amount, false);
+        }
     }
     public ItemStackHandler getInventory(){return inventory;}
     public ContainerData getContainerData(){return data;}
