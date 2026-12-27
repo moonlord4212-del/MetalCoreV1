@@ -226,7 +226,8 @@ class ArconPressTests(unittest.TestCase):
 
     def test_machine_tick_uses_standalone_crafting_container_not_null_menu(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
-        self.assertIn("new SimpleContainer(INPUT_SLOTS)", entity)
+        self.assertIn("PressInputContainer extends SimpleContainer implements CraftingContainer", entity)
+        self.assertIn("new PressInputContainer()", entity)
         self.assertIn("int getWidth() { return 3; }", entity)
         self.assertIn("int getHeight() { return 3; }", entity)
         self.assertNotIn("TransientCraftingContainer", entity)
