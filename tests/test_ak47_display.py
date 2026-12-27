@@ -87,6 +87,13 @@ class AK47DisplayTransformTests(unittest.TestCase):
         packaged_texture = base64.b64encode(TEXTURE_PATH.read_bytes()).decode("ascii")
         self.assertEqual(packaged_texture, embedded_texture)
 
+    def test_reference_readme_documents_the_current_held_display_transforms(self):
+        readme = (ROOT / "assets/reference/ak47/README.md").read_text(encoding="utf-8")
+        self.assertIn("First-person right hand: rotation `[0, -55, 0]`", readme)
+        self.assertIn("translation `[-3.2281473405437806, 1.874953754865575, -4.610272189867457]`", readme)
+        self.assertIn("Third-person right hand: rotation `[90, 0, 90]`", readme)
+        self.assertIn("translation `[0, -5.628103136663823, 1.874953754865575]`", readme)
+
     def test_blockbench_and_minecraft_display_transforms_are_identical(self):
         self.assertEqual(self.model["display"], self.source["display"])
 
