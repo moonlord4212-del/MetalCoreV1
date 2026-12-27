@@ -124,23 +124,40 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
 
 
 
-    def test_energy_cable_has_thin_collision_and_directional_connection_state(self):
+    def test_energy_cable_has_archive_geometry_and_directional_connection_state(self):
         cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlock.java").read_text(encoding="utf-8")
         for expected in (
             "BlockStateProperties.NORTH", "BlockStateProperties.EAST",
             "BlockStateProperties.SOUTH", "BlockStateProperties.WEST",
             "BlockStateProperties.UP", "BlockStateProperties.DOWN",
             "getCollisionShape", "updateShape", "getStateForPlacement",
-            "Block.box(6, 0, 6, 10, 4, 10)",
-            "Block.box(6, 0, 0, 10, 4, 8)",
+            "Block.box(6, 6, 6, 10, 10, 10)",
+            "Block.box(6, 6, 0, 10, 10, 8)",
             "ModBlocks.get(\"energy_cable\")",
             "ModBlocks.get(\"coal_generator\")",
-            "CoalGeneratorBlock.FACING",
+            "CoalGeneratorBlock.FACING", "noOcclusion()",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, cable)
 
-    def test_energy_cable_resources_use_thin_multipart_model_and_core_item_icon(self):
+    def test_transport_pipes_use_directional_states_thin_shapes_and_matching_machine_capabilities(self):
+        pipe = (ROOT / "src/main/java/com/metalcore/TransportPipeBlock.java").read_text(encoding="utf-8")
+        blocks = (ROOT / "src/main/java/com/metalcore/ModBlocks.java").read_text(encoding="utf-8")
+        for expected in (
+            "BlockStateProperties.NORTH", "BlockStateProperties.SOUTH",
+            "BlockStateProperties.EAST", "BlockStateProperties.WEST",
+            "BlockStateProperties.UP", "BlockStateProperties.DOWN",
+            "getStateForPlacement", "updateShape", "getShape", "getCollisionShape",
+            "Block.box(5, 5, 5, 11, 11, 11)",
+            "ForgeCapabilities.FLUID_HANDLER", "ForgeCapabilities.ITEM_HANDLER",
+            "GasPipeConnectable", "noOcclusion()",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, pipe)
+        for ident in ("fluid_pipe", "gas_pipe", "item_pipe"):
+            self.assertIn('registerCustom("' + ident + '", () -> new TransportPipeBlock("' + ident + '"))', blocks)
+
+    def test_all_four_industrial_networks_generate_archive_style_models_and_blockstates(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
             with tempfile.TemporaryDirectory() as temp:
@@ -148,22 +165,33 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
                 generate_catalog.OUT = root / "resources"
                 generate_catalog.JAVA = root / "java" / "GeneratedCatalog.java"
                 generate_catalog.gen_resources(generate_catalog.make_catalog())
-                blockstates = generate_catalog.OUT / "assets/metalcore/blockstates/energy_cable.json"
-                state = json.loads(blockstates.read_text(encoding="utf-8"))
-                self.assertEqual(len(state["multipart"]), 7)
-                self.assertEqual(state["multipart"][0]["apply"]["model"], "metalcore:block/energy_cable_core")
-                conditions = {next(iter(entry["when"])): entry["apply"]["model"] for entry in state["multipart"][1:]}
-                self.assertEqual(set(conditions), {"north", "east", "south", "west", "up", "down"})
-                for direction in ("north", "east", "south", "west"):
-                    model = json.loads((generate_catalog.OUT / f"assets/metalcore/models/block/energy_cable_{direction}.json").read_text(encoding="utf-8"))
-                    element = model["elements"][0]
-                    self.assertEqual(element["to"][1] - element["from"][1], 4)
-                core = json.loads((generate_catalog.OUT / "assets/metalcore/models/block/energy_cable_core.json").read_text(encoding="utf-8"))
-                self.assertEqual(core["elements"][0]["to"], [10, 4, 10])
-                item = json.loads((generate_catalog.OUT / "assets/metalcore/models/item/energy_cable.json").read_text(encoding="utf-8"))
-                self.assertEqual(item["parent"], "metalcore:block/energy_cable_inventory")
-                inventory = json.loads((generate_catalog.OUT / "assets/metalcore/models/block/energy_cable_inventory.json").read_text(encoding="utf-8"))
-                self.assertEqual(len(inventory["elements"]), 5)
+                for ident, width in (
+                    ("energy_cable", 4), ("fluid_pipe", 6),
+                    ("gas_pipe", 6), ("item_pipe", 6),
+                ):
+                    with self.subTest(network=ident):
+                        assets = generate_catalog.OUT / "assets/metalcore"
+                        state = json.loads((assets / f"blockstates/{ident}.json").read_text(encoding="utf-8"))
+                        self.assertEqual(len(state["multipart"]), 7)
+                        self.assertEqual(state["multipart"][0]["apply"]["model"], f"metalcore:block/{ident}_core")
+                        conditions = {next(iter(part["when"])) for part in state["multipart"][1:]}
+                        self.assertEqual(conditions, {"north", "south", "east", "west", "up", "down"})
+                        core = json.loads((assets / f"models/block/{ident}_core.json").read_text(encoding="utf-8"))
+                        self.assertEqual(core["elements"][0]["from"], [8-width//2, 8-width//2, 8-width//2])
+                        self.assertEqual(core["elements"][0]["to"], [8+width//2, 8+width//2, 8+width//2])
+                        arm = json.loads((assets / f"models/block/{ident}_arm.json").read_text(encoding="utf-8"))
+                        self.assertEqual(len(arm["elements"]), 2)
+                        self.assertEqual(arm["elements"][1]["from"][2], 0)
+                        item = json.loads((assets / f"models/item/{ident}.json").read_text(encoding="utf-8"))
+                        self.assertEqual(item["elements"][0]["from"], [8-width//2, 8-width//2, 0])
+                        self.assertEqual(item["elements"][0]["to"], [8+width//2, 8+width//2, 16])
+                        for model_path in (f"blockstates/{ident}.json", f"models/block/{ident}_core.json",
+                                           f"models/block/{ident}_arm.json", f"models/item/{ident}.json"):
+                            raw = (assets / model_path).read_text(encoding="utf-8")
+                            self.assertNotIn("arcon:", raw)
+                        source_joint = ROOT / "assets/reference/industrial" / f"{ident}_joint.png"
+                        generated_joint = assets / f"textures/block/{ident}_joint.png"
+                        self.assertEqual(generated_joint.read_bytes(), source_joint.read_bytes())
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
