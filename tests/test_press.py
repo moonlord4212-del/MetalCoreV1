@@ -22,7 +22,7 @@ PRESS_ASSET_SHA256 = {
 
 
 class ArconPressTests(unittest.TestCase):
-    def test_all_seven_press_assets_are_preserved_byte_for_byte(self):
+    def test_all_supplied_press_assets_are_preserved_byte_for_byte(self):
         for name, expected_hash in PRESS_ASSET_SHA256.items():
             with self.subTest(asset=name):
                 path = ASSETS / name
