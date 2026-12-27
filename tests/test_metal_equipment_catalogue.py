@@ -18,11 +18,23 @@ def legacy_java_hash(value):
     return result - 0x100000000 if result >= 0x80000000 else result
 
 
+LEGACY_STONE_METALS = {
+    "iron", "copper", "tin", "zinc", "aluminum", "lead", "lithium", "magnesium",
+    "potassium", "sodium", "calcium", "bismuth", "gallium", "indium", "silicon", "boron",
+}
+LEGACY_DIAMOND_METALS = {
+    "titanium", "cobalt", "chromium", "vanadium", "zirconium", "niobium", "tungsten",
+    "iridium", "osmium", "platinum", "rhenium", "tantalum", "ruthenium", "rhodium",
+    "hafnium", "scandium", "yttrium", "uranium", "thorium", "neptunium", "plutonium",
+    "americium", "curium", "berkelium", "californium", "einsteinium", "fermium",
+    "mendelevium", "nobelium", "lawrencium", "actinium", "protactinium", "polonium",
+    "rutherfordium", "dubnium", "seaborgium", "bohrium", "hassium",
+}
+
+
 def legacy_equipment_stats(metal):
     """Characterize the exact pre-migration MetalEquipment.java behavior."""
-    stone = generate_catalog.STONE_TOOL_METALS
-    diamond = generate_catalog.DIAMOND_TOOL_METALS
-    harvest = 1 if metal in stone else 3 if metal in diamond else 2
+    harvest = 1 if metal in LEGACY_STONE_METALS else 3 if metal in LEGACY_DIAMOND_METALS else 2
 
     if metal == "aluminum":
         return {
@@ -95,14 +107,12 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
             actual = generate_catalog.load_metal_equipment_catalogue(path)
         self.assertEqual(actual["assignments"], expected)
 
-    def test_profile_assignment_is_independent_of_metal_display_name(self):
-        catalogue = self.load_source()
-        old_profile_id = catalogue["assignments"]["tin"]
-        renamed_display_name = "Completely different display label"
-        self.assertTrue(renamed_display_name)
-        self.assertEqual(catalogue["assignments"]["tin"], old_profile_id)
+    def test_assignments_use_only_stable_id_and_profile_not_display_names(self):
+        payload = json.loads(self.source.read_text(encoding="utf-8"))
+        tin_assignment = next(entry for entry in payload["assignments"] if entry["metal"] == "tin")
+        self.assertEqual(set(tin_assignment), {"metal", "profile"})
         self.assertEqual(
-            catalogue["profiles"][old_profile_id],
+            self.load_source()["profiles"][tin_assignment["profile"]],
             legacy_equipment_stats("tin"),
         )
 
