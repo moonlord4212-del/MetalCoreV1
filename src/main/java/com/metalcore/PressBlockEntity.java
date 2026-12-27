@@ -2,6 +2,7 @@ package com.metalcore;
 import java.util.ArrayList;
 import java.util.List;
 import com.metalcore.energy.EnergyNetworkManager;
+import com.metalcore.energy.IEnergyNetworkConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemStackHandler;
-public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
+public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider, IEnergyNetworkConsumer {
     public static final int ENERGY_CAPACITY = 1680, ENERGY_PER_TICK = 7, ENERGY_INPUT_PER_TICK = 7, PROCESSING_TICKS = 240;
     private static final int INPUT_SLOTS = 9, OUTPUT_SLOT = 9;
     private final ItemStackHandler inventory = new ItemStackHandler(10) {
@@ -109,14 +110,11 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         Direction front = getBlockState().getValue(PressBlock.FACING), rear = front.getOpposite();
         BlockPos cablePos = worldPosition.relative(rear);
         if (!level.getBlockState(cablePos).is(ModBlocks.ENERGY_CABLE.get()) || energyStored >= ENERGY_CAPACITY) return;
-        BlockEntity cable = level.getBlockEntity(cablePos);
-        if (cable instanceof EnergyCableBlockEntity energyCable) {
-            int maxInput = Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored);
-            int amount = EnergyNetworkManager.extractEnergyForPress(level, cablePos, worldPosition, maxInput);
-            if (amount > 0) {
-                energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount);
-                setChanged();
-            }
+        int maxInput = Math.min(ENERGY_INPUT_PER_TICK, ENERGY_CAPACITY - energyStored);
+        int amount = EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput);
+        if (amount > 0) {
+            energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount);
+            setChanged();
         }
     }
     public static final class PressInputContainer extends SimpleContainer implements CraftingContainer {
@@ -157,7 +155,9 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     }
     public ItemStackHandler getInventory(){return inventory;}
     public ContainerData getContainerData(){return data;}
-    public int getEnergyStored(){return energyStored;}
+    @Override public int getEnergyStored(){return energyStored;}
+    @Override public int getEnergyCapacity(){return ENERGY_CAPACITY;}
+    @Override public int getEnergyInputPerTick(){return ENERGY_INPUT_PER_TICK;}
     public boolean isConnectedAtRear(BlockPos cablePos) {
         if (level == null || !getBlockState().hasProperty(PressBlock.FACING)) return false;
         Direction rear = getBlockState().getValue(PressBlock.FACING).getOpposite();

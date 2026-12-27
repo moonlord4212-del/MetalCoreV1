@@ -29,7 +29,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
             return EnergyNetworkManager.getMaxEnergyStored(level, worldPosition);
         }
         @Override public boolean canExtract() {
-            return EnergyNetworkManager.hasGenerators(level, worldPosition);
+            return EnergyNetworkManager.hasProducers(level, worldPosition);
         }
         @Override public boolean canReceive() { return false; }
     }
