@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil, re
+import json, colorsys, shutil, re, math
 from pathlib import Path
 from PIL import Image, ImageDraw
 from claude_armor import ARCHIVE_PATH, apply_claude_armor
@@ -20,6 +20,7 @@ OUT=ROOT/"build/generated/resources/catalog"
 JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
 REF=ROOT/"assets/reference"
 MINERAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/mineral_dusts.json"
+CRYSTAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/crystals.json"
 
 METAL_ROWS="""tin|Олово|Tin|overworld
 zinc|Цинк|Zinc|overworld
@@ -120,30 +121,6 @@ moscovium|Московий|Moscovium|overworld
 nihonium|Нихоний|Nihonium|overworld
 roentgenium|Рентгений|Roentgenium|overworld
 technetium|Технеций|Technetium|overworld"""
-CRYSTAL_ROWS="""amethyst|Аметист|Amethyst|overworld
-ruby|Рубин|Ruby|overworld
-sapphire|Сапфир|Sapphire|overworld
-topaz|Топаз|Topaz|overworld
-emeraldine|Изумрудный кристалл|Emerald Crystal|overworld
-garnet|Гранат|Garnet|overworld
-opal|Опал|Opal|overworld
-tourmaline|Турмалин|Tourmaline|overworld
-zircon|Циркон|Zircon|overworld
-quartz_crystal|Горный хрусталь|Clear Quartz|overworld
-void_crystal|Пустотный кристалл|Void Crystal|end
-energy_crystal|Энергокристалл|Energy Crystal|end
-xenocrystal|Ксенокристалл|Xenocrystal|end
-luminite|Люминит|Luminite|end
-heliodor|Гелиодор|Heliodor|moon
-selenite|Селенит|Selenite|moon
-mars_opal|Марсианский опал|Martian Opal|mars
-red_beryl|Красный берилл|Red Beryl|mars
-sulfur_crystal|Серный кристалл|Sulfur Crystal|venus
-obsidian_crystal|Обсидиановый кристалл|Obsidian Crystal|nether
-ice_crystal|Ледяной кристалл|Ice Crystal|moon
-iridescent_crystal|Иридесцентный кристалл|Iridescent Crystal|mercury
-plasma_crystal|Плазменный кристалл|Plasma Crystal|mercury
-deep_core_crystal|Глубинный кристалл|Deep Core Crystal|mars"""
 ALLOY_ROWS="""tin_zinc|Оловянно-цинковый сплав|Tin-Zinc Alloy|tin:1,zinc:1
 zinc_nickel|Цинк-никелевый сплав|Zinc-Nickel Alloy|zinc:2,nickel:1
 chromium_nickel_titanium|Хром-никель-титановый сплав|Chromium-Nickel-Titanium Alloy|chromium:2,nickel:1,titanium:1
@@ -444,6 +421,63 @@ def load_mineral_catalogue(path=MINERAL_CATALOGUE_FILE):
         seen.add(ident)
         result.append({"id": ident, "ru": entry["ru"], "en": entry["en"]})
     return result
+def load_crystal_catalogue(path=CRYSTAL_CATALOGUE_FILE):
+    path = Path(path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot read crystal catalogue {path}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"invalid crystal catalogue {path}: root must be an object")
+    if set(payload) != {"schema_version", "catalogue", "entries"}:
+        unknown = sorted(set(payload) - {"schema_version", "catalogue", "entries"})
+        missing = sorted({"schema_version", "catalogue", "entries"} - set(payload))
+        raise ValueError(f"invalid crystal catalogue {path}: unknown fields={unknown}, missing fields={missing}")
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(f"invalid crystal catalogue {path}: unsupported schema_version {payload['schema_version']!r}")
+    if payload["catalogue"] != "crystals":
+        raise ValueError(f"invalid crystal catalogue {path}: catalogue must be 'crystals'")
+    if not isinstance(payload["entries"], list):
+        raise ValueError(f"invalid crystal catalogue {path}: entries must be a list")
+    required = {"id", "ru", "en", "world", "color", "attempts", "rarity",
+                "tool_tier", "hardness", "resistance"}
+    valid_tool_tiers = {"wood", "stone", "iron", "diamond", "netherite"}
+    result = []
+    seen = set()
+    for index, entry in enumerate(payload["entries"]):
+        if not isinstance(entry, dict):
+            raise ValueError(f"invalid crystal catalogue {path}: entry {index} must be an object")
+        if set(entry) != required:
+            unknown = sorted(set(entry) - required)
+            missing = sorted(required - set(entry))
+            raise ValueError(f"invalid crystal catalogue {path}: entry {index} unknown fields={unknown}, missing fields={missing}")
+        for field in ("id", "ru", "en", "world", "color", "tool_tier"):
+            value = entry[field]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"invalid crystal catalogue {path}: entry {index} field {field} must be a non-empty string")
+        ident = entry["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", ident):
+            raise ValueError(f"invalid crystal catalogue {path}: entry {index} has invalid stable id {ident!r}")
+        if ident in seen:
+            raise ValueError(f"invalid crystal catalogue {path}: duplicate id {ident!r}")
+        seen.add(ident)
+        if entry["world"] not in WORLD:
+            raise ValueError(f"invalid crystal catalogue {path}: entry {ident} has unknown world {entry['world']!r}")
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", entry["color"]):
+            raise ValueError(f"invalid crystal catalogue {path}: entry {ident} has invalid color {entry['color']!r}")
+        if entry["tool_tier"] not in valid_tool_tiers:
+            raise ValueError(f"invalid crystal catalogue {path}: entry {ident} has invalid tool_tier {entry['tool_tier']!r}")
+        for field in ("attempts", "rarity"):
+            if type(entry[field]) is not int or entry[field] < 1:
+                raise ValueError(f"invalid crystal catalogue {path}: entry {ident} field {field} must be a positive integer")
+        for field in ("hardness", "resistance"):
+            value = entry[field]
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"invalid crystal catalogue {path}: entry {ident} field {field} must be a positive finite number")
+        result.append({field: entry[field] for field in required})
+    return result
+
+
 def colour(i,s=0.42,v=0.86):
     r,g,b=colorsys.hsv_to_rgb((i*0.61803398875)%1,s,v)
     return "#%02X%02X%02X"%(int(r*255),int(g*255),int(b*255))
@@ -1084,15 +1118,15 @@ def make_catalog():
             world="overworld",biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
             vein_size_min=1,vein_size_max=8,attempts=6+i%5,rarity=3+i%12,
             tool_tier=("stone" if i<6 else "iron"),hardness=2.8+(i%5)*0.45,resistance=4.0+(i%5)*0.7))
-    crystal_src=rows(CRYSTAL_ROWS)
+    crystal_src=load_crystal_catalogue()
     crystals=[]
-    for i,(ident,ru,en,world) in enumerate(crystal_src):
+    for entry in crystal_src:
+        ident,ru,en,world=entry["id"],entry["ru"],entry["en"],entry["world"]
         biome,host,y0,y1=WORLD[world]
-        crystals.append(dict(id=ident,ru=ru,en=en,color=colour(i+230,0.55,0.9),
+        crystals.append(dict(id=ident,ru=ru,en=en,color=entry["color"],
             world=world,biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
-            vein_size_min=1,vein_size_max=8,attempts=4+i%5,rarity=5+i%14,
-            tool_tier=("iron" if world=="overworld" and i<4 else "diamond"),
-            hardness=4.0+(i%5)*0.6,resistance=6.0+(i%5)*0.9))
+            vein_size_min=1,vein_size_max=8,attempts=entry["attempts"],rarity=entry["rarity"],
+            tool_tier=entry["tool_tier"],hardness=entry["hardness"],resistance=entry["resistance"]))
     # Each crystal has one registry ID and one texture pair; no planet-prefixed duplicates.
     families=[
         ("structural","Конструкционный","Structural"),
