@@ -16,6 +16,14 @@ public final class ModBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, MetalCore.MOD_ID);
     private static final Map<String, RegistryObject<Block>> BY_ID = new LinkedHashMap<>();
 
+    // Stable, typed handles for blocks used by runtime systems.
+    public static final RegistryObject<Block> COAL_GENERATOR;
+    public static final RegistryObject<Block> PRESS;
+    public static final RegistryObject<Block> ENERGY_CABLE;
+    public static final RegistryObject<Block> FLUID_PIPE;
+    public static final RegistryObject<Block> GAS_PIPE;
+    public static final RegistryObject<Block> ITEM_PIPE;
+
     static {
         for (GeneratedCatalog.Ore ore : GeneratedCatalog.ORES) {
             register(ore.blockId(), false, ore.hardness(), ore.resistance());
@@ -25,12 +33,12 @@ public final class ModBlocks {
                 register(metal + "_block", true, 5.0F, 6.0F);
             }
         }
-        registerCustom("coal_generator", CoalGeneratorBlock::new);
-        registerCustom("press", PressBlock::new);
-        registerCustom("energy_cable", EnergyCableBlock::new);
-        registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
-        registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
-        registerCustom("item_pipe", () -> new TransportPipeBlock("item_pipe"));
+        COAL_GENERATOR = registerCustom("coal_generator", CoalGeneratorBlock::new);
+        PRESS = registerCustom("press", PressBlock::new);
+        ENERGY_CABLE = registerCustom("energy_cable", EnergyCableBlock::new);
+        FLUID_PIPE = registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
+        GAS_PIPE = registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
+        ITEM_PIPE = registerCustom("item_pipe", () -> new TransportPipeBlock("item_pipe"));
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
