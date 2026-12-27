@@ -157,6 +157,14 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         for ident in ("fluid_pipe", "gas_pipe", "item_pipe"):
             self.assertIn('registerCustom("' + ident + '", () -> new TransportPipeBlock("' + ident + '"))', blocks)
 
+    def test_non_energy_pipes_never_connect_to_generator_or_press(self):
+        pipe = (ROOT / "src/main/java/com/metalcore/TransportPipeBlock.java").read_text(encoding="utf-8")
+        guard = 'neighbor.is(ModBlocks.get("coal_generator").get())'
+        press_guard = 'neighbor.is(ModBlocks.get("press").get())'
+        self.assertIn(guard, pipe)
+        self.assertIn(press_guard, pipe)
+        self.assertIn("return false;", pipe[pipe.index(guard):pipe.index("BlockEntity machine", pipe.index(guard))])
+
     def test_all_four_industrial_networks_generate_archive_style_models_and_blockstates(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
         try:
