@@ -22,7 +22,11 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModItems.get(GeneratedCatalog.METALS.get(0) + "_ore").get()))
             .displayItems((p, o) -> {
                 for (GeneratedCatalog.Ore ore : GeneratedCatalog.ORES) o.accept(ModItems.get(ore.blockId()).get());
-                for (String m : GeneratedCatalog.METALS) o.accept(ModItems.get("raw_" + m + "_chunk").get());
+                for (String m : GeneratedCatalog.METALS) {
+                    if (!java.util.Set.of("iron", "copper", "gold").contains(m)) {
+                        o.accept(ModItems.get("raw_" + m + "_chunk").get());
+                    }
+                }
             }).build());
 
     public static final RegistryObject<CreativeModeTab> INGOTS = CREATIVE_TABS.register("ingots", () -> CreativeModeTab.builder()
