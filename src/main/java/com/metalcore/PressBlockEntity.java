@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -86,11 +85,16 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         });
     }
     private CraftingContainer createInputContainer() {
-        CraftingContainer c = new TransientCraftingContainer(null, 3, 3) {
-            @Override public void setChanged() { }
+        // A ticking machine has no owning player menu. TransientCraftingContainer
+        // requires one and crashes when setItem() notifies its null menu.
+        CraftingContainer container = new SimpleContainer(INPUT_SLOTS) {
+            @Override public int getWidth() { return 3; }
+            @Override public int getHeight() { return 3; }
         };
-        for (int i=0;i<INPUT_SLOTS;i++) c.setItem(i, inventory.getStackInSlot(i).copy());
-        return c;
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            container.setItem(i, inventory.getStackInSlot(i).copy());
+        }
+        return container;
     }
     private boolean canAcceptOutput(ItemStack result) {
         ItemStack out=inventory.getStackInSlot(OUTPUT_SLOT);
