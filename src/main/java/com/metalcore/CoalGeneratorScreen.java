@@ -36,7 +36,7 @@ public final class CoalGeneratorScreen extends AbstractContainerScreen<CoalGener
 
         // Fire symbol and remaining burn time.
         drawFire(graphics, x + 91, y + 17);
-        graphics.drawString(font, Component.literal(menu.getBurnTimeDisplay()), x + 108, y + 23, 0xFFE6E9EB, false);
+        graphics.drawString(font, Component.literal(menu.getHeatPercent() + "%"), x + 108, y + 23, 0xFFE6E9EB, false);
 
         // Lightning symbol and live output in FE/s.
         drawLightning(graphics, x + 92, y + 44);
