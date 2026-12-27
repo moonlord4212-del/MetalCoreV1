@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil, re, math
+import json, colorsys, shutil
 from pathlib import Path
+from catalogue_validation import load_catalogue_entries, validate_catalogue_entry, validate_ore_properties
 from PIL import Image, ImageDraw
 from claude_armor import ARCHIVE_PATH, apply_claude_armor
 from claude_texture_packs import (
@@ -384,111 +385,44 @@ def rows(source):
 
 def load_mineral_catalogue(path=None):
     path = Path(path) if path is not None else MINERAL_CATALOGUE_FILE
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise ValueError(f"cannot read mineral catalogue {path}: {exc}") from exc
-    if not isinstance(payload, dict):
-        raise ValueError(f"invalid mineral catalogue {path}: root must be an object")
-    if set(payload) != {"schema_version", "catalogue", "entries"}:
-        unknown = sorted(set(payload) - {"schema_version", "catalogue", "entries"})
-        missing = sorted({"schema_version", "catalogue", "entries"} - set(payload))
-        raise ValueError(f"invalid mineral catalogue {path}: unknown fields={unknown}, missing fields={missing}")
-    if type(payload["schema_version"]) is not int or payload["schema_version"] != 2:
-        raise ValueError(f"invalid mineral catalogue {path}: unsupported schema_version {payload['schema_version']!r}")
-    if payload["catalogue"] != "mineral_dusts":
-        raise ValueError(f"invalid mineral catalogue {path}: catalogue must be 'mineral_dusts'")
-    if not isinstance(payload["entries"], list):
-        raise ValueError(f"invalid mineral catalogue {path}: entries must be a list")
-    required_fields = ("id", "ru", "en", "color", "attempts", "rarity", "tool_tier", "hardness", "resistance")
-    required = set(required_fields)
-    valid_tool_tiers = {"wood", "stone", "iron", "diamond", "netherite"}
+    required_fields = (
+        "id", "ru", "en", "color", "attempts", "rarity",
+        "tool_tier", "hardness", "resistance",
+    )
+    entries = load_catalogue_entries(path, "mineral_dusts", 2)
     result = []
     seen = set()
-    for index, entry in enumerate(payload["entries"]):
-        if not isinstance(entry, dict):
-            raise ValueError(f"invalid mineral catalogue {path}: entry {index} must be an object")
-        if set(entry) != required:
-            unknown = sorted(set(entry) - required)
-            missing = sorted(required - set(entry))
-            raise ValueError(f"invalid mineral catalogue {path}: entry {index} unknown fields={unknown}, missing fields={missing}")
-        for field in ("id", "ru", "en", "color", "tool_tier"):
-            value = entry[field]
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"invalid mineral catalogue {path}: entry {index} field {field} must be a non-empty string")
-        ident = entry["id"]
-        if not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", ident):
-            raise ValueError(f"invalid mineral catalogue {path}: entry {index} has invalid stable id {ident!r}")
-        if ident in seen:
-            raise ValueError(f"invalid mineral catalogue {path}: duplicate id {ident!r}")
-        seen.add(ident)
-        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", entry["color"]):
-            raise ValueError(f"invalid mineral catalogue {path}: entry {ident} has invalid color {entry['color']!r}")
-        if entry["tool_tier"] not in valid_tool_tiers:
-            raise ValueError(f"invalid mineral catalogue {path}: entry {ident} has invalid tool_tier {entry['tool_tier']!r}")
-        for field in ("attempts", "rarity"):
-            if type(entry[field]) is not int or entry[field] < 1:
-                raise ValueError(f"invalid mineral catalogue {path}: entry {ident} field {field} must be a positive integer")
-        for field in ("hardness", "resistance"):
-            value = entry[field]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
-                raise ValueError(f"invalid mineral catalogue {path}: entry {ident} field {field} must be a positive finite number")
+    for index, entry in enumerate(entries):
+        ident = validate_catalogue_entry(
+            entry, path, "mineral_dusts", index, required_fields,
+            ("id", "ru", "en", "color", "tool_tier"), seen,
+        )
+        validate_ore_properties(entry, path, "mineral_dusts", ident)
         result.append({field: entry[field] for field in required_fields})
     return result
+
+
 def load_crystal_catalogue(path=None):
     path = Path(path) if path is not None else CRYSTAL_CATALOGUE_FILE
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise ValueError(f"cannot read crystal catalogue {path}: {exc}") from exc
-    if not isinstance(payload, dict):
-        raise ValueError(f"invalid crystal catalogue {path}: root must be an object")
-    if set(payload) != {"schema_version", "catalogue", "entries"}:
-        unknown = sorted(set(payload) - {"schema_version", "catalogue", "entries"})
-        missing = sorted({"schema_version", "catalogue", "entries"} - set(payload))
-        raise ValueError(f"invalid crystal catalogue {path}: unknown fields={unknown}, missing fields={missing}")
-    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
-        raise ValueError(f"invalid crystal catalogue {path}: unsupported schema_version {payload['schema_version']!r}")
-    if payload["catalogue"] != "crystals":
-        raise ValueError(f"invalid crystal catalogue {path}: catalogue must be 'crystals'")
-    if not isinstance(payload["entries"], list):
-        raise ValueError(f"invalid crystal catalogue {path}: entries must be a list")
-    required = {"id", "ru", "en", "world", "color", "attempts", "rarity",
-                "tool_tier", "hardness", "resistance"}
-    valid_tool_tiers = {"wood", "stone", "iron", "diamond", "netherite"}
+    required_fields = (
+        "id", "ru", "en", "world", "color", "attempts", "rarity",
+        "tool_tier", "hardness", "resistance",
+    )
+    entries = load_catalogue_entries(path, "crystals", 1)
     result = []
     seen = set()
-    for index, entry in enumerate(payload["entries"]):
-        if not isinstance(entry, dict):
-            raise ValueError(f"invalid crystal catalogue {path}: entry {index} must be an object")
-        if set(entry) != required:
-            unknown = sorted(set(entry) - required)
-            missing = sorted(required - set(entry))
-            raise ValueError(f"invalid crystal catalogue {path}: entry {index} unknown fields={unknown}, missing fields={missing}")
-        for field in ("id", "ru", "en", "world", "color", "tool_tier"):
-            value = entry[field]
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"invalid crystal catalogue {path}: entry {index} field {field} must be a non-empty string")
-        ident = entry["id"]
-        if not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", ident):
-            raise ValueError(f"invalid crystal catalogue {path}: entry {index} has invalid stable id {ident!r}")
-        if ident in seen:
-            raise ValueError(f"invalid crystal catalogue {path}: duplicate id {ident!r}")
-        seen.add(ident)
+    for index, entry in enumerate(entries):
+        ident = validate_catalogue_entry(
+            entry, path, "crystals", index, required_fields,
+            ("id", "ru", "en", "world", "color", "tool_tier"), seen,
+        )
         if entry["world"] not in WORLD:
-            raise ValueError(f"invalid crystal catalogue {path}: entry {ident} has unknown world {entry['world']!r}")
-        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", entry["color"]):
-            raise ValueError(f"invalid crystal catalogue {path}: entry {ident} has invalid color {entry['color']!r}")
-        if entry["tool_tier"] not in valid_tool_tiers:
-            raise ValueError(f"invalid crystal catalogue {path}: entry {ident} has invalid tool_tier {entry['tool_tier']!r}")
-        for field in ("attempts", "rarity"):
-            if type(entry[field]) is not int or entry[field] < 1:
-                raise ValueError(f"invalid crystal catalogue {path}: entry {ident} field {field} must be a positive integer")
-        for field in ("hardness", "resistance"):
-            value = entry[field]
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
-                raise ValueError(f"invalid crystal catalogue {path}: entry {ident} field {field} must be a positive finite number")
-        result.append({field: entry[field] for field in required})
+            raise ValueError(
+                f"invalid crystal catalogue {path}: entry {ident} "
+                f"has unknown world {entry['world']!r}"
+            )
+        validate_ore_properties(entry, path, "crystals", ident)
+        result.append({field: entry[field] for field in required_fields})
     return result
 
 
