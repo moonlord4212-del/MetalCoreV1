@@ -1,4 +1,6 @@
 package com.metalcore;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -88,6 +90,13 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         private PressInputContainer() { super(INPUT_SLOTS); }
         @Override public int getWidth() { return 3; }
         @Override public int getHeight() { return 3; }
+        @Override public List<ItemStack> getItems() {
+            List<ItemStack> items = new ArrayList<>(getContainerSize());
+            for (int slot = 0; slot < getContainerSize(); slot++) {
+                items.add(getItem(slot));
+            }
+            return items;
+        }
     }
     private CraftingContainer createInputContainer() {
         // Machine ticks have no player-owned menu; use a standalone 3x3 container.
