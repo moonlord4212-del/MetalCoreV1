@@ -108,9 +108,9 @@ class Arcon052CatalogueTests(unittest.TestCase):
             for metal in self.catalogue["metals"]:
                 ident = metal["id"]
                 self.assertEqual(metal["plate_ingot_cost"], expected[ident])
-                path = output / "data/metalcore/press_recipes" / f"{ident}_plate.json"
+                path = output / "data/metalcore/recipes/press" / f"{ident}_plate.json"
                 recipe = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
+                self.assertEqual(recipe["type"], "metalcore:press")
                 self.assertEqual(len(recipe["ingredients"]), expected[ident])
                 self.assertTrue(all(x == {"item": f"metalcore:{ident}_ingot"}
                                     for x in recipe["ingredients"]))
@@ -124,8 +124,8 @@ class Arcon052CatalogueTests(unittest.TestCase):
             first = {a["id"]: a for a in self.catalogue["alloys"] if a["tier"] == 1}
             for alloy in self.catalogue["alloys"]:
                 ident = alloy["id"]
-                recipe = json.loads((output / "data/metalcore/press_recipes" / f"{ident}_alloy.json").read_text(encoding="utf-8"))
-                self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
+                recipe = json.loads((output / "data/metalcore/recipes/press" / f"{ident}_alloy.json").read_text(encoding="utf-8"))
+                self.assertEqual(recipe["type"], "metalcore:press")
                 self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_alloy", "count": 1})
                 self.assertEqual(len(recipe["ingredients"]), 6)
                 if alloy["tier"] == 1:
@@ -133,7 +133,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 else:
                     expected = [f"metalcore:{x['alloy']}_alloy_plate" for x in alloy["composition"] for _ in range(3)]
                 self.assertEqual(sorted(x["item"] for x in recipe["ingredients"]), sorted(expected))
-                plate = json.loads((output / "data/metalcore/press_recipes" / f"{ident}_alloy_plate.json").read_text(encoding="utf-8"))
+                plate = json.loads((output / "data/metalcore/recipes/press" / f"{ident}_alloy_plate.json").read_text(encoding="utf-8"))
                 self.assertEqual(plate["ingredients"], [{"item": f"metalcore:{ident}_alloy"}])
                 self.assertEqual(plate["result"], {"item": f"metalcore:{ident}_alloy_plate", "count": 1})
 
@@ -186,7 +186,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 path = output / "data/metalcore/recipes" / f"{ident}_dust.json"
                 self.assertTrue(path.is_file(), f"missing metal dust recipe: {ident}")
                 recipe = json.loads(path.read_text(encoding="utf-8"))
-                self.assertEqual(recipe["type"], "minecraft:crafting_shapeless")
+                self.assertEqual(recipe["type"], "metalcore:press")
                 self.assertEqual(recipe["ingredients"], [{"item": f"metalcore:{ident}_ingot"}])
                 self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_dust", "count": 1})
 
