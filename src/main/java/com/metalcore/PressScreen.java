@@ -64,7 +64,7 @@ public final class PressScreen extends AbstractContainerScreen<PressMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.blit(PANEL, leftPos, topPos, 0, 0, PANEL_WIDTH, PANEL_HEIGHT);
+        g.blit(PANEL, leftPos, topPos, 0, 0, PANEL_WIDTH, PANEL_HEIGHT, PANEL_WIDTH, PANEL_HEIGHT);
         g.blit(INVENTORY, leftPos, topPos + PANEL_HEIGHT, 0, 126, 176, 96, 256, 256);
         int pw = menu.getProgressWidth();
         if (pw > 0) g.blit(ARROW, leftPos + 91, topPos + 35, 0, 0, pw, 15, 22, 15);
