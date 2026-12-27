@@ -87,7 +87,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("assets/metalcore/textures/gui", generator)
         self.assertIn("assets/metalcore/models/block/press.json", generator)
         self.assertIn("assets/metalcore/blockstates/press.json", generator)
-        self.assertIn('"uv":[0,0,32,32]', generator)
+        self.assertIn('"uv":[0,0,16,16]', generator)
 
     def test_press_is_part_of_existing_fourteenth_creative_tab_without_new_tab(self):
         tabs = (JAVA / "ModCreativeTabs.java").read_text(encoding="utf-8")

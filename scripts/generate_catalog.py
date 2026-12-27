@@ -588,7 +588,7 @@ def gen_resources(data):
         "elements": [{"from":[0,0,0],"to":[16,16,16],"faces":{
             "down":{"texture":"#side","uv":[0,0,16,16]},
             "up":{"texture":"#top","uv":[0,0,16,16]},
-            "north":{"texture":"#front","uv":[0,0,32,32]},
+            "north":{"texture":"#front","uv":[0,0,16,16]},
             "south":{"texture":"#back","uv":[0,0,16,16]},
             "east":{"texture":"#side","uv":[0,0,16,16]},
             "west":{"texture":"#side","uv":[0,0,16,16]}}}]})

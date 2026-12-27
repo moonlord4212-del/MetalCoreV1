@@ -10,12 +10,14 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.ItemStackHandler;
 public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
@@ -45,7 +47,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         press.pullRearEnergy();
         if (press.energyStored < ENERGY_PER_TICK) { press.setChanged(); return; }
         press.energyStored -= ENERGY_PER_TICK; // Continuous idle consumption is intentional.
-        SimpleContainer inputs = press.createInputContainer();
+        CraftingContainer inputs = press.createInputContainer();
         Optional<CraftingRecipe> found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, inputs, level);
         if (found.isEmpty() || !press.isPressRecipe(found.get())) {
             press.progress = 0; press.activeRecipe = null; press.setChanged(); return;
@@ -63,6 +65,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         press.setChanged();
     }
     private boolean isPressRecipe(CraftingRecipe recipe) {
+        if (!(recipe instanceof ShapelessRecipe)) return false;
         if (!MetalCore.MOD_ID.equals(recipe.getId().getNamespace())) return false;
         String output = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(recipe.getResultItem(level.registryAccess()).getItem()).getPath();
         return output.endsWith("_plate") || output.endsWith("_alloy");
@@ -78,8 +81,10 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             if (amount > 0) { energyStored = Math.min(ENERGY_CAPACITY, energyStored + amount); setChanged(); }
         });
     }
-    private SimpleContainer createInputContainer() {
-        SimpleContainer c = new SimpleContainer(INPUT_SLOTS);
+    private CraftingContainer createInputContainer() {
+        CraftingContainer c = new CraftingContainer(null, 3, 3) {
+            @Override public void setChanged() { }
+        };
         for (int i=0;i<INPUT_SLOTS;i++) c.setItem(i, inventory.getStackInSlot(i).copy());
         return c;
     }
