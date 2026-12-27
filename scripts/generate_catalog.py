@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil
+import json, colorsys, shutil, re
 from pathlib import Path
 from PIL import Image, ImageDraw
 from claude_armor import ARCHIVE_PATH, apply_claude_armor
@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
 JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
 REF=ROOT/"assets/reference"
+MINERAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/mineral_dusts.json"
 
 METAL_ROWS="""tin|Олово|Tin|overworld
 zinc|Цинк|Zinc|overworld
@@ -119,30 +120,6 @@ moscovium|Московий|Moscovium|overworld
 nihonium|Нихоний|Nihonium|overworld
 roentgenium|Рентгений|Roentgenium|overworld
 technetium|Технеций|Technetium|overworld"""
-MINERAL_ROWS="""sulfur|Сера|Sulfur|overworld
-graphite|Графит|Graphite|overworld
-bauxite|Боксит|Bauxite|overworld
-hematite|Гематит|Hematite|overworld
-magnetite|Магнетит|Magnetite|overworld
-pyrite|Пирит|Pyrite|overworld
-fluorite|Флюорит|Fluorite|overworld
-apatite|Апатит|Apatite|overworld
-barite|Барит|Barite|overworld
-calcite|Кальцит|Calcite|overworld
-borax|Бура|Borax|overworld
-sylvite|Сильвин|Sylvite|overworld
-rutile|Рутил|Rutile|overworld
-ilmenite|Ильменит|Ilmenite|overworld
-zircon_sand|Цирконовый минерал|Zircon Mineral|overworld
-monazite|Монацит|Monazite|overworld
-celestite|Целестин|Celestite|overworld
-cryolite|Криолит|Cryolite|overworld
-perchlorate|Перхлорат|Perchlorate|overworld
-vanadinite|Ванадинит|Vanadinite|overworld
-cinnabar|Киноварь|Cinnabar|overworld
-realgar|Реальгар|Realgar|overworld
-molybdenite|Молибденит|Molybdenite|overworld
-chromite|Хромит|Chromite|overworld"""
 CRYSTAL_ROWS="""amethyst|Аметист|Amethyst|overworld
 ruby|Рубин|Ruby|overworld
 sapphire|Сапфир|Sapphire|overworld
@@ -427,6 +404,46 @@ def adjective_form_ru(ident, suffix):
 
 def rows(source):
     return [line.split("|") for line in source.strip().splitlines() if line.strip()]
+
+def load_mineral_catalogue(path=MINERAL_CATALOGUE_FILE):
+    path = Path(path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot read mineral catalogue {path}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"invalid mineral catalogue {path}: root must be an object")
+    if set(payload) != {"schema_version", "catalogue", "entries"}:
+        unknown = sorted(set(payload) - {"schema_version", "catalogue", "entries"})
+        missing = sorted({"schema_version", "catalogue", "entries"} - set(payload))
+        raise ValueError(f"invalid mineral catalogue {path}: unknown fields={unknown}, missing fields={missing}")
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(f"invalid mineral catalogue {path}: unsupported schema_version {payload['schema_version']!r}")
+    if payload["catalogue"] != "mineral_dusts":
+        raise ValueError(f"invalid mineral catalogue {path}: catalogue must be 'mineral_dusts'")
+    if not isinstance(payload["entries"], list):
+        raise ValueError(f"invalid mineral catalogue {path}: entries must be a list")
+    result = []
+    seen = set()
+    for index, entry in enumerate(payload["entries"]):
+        if not isinstance(entry, dict):
+            raise ValueError(f"invalid mineral catalogue {path}: entry {index} must be an object")
+        if set(entry) != {"id", "ru", "en"}:
+            unknown = sorted(set(entry) - {"id", "ru", "en"})
+            missing = sorted({"id", "ru", "en"} - set(entry))
+            raise ValueError(f"invalid mineral catalogue {path}: entry {index} unknown fields={unknown}, missing fields={missing}")
+        for field in ("id", "ru", "en"):
+            value = entry[field]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"invalid mineral catalogue {path}: entry {index} field {field} must be a non-empty string")
+        ident = entry["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", ident):
+            raise ValueError(f"invalid mineral catalogue {path}: entry {index} has invalid stable id {ident!r}")
+        if ident in seen:
+            raise ValueError(f"invalid mineral catalogue {path}: duplicate id {ident!r}")
+        seen.add(ident)
+        result.append({"id": ident, "ru": entry["ru"], "en": entry["en"]})
+    return result
 def colour(i,s=0.42,v=0.86):
     r,g,b=colorsys.hsv_to_rgb((i*0.61803398875)%1,s,v)
     return "#%02X%02X%02X"%(int(r*255),int(g*255),int(b*255))
@@ -1058,9 +1075,10 @@ def make_catalog():
     medium={m["id"] for m in by_frequency[33:66]}
     for metal in metals:
         metal["plate_ingot_cost"]=9 if metal["id"] in frequent else 6 if metal["id"] in medium else 3
-    mineral_src=rows(MINERAL_ROWS)
+    mineral_src=load_mineral_catalogue()
     minerals=[]
-    for i,(ident,ru,en,_old_world) in enumerate(mineral_src):
+    for i,entry in enumerate(mineral_src):
+        ident,ru,en=entry["id"],entry["ru"],entry["en"]
         biome,host,y0,y1=WORLD["overworld"]
         minerals.append(dict(id=ident,ru=ru,en=en,color=colour(i+110,0.5,0.82),
             world="overworld",biome_tag=biome,host_tag=host,y_min=y0,y_max=y1,
