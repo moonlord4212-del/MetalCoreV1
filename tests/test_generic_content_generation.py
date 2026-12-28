@@ -244,6 +244,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "en": "Testium",
                 "color": "#91A7B8",
                 "forms": ["ore", "raw_chunk", "ingot", "nugget", "storage_block", "dust", "plate"],
+                "recipes": ["ore_smelting", "raw_chunk_smelting", "raw_chunk_blasting", "nugget_conversion", "storage_block_conversion", "dust", "plate"],
                 "composition": None,
                 "ore": {
                     "world": "overworld",
