@@ -40,13 +40,14 @@ def _positive_number(value, where, field):
 
 
 def _item(ident, path, ru, en, tab):
+    registry_path = "raw_" + ident + "_chunk" if path == "raw_chunk" else ident + "_" + path
     return {
-        "id": ident + "_" + path,
-        "registry_id": "metalcore:" + ident + "_" + path,
+        "id": registry_path,
+        "registry_id": "metalcore:" + registry_path,
         "ru": ru,
         "en": en,
         "creative_tab": tab,
-        "model": {"kind": "generated", "texture": "metalcore:item/" + ident + "_" + path},
+        "model": {"kind": "generated", "texture": "metalcore:item/" + registry_path},
     }
 
 
