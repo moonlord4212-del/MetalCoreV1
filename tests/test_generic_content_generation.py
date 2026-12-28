@@ -239,7 +239,7 @@ class GenericContentGenerationTests(unittest.TestCase):
             "provenance": "Blockbench test fixture",
             "license": None,
             "version": "4.10",
-            "scale": [1, 1, 1],
+            "scale": [2, 1, 1],
             "pivot": [8, 8, 8],
             "replace": False,
         })
@@ -258,6 +258,8 @@ class GenericContentGenerationTests(unittest.TestCase):
         model = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
         self.assertEqual(model["textures"]["texture0"], "metalcore:block/test_block")
         self.assertEqual(model["elements"][0]["faces"]["north"]["texture"], "#texture0")
+        self.assertEqual(model["elements"][0]["from"], [-8, 0, 0])
+        self.assertEqual(model["elements"][0]["to"], [24, 16, 16])
         with Image.open(self.output / "assets/metalcore/textures/block/test_block.png") as imported:
             self.assertEqual(imported.getpixel((0, 0)), (40, 80, 120, 255))
 
