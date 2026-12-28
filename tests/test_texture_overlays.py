@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import generate_catalog
-from texture_overlays import apply_texture_overlays
+from texture_overlays import apply_texture_overlays, load_alloy_texture_source_map
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,12 +97,7 @@ class TextureOverlayTests(unittest.TestCase):
                     )
 
             with zipfile.ZipFile(ROOT / "assets/texture_packs/ARCON_SPLAVY_250.zip") as archive:
-                from texture_overlays import _build_alloy_mapping
-                mapping = _build_alloy_mapping(
-                    archive.read("spisok.txt").decode("utf-8"),
-                    catalogue["metals"],
-                    catalogue["alloys"],
-                )
+                mapping = load_alloy_texture_source_map(None, catalogue["alloys"])
                 for source_name, registry_id in mapping.items():
                     source = archive.read(source_name)
                     for suffix in ("_alloy.png", "_alloy_plate.png"):
