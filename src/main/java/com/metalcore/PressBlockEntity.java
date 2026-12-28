@@ -21,15 +21,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemStackHandler;
-import java.util.concurrent.atomic.AtomicLong;
 public final class PressBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider, IEnergyNetworkConsumer {
     public static final int ENERGY_CAPACITY = 1680, ENERGY_PER_TICK = 7, ENERGY_INPUT_PER_TICK = 7, PROCESSING_TICKS = 240;
     private static final int PRESS_LOGIC_VERSION = 1;
-    private static final AtomicLong RECIPE_RELOAD_GENERATION = new AtomicLong();
-
-    public static void invalidateAllRecipeCaches() {
-        RECIPE_RELOAD_GENERATION.incrementAndGet();
-    }
     private static final int INPUT_SLOTS = 9, OUTPUT_SLOT = 9;
     private final ItemStackHandler inventory = new ItemStackHandler(10) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
@@ -114,10 +108,10 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     }
     private void refreshRecipeCache(Level level) {
         RecipeManager recipeManager = level.getRecipeManager();
-        long reloadGeneration = RECIPE_RELOAD_GENERATION.get();
+        long reloadGeneration = PressRecipeCacheEpoch.current();
         if (recipeCacheResolved
                 && (cachedRecipeManager != recipeManager
-                || cachedRecipeReloadGeneration != reloadGeneration)) {
+                || !PressRecipeCacheEpoch.isCurrent(cachedRecipeReloadGeneration))) {
             invalidateRecipeCache();
         }
         if (recipeCacheResolved) return;
