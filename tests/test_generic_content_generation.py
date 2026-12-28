@@ -56,7 +56,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "resistance": 3.0,
                 "sound": "metal",
                 "tool_tier": None,
-                "model": {"kind": "cube_all", "texture": "metalcore:block/test_block"},
+                "model": {"kind": "cube_all", "texture": "metalcore:block/test_block_surface"},
             }],
             "recipes": [{
                 "id": "test_widget_recipe",
@@ -98,7 +98,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "target": "metalcore:test_block",
                 "role": "texture",
                 "source": "assets/imports/test_block.png",
-                "resource": "metalcore:block/test_block",
+                "resource": "metalcore:block/test_block_surface",
                 "format": "png",
                 "provenance": "test fixture",
                 "license": "test",
@@ -128,7 +128,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         russian = json.loads((self.output / "assets/metalcore/lang/ru_ru.json").read_text())
 
         self.assertEqual(item_model["textures"]["layer0"], "metalcore:item/test_widget")
-        self.assertEqual(block_model["textures"]["all"], "metalcore:block/test_block")
+        self.assertEqual(block_model["textures"]["all"], "metalcore:block/test_block_surface")
         self.assertEqual(recipe["result"]["item"], "metalcore:test_widget")
         self.assertEqual(press_recipe["type"], "metalcore:press")
         self.assertEqual(press_recipe["result"]["item"], "metalcore:test_block")
