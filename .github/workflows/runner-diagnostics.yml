@@ -1,0 +1,36 @@
+name: Arcon runner diagnostics
+
+on:
+  push:
+    branches:
+      - architecture/arcon-unified-content-pipeline
+    paths:
+      - '.github/workflows/runner-diagnostics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm runner started
+        run: |
+          echo "Runner started successfully."
+          echo "OS: $RUNNER_OS"
+          echo "Architecture: $RUNNER_ARCH"
+          uname -a
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify toolchain
+        run: |
+          java -version
+          python --version
+          git --version
