@@ -416,7 +416,6 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("AddReloadListenerEvent event", main)
         self.assertIn("event.addListener((ResourceManagerReloadListener)", main)
         self.assertIn("PressRecipeCacheEpoch.invalidate()", main)
-        self.assertIn("PressRecipeCacheEpoch.invalidate()", main)
         self.assertIn("GENERATION.incrementAndGet()", epoch)
         self.assertIn("PressRecipeCacheEpoch.current()", entity)
         self.assertIn("!PressRecipeCacheEpoch.isCurrent(cachedRecipeReloadGeneration)", entity)
