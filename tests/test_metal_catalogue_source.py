@@ -1,0 +1,158 @@
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import generate_catalog
+
+
+class MetalCatalogueSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.source = generate_catalog.METAL_CATALOGUE_FILE
+
+    def read_payload(self):
+        return json.loads(self.source.read_text(encoding="utf-8"))
+
+    def write_payload(self, payload, directory):
+        path = Path(directory) / "metals.json"
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def test_explicit_catalogue_contains_the_existing_99_stable_metals(self):
+        catalogue = generate_catalog.load_metal_catalogue()
+        self.assertEqual(len(catalogue), 99)
+        ids = [entry["id"] for entry in catalogue]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertIn("iron", ids)
+        self.assertIn("copper", ids)
+        self.assertIn("gold", ids)
+
+    def test_each_metal_owns_identity_localization_generation_and_equipment_reference(self):
+        required = {
+            "id", "ru", "en", "genitive_ru", "adjective_ru", "color",
+            "catalogue_order", "dust", "vanilla_base", "ore_enabled",
+            "world", "attempts", "rarity", "hardness", "resistance",
+            "plate_ingot_cost", "equipment_profile",
+        }
+        for entry in generate_catalog.load_metal_catalogue():
+            with self.subTest(metal=entry["id"]):
+                self.assertEqual(set(entry), required)
+                self.assertEqual(set(entry["adjective_ru"]), {"base", "plural", "feminine"})
+                self.assertTrue(entry["ru"].strip())
+                self.assertTrue(entry["en"].strip())
+                self.assertTrue(entry["genitive_ru"].strip())
+
+    def test_catalogue_order_is_explicit_and_independent_of_json_record_order(self):
+        payload = self.read_payload()
+        expected = [entry["id"] for entry in sorted(payload["metals"], key=lambda item: item["catalogue_order"])]
+        payload["metals"].reverse()
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_payload(payload, directory)
+            actual = generate_catalog.load_metal_catalogue(path)
+        self.assertEqual([entry["id"] for entry in actual], expected)
+
+    def test_adding_a_metal_is_data_only_and_does_not_require_a_python_roster_edit(self):
+        payload = self.read_payload()
+        source = copy.deepcopy(payload["metals"][0])
+        source.update({
+            "id": "testium",
+            "ru": "Тестиум",
+            "en": "Testium",
+            "genitive_ru": "тестиума",
+            "adjective_ru": {"base": "тестиумовый", "plural": "тестиумовые", "feminine": "тестиумовая"},
+            "catalogue_order": max(item["catalogue_order"] for item in payload["metals"]) + 1,
+            "color": "#12ABEF",
+            "vanilla_base": False,
+            "ore_enabled": True,
+            "plate_ingot_cost": 3,
+            "equipment_profile": source["equipment_profile"],
+        })
+        payload["metals"].append(source)
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_payload(payload, directory)
+            with patch.object(generate_catalog, "METAL_CATALOGUE_FILE", path):
+                catalogue = generate_catalog.make_catalog()
+                generate_catalog.validate(catalogue)
+        added = next(item for item in catalogue["metals"] if item["id"] == "testium")
+        self.assertEqual(added["ru"], "Тестиум")
+        self.assertEqual(added["equipment_profile"], source["equipment_profile"])
+        self.assertEqual(added["plate_ingot_cost"], 3)
+        self.assertEqual(added["color"], "#12ABEF")
+
+    def test_new_metal_properties_remain_attached_to_id_when_source_records_are_reordered(self):
+        payload = self.read_payload()
+        expected = {
+            item["id"]: (item["color"], item["attempts"], item["rarity"], item["hardness"],
+                         item["resistance"], item["plate_ingot_cost"], item["equipment_profile"])
+            for item in payload["metals"]
+        }
+        payload["metals"].reverse()
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_payload(payload, directory)
+            with patch.object(generate_catalog, "METAL_CATALOGUE_FILE", path):
+                actual_catalogue = generate_catalog.make_catalog()
+        actual = {
+            item["id"]: (item["color"], item["attempts"], item["rarity"], item["hardness"],
+                         item["resistance"], item["plate_ingot_cost"], item["equipment_profile"])
+            for item in actual_catalogue["metals"]
+        }
+        self.assertEqual(actual, expected)
+
+    def test_invalid_or_duplicate_metal_entries_are_rejected(self):
+        mutations = []
+        payload = self.read_payload()
+        invalid = copy.deepcopy(payload)
+        invalid["metals"][0]["id"] = "Bad ID"
+        mutations.append(invalid)
+
+        invalid = copy.deepcopy(payload)
+        invalid["metals"][1]["id"] = invalid["metals"][0]["id"]
+        mutations.append(invalid)
+
+        invalid = copy.deepcopy(payload)
+        del invalid["metals"][0]["equipment_profile"]
+        mutations.append(invalid)
+
+        invalid = copy.deepcopy(payload)
+        invalid["metals"][0]["attempts"] = True
+        mutations.append(invalid)
+
+        invalid = copy.deepcopy(payload)
+        invalid["metals"][0]["color"] = "not-a-color"
+        mutations.append(invalid)
+
+        invalid = copy.deepcopy(payload)
+        invalid["metals"][0]["plate_ingot_cost"] = 4
+        mutations.append(invalid)
+
+        for index, invalid in enumerate(mutations):
+            with self.subTest(case=index), tempfile.TemporaryDirectory() as directory:
+                path = self.write_payload(invalid, directory)
+                with self.assertRaises(ValueError):
+                    generate_catalog.load_metal_catalogue(path)
+
+    def test_metal_equipment_profiles_are_referenced_from_the_metal_entry(self):
+        catalogue = generate_catalog.make_catalog()
+        profile_ids = {
+            metal["equipment_profile"] for metal in catalogue["metals"]
+        }
+        for metal in catalogue["metals"]:
+            with self.subTest(metal=metal["id"]):
+                self.assertIn(metal["equipment_profile"], catalogue["metal_equipment"]["profiles"])
+        self.assertEqual(profile_ids, set(catalogue["metal_equipment"]["profiles"]))
+
+    def test_vanilla_base_and_ore_generation_flags_replace_hardcoded_roster(self):
+        catalogue = generate_catalog.make_catalog()
+        vanilla = {metal["id"] for metal in catalogue["metals"] if metal["vanilla_base"]}
+        no_ore = {metal["id"] for metal in catalogue["metals"] if not metal["ore_enabled"]}
+        self.assertEqual(vanilla, {"iron", "copper", "gold"})
+        self.assertEqual(no_ore, {"iron", "copper", "gold"})
+
+
+if __name__ == "__main__":
+    unittest.main()
