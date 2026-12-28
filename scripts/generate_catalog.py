@@ -157,6 +157,31 @@ def loot(i,drop,weighted_counts=None):
     else:
         entries=[{"type":"minecraft:item","name":"metalcore:"+drop}]
     write_json(OUT/f"data/metalcore/loot_tables/blocks/{i}.json",{"type":"minecraft:block","pools":[{"rolls":1,"entries":entries}]})
+def loot_ore(block,drop,weighted_counts=None):
+    silk_touch={
+        "condition":"minecraft:match_tool",
+        "predicate":{"enchantments":[{"enchantment":"minecraft:silk_touch","levels":{"min":1}}]},
+    }
+    normal_drop={"condition":"minecraft:inverted","term":silk_touch}
+    entries=[{
+        "type":"minecraft:item","name":"metalcore:"+block,
+        "conditions":[silk_touch],
+    }]
+    if weighted_counts:
+        entries.extend({
+            "type":"minecraft:item","name":"metalcore:"+drop,"weight":weight,
+            "functions":[{"function":"minecraft:set_count","count":count}],
+            "conditions":[normal_drop],
+        } for count,weight in weighted_counts)
+    else:
+        entries.append({
+            "type":"minecraft:item","name":"metalcore:"+drop,
+            "conditions":[normal_drop],
+        })
+    write_json(OUT/f"data/metalcore/loot_tables/blocks/{block}.json",{
+        "type":"minecraft:block","pools":[{"rolls":1,"entries":entries}]
+    })
+
 def worldgen(ore,block):
     ident=ore["id"]
     configured=OUT/"data/metalcore/worldgen/configured_feature"
@@ -776,7 +801,7 @@ def gen_generic_content_resources(data):
             "hardness":ore["hardness"],"resistance":ore["resistance"],
         }
         worldgen(ore_data,ore["block_id"])
-        loot(ore["block_id"],ore["drop_id"],ORE_DROP_WEIGHTS)
+        loot_ore(ore["block_id"],ore["drop_id"],ORE_DROP_WEIGHTS)
     write_json(en_path,en)
     write_json(ru_path,ru)
 
