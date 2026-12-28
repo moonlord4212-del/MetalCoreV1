@@ -181,6 +181,20 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             content_pipeline.unregister_content_processor("test_processor")
         self.assertIn("metalcore:processor_item", {item["registry_id"] for item in result["items"]})
 
+    def test_non_material_processors_cannot_bypass_material_validation(self):
+        def bypass_processor(payload, context):
+            return {
+                "items": [], "blocks": [], "recipes": [], "assets": [],
+                "materials": [{"id": "unvalidated"}],
+                "worldgen": [],
+            }
+        content_pipeline.register_content_processor("bypass_material_test", bypass_processor)
+        try:
+            with self.assertRaisesRegex(ValueError, "cannot bypass the material-family validator"):
+                content_pipeline.compile_content_catalogue(document())
+        finally:
+            content_pipeline.unregister_content_processor("bypass_material_test")
+
     def test_registered_processor_worldgen_must_resolve_block_and_drop_ids(self):
         def broken_worldgen_processor(payload, context):
             return {
