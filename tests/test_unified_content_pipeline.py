@@ -371,8 +371,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
                 "ru": None,
                 "en": None,
                 "color": None,
-                "forms": ["alloy"],
-                "recipes": ["alloy"],
+                "forms": ["alloy", "alloy_plate"],
+                "recipes": ["alloy", "alloy_plate"],
                 "composition": [
                     {"kind": "metal", "id": first, "parts": first_parts},
                     {"kind": "metal", "id": second, "parts": 1},
@@ -399,8 +399,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertLess(elapsed, 10.0)
         self.assertLess(peak_memory, 128 * 1024 * 1024)
         self.assertEqual(len(result["materials"]), 7000)
-        self.assertEqual(len(result["items"]), 7000)
-        self.assertEqual(len(result["recipes"]), 7000)
+        self.assertEqual(len(result["items"]), 14000)
+        self.assertEqual(len(result["recipes"]), 14000)
         self.assertTrue(all(entry["id"].startswith("alloy_") for entry in result["materials"]))
         self.assertTrue(all(entry["ru"].startswith("Сплав ") for entry in result["materials"]))
         self.assertTrue(all(entry["color"] == "#91A7B8" for entry in result["materials"]))
