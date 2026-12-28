@@ -276,7 +276,7 @@ class GenericContentGenerationTests(unittest.TestCase):
 
     def test_converts_single_axis_blockbench_element_rotation(self):
         png_buffer = BytesIO()
-        Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
+        Image.new("RGBA", (128, 128), (40, 80, 120, 255)).save(png_buffer, format="PNG")
         embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
         project = {
             "meta": {"format_version": "4.10", "model_format": "java_block"},
@@ -330,31 +330,31 @@ class GenericContentGenerationTests(unittest.TestCase):
         embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
         external_texture = self.root / "assets/imports/textures/external.png"
         external_texture.parent.mkdir(parents=True, exist_ok=True)
-        Image.new("RGBA", (16, 16), (10, 20, 30, 255)).save(external_texture)
+        Image.new("RGBA", (128, 128), (10, 20, 30, 255)).save(external_texture)
         project = {
             "meta": {"format_version": "4.10", "model_format": "java_block"},
-            "resolution": {"width": 16, "height": 16},
+            "resolution": {"width": 128, "height": 128},
             "elements": [{
                 "from": [0, 0, 0],
                 "to": [16, 16, 16],
                 "faces": {
-                    "north": {"uv": [0, 0, 16, 16], "texture": 0},
-                    "south": {"uv": [0, 0, 16, 16], "texture": 1},
+                    "north": {"uv": [0, 0, 128, 128], "texture": 0},
+                    "south": {"uv": [0, 0, 128, 128], "texture": 1},
                 },
             }],
             "textures": [{
                 "uuid": "texture-uuid",
                 "name": "test_block",
                 "source": embedded_png,
-                "width": 16,
-                "height": 16,
+                "width": 128,
+                "height": 128,
             }, {
                 "uuid": "external-texture-uuid",
                 "name": "external",
                 "source": None,
                 "relative_path": "textures/external.png",
-                "width": 16,
-                "height": 16,
+                "width": 128,
+                "height": 128,
             }],
         }
         source = self.root / "assets/imports/test_block.bbmodel"
@@ -391,6 +391,8 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(model["textures"]["texture1"], "metalcore:block/test_block_texture_1")
         self.assertEqual(model["elements"][0]["faces"]["north"]["texture"], "#texture0")
         self.assertEqual(model["elements"][0]["faces"]["south"]["texture"], "#texture1")
+        self.assertEqual(model["elements"][0]["faces"]["north"]["uv"], [0, 0, 16, 16])
+        self.assertEqual(model["elements"][0]["faces"]["south"]["uv"], [0, 0, 16, 16])
         self.assertEqual(model["elements"][0]["from"], [-8, 0, 0])
         self.assertEqual(model["elements"][0]["to"], [24, 16, 16])
         with Image.open(self.output / "assets/metalcore/textures/block/test_block.png") as imported:
