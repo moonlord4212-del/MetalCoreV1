@@ -482,6 +482,36 @@ class GenericContentGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "references missing texture"):
             generate_catalog.gen_generic_content_resources({"content": content})
 
+    def test_rejects_imported_model_with_missing_metalcore_parent(self):
+        content = self.content()
+        content["items"][0]["model"]["kind"] = "custom"
+        model_source = self.root / "assets/imports/test_widget_model.json"
+        model_source.parent.mkdir(parents=True, exist_ok=True)
+        model_source.write_text(json.dumps({
+            "parent": "metalcore:block/missing_parent",
+            "textures": {"layer0": "metalcore:item/test_widget"},
+        }), encoding="utf-8")
+        content["assets"].append({
+            "id": "test_widget_model",
+            "target": "metalcore:test_widget",
+            "role": "item_model",
+            "source": "assets/imports/test_widget_model.json",
+            "resource": "metalcore:item/test_widget",
+            "format": "json",
+            "provenance": "test fixture",
+            "license": "test",
+            "version": "1",
+            "scale": None,
+            "pivot": None,
+            "replace": False,
+        })
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "references missing parent model"):
+            generate_catalog.gen_generic_content_resources({"content": content})
+
     def test_refuses_to_overwrite_an_existing_legacy_item_model(self):
         model_path = self.output / "assets/metalcore/models/item/test_widget.json"
         model_path.parent.mkdir(parents=True, exist_ok=True)
