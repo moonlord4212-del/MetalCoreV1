@@ -39,6 +39,9 @@ public final class ModBlocks {
         FLUID_PIPE = registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
         GAS_PIPE = registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
         ITEM_PIPE = registerCustom("item_pipe", () -> new TransportPipeBlock("item_pipe"));
+        for (GeneratedContentCatalog.Block block : GeneratedContentCatalog.BLOCKS) {
+            register(block.id(), true, block.hardness(), block.resistance());
+        }
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
