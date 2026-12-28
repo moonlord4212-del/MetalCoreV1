@@ -414,9 +414,9 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("MinecraftForge.EVENT_BUS.addListener(MetalCore::onAddReloadListeners)", main)
         self.assertIn("AddReloadListenerEvent event", main)
         self.assertIn("event.addListener((ResourceManagerReloadListener)", main)
-        self.assertIn("PressBlockEntity.invalidateAllRecipeCaches()", main)
-        self.assertIn("RECIPE_RELOAD_GENERATION.incrementAndGet()", entity)
-        self.assertIn("cachedRecipeReloadGeneration != reloadGeneration", entity)
+        self.assertIn("PressRecipeCacheEpoch.invalidate()", main)
+        self.assertIn("PressRecipeCacheEpoch.invalidate()", entity)
+        self.assertIn("!PressRecipeCacheEpoch.isCurrent(cachedRecipeReloadGeneration)", entity)
         self.assertIn("cachedRecipeReloadGeneration = reloadGeneration", entity)
 
     def test_press_recipe_cache_invalidates_negative_results_after_datapack_reload(self):
@@ -510,6 +510,42 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("press.cachedResult", tick)
         self.assertNotIn("getRecipesFor(", tick)
         self.assertNotIn("createInputContainer()", tick)
+
+
+    def test_press_recipe_cache_epoch_invalidates_positive_and_negative_results(self):
+        helper = JAVA / "PressRecipeCacheEpoch.java"
+        harness = """public final class PressRecipeCacheEpochHarness {
+    public static void main(String[] args) {
+        long positiveCacheGeneration = com.metalcore.PressRecipeCacheEpoch.current();
+        long negativeCacheGeneration = com.metalcore.PressRecipeCacheEpoch.current();
+        if (!com.metalcore.PressRecipeCacheEpoch.isCurrent(positiveCacheGeneration)) {
+            throw new AssertionError("fresh positive cache generation must be current");
+        }
+        com.metalcore.PressRecipeCacheEpoch.invalidate();
+        if (com.metalcore.PressRecipeCacheEpoch.isCurrent(positiveCacheGeneration)) {
+            throw new AssertionError("reload must invalidate a cached recipe");
+        }
+        if (com.metalcore.PressRecipeCacheEpoch.isCurrent(negativeCacheGeneration)) {
+            throw new AssertionError("reload must invalidate a cached no-recipe result");
+        }
+        long refreshedGeneration = com.metalcore.PressRecipeCacheEpoch.current();
+        if (!com.metalcore.PressRecipeCacheEpoch.isCurrent(refreshedGeneration)) {
+            throw new AssertionError("cache resolved after reload must use the new generation");
+        }
+    }
+}"""
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            harness_path = temp / "PressRecipeCacheEpochHarness.java"
+            harness_path.write_text(harness, encoding="utf-8")
+            subprocess.run(
+                ["javac", "-d", str(temp), str(helper), str(harness_path)],
+                cwd=ROOT, check=True, capture_output=True, text=True,
+            )
+            subprocess.run(
+                ["java", "-cp", str(temp), "PressRecipeCacheEpochHarness"],
+                cwd=ROOT, check=True, capture_output=True, text=True,
+            )
 
 
 if __name__ == "__main__":
