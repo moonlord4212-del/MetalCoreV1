@@ -935,8 +935,16 @@ def gen_generic_content_resources(data):
             if not generated_fallback and not asset["replace"]:
                 raise ValueError("content asset destination collides with existing Arcon resource; set replace=true only for an intentional replacement: "+asset["resource"])
         destination.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(source,destination)
-        if asset["format"]=="json":
+        if asset["format"]=="bbmodel":
+            try:
+                project=json.loads(source.read_text(encoding="utf-8"))
+            except (UnicodeDecodeError,json.JSONDecodeError) as exc:
+                raise ValueError("invalid Blockbench project JSON: "+asset["source"]) from exc
+            model=convert_bbmodel_to_java_model(project,asset,source,OUT,generated_texture_resources)
+            write_json(destination,model)
+            imported_models.append((asset["source"],model))
+        elif asset["format"]=="json":
+            shutil.copy2(source,destination)
             try:
                 model=json.loads(destination.read_text(encoding="utf-8"))
             except (UnicodeDecodeError,json.JSONDecodeError) as exc:
@@ -951,6 +959,7 @@ def gen_generic_content_resources(data):
                 raise ValueError("imported model requires parent or elements: "+asset["source"])
             imported_models.append((asset["source"],model))
         else:
+            shutil.copy2(source,destination)
             try:
                 with Image.open(destination) as imported_image:
                     imported_image.verify()
