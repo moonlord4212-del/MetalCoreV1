@@ -536,6 +536,28 @@ class GenericContentGenerationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate_catalog.validate_minecraft_model(model, "invalid_resources.json")
 
+    def test_validates_imported_model_element_rotation_angles(self):
+        valid_model = {
+            "elements": [{
+                "from": [0, 0, 0],
+                "to": [16, 16, 16],
+                "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -22.5},
+                "faces": {"north": {"texture": "minecraft:block/stone"}},
+            }],
+        }
+        generate_catalog.validate_minecraft_model(valid_model, "valid_rotation.json")
+
+        invalid_model = {
+            "elements": [{
+                "from": [0, 0, 0],
+                "to": [16, 16, 16],
+                "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 15},
+                "faces": {"north": {"texture": "minecraft:block/stone"}},
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "rotation angle must be -45, -22.5, 0, 22.5 or 45"):
+            generate_catalog.validate_minecraft_model(invalid_model, "invalid_rotation.json")
+
     def test_validates_imported_model_texture_slots_and_aliases(self):
         valid_model = {
             "textures": {
