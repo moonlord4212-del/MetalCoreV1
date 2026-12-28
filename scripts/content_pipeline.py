@@ -1,0 +1,211 @@
+"""Shared, deterministic validation and compilation for authored Arcon content.
+
+Family-specific catalogues keep their domain processors. This module owns only
+the cross-family content contract, registry identity and dependency graph.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/content.json"
+VALID_TABS = {
+    "ores", "ingots", "dust", "crystals", "blocks", "alloys",
+    "melee_weapons", "ranged_weapons", "tools", "armor",
+    "ammunition", "enchantment_books", "industrial_blocks", "pipes",
+}
+RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
+STABLE_ID = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
+ROOT_FIELDS = {"schema_version", "catalogue", "items", "blocks", "recipes", "assets"}
+ITEM_FIELDS = {"id", "registry_id", "ru", "en", "creative_tab", "model"}
+BLOCK_FIELDS = {
+    "id", "registry_id", "ru", "en", "creative_tab",
+    "hardness", "resistance", "model",
+}
+RECIPE_FIELDS = {
+    "id", "registry_id", "type", "pattern", "key",
+    "ingredients", "output", "count",
+}
+ASSET_FIELDS = {
+    "id", "target", "role", "source", "resource", "format",
+    "provenance", "license", "version", "scale", "pivot",
+}
+
+
+def _fail(where, message):
+    raise ValueError(f"invalid Arcon content {where}: {message}")
+
+
+def _require_exact_fields(record, fields, where):
+    if not isinstance(record, dict):
+        _fail(where, "record must be an object")
+    if set(record) != fields:
+        _fail(where, f"unknown fields={sorted(set(record) - fields)}, missing fields={sorted(fields - set(record))}")
+
+
+def _nonempty_string(value, where, field):
+    if not isinstance(value, str) or not value.strip():
+        _fail(where, f"{field} must be a non-empty string")
+    return value
+
+
+def _resource_id(value, where, field):
+    _nonempty_string(value, where, field)
+    if not RESOURCE_ID.fullmatch(value):
+        _fail(where, f"{field} must be a namespaced resource location")
+    return value
+
+
+def _positive_number(value, where, field):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+        _fail(where, f"{field} must be a positive number")
+
+
+def _validate_model(model, where, allowed_kinds):
+    if not isinstance(model, dict) or set(model) != {"kind", "texture"}:
+        _fail(where, "model must contain exactly kind and texture")
+    if model["kind"] not in allowed_kinds:
+        _fail(where, f"unsupported model kind {model['kind']!r}")
+    _resource_id(model["texture"], where, "model.texture")
+
+
+def load_content_catalogue(path=None):
+    """Load the one authored generic-content document and compile its references."""
+    source = Path(path) if path is not None else CONTENT_CATALOGUE_FILE
+    try:
+        payload = json.loads(source.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot read Arcon content catalogue {source}: {exc}") from exc
+    return compile_content_catalogue(payload, source=str(source))
+
+
+def compile_content_catalogue(payload, *, source="<memory>"):
+    """Validate all records/references and return stable, sorted descriptors."""
+    if not isinstance(payload, dict):
+        _fail(source, "root must be an object")
+    if set(payload) != ROOT_FIELDS:
+        _fail(source, f"unknown root fields={sorted(set(payload) - ROOT_FIELDS)}, missing root fields={sorted(ROOT_FIELDS - set(payload))}")
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        _fail(source, "schema_version must be integer 1")
+    if payload["catalogue"] != "content":
+        _fail(source, "catalogue must be 'content'")
+
+    collections = {}
+    seen_logical = set()
+    seen_registry = set()
+    for kind, fields in (("items", ITEM_FIELDS), ("blocks", BLOCK_FIELDS), ("recipes", RECIPE_FIELDS), ("assets", ASSET_FIELDS)):
+        records = payload[kind]
+        if not isinstance(records, list):
+            _fail(source, f"{kind} must be an array")
+        normalized = []
+        for index, record in enumerate(records):
+            where = f"{source} {kind}[{index}]"
+            _require_exact_fields(record, fields, where)
+            ident = _nonempty_string(record["id"], where, "id")
+            if not STABLE_ID.fullmatch(ident):
+                _fail(where, f"invalid stable id {ident!r}")
+            logical_key = (kind, ident)
+            if logical_key in seen_logical:
+                _fail(where, f"duplicate logical id {ident!r}")
+            seen_logical.add(logical_key)
+
+            if kind in ("items", "blocks", "recipes"):
+                registry_id = _resource_id(record["registry_id"], where, "registry_id")
+                if not registry_id.startswith("metalcore:"):
+                    _fail(where, "registry_id must use the metalcore namespace")
+                if kind != "recipes":
+                    if registry_id in seen_registry:
+                        _fail(where, f"duplicate Forge registry identity {registry_id!r}")
+                    seen_registry.add(registry_id)
+                _nonempty_string(record["ru"], where, "ru")
+                _nonempty_string(record["en"], where, "en")
+
+            if kind == "items":
+                if record["creative_tab"] not in VALID_TABS:
+                    _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
+                _validate_model(record["model"], where, {"generated", "custom"})
+            elif kind == "blocks":
+                if record["creative_tab"] not in VALID_TABS:
+                    _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
+                _positive_number(record["hardness"], where, "hardness")
+                _positive_number(record["resistance"], where, "resistance")
+                _validate_model(record["model"], where, {"cube_all", "custom"})
+            elif kind == "recipes":
+                if record["type"] not in {"shaped", "shapeless", "press"}:
+                    _fail(where, f"unsupported recipe type {record['type']!r}")
+                if not isinstance(record["ingredients"], list) or not record["ingredients"]:
+                    _fail(where, "ingredients must be a non-empty array")
+                for ingredient in record["ingredients"]:
+                    _resource_id(ingredient, where, "ingredient")
+                _resource_id(record["output"], where, "output")
+                if type(record["count"]) is not int or record["count"] < 1:
+                    _fail(where, "count must be a positive integer")
+                if record["type"] == "shaped":
+                    pattern, key = record["pattern"], record["key"]
+                    if not isinstance(pattern, list) or not pattern or any(not isinstance(row, str) or not row for row in pattern):
+                        _fail(where, "shaped pattern must be a non-empty array of non-empty rows")
+                    if not isinstance(key, dict) or not key:
+                        _fail(where, "shaped key must be a non-empty object")
+                    symbols = {char for row in pattern for char in row if char != " "}
+                    if symbols != set(key):
+                        _fail(where, "shaped key symbols must exactly match the pattern")
+                    for ingredient in key.values():
+                        _resource_id(ingredient, where, "key ingredient")
+                elif record["pattern"] is not None or record["key"] is not None:
+                    _fail(where, "pattern and key must be null for shapeless/press recipes")
+            else:
+                _resource_id(record["target"], where, "target")
+                if record["role"] not in {"item_model", "block_model", "texture"}:
+                    _fail(where, f"unsupported asset role {record['role']!r}")
+                _nonempty_string(record["source"], where, "source")
+                _resource_id(record["resource"], where, "resource")
+                expected_format = {"item_model": "json", "block_model": "json", "texture": "png"}[record["role"]]
+                if record["format"] != expected_format:
+                    _fail(where, f"asset role {record['role']} requires {expected_format} format")
+                for optional in ("provenance", "license", "version"):
+                    if record[optional] is not None and not isinstance(record[optional], str):
+                        _fail(where, f"{optional} must be text or null")
+                if record["scale"] is not None:
+                    scale = record["scale"]
+                    if not isinstance(scale, list) or len(scale) != 3 or any(
+                        isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0 for value in scale
+                    ):
+                        _fail(where, "scale must be three positive numbers or null")
+                if record["pivot"] is not None:
+                    pivot = record["pivot"]
+                    if not isinstance(pivot, list) or len(pivot) != 3 or any(
+                        isinstance(value, bool) or not isinstance(value, (int, float)) for value in pivot
+                    ):
+                        _fail(where, "pivot must be three numbers or null")
+            normalized.append(dict(record))
+        collections[kind] = sorted(normalized, key=lambda value: value["id"])
+
+    item_ids = {record["registry_id"] for record in collections["items"]}
+    block_item_ids = {record["registry_id"] for record in collections["blocks"]}
+    known_outputs = item_ids | block_item_ids
+    known_inputs = known_outputs
+    for recipe in collections["recipes"]:
+        where = f"{source} recipe {recipe['id']}"
+        if recipe["output"] not in known_outputs and not recipe["output"].startswith("minecraft:"):
+            _fail(where, f"unknown recipe output {recipe['output']!r}")
+        for ingredient in recipe["ingredients"]:
+            if ingredient.startswith("metalcore:") and ingredient not in known_inputs:
+                _fail(where, f"unknown recipe ingredient {ingredient!r}")
+        if recipe["type"] == "shaped":
+            for ingredient in recipe["key"].values():
+                if ingredient.startswith("metalcore:") and ingredient not in known_inputs:
+                    _fail(where, f"unknown recipe ingredient {ingredient!r}")
+
+    known_targets = item_ids | block_item_ids
+    for asset in collections["assets"]:
+        if asset["target"] not in known_targets:
+            _fail(f"{source} asset {asset['id']}", f"unknown asset target {asset['target']!r}")
+
+    return {
+        "schema_version": 1,
+        "catalogue": "content",
+        "items": collections["items"],
+        "blocks": collections["blocks"],
+        "recipes": collections["recipes"],
+        "assets": collections["assets"],
+    }
