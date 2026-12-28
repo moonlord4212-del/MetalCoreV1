@@ -794,8 +794,12 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
         texture_path=texture_prefix if index==0 else texture_prefix+"_texture_"+str(index)
         resource="metalcore:"+texture_path
         model_textures[key]=resource
-        uv_width=positive_uv_size(texture.get("uv_width",project_uv_width),f"textures[{index}].uv_width")
-        uv_height=positive_uv_size(texture.get("uv_height",project_uv_height),f"textures[{index}].uv_height")
+        if model_format=="free":
+            uv_width=positive_uv_size(texture.get("uv_width",project_uv_width),f"textures[{index}].uv_width")
+            uv_height=positive_uv_size(texture.get("uv_height",project_uv_height),f"textures[{index}].uv_height")
+        else:
+            uv_width=project_uv_width
+            uv_height=project_uv_height
         texture_uv_sizes[key]=(uv_width,uv_height)
         texture_uuid=texture.get("uuid")
         if isinstance(texture_uuid,str) and texture_uuid:
