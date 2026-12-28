@@ -146,7 +146,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         texture_source.parent.mkdir(parents=True, exist_ok=True)
         model_source.write_text(json.dumps({
             "parent": "minecraft:block/cube_all",
-            "textures": {"all": "metalcore:block/test_block"},
+            "textures": {"all": "metalcore:block/test_block_surface"},
         }), encoding="utf-8")
         Image.new("RGBA", (16, 16), (90, 100, 110, 255)).save(texture_source)
         content["assets"].append({
@@ -154,7 +154,7 @@ class GenericContentGenerationTests(unittest.TestCase):
             "target": "metalcore:test_block",
             "role": "block_model",
             "source": "assets/imports/test_block_model.json",
-            "resource": "metalcore:block/test_block",
+            "resource": "metalcore:block/test_block_surface",
             "format": "json",
             "provenance": "test fixture",
             "license": "test",
@@ -174,8 +174,8 @@ class GenericContentGenerationTests(unittest.TestCase):
 
         state = json.loads((self.output / "assets/metalcore/blockstates/test_block.json").read_text())
         imported = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
-        self.assertEqual(state["variants"][""]["model"], "metalcore:block/test_block")
-        self.assertEqual(imported["textures"]["all"], "metalcore:block/test_block")
+        self.assertEqual(state["variants"][""]["model"], "metalcore:block/test_block_surface")
+        self.assertEqual(imported["textures"]["all"], "metalcore:block/test_block_surface")
         self.assertTrue((self.output / "assets/metalcore/models/item/test_block.json").is_file())
 
     def test_rejects_imported_model_with_missing_metalcore_texture(self):
