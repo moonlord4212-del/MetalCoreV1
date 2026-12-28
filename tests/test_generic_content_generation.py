@@ -200,6 +200,61 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertIn("metalcore:test_block", diamond_tag["values"])
         self.assertFalse((self.output / "data/minecraft/tags/blocks/needs_netherite_tool.json").exists())
 
+    def test_blockbench_item_model_can_replace_existing_ak47_model(self):
+        png_buffer = BytesIO()
+        Image.new("RGBA", (16, 16), (20, 40, 60, 255)).save(png_buffer, format="PNG")
+        embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
+        project = {
+            "meta": {"format_version": "4.10", "model_format": "java_block"},
+            "elements": [{
+                "from": [2, 0, 2],
+                "to": [14, 16, 14],
+                "faces": {"north": {"uv": [0, 0, 16, 16], "texture": 0}},
+            }],
+            "textures": [{"uuid": "ak47-texture", "source": embedded_png}],
+        }
+        source = self.root / "assets/imports/ak47.bbmodel"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(json.dumps(project), encoding="utf-8")
+        payload = {
+            "schema_version": 1,
+            "catalogue": "content",
+            "materials": [],
+            "items": [],
+            "blocks": [],
+            "recipes": [],
+            "assets": [{
+                "id": "ak47_blockbench_model",
+                "target": "metalcore:ak47",
+                "role": "item_model",
+                "source": "assets/imports/ak47.bbmodel",
+                "resource": "metalcore:item/ak47",
+                "format": "bbmodel",
+                "provenance": "Supplied Blockbench model",
+                "license": None,
+                "version": "4.10",
+                "scale": [1, 1, 1],
+                "pivot": [8, 8, 8],
+                "replace": True,
+            }],
+        }
+        compiled = content_pipeline.compile_content_catalogue(
+            payload, known_item_ids={"metalcore:ak47"}
+        )
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        model_path = self.output / "assets/metalcore/models/item/ak47.json"
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+        model_path.write_text(json.dumps({"parent": "minecraft:item/generated"}), encoding="utf-8")
+        generate_catalog.gen_generic_content_resources({"content": compiled})
+        model = json.loads(model_path.read_text())
+        self.assertEqual(model["elements"][0]["from"], [2, 0, 2])
+        self.assertEqual(model["textures"]["layer0"], "metalcore:item/ak47")
+        with Image.open(self.output / "assets/metalcore/textures/item/ak47.png") as imported:
+            self.assertEqual(imported.getpixel((0, 0)), (20, 40, 60, 255))
+
     def test_imports_blockbench_project_and_extracts_embedded_texture(self):
         content = self.content()
         content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/test_block"}
