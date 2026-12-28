@@ -30,6 +30,13 @@ def _fail(where, message):
     raise ValueError(f"invalid Arcon material {where}: {message}")
 
 
+def _compact_component_name(value, ident, max_length=48):
+    if len(value) <= max_length:
+        return value
+    suffix = ident[-6:]
+    return value[:max_length - len(suffix) - 1].rstrip() + "…" + suffix
+
+
 def canonical_composition(composition):
     """Canonicalize component order and reduce equivalent integer ratios by their GCD."""
     entries = [
@@ -299,7 +306,10 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             if component_id in local_by_id:
                 source_record = local_by_id[component_id]
                 if need_names:
-                    component_names.append((source_record["ru"], source_record["en"]))
+                    component_names.append((
+                        _compact_component_name(source_record["ru"], component_id),
+                        _compact_component_name(source_record["en"], component_id),
+                    ))
                 if need_color:
                     component_colors.append((source_record["color"], component["parts"]))
             else:
@@ -307,7 +317,10 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                     name = known_names.get((component_kind, component_id))
                     if name is None:
                         _fail(ident, f"missing name metadata for {component_kind} component {component_id!r}")
-                    component_names.append(name)
+                    component_names.append((
+                        _compact_component_name(name[0], component_id),
+                        _compact_component_name(name[1], component_id),
+                    ))
                 if need_color:
                     color = known_colors.get((component_kind, component_id))
                     if color is None:
