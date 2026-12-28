@@ -1007,8 +1007,11 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
 def validate_minecraft_model(model, source_name):
     if not isinstance(model,dict):
         raise ValueError("imported model root must be a JSON object: "+source_name)
-    if "parent" in model and (not isinstance(model["parent"],str) or not model["parent"].strip()):
-        raise ValueError("imported model parent must be non-empty text: "+source_name)
+    if "parent" in model:
+        if not isinstance(model["parent"],str) or not model["parent"].strip():
+            raise ValueError("imported model parent must be non-empty text: "+source_name)
+        parent_resource=model["parent"] if ":" in model["parent"] else "minecraft:"+model["parent"]
+        content_pipeline._resource_id(parent_resource,source_name+" parent model")
     if "ambientocclusion" in model and type(model["ambientocclusion"]) is not bool:
         raise ValueError("imported model ambientocclusion must be boolean: "+source_name)
     if "gui_light" in model and (not isinstance(model["gui_light"],str) or model["gui_light"] not in {"front","side"}):
@@ -1016,6 +1019,11 @@ def validate_minecraft_model(model, source_name):
     if "textures" in model:
         if not isinstance(model["textures"],dict) or any(not isinstance(value,str) or not value.strip() for value in model["textures"].values()):
             raise ValueError("imported model textures must map names to non-empty strings: "+source_name)
+        for texture_name,texture_value in model["textures"].items():
+            if texture_value.startswith("#"):
+                continue
+            texture_resource=texture_value if ":" in texture_value else "minecraft:"+texture_value
+            content_pipeline._resource_id(texture_resource,source_name+" texture "+texture_name)
     if "elements" in model:
         if not isinstance(model["elements"],list):
             raise ValueError("imported model elements must be an array: "+source_name)
