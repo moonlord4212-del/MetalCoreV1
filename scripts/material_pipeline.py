@@ -128,13 +128,13 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world
         elif record["ore"] is not None:
             _fail(where, "ore must be null when the ore form is disabled")
         composition = record["composition"]
+        if any(form in forms for form in ("raw_chunk", "nugget", "storage_block", "dust", "plate", "ore")) and "ingot" not in forms:
+            _fail(where, "raw_chunk, ore, nugget, storage_block, dust and plate forms require ingot")
         if record["kind"] == "metal":
             if composition is not None:
                 _fail(where, "metal composition must be null")
             if "alloy" in forms or "alloy_plate" in forms:
                 _fail(where, "metal cannot use alloy forms")
-            if "ingot" not in forms and any(form in forms for form in ("raw_chunk", "nugget", "storage_block", "dust", "plate", "ore")):
-                _fail(where, "raw_chunk, ore, nugget, storage_block, dust and plate forms require ingot")
         else:
             if not isinstance(composition, list) or len(composition) < 2:
                 _fail(where, "alloy requires at least two composition components")
@@ -162,6 +162,27 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
     composition_keys = set()
+    alloy_dependencies = {}
+    for ident, record in local_by_id.items():
+        if record["kind"] == "alloy":
+            alloy_dependencies[ident] = {
+                component["id"] for component in record["composition"]
+                if component["kind"] == "alloy" and component["id"] in local_alloys
+            }
+    visiting, visited = set(), set()
+    def visit_alloy(ident):
+        if ident in visiting:
+            _fail(ident, "cyclic alloy composition dependency")
+        if ident in visited:
+            return
+        visiting.add(ident)
+        for dependency in sorted(alloy_dependencies.get(ident, ())):
+            visit_alloy(dependency)
+        visiting.remove(ident)
+        visited.add(ident)
+    for ident in sorted(alloy_dependencies):
+        visit_alloy(ident)
+
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
             continue
