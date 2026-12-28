@@ -1111,8 +1111,27 @@ def validate_minecraft_model(model, source_name):
                     raise ValueError("imported model "+where+" rotation origin must contain three finite numbers")
                 if "rescale" in rotation and type(rotation["rescale"]) is not bool:
                     raise ValueError("imported model "+where+" rotation rescale must be boolean")
-    if "display" in model and not isinstance(model["display"],dict):
-        raise ValueError("imported model display must be an object: "+source_name)
+    if "display" in model:
+        display=model["display"]
+        if not isinstance(display,dict):
+            raise ValueError("imported model display must be an object: "+source_name)
+        valid_transforms={
+            "thirdperson_righthand","thirdperson_lefthand",
+            "firstperson_righthand","firstperson_lefthand",
+            "head","gui","ground","fixed",
+        }
+        for transform_name,transform in display.items():
+            if transform_name not in valid_transforms or not isinstance(transform,dict):
+                raise ValueError("imported model display contains an invalid transform: "+source_name)
+            for vector_name in ("rotation","translation","scale"):
+                vector=transform.get(vector_name)
+                if vector is not None and (
+                    not isinstance(vector,list) or len(vector)!=3 or any(
+                        isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
+                        for number in vector
+                    )
+                ):
+                    raise ValueError("imported model display "+transform_name+" "+vector_name+" must contain three finite numbers: "+source_name)
     if "overrides" in model and not isinstance(model["overrides"],list):
         raise ValueError("imported model overrides must be an array: "+source_name)
     if "parent" not in model and "elements" not in model:
