@@ -1,4 +1,6 @@
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -303,6 +305,16 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(generated.count("private static void addItems"), 35)
         self.assertIn("addItems34", generated)
         self.assertIn("return List.copyOf(values);", generated)
+        javac = shutil.which("javac")
+        if javac is None:
+            self.skipTest("JDK compiler is not available in this environment")
+        classes = self.root / "classes"
+        classes.mkdir()
+        subprocess.run(
+            [javac, "-d", str(classes), str(generate_catalog.CONTENT_JAVA)],
+            check=True, capture_output=True, text=True,
+        )
+        self.assertTrue((classes / "com/metalcore/GeneratedContentCatalog.class").is_file())
 
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
