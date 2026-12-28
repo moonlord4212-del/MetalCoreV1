@@ -4,6 +4,8 @@ One material record expands into registered forms, processing recipes and
 optional world-generation metadata. It emits ordinary content descriptors;
 the generic validator, asset pipeline and Forge registration stay shared.
 """
+import hashlib
+import json
 import math
 import re
 
@@ -20,6 +22,16 @@ VALID_TOOL_TIERS = {"wood", "stone", "iron", "diamond", "netherite"}
 
 def _fail(where, message):
     raise ValueError(f"invalid Arcon material {where}: {message}")
+
+
+def stable_alloy_id(composition):
+    """Stable composition-derived alloy ID, independent of input order and display names."""
+    canonical = sorted(
+        (component["kind"], component["id"], component["parts"])
+        for component in composition
+    )
+    encoded = json.dumps(canonical, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    return "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
 
 
 def _positive_number(value, where, field):
@@ -69,12 +81,14 @@ def _recipe(ident, suffix, kind, ingredients, output, count=1, pattern=None, key
     }
 
 
-def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world_definitions=None):
+def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
     """Expand high-level material profiles into generic items, blocks, recipes and ores."""
     if not isinstance(materials, list):
         _fail("catalogue", "materials must be an array")
     known_metals = set(known_metal_ids)
     known_alloys = set(known_alloy_ids)
+    known_names = known_material_names or {}
+    known_colors = known_material_colors or {}
     local_by_id = {}
     for index, record in enumerate(materials):
         where = f"materials[{index}]"
@@ -86,18 +100,38 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world
             unknown = sorted(set(record) - fields) if isinstance(record, dict) else []
             missing = sorted(fields - set(record)) if isinstance(record, dict) else sorted(fields)
             _fail(where, f"unknown fields={unknown}, missing fields={missing}")
+        kind = record["kind"]
+        if kind not in {"metal", "alloy"}:
+            _fail(where, "kind must be metal or alloy")
+        composition = record["composition"]
         ident = record["id"]
+        if ident is None and kind == "alloy" and isinstance(composition, list):
+            try:
+                ident = stable_alloy_id(composition)
+            except (KeyError, TypeError) as exc:
+                _fail(where, "cannot derive alloy ID from malformed composition")
         if not isinstance(ident, str) or not STABLE_ID.fullmatch(ident):
             _fail(where, f"invalid stable id {ident!r}")
         if ident in local_by_id or ident in known_metals or ident in known_alloys:
             _fail(where, f"duplicate material identity {ident!r}")
-        if record["kind"] not in {"metal", "alloy"}:
-            _fail(where, "kind must be metal or alloy")
-        for field in ("ru", "en"):
-            if not isinstance(record[field], str) or not record[field].strip():
-                _fail(where, f"{field} must be non-empty text")
-        if not isinstance(record["color"], str) or not COLOR.fullmatch(record["color"]):
-            _fail(where, "color must be a six-digit hexadecimal color")
+        if kind == "metal":
+            for field in ("ru", "en"):
+                if not isinstance(record[field], str) or not record[field].strip():
+                    _fail(where, f"{field} must be non-empty text for a metal")
+            if not isinstance(record["color"], str) or not COLOR.fullmatch(record["color"]):
+                _fail(where, "metal color must be a six-digit hexadecimal color")
+        else:
+            if (record["ru"] is None) != (record["en"] is None):
+                _fail(where, "alloy ru and en names must both be supplied or both be null")
+            if record["ru"] is not None and (
+                not isinstance(record["ru"], str) or not record["ru"].strip()
+                or not isinstance(record["en"], str) or not record["en"].strip()
+            ):
+                _fail(where, "alloy names must be non-empty text or both null")
+            if record["color"] is not None and (
+                not isinstance(record["color"], str) or not COLOR.fullmatch(record["color"])
+            ):
+                _fail(where, "alloy color must be a six-digit hexadecimal color or null")
         forms = record["forms"]
         if not isinstance(forms, list) or not forms or len(forms) != len(set(forms)):
             _fail(where, "forms must be a non-empty array without duplicates")
@@ -157,7 +191,9 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world
                 if key in seen_components:
                     _fail(where, f"duplicate composition component {key!r}")
                 seen_components.add(key)
-        local_by_id[ident] = dict(record)
+        normalized_record = dict(record)
+        normalized_record["id"] = ident
+        local_by_id[ident] = normalized_record
 
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
@@ -182,6 +218,49 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world
         visited.add(ident)
     for ident in sorted(alloy_dependencies):
         visit_alloy(ident)
+
+    resolved = set()
+    resolving = set()
+    def resolve_material(ident):
+        if ident in resolved:
+            return
+        if ident in resolving:
+            _fail(ident, "cyclic alloy property dependency")
+        resolving.add(ident)
+        record = local_by_id[ident]
+        if record["kind"] == "alloy":
+            component_names, component_colors = [], []
+            for component in record["composition"]:
+                component_id = component["id"]
+                component_kind = component["kind"]
+                if component_id in local_by_id:
+                    resolve_material(component_id)
+                    source_record = local_by_id[component_id]
+                    component_names.append((source_record["ru"], source_record["en"]))
+                    component_colors.append((source_record["color"], component["parts"]))
+                else:
+                    name = known_names.get((component_kind, component_id))
+                    color = known_colors.get((component_kind, component_id))
+                    if name is None or color is None:
+                        _fail(ident, f"missing name or color metadata for {component_kind} component {component_id!r}")
+                    component_names.append(name)
+                    component_colors.append((color, component["parts"]))
+            if record["ru"] is None:
+                record["ru"] = "Сплав " + " + ".join(name[0] for name in component_names)
+                record["en"] = " + ".join(name[1] for name in component_names) + " Alloy"
+            if record["color"] is None:
+                channels = []
+                total_parts = sum(parts for _, parts in component_colors)
+                for offset in (1, 3, 5):
+                    mixed = round(sum(int(color[offset:offset+2], 16) * parts
+                                       for color, parts in component_colors) / total_parts)
+                    channels.append(f"{mixed:02X}")
+                record["color"] = "#" + "".join(channels)
+        resolving.remove(ident)
+        resolved.add(ident)
+
+    for ident in sorted(local_by_id):
+        resolve_material(ident)
 
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
