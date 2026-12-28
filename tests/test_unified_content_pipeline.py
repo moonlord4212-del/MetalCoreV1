@@ -466,6 +466,60 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic alloy composition"):
             content_pipeline.compile_content_catalogue(payload, known_metal_ids={"tin", "zinc"})
 
+    def test_alloy_without_recipe_does_not_require_component_plate_forms(self):
+        payload = document()
+        payload["materials"] = [
+            {
+                "id": "testium",
+                "kind": "metal",
+                "ru": "Тестиум",
+                "en": "Testium",
+                "color": "#91A7B8",
+                "forms": ["ingot"],
+                "recipes": [],
+                "composition": None,
+                "ore": None,
+                "plate_input_count": 1,
+                "component_plate_count": 1,
+            },
+            {
+                "id": "testite",
+                "kind": "metal",
+                "ru": "Тестит",
+                "en": "Testite",
+                "color": "#A0B0C0",
+                "forms": ["ingot"],
+                "recipes": [],
+                "composition": None,
+                "ore": None,
+                "plate_input_count": 1,
+                "component_plate_count": 1,
+            },
+            {
+                "id": "testium_testite_alloy",
+                "kind": "alloy",
+                "ru": "Тестиум-тестит",
+                "en": "Testium-Testite",
+                "color": "#98ACBC",
+                "forms": ["alloy"],
+                "recipes": [],
+                "composition": [
+                    {"kind": "metal", "id": "testium", "parts": 1},
+                    {"kind": "metal", "id": "testite", "parts": 1},
+                ],
+                "ore": None,
+                "plate_input_count": 1,
+                "component_plate_count": 1,
+            },
+        ]
+        result = content_pipeline.compile_content_catalogue(payload)
+        self.assertIn("metalcore:testium_testite_alloy_alloy", {item["registry_id"] for item in result["items"]})
+        self.assertEqual(len(result["recipes"]), 1)
+
+        payload["materials"][2]["recipes"] = ["alloy"]
+        with self.assertRaisesRegex(ValueError, "has no plate form required by the alloy recipe"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_rejects_generated_alloy_press_recipe_beyond_serializer_limit_before_expansion(self):
         payload = document()
         payload["materials"] = [{
