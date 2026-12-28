@@ -125,7 +125,8 @@ def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(),
         payload, source=str(source), known_metal_ids=known_metal_ids,
         known_alloy_ids=known_alloy_ids, known_item_ids=known_item_ids,
         known_block_ids=known_block_ids, known_material_names=known_material_names,
-        known_material_colors=known_material_colors, world_definitions=world_definitions,
+        known_material_colors=known_material_colors,
+        known_alloy_compositions=known_alloy_compositions, world_definitions=world_definitions,
     )
 
 
@@ -186,8 +187,6 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
 
             if kind in ("items", "blocks", "recipes"):
                 registry_id = _metalcore_resource_id(record["registry_id"], where, "registry_id")
-                if not registry_id.startswith("metalcore:"):
-                    _fail(where, "registry_id must use the metalcore namespace")
                 if kind == "recipes":
                     if registry_id in seen_recipe_registry:
                         _fail(where, f"duplicate recipe registry identity {registry_id!r}")
@@ -247,6 +246,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     symbols = {char for row in pattern for char in row if char != " "}
                     if symbols != set(key):
                         _fail(where, "shaped key symbols must exactly match the pattern")
+                    if set(record["ingredients"]) != set(key.values()):
+                        _fail(where, "shaped ingredients must exactly match the key ingredient set")
                     for ingredient in key.values():
                         _resource_id(ingredient, where, "key ingredient")
                 elif record["pattern"] is not None or record["key"] is not None:
@@ -257,11 +258,9 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _fail(where, f"unsupported asset role {record['role']!r}")
                 source_path = _nonempty_string(record["source"], where, "source")
                 parsed_source = PurePosixPath(source_path)
-                if parsed_source.is_absolute() or ".." in parsed_source.parts or "\\" in source_path:
+                if parsed_source.is_absolute() or ".." in parsed_source.parts or "\\" in source_path or ":" in source_path:
                     _fail(where, "source must be a repository-relative path without traversal")
-                resource = _resource_id(record["resource"], where, "resource")
-                if not resource.startswith("metalcore:"):
-                    _fail(where, "asset resource must use the metalcore namespace")
+                resource = _metalcore_resource_id(record["resource"], where, "resource")
                 expected_format = {"item_model": "json", "block_model": "json", "texture": "png"}[record["role"]]
                 if parsed_source.suffix.lower() != "." + expected_format:
                     _fail(where, f"source extension must be .{expected_format}")
@@ -323,7 +322,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         for field in ("attempts", "rarity"):
             if type(record[field]) is not int or record[field] < 1:
                 _fail(where, f"{field} must be a positive integer")
-        if record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}:
+        if not isinstance(record["tool_tier"], str) or record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}:
             _fail(where, f"unknown tool tier {record['tool_tier']!r}")
         _positive_number(record["hardness"], where, "hardness")
         _positive_number(record["resistance"], where, "resistance")
