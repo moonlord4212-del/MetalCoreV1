@@ -29,13 +29,20 @@ def _fail(where, message):
     raise ValueError(f"invalid Arcon material {where}: {message}")
 
 
-def stable_alloy_id(composition):
-    """Stable composition-derived alloy ID, independent of input order and display names."""
-    canonical = sorted(
+def canonical_composition(composition):
+    """Canonicalize component order and reduce equivalent integer ratios by their GCD."""
+    entries = [
         (component["kind"], component["id"], component["parts"])
+        if isinstance(component, dict) else tuple(component)
         for component in composition
-    )
-    encoded = json.dumps(canonical, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    ]
+    divisor = math.gcd(*(entry[2] for entry in entries))
+    return tuple(sorted((kind, ident, parts // divisor) for kind, ident, parts in entries))
+
+
+def stable_alloy_id(composition):
+    """Stable composition-derived alloy ID, independent of order, ratio scaling and names."""
+    encoded = json.dumps(canonical_composition(composition), ensure_ascii=True, separators=(",", ":")).encode("utf-8")
     return "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
 
 
@@ -220,14 +227,16 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 seen_components.add(key)
         normalized_record = dict(record)
         normalized_record["id"] = ident
+        if kind == "alloy":
+            normalized_record["composition"] = [
+                {"kind": component_kind, "id": component_id, "parts": parts}
+                for component_kind, component_id, parts in canonical_composition(composition)
+            ]
         local_by_id[ident] = normalized_record
 
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
-    composition_keys = {
-        tuple(sorted(tuple(component) for component in composition))
-        for composition in known_alloy_compositions
-    }
+    composition_keys = {canonical_composition(composition) for composition in known_alloy_compositions}
     alloy_dependencies = {}
     for ident, record in local_by_id.items():
         if record["kind"] == "alloy":
@@ -308,7 +317,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
             continue
-        key = tuple(sorted((component["kind"], component["id"], component["parts"]) for component in record["composition"]))
+        key = canonical_composition(record["composition"])
         if key in composition_keys:
             _fail(ident, "duplicate alloy composition")
         composition_keys.add(key)
