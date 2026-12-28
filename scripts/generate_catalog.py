@@ -691,6 +691,73 @@ def gen_resources(data):
     write_json(OUT/"data/metalcore/catalog/resources.json",{key:value for key,value in data.items() if key!="content"})
     make_java(data)
 
+def validate_blockbench_hierarchy(payload, source_name):
+    groups = payload.get("groups", [])
+    outliner = payload.get("outliner", [])
+    if not isinstance(groups, list) or not isinstance(outliner, list):
+        raise ValueError("Blockbench groups and outliner must be arrays: " + source_name)
+
+    groups_by_uuid = {}
+    for index, group in enumerate(groups):
+        if not isinstance(group, dict):
+            raise ValueError("Blockbench groups[" + str(index) + "] must be an object: " + source_name)
+        group_uuid = group.get("uuid")
+        if not isinstance(group_uuid, str) or not group_uuid:
+            raise ValueError("Blockbench groups require stable UUIDs: " + source_name)
+        if group_uuid in groups_by_uuid:
+            raise ValueError("Blockbench project contains duplicate group UUIDs: " + source_name)
+        groups_by_uuid[group_uuid] = group
+    if groups and not outliner:
+        raise ValueError("Blockbench groups require an outliner hierarchy: " + source_name)
+
+    def visit(nodes):
+        for node in nodes:
+            if isinstance(node, str):
+                continue
+            if not isinstance(node, dict):
+                raise ValueError("Blockbench outliner nodes must be UUID strings or group objects: " + source_name)
+            group_uuid = node.get("uuid")
+            if not isinstance(group_uuid, str) or not group_uuid:
+                raise ValueError("Blockbench outliner group requires a UUID: " + source_name)
+            group = groups_by_uuid.get(group_uuid, node)
+            rotation = group.get("rotation", node.get("rotation", [0, 0, 0]))
+            if rotation is None:
+                rotation = [0, 0, 0]
+            if not isinstance(rotation, list) or len(rotation) != 3 or any(
+                isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+                for value in rotation
+            ):
+                raise ValueError("Blockbench group rotation must contain three finite numbers: " + source_name)
+            if any(abs(value) > 1e-6 for value in rotation):
+                raise ValueError(
+                    "rotated Blockbench group transforms are not supported; flatten/export the group before importing: "
+                    + source_name
+                )
+            for field in ("visibility", "export"):
+                flag = group.get(field, node.get(field, True))
+                if type(flag) is not bool:
+                    raise ValueError("Blockbench group " + field + " must be boolean: " + source_name)
+                if not flag:
+                    raise ValueError(
+                        "hidden or non-exported Blockbench groups are not supported; remove them before importing: "
+                        + source_name
+                    )
+            children = node.get("children", [])
+            if not isinstance(children, list):
+                raise ValueError("Blockbench group children must be an array: " + source_name)
+            visit(children)
+
+    visit(outliner)
+    for index, element in enumerate(payload.get("elements", [])):
+        if isinstance(element, dict) and (
+            element.get("visibility") is False or element.get("export") is False
+        ):
+            raise ValueError(
+                "hidden or non-exported Blockbench elements are not supported; remove them before importing: "
+                + source_name + " elements[" + str(index) + "]"
+            )
+
+
 def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated_texture_resources):
     if not isinstance(payload, dict):
         raise ValueError("Blockbench project root must be an object: "+asset["source"])
@@ -704,6 +771,7 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
     textures=payload.get("textures",[])
     if not isinstance(elements,list) or not isinstance(textures,list):
         raise ValueError("Blockbench project requires elements and textures arrays: "+asset["source"])
+    validate_blockbench_hierarchy(payload, asset["source"])
     role=asset["role"]
     target_path=asset["target"].split(":",1)[1]
     texture_prefix=("item/" if role=="item_model" else "block/")+target_path
