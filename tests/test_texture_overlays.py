@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import generate_catalog
-from texture_overlays import apply_texture_overlays
+from texture_overlays import apply_texture_overlays, load_alloy_texture_source_map
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,40 @@ class TextureOverlayTests(unittest.TestCase):
             self.assertEqual(report["catalogue_metal_plates_without_archive"], ["testium"])
             self.assertEqual(report["pressed_metal_textures"], 99)
 
+    def test_alloy_texture_mapping_ignores_localized_display_names(self):
+        catalogue = generate_catalog.make_catalog()
+        renamed_metals = [
+            {**metal, "ru": f"Новое название металла {index}", "en": f"Renamed Metal {index}"}
+            for index, metal in enumerate(catalogue["metals"])
+        ]
+        renamed_alloys = [
+            {**alloy, "ru": f"Новое название сплава {index}", "en": f"Renamed Alloy {index}"}
+            for index, alloy in enumerate(catalogue["alloys"])
+        ]
+
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            report = apply_texture_overlays(
+                ROOT / "assets/texture_packs/arcon_pressed.zip",
+                ROOT / "assets/texture_packs/ARCON_SPLAVY_250.zip",
+                output,
+                renamed_metals,
+                renamed_alloys,
+            )
+            self.assertEqual(report["alloy_source_textures"], 250)
+            item_dir = output / "assets/metalcore/textures/item"
+            expected = {
+                f"{alloy['id']}{suffix}"
+                for alloy in catalogue["alloys"]
+                for suffix in ("_alloy.png", "_alloy_plate.png")
+            }
+            actual = {
+                path.name
+                for path in item_dir.iterdir()
+                if path.name.endswith("_alloy.png") or path.name.endswith("_alloy_plate.png")
+            }
+            self.assertEqual(actual, expected)
+
     def test_real_archives_overlay_all_599_textures_byte_for_byte(self):
         catalogue = generate_catalog.make_catalog()
         with tempfile.TemporaryDirectory() as temp:
@@ -63,12 +97,7 @@ class TextureOverlayTests(unittest.TestCase):
                     )
 
             with zipfile.ZipFile(ROOT / "assets/texture_packs/ARCON_SPLAVY_250.zip") as archive:
-                from texture_overlays import _build_alloy_mapping
-                mapping = _build_alloy_mapping(
-                    archive.read("spisok.txt").decode("utf-8"),
-                    catalogue["metals"],
-                    catalogue["alloys"],
-                )
+                mapping = load_alloy_texture_source_map(None, catalogue["alloys"])
                 for source_name, registry_id in mapping.items():
                     source = archive.read(source_name)
                     for suffix in ("_alloy.png", "_alloy_plate.png"):

@@ -1,0 +1,1007 @@
+{
+  "schema_version": 1,
+  "catalogue": "alloy_texture_sources",
+  "archive_sha256": "39e6b62b47172d609e2f9b75c7a9fec78c0c742e40b13cc229e4091bbdaca454",
+  "entries": [
+    {
+      "source": "alloy_001.png",
+      "alloy_id": "structural_tin_barium"
+    },
+    {
+      "source": "alloy_002.png",
+      "alloy_id": "corrosion_resistant_zinc_rhenium"
+    },
+    {
+      "source": "alloy_003.png",
+      "alloy_id": "heat_resistant_silver_sodium"
+    },
+    {
+      "source": "alloy_004.png",
+      "alloy_id": "lightweight_aluminum_curium"
+    },
+    {
+      "source": "alloy_005.png",
+      "alloy_id": "conductive_nickel_erbium"
+    },
+    {
+      "source": "alloy_006.png",
+      "alloy_id": "magnetic_cobalt_cerium"
+    },
+    {
+      "source": "alloy_007.png",
+      "alloy_id": "refractory_chromium_thallium"
+    },
+    {
+      "source": "alloy_008.png",
+      "alloy_id": "wear_resistant_titanium_yttrium"
+    },
+    {
+      "source": "alloy_009.png",
+      "alloy_id": "aerospace_titanium_rutherfordium"
+    },
+    {
+      "source": "alloy_010.png",
+      "alloy_id": "precision_tungsten_einsteinium"
+    },
+    {
+      "source": "alloy_011.png",
+      "alloy_id": "spring_lead_lutetium"
+    },
+    {
+      "source": "alloy_012.png",
+      "alloy_id": "chemical_resistant_lithium_promethium"
+    },
+    {
+      "source": "alloy_013.png",
+      "alloy_id": "structural_magnesium_tellurium"
+    },
+    {
+      "source": "alloy_014.png",
+      "alloy_id": "corrosion_resistant_platinum_ruthenium"
+    },
+    {
+      "source": "alloy_015.png",
+      "alloy_id": "heat_resistant_platinum_bohrium"
+    },
+    {
+      "source": "alloy_016.png",
+      "alloy_id": "lightweight_uranium_nobelium"
+    },
+    {
+      "source": "alloy_017.png",
+      "alloy_id": "conductive_iridium_protactinium"
+    },
+    {
+      "source": "alloy_018.png",
+      "alloy_id": "magnetic_osmium_gadolinium"
+    },
+    {
+      "source": "alloy_019.png",
+      "alloy_id": "refractory_palladium_strontium"
+    },
+    {
+      "source": "alloy_020.png",
+      "alloy_id": "wear_resistant_vanadium_tantalum"
+    },
+    {
+      "source": "alloy_021.png",
+      "alloy_id": "aerospace_molybdenum_potassium"
+    },
+    {
+      "source": "alloy_022.png",
+      "alloy_id": "precision_bismuth_americium"
+    },
+    {
+      "source": "alloy_023.png",
+      "alloy_id": "spring_scandium_holmium"
+    },
+    {
+      "source": "alloy_024.png",
+      "alloy_id": "chemical_resistant_yttrium_lanthanum"
+    },
+    {
+      "source": "alloy_025.png",
+      "alloy_id": "structural_yttrium_promethium"
+    },
+    {
+      "source": "alloy_026.png",
+      "alloy_id": "corrosion_resistant_zirconium_rhenium"
+    },
+    {
+      "source": "alloy_027.png",
+      "alloy_id": "heat_resistant_zirconium_indium"
+    },
+    {
+      "source": "alloy_028.png",
+      "alloy_id": "lightweight_zirconium_gold"
+    },
+    {
+      "source": "alloy_029.png",
+      "alloy_id": "conductive_niobium_fermium"
+    },
+    {
+      "source": "alloy_030.png",
+      "alloy_id": "magnetic_niobium_radium"
+    },
+    {
+      "source": "alloy_031.png",
+      "alloy_id": "refractory_ruthenium_dysprosium"
+    },
+    {
+      "source": "alloy_032.png",
+      "alloy_id": "wear_resistant_ruthenium_californium"
+    },
+    {
+      "source": "alloy_033.png",
+      "alloy_id": "aerospace_rhodium_antimony"
+    },
+    {
+      "source": "alloy_034.png",
+      "alloy_id": "precision_rhodium_ytterbium"
+    },
+    {
+      "source": "alloy_035.png",
+      "alloy_id": "spring_rhodium_polonium"
+    },
+    {
+      "source": "alloy_036.png",
+      "alloy_id": "chemical_resistant_hafnium_neodymium"
+    },
+    {
+      "source": "alloy_037.png",
+      "alloy_id": "structural_hafnium_potassium"
+    },
+    {
+      "source": "alloy_038.png",
+      "alloy_id": "corrosion_resistant_tantalum_antimony"
+    },
+    {
+      "source": "alloy_039.png",
+      "alloy_id": "heat_resistant_tantalum_lutetium"
+    },
+    {
+      "source": "alloy_040.png",
+      "alloy_id": "lightweight_rhenium_barium"
+    },
+    {
+      "source": "alloy_041.png",
+      "alloy_id": "conductive_rhenium_seaborgium"
+    },
+    {
+      "source": "alloy_042.png",
+      "alloy_id": "magnetic_gallium_mendelevium"
+    },
+    {
+      "source": "alloy_043.png",
+      "alloy_id": "refractory_gallium_dubnium"
+    },
+    {
+      "source": "alloy_044.png",
+      "alloy_id": "wear_resistant_indium_thorium"
+    },
+    {
+      "source": "alloy_045.png",
+      "alloy_id": "aerospace_indium_plutonium"
+    },
+    {
+      "source": "alloy_046.png",
+      "alloy_id": "precision_thallium_neodymium"
+    },
+    {
+      "source": "alloy_047.png",
+      "alloy_id": "spring_thallium_europium"
+    },
+    {
+      "source": "alloy_048.png",
+      "alloy_id": "chemical_resistant_germanium_beryllium"
+    },
+    {
+      "source": "alloy_049.png",
+      "alloy_id": "structural_germanium_copper"
+    },
+    {
+      "source": "alloy_050.png",
+      "alloy_id": "corrosion_resistant_antimony_einsteinium"
+    },
+    {
+      "source": "alloy_051.png",
+      "alloy_id": "heat_resistant_antimony_iron"
+    },
+    {
+      "source": "alloy_052.png",
+      "alloy_id": "lightweight_tellurium_terbium"
+    },
+    {
+      "source": "alloy_053.png",
+      "alloy_id": "conductive_tellurium_francium"
+    },
+    {
+      "source": "alloy_054.png",
+      "alloy_id": "magnetic_selenium_plutonium"
+    },
+    {
+      "source": "alloy_055.png",
+      "alloy_id": "refractory_selenium_rubidium"
+    },
+    {
+      "source": "alloy_056.png",
+      "alloy_id": "wear_resistant_beryllium_dysprosium"
+    },
+    {
+      "source": "alloy_057.png",
+      "alloy_id": "aerospace_beryllium_francium"
+    },
+    {
+      "source": "alloy_058.png",
+      "alloy_id": "precision_strontium_cesium"
+    },
+    {
+      "source": "alloy_059.png",
+      "alloy_id": "spring_strontium_ytterbium"
+    },
+    {
+      "source": "alloy_060.png",
+      "alloy_id": "chemical_resistant_cesium_calcium"
+    },
+    {
+      "source": "alloy_061.png",
+      "alloy_id": "structural_cesium_rutherfordium"
+    },
+    {
+      "source": "alloy_062.png",
+      "alloy_id": "corrosion_resistant_lanthanum_neptunium"
+    },
+    {
+      "source": "alloy_063.png",
+      "alloy_id": "heat_resistant_lanthanum_berkelium"
+    },
+    {
+      "source": "alloy_064.png",
+      "alloy_id": "lightweight_cerium_praseodymium"
+    },
+    {
+      "source": "alloy_065.png",
+      "alloy_id": "conductive_cerium_thulium"
+    },
+    {
+      "source": "alloy_066.png",
+      "alloy_id": "magnetic_praseodymium_iron"
+    },
+    {
+      "source": "alloy_067.png",
+      "alloy_id": "refractory_neodymium_californium"
+    },
+    {
+      "source": "alloy_068.png",
+      "alloy_id": "wear_resistant_promethium_gadolinium"
+    },
+    {
+      "source": "alloy_069.png",
+      "alloy_id": "aerospace_promethium_dubnium"
+    },
+    {
+      "source": "alloy_070.png",
+      "alloy_id": "precision_samarium_fermium"
+    },
+    {
+      "source": "alloy_071.png",
+      "alloy_id": "spring_samarium_cadmium"
+    },
+    {
+      "source": "alloy_072.png",
+      "alloy_id": "chemical_resistant_europium_actinium"
+    },
+    {
+      "source": "alloy_073.png",
+      "alloy_id": "structural_europium_lawrencium"
+    },
+    {
+      "source": "alloy_074.png",
+      "alloy_id": "corrosion_resistant_gadolinium_thulium"
+    },
+    {
+      "source": "alloy_075.png",
+      "alloy_id": "heat_resistant_terbium_boron"
+    },
+    {
+      "source": "alloy_076.png",
+      "alloy_id": "lightweight_dysprosium_radium"
+    },
+    {
+      "source": "alloy_077.png",
+      "alloy_id": "conductive_dysprosium_hassium"
+    },
+    {
+      "source": "alloy_078.png",
+      "alloy_id": "magnetic_holmium_protactinium"
+    },
+    {
+      "source": "alloy_079.png",
+      "alloy_id": "refractory_holmium_lawrencium"
+    },
+    {
+      "source": "alloy_080.png",
+      "alloy_id": "wear_resistant_erbium_neptunium"
+    },
+    {
+      "source": "alloy_081.png",
+      "alloy_id": "aerospace_thulium_hassium"
+    },
+    {
+      "source": "alloy_082.png",
+      "alloy_id": "precision_ytterbium_berkelium"
+    },
+    {
+      "source": "alloy_083.png",
+      "alloy_id": "spring_actinium_sodium"
+    },
+    {
+      "source": "alloy_084.png",
+      "alloy_id": "chemical_resistant_actinium_mercury"
+    },
+    {
+      "source": "alloy_085.png",
+      "alloy_id": "structural_thorium_curium"
+    },
+    {
+      "source": "alloy_086.png",
+      "alloy_id": "corrosion_resistant_thorium_nobelium"
+    },
+    {
+      "source": "alloy_087.png",
+      "alloy_id": "heat_resistant_neptunium_silicon"
+    },
+    {
+      "source": "alloy_088.png",
+      "alloy_id": "lightweight_plutonium_calcium"
+    },
+    {
+      "source": "alloy_089.png",
+      "alloy_id": "conductive_americium_rutherfordium"
+    },
+    {
+      "source": "alloy_090.png",
+      "alloy_id": "magnetic_curium_einsteinium"
+    },
+    {
+      "source": "alloy_091.png",
+      "alloy_id": "refractory_berkelium_bohrium"
+    },
+    {
+      "source": "alloy_092.png",
+      "alloy_id": "wear_resistant_fermium_bohrium"
+    },
+    {
+      "source": "alloy_093.png",
+      "alloy_id": "aerospace_fermium_manganese"
+    },
+    {
+      "source": "alloy_094.png",
+      "alloy_id": "precision_mendelevium_nobelium"
+    },
+    {
+      "source": "alloy_095.png",
+      "alloy_id": "spring_lawrencium_arsenic"
+    },
+    {
+      "source": "alloy_096.png",
+      "alloy_id": "chemical_resistant_francium_sodium"
+    },
+    {
+      "source": "alloy_097.png",
+      "alloy_id": "structural_potassium_copper"
+    },
+    {
+      "source": "alloy_098.png",
+      "alloy_id": "corrosion_resistant_calcium_seaborgium"
+    },
+    {
+      "source": "alloy_099.png",
+      "alloy_id": "heat_resistant_dubnium_gold"
+    },
+    {
+      "source": "alloy_100.png",
+      "alloy_id": "lightweight_hassium_polonium"
+    },
+    {
+      "source": "alloy_101.png",
+      "alloy_id": "synergy_structural_tin_barium_lightweight_rhenium_barium"
+    },
+    {
+      "source": "alloy_102.png",
+      "alloy_id": "synergy_corrosion_resistant_zinc_rhenium_corrosion_resistant_zirconium_rhenium"
+    },
+    {
+      "source": "alloy_103.png",
+      "alloy_id": "synergy_corrosion_resistant_zinc_rhenium_lightweight_rhenium_barium"
+    },
+    {
+      "source": "alloy_104.png",
+      "alloy_id": "synergy_corrosion_resistant_zinc_rhenium_conductive_rhenium_seaborgium"
+    },
+    {
+      "source": "alloy_105.png",
+      "alloy_id": "synergy_heat_resistant_silver_sodium_spring_actinium_sodium"
+    },
+    {
+      "source": "alloy_106.png",
+      "alloy_id": "synergy_heat_resistant_silver_sodium_chemical_resistant_francium_sodium"
+    },
+    {
+      "source": "alloy_107.png",
+      "alloy_id": "synergy_lightweight_aluminum_curium_structural_thorium_curium"
+    },
+    {
+      "source": "alloy_108.png",
+      "alloy_id": "synergy_lightweight_aluminum_curium_magnetic_curium_einsteinium"
+    },
+    {
+      "source": "alloy_109.png",
+      "alloy_id": "synergy_conductive_nickel_erbium_wear_resistant_erbium_neptunium"
+    },
+    {
+      "source": "alloy_110.png",
+      "alloy_id": "synergy_magnetic_cobalt_cerium_lightweight_cerium_praseodymium"
+    },
+    {
+      "source": "alloy_111.png",
+      "alloy_id": "synergy_magnetic_cobalt_cerium_conductive_cerium_thulium"
+    },
+    {
+      "source": "alloy_112.png",
+      "alloy_id": "synergy_refractory_chromium_thallium_precision_thallium_neodymium"
+    },
+    {
+      "source": "alloy_113.png",
+      "alloy_id": "synergy_refractory_chromium_thallium_spring_thallium_europium"
+    },
+    {
+      "source": "alloy_114.png",
+      "alloy_id": "synergy_wear_resistant_titanium_yttrium_aerospace_titanium_rutherfordium"
+    },
+    {
+      "source": "alloy_115.png",
+      "alloy_id": "synergy_wear_resistant_titanium_yttrium_chemical_resistant_yttrium_lanthanum"
+    },
+    {
+      "source": "alloy_116.png",
+      "alloy_id": "synergy_wear_resistant_titanium_yttrium_structural_yttrium_promethium"
+    },
+    {
+      "source": "alloy_117.png",
+      "alloy_id": "synergy_aerospace_titanium_rutherfordium_structural_cesium_rutherfordium"
+    },
+    {
+      "source": "alloy_118.png",
+      "alloy_id": "synergy_aerospace_titanium_rutherfordium_conductive_americium_rutherfordium"
+    },
+    {
+      "source": "alloy_119.png",
+      "alloy_id": "synergy_precision_tungsten_einsteinium_corrosion_resistant_antimony_einsteinium"
+    },
+    {
+      "source": "alloy_120.png",
+      "alloy_id": "synergy_precision_tungsten_einsteinium_magnetic_curium_einsteinium"
+    },
+    {
+      "source": "alloy_121.png",
+      "alloy_id": "synergy_spring_lead_lutetium_heat_resistant_tantalum_lutetium"
+    },
+    {
+      "source": "alloy_122.png",
+      "alloy_id": "synergy_chemical_resistant_lithium_promethium_structural_yttrium_promethium"
+    },
+    {
+      "source": "alloy_123.png",
+      "alloy_id": "synergy_chemical_resistant_lithium_promethium_wear_resistant_promethium_gadolinium"
+    },
+    {
+      "source": "alloy_124.png",
+      "alloy_id": "synergy_chemical_resistant_lithium_promethium_aerospace_promethium_dubnium"
+    },
+    {
+      "source": "alloy_125.png",
+      "alloy_id": "synergy_structural_magnesium_tellurium_lightweight_tellurium_terbium"
+    },
+    {
+      "source": "alloy_126.png",
+      "alloy_id": "synergy_structural_magnesium_tellurium_conductive_tellurium_francium"
+    },
+    {
+      "source": "alloy_127.png",
+      "alloy_id": "synergy_corrosion_resistant_platinum_ruthenium_heat_resistant_platinum_bohrium"
+    },
+    {
+      "source": "alloy_128.png",
+      "alloy_id": "synergy_corrosion_resistant_platinum_ruthenium_refractory_ruthenium_dysprosium"
+    },
+    {
+      "source": "alloy_129.png",
+      "alloy_id": "synergy_corrosion_resistant_platinum_ruthenium_wear_resistant_ruthenium_californium"
+    },
+    {
+      "source": "alloy_130.png",
+      "alloy_id": "synergy_heat_resistant_platinum_bohrium_refractory_berkelium_bohrium"
+    },
+    {
+      "source": "alloy_131.png",
+      "alloy_id": "synergy_heat_resistant_platinum_bohrium_wear_resistant_fermium_bohrium"
+    },
+    {
+      "source": "alloy_132.png",
+      "alloy_id": "synergy_lightweight_uranium_nobelium_corrosion_resistant_thorium_nobelium"
+    },
+    {
+      "source": "alloy_133.png",
+      "alloy_id": "synergy_lightweight_uranium_nobelium_precision_mendelevium_nobelium"
+    },
+    {
+      "source": "alloy_134.png",
+      "alloy_id": "synergy_conductive_iridium_protactinium_magnetic_holmium_protactinium"
+    },
+    {
+      "source": "alloy_135.png",
+      "alloy_id": "synergy_magnetic_osmium_gadolinium_wear_resistant_promethium_gadolinium"
+    },
+    {
+      "source": "alloy_136.png",
+      "alloy_id": "synergy_magnetic_osmium_gadolinium_corrosion_resistant_gadolinium_thulium"
+    },
+    {
+      "source": "alloy_137.png",
+      "alloy_id": "synergy_refractory_palladium_strontium_precision_strontium_cesium"
+    },
+    {
+      "source": "alloy_138.png",
+      "alloy_id": "synergy_refractory_palladium_strontium_spring_strontium_ytterbium"
+    },
+    {
+      "source": "alloy_139.png",
+      "alloy_id": "synergy_wear_resistant_vanadium_tantalum_corrosion_resistant_tantalum_antimony"
+    },
+    {
+      "source": "alloy_140.png",
+      "alloy_id": "synergy_wear_resistant_vanadium_tantalum_heat_resistant_tantalum_lutetium"
+    },
+    {
+      "source": "alloy_141.png",
+      "alloy_id": "synergy_aerospace_molybdenum_potassium_structural_hafnium_potassium"
+    },
+    {
+      "source": "alloy_142.png",
+      "alloy_id": "synergy_aerospace_molybdenum_potassium_structural_potassium_copper"
+    },
+    {
+      "source": "alloy_143.png",
+      "alloy_id": "synergy_precision_bismuth_americium_conductive_americium_rutherfordium"
+    },
+    {
+      "source": "alloy_144.png",
+      "alloy_id": "synergy_spring_scandium_holmium_magnetic_holmium_protactinium"
+    },
+    {
+      "source": "alloy_145.png",
+      "alloy_id": "synergy_spring_scandium_holmium_refractory_holmium_lawrencium"
+    },
+    {
+      "source": "alloy_146.png",
+      "alloy_id": "synergy_chemical_resistant_yttrium_lanthanum_structural_yttrium_promethium"
+    },
+    {
+      "source": "alloy_147.png",
+      "alloy_id": "synergy_chemical_resistant_yttrium_lanthanum_corrosion_resistant_lanthanum_neptunium"
+    },
+    {
+      "source": "alloy_148.png",
+      "alloy_id": "synergy_chemical_resistant_yttrium_lanthanum_heat_resistant_lanthanum_berkelium"
+    },
+    {
+      "source": "alloy_149.png",
+      "alloy_id": "synergy_structural_yttrium_promethium_wear_resistant_promethium_gadolinium"
+    },
+    {
+      "source": "alloy_150.png",
+      "alloy_id": "synergy_structural_yttrium_promethium_aerospace_promethium_dubnium"
+    },
+    {
+      "source": "alloy_151.png",
+      "alloy_id": "synergy_corrosion_resistant_zirconium_rhenium_heat_resistant_zirconium_indium"
+    },
+    {
+      "source": "alloy_152.png",
+      "alloy_id": "synergy_corrosion_resistant_zirconium_rhenium_lightweight_zirconium_gold"
+    },
+    {
+      "source": "alloy_153.png",
+      "alloy_id": "synergy_corrosion_resistant_zirconium_rhenium_lightweight_rhenium_barium"
+    },
+    {
+      "source": "alloy_154.png",
+      "alloy_id": "synergy_corrosion_resistant_zirconium_rhenium_conductive_rhenium_seaborgium"
+    },
+    {
+      "source": "alloy_155.png",
+      "alloy_id": "synergy_heat_resistant_zirconium_indium_lightweight_zirconium_gold"
+    },
+    {
+      "source": "alloy_156.png",
+      "alloy_id": "synergy_heat_resistant_zirconium_indium_wear_resistant_indium_thorium"
+    },
+    {
+      "source": "alloy_157.png",
+      "alloy_id": "synergy_heat_resistant_zirconium_indium_aerospace_indium_plutonium"
+    },
+    {
+      "source": "alloy_158.png",
+      "alloy_id": "synergy_lightweight_zirconium_gold_heat_resistant_dubnium_gold"
+    },
+    {
+      "source": "alloy_159.png",
+      "alloy_id": "synergy_conductive_niobium_fermium_magnetic_niobium_radium"
+    },
+    {
+      "source": "alloy_160.png",
+      "alloy_id": "synergy_conductive_niobium_fermium_precision_samarium_fermium"
+    },
+    {
+      "source": "alloy_161.png",
+      "alloy_id": "synergy_conductive_niobium_fermium_wear_resistant_fermium_bohrium"
+    },
+    {
+      "source": "alloy_162.png",
+      "alloy_id": "synergy_conductive_niobium_fermium_aerospace_fermium_manganese"
+    },
+    {
+      "source": "alloy_163.png",
+      "alloy_id": "synergy_magnetic_niobium_radium_lightweight_dysprosium_radium"
+    },
+    {
+      "source": "alloy_164.png",
+      "alloy_id": "synergy_refractory_ruthenium_dysprosium_wear_resistant_ruthenium_californium"
+    },
+    {
+      "source": "alloy_165.png",
+      "alloy_id": "synergy_refractory_ruthenium_dysprosium_wear_resistant_beryllium_dysprosium"
+    },
+    {
+      "source": "alloy_166.png",
+      "alloy_id": "synergy_refractory_ruthenium_dysprosium_lightweight_dysprosium_radium"
+    },
+    {
+      "source": "alloy_167.png",
+      "alloy_id": "synergy_refractory_ruthenium_dysprosium_conductive_dysprosium_hassium"
+    },
+    {
+      "source": "alloy_168.png",
+      "alloy_id": "synergy_wear_resistant_ruthenium_californium_refractory_neodymium_californium"
+    },
+    {
+      "source": "alloy_169.png",
+      "alloy_id": "synergy_aerospace_rhodium_antimony_precision_rhodium_ytterbium"
+    },
+    {
+      "source": "alloy_170.png",
+      "alloy_id": "synergy_aerospace_rhodium_antimony_spring_rhodium_polonium"
+    },
+    {
+      "source": "alloy_171.png",
+      "alloy_id": "synergy_aerospace_rhodium_antimony_corrosion_resistant_tantalum_antimony"
+    },
+    {
+      "source": "alloy_172.png",
+      "alloy_id": "synergy_aerospace_rhodium_antimony_corrosion_resistant_antimony_einsteinium"
+    },
+    {
+      "source": "alloy_173.png",
+      "alloy_id": "synergy_aerospace_rhodium_antimony_heat_resistant_antimony_iron"
+    },
+    {
+      "source": "alloy_174.png",
+      "alloy_id": "synergy_precision_rhodium_ytterbium_spring_rhodium_polonium"
+    },
+    {
+      "source": "alloy_175.png",
+      "alloy_id": "synergy_precision_rhodium_ytterbium_spring_strontium_ytterbium"
+    },
+    {
+      "source": "alloy_176.png",
+      "alloy_id": "synergy_precision_rhodium_ytterbium_precision_ytterbium_berkelium"
+    },
+    {
+      "source": "alloy_177.png",
+      "alloy_id": "synergy_spring_rhodium_polonium_lightweight_hassium_polonium"
+    },
+    {
+      "source": "alloy_178.png",
+      "alloy_id": "synergy_chemical_resistant_hafnium_neodymium_structural_hafnium_potassium"
+    },
+    {
+      "source": "alloy_179.png",
+      "alloy_id": "synergy_chemical_resistant_hafnium_neodymium_precision_thallium_neodymium"
+    },
+    {
+      "source": "alloy_180.png",
+      "alloy_id": "synergy_chemical_resistant_hafnium_neodymium_refractory_neodymium_californium"
+    },
+    {
+      "source": "alloy_181.png",
+      "alloy_id": "synergy_structural_hafnium_potassium_structural_potassium_copper"
+    },
+    {
+      "source": "alloy_182.png",
+      "alloy_id": "synergy_corrosion_resistant_tantalum_antimony_heat_resistant_tantalum_lutetium"
+    },
+    {
+      "source": "alloy_183.png",
+      "alloy_id": "synergy_corrosion_resistant_tantalum_antimony_corrosion_resistant_antimony_einsteinium"
+    },
+    {
+      "source": "alloy_184.png",
+      "alloy_id": "synergy_corrosion_resistant_tantalum_antimony_heat_resistant_antimony_iron"
+    },
+    {
+      "source": "alloy_185.png",
+      "alloy_id": "synergy_lightweight_rhenium_barium_conductive_rhenium_seaborgium"
+    },
+    {
+      "source": "alloy_186.png",
+      "alloy_id": "synergy_conductive_rhenium_seaborgium_corrosion_resistant_calcium_seaborgium"
+    },
+    {
+      "source": "alloy_187.png",
+      "alloy_id": "synergy_magnetic_gallium_mendelevium_refractory_gallium_dubnium"
+    },
+    {
+      "source": "alloy_188.png",
+      "alloy_id": "synergy_magnetic_gallium_mendelevium_precision_mendelevium_nobelium"
+    },
+    {
+      "source": "alloy_189.png",
+      "alloy_id": "synergy_refractory_gallium_dubnium_aerospace_promethium_dubnium"
+    },
+    {
+      "source": "alloy_190.png",
+      "alloy_id": "synergy_refractory_gallium_dubnium_heat_resistant_dubnium_gold"
+    },
+    {
+      "source": "alloy_191.png",
+      "alloy_id": "synergy_wear_resistant_indium_thorium_aerospace_indium_plutonium"
+    },
+    {
+      "source": "alloy_192.png",
+      "alloy_id": "synergy_wear_resistant_indium_thorium_structural_thorium_curium"
+    },
+    {
+      "source": "alloy_193.png",
+      "alloy_id": "synergy_wear_resistant_indium_thorium_corrosion_resistant_thorium_nobelium"
+    },
+    {
+      "source": "alloy_194.png",
+      "alloy_id": "synergy_aerospace_indium_plutonium_magnetic_selenium_plutonium"
+    },
+    {
+      "source": "alloy_195.png",
+      "alloy_id": "synergy_aerospace_indium_plutonium_lightweight_plutonium_calcium"
+    },
+    {
+      "source": "alloy_196.png",
+      "alloy_id": "synergy_precision_thallium_neodymium_spring_thallium_europium"
+    },
+    {
+      "source": "alloy_197.png",
+      "alloy_id": "synergy_precision_thallium_neodymium_refractory_neodymium_californium"
+    },
+    {
+      "source": "alloy_198.png",
+      "alloy_id": "synergy_spring_thallium_europium_chemical_resistant_europium_actinium"
+    },
+    {
+      "source": "alloy_199.png",
+      "alloy_id": "synergy_spring_thallium_europium_structural_europium_lawrencium"
+    },
+    {
+      "source": "alloy_200.png",
+      "alloy_id": "synergy_chemical_resistant_germanium_beryllium_structural_germanium_copper"
+    },
+    {
+      "source": "alloy_201.png",
+      "alloy_id": "synergy_chemical_resistant_germanium_beryllium_wear_resistant_beryllium_dysprosium"
+    },
+    {
+      "source": "alloy_202.png",
+      "alloy_id": "synergy_chemical_resistant_germanium_beryllium_aerospace_beryllium_francium"
+    },
+    {
+      "source": "alloy_203.png",
+      "alloy_id": "synergy_structural_germanium_copper_structural_potassium_copper"
+    },
+    {
+      "source": "alloy_204.png",
+      "alloy_id": "synergy_corrosion_resistant_antimony_einsteinium_heat_resistant_antimony_iron"
+    },
+    {
+      "source": "alloy_205.png",
+      "alloy_id": "synergy_corrosion_resistant_antimony_einsteinium_magnetic_curium_einsteinium"
+    },
+    {
+      "source": "alloy_206.png",
+      "alloy_id": "synergy_heat_resistant_antimony_iron_magnetic_praseodymium_iron"
+    },
+    {
+      "source": "alloy_207.png",
+      "alloy_id": "synergy_lightweight_tellurium_terbium_conductive_tellurium_francium"
+    },
+    {
+      "source": "alloy_208.png",
+      "alloy_id": "synergy_lightweight_tellurium_terbium_heat_resistant_terbium_boron"
+    },
+    {
+      "source": "alloy_209.png",
+      "alloy_id": "synergy_conductive_tellurium_francium_aerospace_beryllium_francium"
+    },
+    {
+      "source": "alloy_210.png",
+      "alloy_id": "synergy_conductive_tellurium_francium_chemical_resistant_francium_sodium"
+    },
+    {
+      "source": "alloy_211.png",
+      "alloy_id": "synergy_magnetic_selenium_plutonium_refractory_selenium_rubidium"
+    },
+    {
+      "source": "alloy_212.png",
+      "alloy_id": "synergy_magnetic_selenium_plutonium_lightweight_plutonium_calcium"
+    },
+    {
+      "source": "alloy_213.png",
+      "alloy_id": "synergy_wear_resistant_beryllium_dysprosium_aerospace_beryllium_francium"
+    },
+    {
+      "source": "alloy_214.png",
+      "alloy_id": "synergy_wear_resistant_beryllium_dysprosium_lightweight_dysprosium_radium"
+    },
+    {
+      "source": "alloy_215.png",
+      "alloy_id": "synergy_wear_resistant_beryllium_dysprosium_conductive_dysprosium_hassium"
+    },
+    {
+      "source": "alloy_216.png",
+      "alloy_id": "synergy_aerospace_beryllium_francium_chemical_resistant_francium_sodium"
+    },
+    {
+      "source": "alloy_217.png",
+      "alloy_id": "synergy_precision_strontium_cesium_spring_strontium_ytterbium"
+    },
+    {
+      "source": "alloy_218.png",
+      "alloy_id": "synergy_precision_strontium_cesium_chemical_resistant_cesium_calcium"
+    },
+    {
+      "source": "alloy_219.png",
+      "alloy_id": "synergy_precision_strontium_cesium_structural_cesium_rutherfordium"
+    },
+    {
+      "source": "alloy_220.png",
+      "alloy_id": "synergy_spring_strontium_ytterbium_precision_ytterbium_berkelium"
+    },
+    {
+      "source": "alloy_221.png",
+      "alloy_id": "synergy_chemical_resistant_cesium_calcium_structural_cesium_rutherfordium"
+    },
+    {
+      "source": "alloy_222.png",
+      "alloy_id": "synergy_chemical_resistant_cesium_calcium_lightweight_plutonium_calcium"
+    },
+    {
+      "source": "alloy_223.png",
+      "alloy_id": "synergy_chemical_resistant_cesium_calcium_corrosion_resistant_calcium_seaborgium"
+    },
+    {
+      "source": "alloy_224.png",
+      "alloy_id": "synergy_structural_cesium_rutherfordium_conductive_americium_rutherfordium"
+    },
+    {
+      "source": "alloy_225.png",
+      "alloy_id": "synergy_corrosion_resistant_lanthanum_neptunium_heat_resistant_lanthanum_berkelium"
+    },
+    {
+      "source": "alloy_226.png",
+      "alloy_id": "synergy_corrosion_resistant_lanthanum_neptunium_wear_resistant_erbium_neptunium"
+    },
+    {
+      "source": "alloy_227.png",
+      "alloy_id": "synergy_corrosion_resistant_lanthanum_neptunium_heat_resistant_neptunium_silicon"
+    },
+    {
+      "source": "alloy_228.png",
+      "alloy_id": "synergy_heat_resistant_lanthanum_berkelium_precision_ytterbium_berkelium"
+    },
+    {
+      "source": "alloy_229.png",
+      "alloy_id": "synergy_heat_resistant_lanthanum_berkelium_refractory_berkelium_bohrium"
+    },
+    {
+      "source": "alloy_230.png",
+      "alloy_id": "synergy_lightweight_cerium_praseodymium_conductive_cerium_thulium"
+    },
+    {
+      "source": "alloy_231.png",
+      "alloy_id": "synergy_lightweight_cerium_praseodymium_magnetic_praseodymium_iron"
+    },
+    {
+      "source": "alloy_232.png",
+      "alloy_id": "synergy_conductive_cerium_thulium_corrosion_resistant_gadolinium_thulium"
+    },
+    {
+      "source": "alloy_233.png",
+      "alloy_id": "synergy_conductive_cerium_thulium_aerospace_thulium_hassium"
+    },
+    {
+      "source": "alloy_234.png",
+      "alloy_id": "synergy_wear_resistant_promethium_gadolinium_aerospace_promethium_dubnium"
+    },
+    {
+      "source": "alloy_235.png",
+      "alloy_id": "synergy_wear_resistant_promethium_gadolinium_corrosion_resistant_gadolinium_thulium"
+    },
+    {
+      "source": "alloy_236.png",
+      "alloy_id": "synergy_aerospace_promethium_dubnium_heat_resistant_dubnium_gold"
+    },
+    {
+      "source": "alloy_237.png",
+      "alloy_id": "synergy_precision_samarium_fermium_spring_samarium_cadmium"
+    },
+    {
+      "source": "alloy_238.png",
+      "alloy_id": "synergy_precision_samarium_fermium_wear_resistant_fermium_bohrium"
+    },
+    {
+      "source": "alloy_239.png",
+      "alloy_id": "synergy_precision_samarium_fermium_aerospace_fermium_manganese"
+    },
+    {
+      "source": "alloy_240.png",
+      "alloy_id": "synergy_chemical_resistant_europium_actinium_structural_europium_lawrencium"
+    },
+    {
+      "source": "alloy_241.png",
+      "alloy_id": "synergy_chemical_resistant_europium_actinium_spring_actinium_sodium"
+    },
+    {
+      "source": "alloy_242.png",
+      "alloy_id": "synergy_chemical_resistant_europium_actinium_chemical_resistant_actinium_mercury"
+    },
+    {
+      "source": "alloy_243.png",
+      "alloy_id": "synergy_structural_europium_lawrencium_refractory_holmium_lawrencium"
+    },
+    {
+      "source": "alloy_244.png",
+      "alloy_id": "synergy_structural_europium_lawrencium_spring_lawrencium_arsenic"
+    },
+    {
+      "source": "alloy_245.png",
+      "alloy_id": "synergy_corrosion_resistant_gadolinium_thulium_aerospace_thulium_hassium"
+    },
+    {
+      "source": "alloy_246.png",
+      "alloy_id": "synergy_lightweight_dysprosium_radium_conductive_dysprosium_hassium"
+    },
+    {
+      "source": "alloy_247.png",
+      "alloy_id": "synergy_conductive_dysprosium_hassium_aerospace_thulium_hassium"
+    },
+    {
+      "source": "alloy_248.png",
+      "alloy_id": "synergy_conductive_dysprosium_hassium_lightweight_hassium_polonium"
+    },
+    {
+      "source": "alloy_249.png",
+      "alloy_id": "synergy_magnetic_holmium_protactinium_refractory_holmium_lawrencium"
+    },
+    {
+      "source": "alloy_250.png",
+      "alloy_id": "synergy_refractory_holmium_lawrencium_spring_lawrencium_arsenic"
+    }
+  ]
+}
