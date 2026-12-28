@@ -495,7 +495,7 @@ class ArconPressTests(unittest.TestCase):
         save = entity[entity.index("@Override protected void saveAdditional(CompoundTag tag)"):
                       entity.index("@Override public void load(CompoundTag tag)")]
         self.assertIn("if (slot < INPUT_SLOTS) invalidateRecipeCache()", handler)
-        self.assertNotIn("invalidateRecipeCache()", handler.split("if (slot < INPUT_SLOTS)", 1)[-1].split("setChanged()", 1)[0].replace("invalidateRecipeCache()", ""))
+        self.assertEqual(handler.count("invalidateRecipeCache()"), 1)
         self.assertIn("invalidateRecipeCache()", load)
         self.assertNotIn("cachedRecipe", save)
         self.assertNotIn("cachedConsumptionPlan", save)
