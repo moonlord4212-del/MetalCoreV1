@@ -139,7 +139,7 @@ def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(),
     )
 
 
-def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
+def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, known_alloy_compositions=(), world_definitions=None):
     """Validate all records/references and return stable, sorted descriptors."""
     if not isinstance(payload, dict):
         _fail(source, "root must be an object")
