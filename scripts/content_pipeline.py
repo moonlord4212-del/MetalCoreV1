@@ -227,6 +227,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _fail(where, f"unsupported recipe type {record['type']!r}")
                 if not isinstance(record["ingredients"], list) or not record["ingredients"]:
                     _fail(where, "ingredients must be a non-empty array")
+                if record["type"] == "press" and len(record["ingredients"]) > 9:
+                    _fail(where, "press recipes support at most 9 ingredient entries in the current Forge serializer")
                 for ingredient in record["ingredients"]:
                     _resource_id(ingredient, where, "ingredient")
                 _resource_id(record["output"], where, "output")
