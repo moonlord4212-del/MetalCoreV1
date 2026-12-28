@@ -67,10 +67,14 @@ def canonical_composition(composition):
     return tuple(sorted((kind, ident, parts // divisor) for kind, ident, parts in entries))
 
 
+def _stable_alloy_id_from_canonical(composition):
+    encoded = json.dumps(composition, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    return "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
+
+
 def stable_alloy_id(composition):
     """Stable composition-derived alloy ID, independent of order, ratio scaling and names."""
-    encoded = json.dumps(canonical_composition(composition), ensure_ascii=True, separators=(",", ":")).encode("utf-8")
-    return "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
+    return _stable_alloy_id_from_canonical(canonical_composition(composition))
 
 
 def _positive_number(value, where, field):
@@ -139,6 +143,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     known_names = known_material_names or {}
     known_colors = known_material_colors or {}
     local_by_id = {}
+    canonical_by_id = {}
     for index, record in enumerate(materials):
         where = f"materials[{index}]"
         fields = {
@@ -153,10 +158,12 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         if not isinstance(kind, str) or kind not in {"metal", "alloy"}:
             _fail(where, "kind must be metal or alloy")
         composition = record["composition"]
+        normalized_composition = None
         ident = record["id"]
         if ident is None and kind == "alloy" and isinstance(composition, list):
             try:
-                ident = stable_alloy_id(composition)
+                normalized_composition = canonical_composition(composition)
+                ident = _stable_alloy_id_from_canonical(normalized_composition)
             except (KeyError, TypeError, ValueError) as exc:
                 _fail(where, "cannot derive alloy ID from malformed composition")
         if not isinstance(ident, str) or not STABLE_ID.fullmatch(ident):
@@ -277,6 +284,9 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         normalized_record = dict(record)
         normalized_record["id"] = ident
         if kind == "alloy":
+            if normalized_composition is None:
+                normalized_composition = canonical_composition(composition)
+            canonical_by_id[ident] = normalized_composition
             normalized_record["composition"] = [
                 {"kind": component_kind, "id": component_id, "parts": parts}
                 for component_kind, component_id, parts in normalized_composition
@@ -296,42 +306,49 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 _fail(ident, f"unknown alloy component {component['id']!r}")
     composition_keys = {canonical_composition(composition) for composition in known_alloy_compositions}
     alloy_dependencies = {}
-    dependents = {ident: set() for ident in local_alloys}
+    dependents = {}
+    has_local_dependencies = False
     for ident, record in local_by_id.items():
         if record["kind"] == "alloy":
             dependencies = {
                 component["id"] for component in record["composition"]
                 if component["kind"] == "alloy" and component["id"] in local_alloys
             }
-            alloy_dependencies[ident] = set(dependencies)
-            for dependency in dependencies:
-                dependents[dependency].add(ident)
+            if dependencies:
+                has_local_dependencies = True
+                alloy_dependencies[ident] = dependencies
+                for dependency in dependencies:
+                    dependents.setdefault(dependency, set()).add(ident)
 
-    # Kahn's algorithm avoids Python recursion limits for deep alloy-on-alloy chains.
-    remaining_dependencies = {ident: set(values) for ident, values in alloy_dependencies.items()}
-    ready = [ident for ident, dependencies in remaining_dependencies.items() if not dependencies]
-    heapq.heapify(ready)
-    resolution_order = []
-    while ready:
-        dependency = heapq.heappop(ready)
-        resolution_order.append(dependency)
-        for parent in sorted(dependents[dependency]):
-            remaining_dependencies[parent].remove(dependency)
-            if not remaining_dependencies[parent]:
-                heapq.heappush(ready, parent)
-    if len(resolution_order) != len(local_alloys):
-        cyclic_ids = sorted(ident for ident, dependencies in remaining_dependencies.items() if dependencies)
-        _fail(cyclic_ids[0], "cyclic alloy composition dependency")
+    # Independent alloys are already fully resolvable; avoid building a heap for this common case.
+    # Kahn's algorithm remains in place for nested alloy chains and avoids recursion limits.
+    if not has_local_dependencies:
+        resolution_order = sorted(local_alloys)
+    else:
+        remaining_dependencies = {
+            ident: set(alloy_dependencies.get(ident, ())) for ident in local_alloys
+        }
+        ready = [ident for ident, dependencies in remaining_dependencies.items() if not dependencies]
+        heapq.heapify(ready)
+        resolution_order = []
+        while ready:
+            dependency = heapq.heappop(ready)
+            resolution_order.append(dependency)
+            for parent in sorted(dependents.get(dependency, ())):
+                remaining_dependencies[parent].remove(dependency)
+                if not remaining_dependencies[parent]:
+                    heapq.heappush(ready, parent)
+        if len(resolution_order) != len(local_alloys):
+            cyclic_ids = sorted(ident for ident, dependencies in remaining_dependencies.items() if dependencies)
+            _fail(cyclic_ids[0], "cyclic alloy composition dependency")
 
     for ident in resolution_order:
         record = local_by_id[ident]
         need_names = record["ru"] is None
         need_color = record["color"] is None
         component_names, component_colors = [], []
-        ordered_components = sorted(
-            record["composition"],
-            key=lambda component: (component["kind"], component["id"], component["parts"]),
-        )
+        # Composition was canonicalized once during intake, so this order is already stable.
+        ordered_components = record["composition"]
         for component in ordered_components:
             component_id = component["id"]
             component_kind = component["kind"]
@@ -373,7 +390,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
             continue
-        key = canonical_composition(record["composition"])
+        key = canonical_by_id[ident]
         if key in composition_keys:
             _fail(ident, "duplicate alloy composition")
         composition_keys.add(key)
@@ -447,9 +464,10 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         if "storage_block_conversion" in record["recipes"]:
             base_item = primary_item
             block = "metalcore:" + ident + "_block"
-            recipes.append(_recipe(ident, "items_to_block", "shaped", [base_item], block, 1,
+            primary_suffix = "ingots" if record["kind"] == "metal" else "alloys"
+            recipes.append(_recipe(ident, primary_suffix + "_to_block", "shaped", [base_item], block, 1,
                 ["III", "III", "III"], {"I": base_item}))
-            recipes.append(_recipe(ident, "block_to_items", "shapeless", [block], base_item, 9))
+            recipes.append(_recipe(ident, "block_to_" + primary_suffix, "shapeless", [block], base_item, 9))
         if "dust" in record["recipes"]:
             recipes.append(_recipe(ident, "dust", "shapeless",
                 [primary_item], "metalcore:" + ident + "_dust"))
