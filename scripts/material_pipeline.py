@@ -338,13 +338,13 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             if component["kind"] == "metal":
                 if component["id"] not in known_metals and component["id"] not in local_metals:
                     _fail(ident, f"unknown metal component {component['id']!r}")
-                if component["id"] in local_by_id and "plate" not in local_by_id[component["id"]]["forms"]:
-                    _fail(ident, f"metal component {component['id']!r} has no plate form")
+                if "alloy" in record["recipes"] and component["id"] in local_by_id and "plate" not in local_by_id[component["id"]]["forms"]:
+                    _fail(ident, f"metal component {component['id']!r} has no plate form required by the alloy recipe")
             else:
                 if component["id"] not in known_alloys and component["id"] not in local_alloys:
                     _fail(ident, f"unknown alloy component {component['id']!r}")
-                if component["id"] in local_by_id and "alloy_plate" not in local_by_id[component["id"]]["forms"]:
-                    _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form")
+                if "alloy" in record["recipes"] and component["id"] in local_by_id and "alloy_plate" not in local_by_id[component["id"]]["forms"]:
+                    _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form required by the alloy recipe")
 
     items, blocks, recipes, worldgen = [], [], [], []
     for ident in sorted(local_by_id):
