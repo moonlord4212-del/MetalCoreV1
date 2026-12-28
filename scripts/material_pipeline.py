@@ -366,5 +366,5 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         if "alloy_plate" in forms:
             recipes.append(_recipe(ident, "alloy_plate", "press",
                 ["metalcore:" + ident + "_alloy"], "metalcore:" + ident + "_alloy_plate"))
-    return {"items": items, "blocks": blocks, "recipes": recipes, "worldgen": worldgen,
-            "materials": [local_by_id[key] for key in sorted(local_by_id)]}
+    return {"items": items, "blocks": blocks, "recipes": recipes, "assets": [],
+            "worldgen": worldgen, "materials": [local_by_id[key] for key in sorted(local_by_id)]}
