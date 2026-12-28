@@ -29,6 +29,42 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
 {
   "schema_version": 1,
   "catalogue": "content",
+  "materials": [
+    {
+      "id": "testium",
+      "kind": "metal",
+      "ru": "Тестиум",
+      "en": "Testium",
+      "color": "#91A7B8",
+      "forms": ["ore", "raw_chunk", "ingot", "nugget", "storage_block", "dust", "plate"],
+      "composition": null,
+      "ore": {
+        "world": "overworld",
+        "attempts": 6,
+        "rarity": 2,
+        "tool_tier": "stone",
+        "hardness": 3.0,
+        "resistance": 3.0
+      },
+      "plate_input_count": 6,
+      "component_plate_count": 3
+    },
+    {
+      "id": "test_alloy",
+      "kind": "alloy",
+      "ru": "Тестовый сплав",
+      "en": "Test Alloy",
+      "color": "#A0B0C0",
+      "forms": ["alloy", "alloy_plate"],
+      "composition": [
+        {"kind": "metal", "id": "tin", "parts": 2},
+        {"kind": "metal", "id": "zinc", "parts": 1}
+      ],
+      "ore": null,
+      "plate_input_count": 6,
+      "component_plate_count": 3
+    }
+  ],
   "items": [
     {
       "id": "test_widget",
@@ -111,6 +147,18 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
 ```
 
 All top-level arrays are required, even when empty. Unknown/missing fields fail closed.
+
+## High-level material records
+
+The `materials` array is the high-level entry point for production chains. The agent should create one material record rather than manually writing every generated item, block and recipe.
+
+Supported forms are `ore`, `raw_chunk`, `ingot`, `nugget`, `storage_block`, `dust`, `plate`, `alloy` and `alloy_plate`. Forms are explicit and optional. Dependencies are validated: for example, ore requires a raw chunk and ingot; nuggets, dust, storage blocks and plates require an ingot; an alloy plate requires an alloy.
+
+A metal record has `kind: "metal"` and `composition: null`. An alloy record has `kind: "alloy"`, a stable ID and at least two composition components. Each component has `kind` (`metal` or `alloy`), a referenced ID and positive integer `parts`. New alloy press recipes use the component plate form and multiply `component_plate_count` by each component's `parts`. Alloy-to-alloy references are checked for missing plates and dependency cycles.
+
+The material processor creates the forms, RU/EN names, model descriptors, pixel textures, smelting/blasting recipes, nugget/block conversions, press recipes, ore loot tables and optional world generation. Ore records include world, attempts, rarity, tool tier, hardness and resistance. The processor's generated descriptors then pass through the same shared ID/reference validator and Forge registration pipeline as hand-authored items and blocks.
+
+The seven-thousand-alloy stress test exercises the same high-level material processor. It is a build-time data expansion test; it does not attempt to load 7,000 new objects into a running Minecraft registry during the test.
 
 ## Models and textures
 
