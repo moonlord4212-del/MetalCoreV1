@@ -18,7 +18,8 @@ VALID_TABS = {
 }
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
 STABLE_ID = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
-ROOT_FIELDS = {"schema_version", "catalogue", "materials", "items", "blocks", "recipes", "assets"}
+ROOT_REQUIRED_FIELDS = {"schema_version", "catalogue", "items", "blocks", "recipes", "assets"}
+ROOT_OPTIONAL_FIELDS = {"materials"}
 ITEM_FIELDS = {"id", "registry_id", "ru", "en", "creative_tab", "model"}
 BLOCK_FIELDS = {
     "id", "registry_id", "ru", "en", "creative_tab",
@@ -109,7 +110,7 @@ def unregister_content_processor(name):
 
 def _material_processor(payload, context):
     return material_pipeline.expand_materials(
-        payload["materials"],
+        payload.get("materials", []),
         known_metal_ids=context["known_metal_ids"],
         known_alloy_ids=context["known_alloy_ids"],
         known_item_ids=context["known_item_ids"],
@@ -143,8 +144,12 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
     """Validate all records/references and return stable, sorted descriptors."""
     if not isinstance(payload, dict):
         _fail(source, "root must be an object")
-    if set(payload) != ROOT_FIELDS:
-        _fail(source, f"unknown root fields={sorted(set(payload) - ROOT_FIELDS)}, missing root fields={sorted(ROOT_FIELDS - set(payload))}")
+    unknown_root_fields = set(payload) - ROOT_REQUIRED_FIELDS - ROOT_OPTIONAL_FIELDS
+    missing_root_fields = ROOT_REQUIRED_FIELDS - set(payload)
+    if unknown_root_fields or missing_root_fields:
+        _fail(source, f"unknown root fields={sorted(unknown_root_fields)}, missing root fields={sorted(missing_root_fields)}")
+    if "materials" in payload and not isinstance(payload["materials"], list):
+        _fail(source, "materials must be an array")
     if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
         _fail(source, "schema_version must be integer 1")
     if payload["catalogue"] != "content":
