@@ -149,6 +149,29 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             content_pipeline.unregister_content_processor("test_processor")
         self.assertIn("metalcore:processor_item", {item["registry_id"] for item in result["items"]})
 
+    def test_registered_processor_worldgen_must_resolve_block_and_drop_ids(self):
+        def broken_worldgen_processor(payload, context):
+            return {
+                "items": [], "blocks": [], "recipes": [], "assets": [], "materials": [],
+                "worldgen": [{
+                    "id": "missing_ore",
+                    "block_id": "metalcore:missing_ore",
+                    "drop_id": "metalcore:missing_chunk",
+                    "world": "overworld",
+                    "attempts": 1,
+                    "rarity": 1,
+                    "tool_tier": "stone",
+                    "hardness": 3.0,
+                    "resistance": 3.0,
+                }],
+            }
+        content_pipeline.register_content_processor("broken_worldgen_test", broken_worldgen_processor)
+        try:
+            with self.assertRaisesRegex(ValueError, "unknown ore block reference"):
+                content_pipeline.compile_content_catalogue(document())
+        finally:
+            content_pipeline.unregister_content_processor("broken_worldgen_test")
+
     def test_rejects_repository_path_traversal_in_assets(self):
         payload = document()
         payload["assets"][0]["source"] = "../outside.png"
