@@ -53,6 +53,12 @@ class AlloyTextureSourceCatalogueTests(unittest.TestCase):
         unknown_root = self._valid_payload()
         unknown_root["extra"] = True
         cases.append(unknown_root)
+        missing_root = self._valid_payload()
+        missing_root.pop("archive_sha256")
+        cases.append(missing_root)
+        boolean_version = self._valid_payload()
+        boolean_version["schema_version"] = True
+        cases.append(boolean_version)
         for payload in cases:
             with self.subTest(payload=payload.get("catalogue")):
                 with self.assertRaises(ValueError):
@@ -69,7 +75,11 @@ class AlloyTextureSourceCatalogueTests(unittest.TestCase):
         duplicate["entries"][1]["source"] = duplicate["entries"][0]["source"]
         malformed = self._valid_payload()
         malformed["entries"][0]["source"] = "alloy_000.png"
-        for payload in (duplicate, malformed):
+        unknown_entry_field = self._valid_payload()
+        unknown_entry_field["entries"][0]["extra"] = True
+        missing_entry_field = self._valid_payload()
+        missing_entry_field["entries"][0].pop("alloy_id")
+        for payload in (duplicate, malformed, unknown_entry_field, missing_entry_field):
             with self.subTest(first=payload["entries"][0]["source"]):
                 with self.assertRaises(ValueError):
                     self._load_payload(payload)
