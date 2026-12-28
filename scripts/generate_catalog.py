@@ -836,11 +836,14 @@ def gen_generic_content_resources(data):
         write_json(tag_path,tag)
     pickaxe_values=["metalcore:"+block["registry_id"].split(":",1)[1] for block in content["blocks"]]
     append_tag(Path("data/minecraft/tags/blocks/mineable/pickaxe.json"),pickaxe_values)
-    for tier in ("wood","stone","iron","diamond","netherite"):
+    for tier in ("stone","iron","diamond"):
         tier_values=["metalcore:"+block["registry_id"].split(":",1)[1]
-                     for block in content["blocks"] if block["tool_tier"]==tier]
+                     for block in content["blocks"]
+                     if block["tool_tier"]==tier or (tier=="diamond" and block["tool_tier"]=="netherite")]
         if tier_values:
             append_tag(Path(f"data/minecraft/tags/blocks/needs_{tier}_tool.json"),tier_values)
+    # Vanilla has no needs_wood_tool or needs_netherite_tool block tags:
+    # wood-tier blocks need no minimum-tier tag; netherite maps to diamond.
     for ore in content.get("worldgen",[]):
         biome,host,y_min,y_max=WORLD[ore["world"]]
         ore_data={
