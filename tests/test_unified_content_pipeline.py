@@ -432,6 +432,12 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(alloy_recipe["ingredients"].count("metalcore:zinc_plate"), 3)
         self.assertEqual(plate_recipe["ingredients"], ["metalcore:test_alloy_alloy"])
 
+    def test_stable_alloy_id_rejects_malformed_component_shapes(self):
+        with self.assertRaisesRegex(ValueError, "must contain kind, id and parts"):
+            material_pipeline.stable_alloy_id([["metal"]])
+        with self.assertRaisesRegex(ValueError, "kind must be metal or alloy"):
+            material_pipeline.stable_alloy_id([{"kind": [], "id": "tin", "parts": 1}])
+
     def test_alloy_id_name_and_color_are_derived_from_composition(self):
         payload = document()
         payload["materials"] = [{
