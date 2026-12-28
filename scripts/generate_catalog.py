@@ -692,6 +692,15 @@ def gen_resources(data):
 
 def gen_generic_content_resources(data):
     content=data["content"]
+    generated_texture_resources=set()
+    for material in content["materials"]:
+        ident=material["id"]
+        forms=set(material["forms"])
+        if "ore" in forms: generated_texture_resources.add("block/"+ident+"_ore")
+        if "raw_chunk" in forms: generated_texture_resources.add("item/raw_"+ident+"_chunk")
+        for form in ("ingot","nugget","dust","plate","alloy","alloy_plate"):
+            if form in forms: generated_texture_resources.add("item/"+ident+"_"+form)
+        if "storage_block" in forms: generated_texture_resources.add("block/"+ident+"_block")
     en_path=OUT/"assets/metalcore/lang/en_us.json"
     ru_path=OUT/"assets/metalcore/lang/ru_ru.json"
     en=json.loads(en_path.read_text(encoding="utf-8"))
@@ -765,6 +774,10 @@ def gen_generic_content_resources(data):
             destination=OUT/f"assets/metalcore/models/block/{model_path}.json"
         else:
             destination=OUT/f"assets/metalcore/textures/{resource_path}.png"
+        if destination.exists():
+            resource_path=asset["resource"].split(":",1)[1]
+            if asset["role"]!="texture" or resource_path not in generated_texture_resources:
+                raise ValueError("content asset destination collides with existing Arcon resource: "+asset["resource"])
         destination.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source,destination)
         if asset["format"]=="json":
