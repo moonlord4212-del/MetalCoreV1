@@ -324,7 +324,9 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "plate_input_count": 6,
             "component_plate_count": 3,
         }]
-        legacy_compositions = [(("metal", "tin", 2), ("metal", "zinc", 1))]
+        legacy_compositions = [(("metal", "tin", 2), ("metal", "zinc", 1))] 
+        payload["materials"][0]["composition"][0]["parts"] = 4
+        payload["materials"][0]["composition"][1]["parts"] = 2
         with self.assertRaisesRegex(ValueError, "duplicate alloy composition"):
             content_pipeline.compile_content_catalogue(
                 payload, known_metal_ids={"tin", "zinc"},
