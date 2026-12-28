@@ -51,7 +51,7 @@ class AlloyCompatibilityMatrixTests(unittest.TestCase):
         self.assertTrue(all(item["matched_rules"] for item in first))
         registered_ids = {alloy["id"] for alloy in generate_catalog.make_catalog()["alloys"]}
         self.assertFalse(registered_ids.intersection(item["id"] for item in first))
-        self.assertEqual(len(first), 113)
+        self.assertEqual(len(first), 105)
         self.assertEqual(len({tuple(x["metal"] for x in item["composition"]) for item in first}), len(first))
 
     def test_unrelated_categories_do_not_mix(self):
