@@ -536,6 +536,25 @@ class GenericContentGenerationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate_catalog.validate_minecraft_model(model, "invalid_resources.json")
 
+    def test_validates_imported_model_overrides(self):
+        valid_model = {
+            "parent": "minecraft:item/generated",
+            "overrides": [{
+                "predicate": {"minecraft:custom_model_data": 1},
+                "model": "minecraft:item/stone",
+            }],
+        }
+        generate_catalog.validate_minecraft_model(valid_model, "valid_overrides.json")
+
+        invalid_models = [
+            {"parent": "minecraft:item/generated", "overrides": [{"predicate": [], "model": "minecraft:item/stone"}]},
+            {"parent": "minecraft:item/generated", "overrides": [{"predicate": {"minecraft:pulling": True}, "model": "minecraft:item/stone"}]},
+            {"parent": "minecraft:item/generated", "overrides": [{"predicate": {}, "model": ""}]},
+        ]
+        for model in invalid_models:
+            with self.assertRaisesRegex(ValueError, "override"):
+                generate_catalog.validate_minecraft_model(model, "invalid_overrides.json")
+
     def test_validates_imported_model_display_transforms(self):
         valid_model = {
             "parent": "minecraft:item/generated",
