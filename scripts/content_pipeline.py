@@ -54,6 +54,9 @@ def _resource_id(value, where, field):
     _nonempty_string(value, where, field)
     if not RESOURCE_ID.fullmatch(value):
         _fail(where, f"{field} must be a namespaced resource location")
+    namespace, path = value.split(":", 1)
+    if path.startswith("/") or path.endswith("/") or "//" in path or any(part in {".", ".."} for part in path.split("/")):
+        _fail(where, f"{field} contains an invalid path segment")
     return value
 
 
@@ -150,10 +153,14 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                     _fail(where, "count must be a positive integer")
                 if record["type"] == "shaped":
                     pattern, key = record["pattern"], record["key"]
-                    if not isinstance(pattern, list) or not pattern or any(not isinstance(row, str) or not row for row in pattern):
-                        _fail(where, "shaped pattern must be a non-empty array of non-empty rows")
+                    if (not isinstance(pattern, list) or not 1 <= len(pattern) <= 3
+                            or any(not isinstance(row, str) or not 1 <= len(row) <= 3 for row in pattern)
+                            or len({len(row) for row in pattern}) != 1):
+                        _fail(where, "shaped pattern must be a rectangular 1-to-3 by 1-to-3 grid")
                     if not isinstance(key, dict) or not key:
                         _fail(where, "shaped key must be a non-empty object")
+                    if any(not isinstance(symbol, str) or len(symbol) != 1 or symbol == " " for symbol in key):
+                        _fail(where, "shaped key symbols must be single non-space characters")
                     symbols = {char for row in pattern for char in row if char != " "}
                     if symbols != set(key):
                         _fail(where, "shaped key symbols must exactly match the pattern")
@@ -183,13 +190,13 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                 if record["scale"] is not None:
                     scale = record["scale"]
                     if not isinstance(scale, list) or len(scale) != 3 or any(
-                        isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0 for value in scale
+                        isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0 for value in scale
                     ):
                         _fail(where, "scale must be three positive numbers or null")
                 if record["pivot"] is not None:
                     pivot = record["pivot"]
                     if not isinstance(pivot, list) or len(pivot) != 3 or any(
-                        isinstance(value, bool) or not isinstance(value, (int, float)) for value in pivot
+                        isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) for value in pivot
                     ):
                         _fail(where, "pivot must be three numbers or null")
             normalized.append(dict(record))
