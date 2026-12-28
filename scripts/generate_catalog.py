@@ -900,20 +900,56 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
         converted["faces"]=converted_faces
         rotation=element.get("rotation")
         if rotation is not None:
-            if not isinstance(rotation,dict) or not isinstance(rotation.get("axis"),str) or rotation.get("axis") not in {"x","y","z"}:
-                raise ValueError("Blockbench "+where+" has an invalid element rotation")
-            angle=rotation.get("angle")
-            if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
-                raise ValueError("Blockbench "+where+" rotation angle must be finite")
-            converted["rotation"]={
-                "origin":transform_vector(vector(rotation.get("origin"),"rotation.origin")),
-                "axis":rotation["axis"],
-                "angle":angle,
-            }
-            if "rescale" in rotation:
-                if type(rotation["rescale"]) is not bool:
-                    raise ValueError("Blockbench "+where+" rotation rescale must be boolean")
-                converted["rotation"]["rescale"]=rotation["rescale"]
+            if isinstance(rotation,list):
+                angles=vector(rotation,"rotation")
+                active_axes=[axis for axis,angle in zip(("x","y","z"),angles) if abs(angle)>1e-6]
+                if len(active_axes)>1:
+                    raise ValueError("Blockbench "+where+" multi-axis element rotation is not supported by Minecraft 1.20.1 models")
+                if active_axes:
+                    axis=active_axes[0]
+                    declared_axis=element.get("rotation_axis")
+                    if declared_axis is not None and declared_axis!=axis:
+                        raise ValueError("Blockbench "+where+" rotation_axis does not match its rotation vector")
+                    angle=angles[("x","y","z").index(axis)]
+                    if abs(angle)>45:
+                        raise ValueError("Blockbench "+where+" element rotation must be between -45 and 45 degrees")
+                    if not all(math.isclose(scale[0],value,rel_tol=0.0,abs_tol=1e-9) for value in scale[1:]):
+                        raise ValueError("Blockbench "+where+" rotated elements require uniform asset scale")
+                    origin_value=element.get("origin")
+                    if origin_value is None:
+                        raise ValueError("Blockbench "+where+" rotated element requires an origin pivot")
+                    converted["rotation"]={
+                        "origin":transform_vector(vector(origin_value,"origin")),
+                        "axis":axis,
+                        "angle":angle,
+                    }
+                    rescale=element.get("rescale",False)
+                    if type(rescale) is not bool:
+                        raise ValueError("Blockbench "+where+" rotation rescale must be boolean")
+                    if rescale:
+                        converted["rotation"]["rescale"]=True
+            elif isinstance(rotation,dict):
+                if not isinstance(rotation.get("axis"),str) or rotation.get("axis") not in {"x","y","z"}:
+                    raise ValueError("Blockbench "+where+" has an invalid element rotation")
+                angle=rotation.get("angle")
+                if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
+                    raise ValueError("Blockbench "+where+" rotation angle must be finite")
+                if abs(angle)>45:
+                    raise ValueError("Blockbench "+where+" element rotation must be between -45 and 45 degrees")
+                if not all(math.isclose(scale[0],value,rel_tol=0.0,abs_tol=1e-9) for value in scale[1:]):
+                    raise ValueError("Blockbench "+where+" rotated elements require uniform asset scale")
+                converted["rotation"]={
+                    "origin":transform_vector(vector(rotation.get("origin"),"rotation.origin")),
+                    "axis":rotation["axis"],
+                    "angle":angle,
+                }
+                if "rescale" in rotation:
+                    if type(rotation["rescale"]) is not bool:
+                        raise ValueError("Blockbench "+where+" rotation rescale must be boolean")
+                    if rotation["rescale"]:
+                        converted["rotation"]["rescale"]=True
+            else:
+                raise ValueError("Blockbench "+where+" element rotation must be a three-axis vector or Minecraft rotation object")
         if "shade" in element:
             if type(element["shade"]) is not bool:
                 raise ValueError("Blockbench "+where+" shade must be boolean")
