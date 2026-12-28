@@ -1040,6 +1040,15 @@ def make_catalog():
     alloy_candidates = find_compatible_alloy_candidates(metals, alloy_rules)
     known_metal_ids={metal["id"] for metal in metals}
     known_alloy_ids={alloy["id"] for alloy in alloys}
+    known_alloy_compositions=[]
+    for alloy in alloys:
+        composition=[]
+        for component in alloy["composition"]:
+            if "metal" in component:
+                composition.append(("metal",component["metal"],component["parts"]))
+            else:
+                composition.append(("alloy",component["alloy"],component["parts"]))
+        known_alloy_compositions.append(tuple(sorted(composition)))
     known_item_ids={"metalcore:bolt","metalcore:ak47","metalcore:coal_generator","metalcore:press",
                     "metalcore:energy_cable","metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
     known_block_ids={"metalcore:coal_generator","metalcore:press","metalcore:energy_cable",
@@ -1085,6 +1094,7 @@ def make_catalog():
         known_block_ids=known_block_ids,
         known_material_names=known_material_names,
         known_material_colors=known_material_colors,
+        known_alloy_compositions=known_alloy_compositions,
         world_definitions=WORLD,
     )
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys,
