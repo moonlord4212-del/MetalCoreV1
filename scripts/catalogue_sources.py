@@ -12,6 +12,14 @@ from catalogue_validation import (
     validate_ore_properties, validate_positive_finite_number,
 )
 
+ROOT = Path(__file__).resolve().parents[1]
+MINERAL_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/mineral_dusts.json"
+CRYSTAL_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/crystals.json"
+METAL_EQUIPMENT_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/metal_equipment.json"
+METAL_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/metals.json"
+ALLOY_COMPATIBILITY_FILE = ROOT / "src/main/resources/data/metalcore/catalog/alloy_compatibility.json"
+ENCHANTMENT_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/enchantments.json"
+
 
 def load_mineral_catalogue(path=None):
     path = Path(path) if path is not None else MINERAL_CATALOGUE_FILE
