@@ -22,6 +22,25 @@ class ArconCatalogueSourceModuleTests(unittest.TestCase):
             catalogue_sources.load_enchantment_catalogue(),
             generate_catalog.load_enchantment_catalogue(),
         )
+        self.assertEqual(
+            catalogue_sources.load_crystal_catalogue(
+                world_definitions=generate_catalog.WORLD
+            ),
+            generate_catalog.load_crystal_catalogue(),
+        )
+        self.assertEqual(
+            catalogue_sources.load_metal_catalogue(
+                world_definitions=generate_catalog.WORLD,
+                alloy_property_tags=generate_catalog.ALLOY_PROPERTY_TAGS,
+            ),
+            generate_catalog.load_metal_catalogue(),
+        )
+        self.assertEqual(
+            catalogue_sources.load_alloy_compatibility_catalogue(
+                alloy_property_tags=generate_catalog.ALLOY_PROPERTY_TAGS
+            ),
+            generate_catalog.load_alloy_compatibility_catalogue(),
+        )
 
     def test_extracted_source_loaders_match_legacy_generator_entry_points(self):
         self.assertEqual(
