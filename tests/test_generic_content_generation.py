@@ -522,6 +522,20 @@ class GenericContentGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "references missing texture"):
             generate_catalog.gen_generic_content_resources({"content": content})
 
+    def test_validates_imported_model_resource_identifiers(self):
+        generate_catalog.validate_minecraft_model({
+            "parent": "block/cube_all",
+            "textures": {"all": "block/stone"},
+        }, "valid_resources.json")
+
+        invalid_models = [
+            {"parent": "metalcore:block/../outside", "elements": []},
+            {"textures": {"layer0": "metalcore:item/../outside"}, "elements": []},
+        ]
+        for model in invalid_models:
+            with self.assertRaises(ValueError):
+                generate_catalog.validate_minecraft_model(model, "invalid_resources.json")
+
     def test_validates_imported_model_render_flags(self):
         base_element = {
             "from": [0, 0, 0],
