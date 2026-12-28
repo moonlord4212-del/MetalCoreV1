@@ -536,6 +536,36 @@ class GenericContentGenerationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate_catalog.validate_minecraft_model(model, "invalid_resources.json")
 
+    def test_validates_imported_model_texture_slots_and_aliases(self):
+        valid_model = {
+            "textures": {
+                "all": "minecraft:block/stone",
+                "side": "#all",
+            },
+            "elements": [{
+                "from": [0, 0, 0],
+                "to": [16, 16, 16],
+                "faces": {"north": {"texture": "#side"}},
+            }],
+        }
+        generate_catalog.validate_minecraft_model(valid_model, "valid_texture_slots.json")
+
+        invalid_models = [
+            {"textures": {"all": "#missing"}, "elements": []},
+            {"textures": {"all": "#side", "side": "#all"}, "elements": []},
+            {
+                "textures": {"all": "minecraft:block/stone"},
+                "elements": [{
+                    "from": [0, 0, 0],
+                    "to": [16, 16, 16],
+                    "faces": {"north": {"texture": "#missing"}},
+                }],
+            },
+        ]
+        for model in invalid_models:
+            with self.assertRaisesRegex(ValueError, "texture"):
+                generate_catalog.validate_minecraft_model(model, "invalid_texture_slots.json")
+
     def test_validates_imported_model_render_flags(self):
         base_element = {
             "from": [0, 0, 0],
