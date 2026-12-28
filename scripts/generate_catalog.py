@@ -632,10 +632,6 @@ def gen_resources(data):
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([ingot_item],i+"_dust"))
         if not is_vanilla_base:
-            blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
-            block_model(block); loot(block,"raw_"+i+"_chunk")
-            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
-            ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
             storage_block=i+"_block"
             block_model(storage_block); loot(storage_block,storage_block); blocks.append(storage_block); tool[m["tool_tier"]].append("metalcore:"+storage_block)
             ru["block.metalcore."+storage_block]="Блок "+genitive; en["block.metalcore."+storage_block]=m["en"]+" Block"
@@ -645,7 +641,11 @@ def gen_resources(data):
             write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},ingot_result))
             write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},storage_block))
             write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([storage_block],ingot_result,9))
-            # Plate recipes are produced by the industrial press; no crafting-table placeholder recipe.
+        if m["ore_enabled"]:
+            blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
+            block_model(block); loot(block,"raw_"+i+"_chunk")
+            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
+            ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
             worldgen(m,block)
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
         for ore in group:
