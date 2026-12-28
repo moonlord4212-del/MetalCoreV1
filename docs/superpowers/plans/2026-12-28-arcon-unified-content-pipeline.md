@@ -25,7 +25,8 @@
 - Repository-relative asset paths containing traversal, absolute paths or symlinks must fail before copying.
 - A recipe referencing a vanilla or existing Arcon item must resolve; a missing Arcon dependency must fail with its ID.
 - A generic item/block/recipe must never overwrite a legacy registry ID or generated resource path.
-- Alloy composition must be order-independent, reject duplicate compositions and cycles, and require component plate forms.
+- Alloy composition must be order-independent, ratio-normalized, reject duplicates against both legacy and new catalogues, reject cycles, and require component plate forms.
+- Recipe groups are opt-in: a material with an empty recipe list must add no generated recipes.
 - Imported model JSON and PNG files must be structurally valid and every Arcon texture reference must resolve.
 
 ---
@@ -71,7 +72,8 @@
 - Alloy recipe components reference metal plates or alloy plates.
 
 - [x] Add tests for complete metal forms, smelting/blasting, nugget/block conversions, press recipes and ore worldgen.
-- [x] Add tests for alloy composition references, weighted color/name derivation, stable semantic IDs and cycle rejection.
+- [x] Add tests for alloy composition references, weighted color/name derivation, stable semantic IDs, ratio normalization, duplicate legacy compositions and cycle rejection.
+- [x] Make recipe groups explicitly selectable, including a no-recipes mode.
 - [x] Expand one material record into generic item/block/recipe descriptors.
 - [x] Generate standard pixel textures from material colors.
 - [x] Generate ore loot, tool tags and optional worldgen.
