@@ -300,6 +300,9 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(generated.count('new Item("'), 7000)
         self.assertIn('new Item("generated_item_00000", "tools")', generated)
         self.assertIn('new Item("generated_item_06999", "tools")', generated)
+        self.assertEqual(generated.count("private static void addItems"), 35)
+        self.assertIn("addItems34", generated)
+        self.assertIn("return List.copyOf(values);", generated)
 
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
