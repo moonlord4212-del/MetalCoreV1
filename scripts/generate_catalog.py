@@ -761,6 +761,10 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                     raise ValueError("Blockbench external texture is not a valid PNG: "+embedded) from exc
     converted_elements=[]
     directions={"north","south","east","west","up","down"}
+    scale=asset.get("scale") or [1,1,1]
+    pivot=asset.get("pivot") or [8,8,8]
+    def transform_vector(value):
+        return [pivot[axis]+(value[axis]-pivot[axis])*scale[axis] for axis in range(3)]
     for index,element in enumerate(elements):
         where=f"{asset['source']} elements[{index}]"
         if not isinstance(element,dict):
@@ -774,7 +778,7 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
             ):
                 raise ValueError("Blockbench "+where+" "+field+" must contain three finite numbers")
             return value
-        converted={"from":vector(origin,"from"),"to":vector(destination,"to")}
+        converted={"from":transform_vector(vector(origin,"from")),"to":transform_vector(vector(destination,"to"))}
         faces=element.get("faces",{})
         if not isinstance(faces,dict):
             raise ValueError("Blockbench "+where+" faces must be an object")
@@ -825,7 +829,7 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
             if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
                 raise ValueError("Blockbench "+where+" rotation angle must be finite")
             converted["rotation"]={
-                "origin":vector(rotation.get("origin"),"rotation.origin"),
+                "origin":transform_vector(vector(rotation.get("origin"),"rotation.origin")),
                 "axis":rotation["axis"],
                 "angle":angle,
             }
