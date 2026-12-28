@@ -782,8 +782,9 @@ def gen_generic_content_resources(data):
             destination=OUT/f"assets/metalcore/textures/{resource_path}.png"
         if destination.exists():
             resource_path=asset["resource"].split(":",1)[1]
-            if asset["role"]!="texture" or resource_path not in generated_texture_resources:
-                raise ValueError("content asset destination collides with existing Arcon resource: "+asset["resource"])
+            generated_fallback=(asset["role"]=="texture" and resource_path in generated_texture_resources)
+            if not generated_fallback and not asset["replace"]:
+                raise ValueError("content asset destination collides with existing Arcon resource; set replace=true only for an intentional replacement: "+asset["resource"])
         destination.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source,destination)
         if asset["format"]=="json":
