@@ -1058,10 +1058,7 @@
       "resistance": 4,
       "plate_ingot_cost": 9,
       "equipment_profile": "profile_20",
-      "alloy_tags": [
-        "structural",
-        "lightweight"
-      ]
+      "alloy_tags": []
     },
     {
       "id": "barium",
@@ -1111,9 +1108,7 @@
       "resistance": 5,
       "plate_ingot_cost": 9,
       "equipment_profile": "profile_17",
-      "alloy_tags": [
-        "lightweight"
-      ]
+      "alloy_tags": []
     },
     {
       "id": "lanthanum",
@@ -1881,9 +1876,7 @@
       "resistance": 3,
       "plate_ingot_cost": 3,
       "equipment_profile": "profile_29",
-      "alloy_tags": [
-        "lightweight"
-      ]
+      "alloy_tags": []
     },
     {
       "id": "sodium",
@@ -1907,9 +1900,7 @@
       "resistance": 3.5,
       "plate_ingot_cost": 3,
       "equipment_profile": "profile_30",
-      "alloy_tags": [
-        "lightweight"
-      ]
+      "alloy_tags": []
     },
     {
       "id": "calcium",
@@ -1933,9 +1924,7 @@
       "resistance": 4,
       "plate_ingot_cost": 9,
       "equipment_profile": "profile_09",
-      "alloy_tags": [
-        "lightweight"
-      ]
+      "alloy_tags": []
     },
     {
       "id": "radium",
@@ -2266,9 +2255,7 @@
       "resistance": 3.5,
       "plate_ingot_cost": 6,
       "equipment_profile": "profile_21",
-      "alloy_tags": [
-        "lightweight"
-      ]
+      "alloy_tags": []
     },
     {
       "id": "polonium",
