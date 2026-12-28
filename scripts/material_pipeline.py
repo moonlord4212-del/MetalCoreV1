@@ -39,11 +39,26 @@ def _compact_component_name(value, ident, max_length=48):
 
 def canonical_composition(composition):
     """Canonicalize component order and reduce equivalent integer ratios by their GCD."""
-    entries = [
-        (component["kind"], component["id"], component["parts"])
-        if isinstance(component, dict) else tuple(component)
-        for component in composition
-    ]
+    if not isinstance(composition, (list, tuple)):
+        raise ValueError("alloy composition must be a list or tuple")
+    entries = []
+    for component in composition:
+        if isinstance(component, dict):
+            if set(component) != COMPONENT_FIELDS:
+                raise ValueError("alloy composition component fields are invalid")
+            entry = (component["kind"], component["id"], component["parts"])
+        elif isinstance(component, (list, tuple)) and len(component) == 3:
+            entry = tuple(component)
+        else:
+            raise ValueError("alloy composition components must contain kind, id and parts")
+        kind, ident, parts = entry
+        if kind not in {"metal", "alloy"}:
+            raise ValueError("alloy component kind must be metal or alloy")
+        if not isinstance(ident, str) or not STABLE_ID.fullmatch(ident):
+            raise ValueError("alloy component ID must be a stable identifier")
+        if type(parts) is not int or parts < 1:
+            raise ValueError("alloy component parts must be a positive integer")
+        entries.append((kind, ident, parts))
     if not entries:
         raise ValueError("alloy composition cannot be empty")
     divisor = math.gcd(*(entry[2] for entry in entries))
