@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import content_pipeline
+import material_pipeline
 
 
 def document():
@@ -218,6 +219,44 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(alloy_recipe["ingredients"].count("metalcore:tin_plate"), 6)
         self.assertEqual(alloy_recipe["ingredients"].count("metalcore:zinc_plate"), 3)
         self.assertEqual(plate_recipe["ingredients"], ["metalcore:test_alloy_alloy"])
+
+    def test_alloy_id_name_and_color_are_derived_from_composition(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": None,
+            "kind": "alloy",
+            "ru": None,
+            "en": None,
+            "color": None,
+            "forms": ["alloy", "alloy_plate"],
+            "composition": [
+                {"kind": "metal", "id": "tin", "parts": 2},
+                {"kind": "metal", "id": "zinc", "parts": 1},
+            ],
+            "ore": None,
+            "plate_input_count": 6,
+            "component_plate_count": 3,
+        }]
+        names = {("metal", "tin"): ("Олово", "Tin"), ("metal", "zinc"): ("Цинк", "Zinc")}
+        colors = {("metal", "tin"): "#AABBCC", ("metal", "zinc"): "#112233"}
+        first = content_pipeline.compile_content_catalogue(
+            payload, known_metal_ids={"tin", "zinc"},
+            known_item_ids={"metalcore:tin_plate", "metalcore:zinc_plate"},
+            known_material_names=names, known_material_colors=colors,
+        )
+        expected_id = material_pipeline.stable_alloy_id(payload["materials"][0]["composition"])
+        generated = first["materials"][0]
+        self.assertEqual(generated["id"], expected_id)
+        self.assertEqual(generated["ru"], "Сплав Олово + Цинк")
+        self.assertEqual(generated["en"], "Tin + Zinc Alloy")
+        self.assertEqual(generated["color"], "#788A9B")
+        payload["materials"][0]["composition"].reverse()
+        second = content_pipeline.compile_content_catalogue(
+            payload, known_metal_ids={"tin", "zinc"},
+            known_item_ids={"metalcore:tin_plate", "metalcore:zinc_plate"},
+            known_material_names=names, known_material_colors=colors,
+        )
+        self.assertEqual(first, second)
 
     def test_rejects_cyclic_alloy_dependencies(self):
         payload = document()
