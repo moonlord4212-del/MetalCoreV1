@@ -309,6 +309,44 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(silk_entry["conditions"][0]["predicate"]["enchantments"][0]["enchantment"], "minecraft:silk_touch")
         self.assertEqual(normal_entry["conditions"][0]["condition"], "minecraft:inverted")
 
+    def test_imported_texture_cannot_overwrite_existing_legacy_resource(self):
+        source = self.root / "assets/imports/test_widget.png"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (16, 16), (1, 2, 3, 255)).save(source)
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        payload = {
+            "schema_version": 1,
+            "catalogue": "content",
+            "materials": [],
+            "items": [self.content()["items"][0]],
+            "blocks": [],
+            "recipes": [],
+            "assets": [{
+                "id": "test_widget_texture",
+                "target": "metalcore:test_widget",
+                "role": "texture",
+                "source": "assets/imports/test_widget.png",
+                "resource": "metalcore:item/test_widget",
+                "format": "png",
+                "provenance": "test fixture",
+                "license": None,
+                "version": None,
+                "scale": None,
+                "pivot": None,
+            }],
+        }
+        compiled = content_pipeline.compile_content_catalogue(payload)
+        destination = self.output / "assets/metalcore/textures/item/test_widget.png"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (16, 16), (9, 8, 7, 255)).save(destination)
+        with self.assertRaisesRegex(ValueError, "collides with existing Arcon resource"):
+            generate_catalog.gen_generic_content_resources({"content": compiled})
+        with Image.open(destination) as preserved:
+            self.assertEqual(preserved.getpixel((0, 0)), (9, 8, 7, 255))
+
     def test_generates_seven_thousand_forge_item_descriptors(self):
         items = [{
             "registry_id": f"metalcore:generated_item_{index:05d}",
