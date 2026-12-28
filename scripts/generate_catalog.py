@@ -1011,9 +1011,43 @@ def make_catalog():
             color=colour(i+900,0.3,0.9),tier=2,family=fid,
             composition=[dict(alloy=a["id"],parts=ratio[0]),dict(alloy=b["id"],parts=ratio[1])]))
     alloy_candidates = find_compatible_alloy_candidates(metals, alloy_rules)
+    known_metal_ids={metal["id"] for metal in metals}
+    known_alloy_ids={alloy["id"] for alloy in alloys}
+    known_item_ids={"metalcore:bolt","metalcore:ak47","metalcore:coal_generator","metalcore:press",
+                    "metalcore:energy_cable","metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
+    known_block_ids={"metalcore:coal_generator","metalcore:press","metalcore:energy_cable",
+                     "metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
+    equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
+    for metal in metals:
+        ident=metal["id"]
+        known_item_ids.add("metalcore:"+ident+"_plate")
+        if metal["dust"]: known_item_ids.add("metalcore:"+ident+"_dust")
+        if not metal["vanilla_base"]:
+            known_item_ids.update({
+                "metalcore:raw_"+ident+"_chunk","metalcore:"+ident+"_ingot",
+                "metalcore:"+ident+"_nugget","metalcore:"+ident+"_block",
+            })
+            known_block_ids.add("metalcore:"+ident+"_block")
+        if metal["ore_enabled"]:
+            known_item_ids.add("metalcore:"+ident+"_ore")
+            known_block_ids.add("metalcore:"+ident+"_ore")
+        known_item_ids.update("metalcore:"+ident+"_"+part for part in equipment_parts)
+    for mineral in minerals:
+        known_item_ids.add("metalcore:"+mineral["id"]+"_dust")
+        known_item_ids.add("metalcore:"+mineral["id"]+"_ore")
+        known_block_ids.add("metalcore:"+mineral["id"]+"_ore")
+    for crystal in crystals:
+        known_item_ids.add("metalcore:"+crystal["id"]+"_crystal")
+        known_item_ids.add("metalcore:"+crystal["id"]+"_ore")
+        known_block_ids.add("metalcore:"+crystal["id"]+"_ore")
+    for alloy in alloys:
+        known_item_ids.add("metalcore:"+alloy["id"]+"_alloy")
+        known_item_ids.add("metalcore:"+alloy["id"]+"_alloy_plate")
     content=content_pipeline.load_content_catalogue(
-        known_metal_ids={metal["id"] for metal in metals},
-        known_alloy_ids={alloy["id"] for alloy in alloys},
+        known_metal_ids=known_metal_ids,
+        known_alloy_ids=known_alloy_ids,
+        known_item_ids=known_item_ids,
+        known_block_ids=known_block_ids,
         world_definitions=WORLD,
     )
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys,
