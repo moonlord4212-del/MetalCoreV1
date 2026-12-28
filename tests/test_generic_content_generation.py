@@ -182,6 +182,22 @@ class GenericContentGenerationTests(unittest.TestCase):
         imported = json.loads(destination.read_text())
         self.assertEqual(imported["textures"]["all"], "minecraft:block/iron_block")
 
+    def test_netherite_block_tier_uses_vanilla_diamond_harvest_tag(self):
+        content = self.content()
+        content["blocks"][0]["tool_tier"] = "netherite"
+        for relative in ("assets/metalcore/lang/en_us.json", "assets/metalcore/lang/ru_ru.json"):
+            path = self.output / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("{}", encoding="utf-8")
+        for relative in ("assets/imports/test_widget.png", "assets/imports/test_block.png"):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGBA", (16, 16), (120, 130, 140, 255)).save(path)
+        generate_catalog.gen_generic_content_resources({"content": content})
+        diamond_tag = json.loads((self.output / "data/minecraft/tags/blocks/needs_diamond_tool.json").read_text())
+        self.assertIn("metalcore:test_block", diamond_tag["values"])
+        self.assertFalse((self.output / "data/minecraft/tags/blocks/needs_netherite_tool.json").exists())
+
     def test_imports_custom_blockbench_exported_json_and_connects_blockstate(self):
         content = self.content()
         content["blocks"][0]["model"]["kind"] = "custom"
