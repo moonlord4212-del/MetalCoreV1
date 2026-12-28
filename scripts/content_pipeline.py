@@ -191,6 +191,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
 
             if kind in ("items", "blocks", "recipes"):
                 registry_id = _metalcore_resource_id(record["registry_id"], where, "registry_id")
+                if kind in ("items", "blocks") and registry_id in legacy_registry_ids:
+                    _fail(where, f"registry ID {registry_id!r} collides with existing Arcon content")
                 if kind == "recipes":
                     if registry_id in seen_recipe_registry:
                         _fail(where, f"duplicate recipe registry identity {registry_id!r}")
