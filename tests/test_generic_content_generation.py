@@ -296,14 +296,14 @@ class GenericContentGenerationTests(unittest.TestCase):
         items = [{
             "registry_id": f"metalcore:generated_item_{index:05d}",
             "creative_tab": "tools",
-        } for index in range(7000)]
+        } for index in range(14000)]
         generate_catalog.make_content_java({"content": {"items": items, "blocks": []}})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
-        self.assertEqual(generated.count('new Item("'), 7000)
+        self.assertEqual(generated.count('new Item("'), 14000)
         self.assertIn('new Item("generated_item_00000", "tools")', generated)
-        self.assertIn('new Item("generated_item_06999", "tools")', generated)
-        self.assertEqual(generated.count("private static void addItems"), 35)
-        self.assertIn("addItems34", generated)
+        self.assertIn('new Item("generated_item_13999", "tools")', generated)
+        self.assertEqual(generated.count("private static void addItems"), 70)
+        self.assertIn("addItems69", generated)
         self.assertIn("return List.copyOf(values);", generated)
         javac = shutil.which("javac")
         if javac is None:
