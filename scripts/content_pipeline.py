@@ -295,7 +295,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
 
     item_ids = {record["registry_id"] for record in collections["items"]}
     block_item_ids = {record["registry_id"] for record in collections["blocks"]}
-    known_outputs = item_ids | block_item_ids | set(known_item_ids) | set(known_block_ids)
+    legacy_registry_ids = set(known_item_ids) | set(known_block_ids)
+    known_outputs = item_ids | block_item_ids | legacy_registry_ids
     known_inputs = known_outputs
     for recipe in collections["recipes"]:
         where = f"{source} recipe {recipe['id']}"
