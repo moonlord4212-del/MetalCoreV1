@@ -59,6 +59,15 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "ingredients": ["minecraft:iron_ingot"],
                 "output": "metalcore:test_widget",
                 "count": 1,
+            }, {
+                "id": "test_block_press_recipe",
+                "registry_id": "metalcore:test_block_press_recipe",
+                "type": "press",
+                "pattern": None,
+                "key": None,
+                "ingredients": ["metalcore:test_widget"],
+                "output": "metalcore:test_block",
+                "count": 1,
             }],
             "assets": [{
                 "id": "widget_texture",
@@ -102,16 +111,92 @@ class GenericContentGenerationTests(unittest.TestCase):
         item_model = json.loads((self.output / "assets/metalcore/models/item/test_widget.json").read_text())
         block_model = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
         recipe = json.loads((self.output / "data/metalcore/recipes/test_widget_recipe.json").read_text())
+        press_recipe = json.loads((self.output / "data/metalcore/recipes/test_block_press_recipe.json").read_text())
         english = json.loads((self.output / "assets/metalcore/lang/en_us.json").read_text())
         russian = json.loads((self.output / "assets/metalcore/lang/ru_ru.json").read_text())
 
         self.assertEqual(item_model["textures"]["layer0"], "metalcore:item/test_widget")
         self.assertEqual(block_model["textures"]["all"], "metalcore:block/test_block")
         self.assertEqual(recipe["result"]["item"], "metalcore:test_widget")
+        self.assertEqual(press_recipe["type"], "metalcore:press")
+        self.assertEqual(press_recipe["result"]["item"], "metalcore:test_block")
         self.assertEqual(english["item.metalcore.test_widget"], "Test Widget")
         self.assertEqual(russian["block.metalcore.test_block"], "Тестовый блок")
         self.assertTrue((self.output / "assets/metalcore/textures/item/test_widget.png").is_file())
         self.assertTrue((self.output / "assets/metalcore/textures/block/test_block.png").is_file())
+
+    def test_imports_custom_blockbench_exported_json_and_connects_blockstate(self):
+        content = self.content()
+        content["blocks"][0]["model"]["kind"] = "custom"
+        model_source = self.root / "assets/imports/test_block_model.json"
+        texture_source = self.root / "assets/imports/test_block.png"
+        model_source.parent.mkdir(parents=True, exist_ok=True)
+        texture_source.parent.mkdir(parents=True, exist_ok=True)
+        model_source.write_text(json.dumps({
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": "metalcore:block/test_block"},
+        }), encoding="utf-8")
+        Image.new("RGBA", (16, 16), (90, 100, 110, 255)).save(texture_source)
+        content["assets"].append({
+            "id": "test_block_model",
+            "target": "metalcore:test_block",
+            "role": "block_model",
+            "source": "assets/imports/test_block_model.json",
+            "resource": "metalcore:block/test_block",
+            "format": "json",
+            "provenance": "test fixture",
+            "license": "test",
+            "version": "1",
+            "scale": [1, 1, 1],
+            "pivot": [8, 8, 8],
+        })
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        widget_texture = self.root / "assets/imports/test_widget.png"
+        widget_texture.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (16, 16), (120, 130, 140, 255)).save(widget_texture)
+
+        generate_catalog.gen_generic_content_resources({"content": content})
+
+        state = json.loads((self.output / "assets/metalcore/blockstates/test_block.json").read_text())
+        imported = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
+        self.assertEqual(state["variants"][""]["model"], "metalcore:block/test_block")
+        self.assertEqual(imported["textures"]["all"], "metalcore:block/test_block")
+        self.assertTrue((self.output / "assets/metalcore/models/item/test_block.json").is_file())
+
+    def test_rejects_imported_model_with_missing_metalcore_texture(self):
+        content = self.content()
+        content["items"][0]["model"]["kind"] = "custom"
+        model_source = self.root / "assets/imports/test_widget_model.json"
+        model_source.parent.mkdir(parents=True, exist_ok=True)
+        model_source.write_text(json.dumps({
+            "parent": "minecraft:item/generated",
+            "textures": {"layer0": "metalcore:item/not_imported"},
+        }), encoding="utf-8")
+        content["assets"].append({
+            "id": "test_widget_model",
+            "target": "metalcore:test_widget",
+            "role": "item_model",
+            "source": "assets/imports/test_widget_model.json",
+            "resource": "metalcore:item/test_widget",
+            "format": "json",
+            "provenance": "test fixture",
+            "license": "test",
+            "version": "1",
+            "scale": None,
+            "pivot": None,
+        })
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        texture_source = self.root / "assets/imports/test_widget.png"
+        texture_source.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (16, 16), (120, 130, 140, 255)).save(texture_source)
+        with self.assertRaisesRegex(ValueError, "references missing texture"):
+            generate_catalog.gen_generic_content_resources({"content": content})
 
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
