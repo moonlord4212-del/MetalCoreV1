@@ -344,6 +344,36 @@ class GenericContentGenerationTests(unittest.TestCase):
             "pivot": [8, 8, 8],
             "replace": False,
         })
+        content["assets"].extend([
+            {
+                "id": "test_block_surface_texture",
+                "target": "metalcore:test_block",
+                "role": "texture",
+                "source": "assets/imports/test_block.png",
+                "resource": "metalcore:block/test_block_surface",
+                "format": "png",
+                "provenance": "test fixture",
+                "license": "test",
+                "version": "1",
+                "scale": None,
+                "pivot": None,
+                "replace": False,
+            },
+            {
+                "id": "test_widget_texture",
+                "target": "metalcore:test_widget",
+                "role": "texture",
+                "source": "assets/imports/test_widget.png",
+                "resource": "metalcore:item/test_widget",
+                "format": "png",
+                "provenance": "test fixture",
+                "license": "test",
+                "version": "1",
+                "scale": None,
+                "pivot": None,
+                "replace": False,
+            },
+        ])
         lang = self.output / "assets/metalcore/lang"
         lang.mkdir(parents=True, exist_ok=True)
         (lang / "en_us.json").write_text("{}", encoding="utf-8")
