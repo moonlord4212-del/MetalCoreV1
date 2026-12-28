@@ -32,7 +32,19 @@ def document():
             "output": "metalcore:test_widget",
             "count": 1,
         }],
-        "assets": [],
+        "assets": [{
+            "id": "test_widget_texture",
+            "target": "metalcore:test_widget",
+            "role": "texture",
+            "source": "assets/imports/test_widget.png",
+            "resource": "metalcore:item/test_widget",
+            "format": "png",
+            "provenance": None,
+            "license": None,
+            "version": None,
+            "scale": None,
+            "pivot": None,
+        }],
     }
 
 
@@ -89,6 +101,19 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         })
         first = content_pipeline.compile_content_catalogue(payload)
         payload["items"].reverse()
+        payload["assets"].append({
+            "id": "another_widget_texture",
+            "target": "metalcore:another_widget",
+            "role": "texture",
+            "source": "assets/imports/another_widget.png",
+            "resource": "metalcore:item/another_widget",
+            "format": "png",
+            "provenance": None,
+            "license": None,
+            "version": None,
+            "scale": None,
+            "pivot": None,
+        })
         second = content_pipeline.compile_content_catalogue(payload)
         self.assertEqual(first, second)
 
