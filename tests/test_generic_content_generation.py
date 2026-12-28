@@ -274,6 +274,54 @@ class GenericContentGenerationTests(unittest.TestCase):
         project["groups"][0]["rotation"] = [0, 0, 0]
         generate_catalog.validate_blockbench_hierarchy(project, "assets/imports/test.bbmodel")
 
+    def test_converts_single_axis_blockbench_element_rotation(self):
+        png_buffer = BytesIO()
+        Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
+        embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
+        project = {
+            "meta": {"format_version": "4.10", "model_format": "java_block"},
+            "elements": [{
+                "from": [0, 0, 0],
+                "to": [16, 16, 16],
+                "origin": [8, 8, 8],
+                "rotation": [0, 22.5, 0],
+                "rotation_axis": "y",
+                "faces": {"north": {"uv": [0, 0, 16, 16], "texture": 0}},
+            }],
+            "textures": [{
+                "uuid": "rotation-texture-uuid",
+                "name": "rotation_texture",
+                "source": embedded_png,
+                "width": 16,
+                "height": 16,
+            }],
+        }
+        asset = {
+            "source": "assets/imports/rotated.bbmodel",
+            "target": "metalcore:test_block",
+            "role": "block_model",
+            "resource": "metalcore:block/test_block",
+            "replace": False,
+            "scale": [1, 1, 1],
+            "pivot": [8, 8, 8],
+        }
+        source = self.root / asset["source"]
+        source.parent.mkdir(parents=True, exist_ok=True)
+        model = generate_catalog.convert_bbmodel_to_java_model(
+            project, asset, source, self.output, set()
+        )
+        self.assertEqual(model["elements"][0]["rotation"], {
+            "origin": [8, 8, 8],
+            "axis": "y",
+            "angle": 22.5,
+        })
+
+        project["elements"][0]["rotation"] = [22.5, 22.5, 0]
+        with self.assertRaisesRegex(ValueError, "multi-axis element rotation is not supported"):
+            generate_catalog.convert_bbmodel_to_java_model(
+                project, asset, source, self.root / "second-output", set()
+            )
+
     def test_imports_blockbench_project_and_extracts_embedded_texture(self):
         content = self.content()
         content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/unused_placeholder"}
