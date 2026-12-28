@@ -1315,6 +1315,19 @@ def gen_generic_content_resources(data):
                 raise ValueError("model references missing parent model "+parent+" from "+str(model_file))
             model_resource="metalcore:"+model_file.relative_to(model_root).with_suffix("").as_posix()
             parent_by_model[model_resource]=parent
+        for override in model_data.get("overrides",[]):
+            if not isinstance(override,dict):
+                continue
+            override_model=override.get("model")
+            if not isinstance(override_model,str):
+                continue
+            override_resource=override_model if ":" in override_model else "minecraft:"+override_model
+            if override_resource.startswith("metalcore:"):
+                content_pipeline._resource_id(override_resource,str(model_file)+" override model")
+                override_path=override_resource.split(":",1)[1]
+                override_file=model_root/(override_path+".json")
+                if not override_file.is_file():
+                    raise ValueError("model references missing override model "+override_resource+" from "+str(model_file))
     completed_models=set()
     for start_model in sorted(parent_by_model):
         if start_model in completed_models:
