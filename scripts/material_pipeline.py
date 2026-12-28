@@ -262,6 +262,15 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
 
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
+    for ident, record in local_by_id.items():
+        if record["kind"] != "alloy":
+            continue
+        for component in record["composition"]:
+            if component["kind"] == "metal":
+                if component["id"] not in known_metals and component["id"] not in local_metals:
+                    _fail(ident, f"unknown metal component {component['id']!r}")
+            elif component["id"] not in known_alloys and component["id"] not in local_alloys:
+                _fail(ident, f"unknown alloy component {component['id']!r}")
     composition_keys = {canonical_composition(composition) for composition in known_alloy_compositions}
     alloy_dependencies = {}
     dependents = {ident: set() for ident in local_alloys}
@@ -347,8 +356,6 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         composition_keys.add(key)
         for component in record["composition"]:
             if component["kind"] == "metal":
-                if component["id"] not in known_metals and component["id"] not in local_metals:
-                    _fail(ident, f"unknown metal component {component['id']!r}")
                 if "alloy" in record["recipes"]:
                     if component["id"] in local_by_id:
                         has_plate = "plate" in local_by_id[component["id"]]["forms"]
@@ -357,8 +364,6 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                     if not has_plate:
                         _fail(ident, f"metal component {component['id']!r} has no plate form required by the alloy recipe")
             else:
-                if component["id"] not in known_alloys and component["id"] not in local_alloys:
-                    _fail(ident, f"unknown alloy component {component['id']!r}")
                 if "alloy" in record["recipes"]:
                     if component["id"] in local_by_id:
                         has_plate = "alloy_plate" in local_by_id[component["id"]]["forms"]
