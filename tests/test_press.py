@@ -407,7 +407,7 @@ class ArconPressTests(unittest.TestCase):
     def test_press_recipe_lookup_is_cached_until_input_inventory_changes(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
         handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
-        tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
+        tick = entity[entity.index("public static void serverTick"):entity.index("private void refreshRecipeCache(Level level)")]
         self.assertIn("invalidateRecipeCache()", handler)
         self.assertIn("private void invalidateRecipeCache()", entity)
         self.assertIn("private void refreshRecipeCache(Level level)", entity)
