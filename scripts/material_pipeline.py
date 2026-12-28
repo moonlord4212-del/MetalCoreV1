@@ -187,16 +187,17 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         elif record["ore"] is not None:
             _fail(where, "ore must be null when the ore form is disabled")
         composition = record["composition"]
-        if any(form in forms for form in ("raw_chunk", "nugget", "storage_block", "dust", "plate", "ore")) and "ingot" not in forms:
-            _fail(where, "raw_chunk, ore, nugget, storage_block, dust and plate forms require ingot")
+        primary_form = "ingot" if kind == "metal" else "alloy"
+        if any(form in forms for form in ("raw_chunk", "nugget", "storage_block", "dust", "plate", "ore")) and primary_form not in forms:
+            _fail(where, f"raw_chunk, ore, nugget, storage_block, dust and plate forms require {primary_form}")
         required_recipe_forms = {
-            "ore_smelting": {"ore", "ingot"},
-            "raw_chunk_smelting": {"raw_chunk", "ingot"},
-            "raw_chunk_blasting": {"raw_chunk", "ingot"},
-            "nugget_conversion": {"nugget", "ingot"},
-            "storage_block_conversion": {"storage_block", "ingot"},
-            "dust": {"dust", "ingot"},
-            "plate": {"plate", "ingot"},
+            "ore_smelting": {"ore", primary_form},
+            "raw_chunk_smelting": {"raw_chunk", primary_form},
+            "raw_chunk_blasting": {"raw_chunk", primary_form},
+            "nugget_conversion": {"nugget", primary_form},
+            "storage_block_conversion": {"storage_block", primary_form},
+            "dust": {"dust", primary_form},
+            "plate": {"plate", primary_form},
             "alloy": {"alloy"},
             "alloy_plate": {"alloy", "alloy_plate"},
         }
@@ -214,6 +215,8 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 _fail(where, "alloy requires at least two composition components")
             if "alloy" not in forms:
                 _fail(where, "alloy form is required for alloy materials")
+            if "ingot" in forms:
+                _fail(where, "alloy materials use the alloy form, not ingot")
             if "alloy_plate" in forms and "alloy" not in forms:
                 _fail(where, "alloy_plate requires alloy form")
             seen_components = set()
@@ -350,6 +353,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     for ident in sorted(local_by_id):
         record = local_by_id[ident]
         ru, en, forms = record["ru"], record["en"], set(record["forms"])
+        primary_item = "metalcore:" + ident + ("_ingot" if record["kind"] == "metal" else "_alloy")
         if "raw_chunk" in forms:
             items.append(_item(ident, "raw_chunk", "Кусок " + ru, en + " Raw Chunk", "ores"))
         if "ingot" in forms:
@@ -377,34 +381,34 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                                  5.0, 6.0, "metal", "iron"))
         if "ore_smelting" in record["recipes"]:
             recipes.append(_recipe(ident, "ore_smelting", "smelting",
-                ["metalcore:" + ident + "_ore"], "metalcore:" + ident + "_ingot",
+                ["metalcore:" + ident + "_ore"], primary_item,
                 experience=0.7, cookingtime=200))
         if "raw_chunk_smelting" in record["recipes"]:
             recipes.append(_recipe(ident, "raw_chunk_smelting", "smelting",
-                ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
+                ["metalcore:raw_" + ident + "_chunk"], primary_item,
                 experience=0.7, cookingtime=200))
         if "raw_chunk_blasting" in record["recipes"]:
             recipes.append(_recipe(ident, "raw_chunk_blasting", "blasting",
                 ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
                 experience=0.7, cookingtime=100))
         if "nugget_conversion" in record["recipes"]:
-            ingot = "metalcore:" + ident + "_ingot"
+            base_item = primary_item
             nugget = "metalcore:" + ident + "_nugget"
-            recipes.append(_recipe(ident, "ingot_to_nuggets", "shaped", [ingot], nugget, 9,
-                ["III", "III", "III"], {"I": ingot}))
-            recipes.append(_recipe(ident, "nuggets_to_ingot", "shaped", [nugget], ingot, 1,
+            recipes.append(_recipe(ident, "base_to_nuggets", "shaped", [base_item], nugget, 9,
+                ["III", "III", "III"], {"I": base_item}))
+            recipes.append(_recipe(ident, "nuggets_to_base", "shaped", [nugget], base_item, 1,
                 ["NNN", "NNN", "NNN"], {"N": nugget}))
         if "storage_block_conversion" in record["recipes"]:
-            ingot = "metalcore:" + ident + "_ingot"
+            base_item = primary_item
             block = "metalcore:" + ident + "_block"
-            recipes.append(_recipe(ident, "ingots_to_block", "shaped", [ingot], block, 1,
-                ["III", "III", "III"], {"I": ingot}))
-            recipes.append(_recipe(ident, "block_to_ingots", "shapeless", [block], ingot, 9))
+            recipes.append(_recipe(ident, "items_to_block", "shaped", [base_item], block, 1,
+                ["III", "III", "III"], {"I": base_item}))
+            recipes.append(_recipe(ident, "block_to_items", "shapeless", [block], base_item, 9))
         if "dust" in record["recipes"]:
             recipes.append(_recipe(ident, "dust", "shapeless",
-                ["metalcore:" + ident + "_ingot"], "metalcore:" + ident + "_dust"))
+                [primary_item], "metalcore:" + ident + "_dust"))
         if "plate" in record["recipes"]:
-            ingredients = ["metalcore:" + ident + "_ingot"] * record["plate_input_count"]
+            ingredients = [primary_item] * record["plate_input_count"]
             recipes.append(_recipe(ident, "plate", "press", ingredients,
                 "metalcore:" + ident + "_plate"))
         if "alloy" in record["recipes"]:
