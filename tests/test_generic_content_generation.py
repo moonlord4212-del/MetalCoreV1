@@ -276,7 +276,7 @@ class GenericContentGenerationTests(unittest.TestCase):
 
     def test_converts_single_axis_blockbench_element_rotation(self):
         png_buffer = BytesIO()
-        Image.new("RGBA", (128, 128), (40, 80, 120, 255)).save(png_buffer, format="PNG")
+        Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
         embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
         project = {
             "meta": {"format_version": "4.10", "model_format": "java_block"},
@@ -326,7 +326,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         content = self.content()
         content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/unused_placeholder"}
         png_buffer = BytesIO()
-        Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
+        Image.new("RGBA", (128, 128), (40, 80, 120, 255)).save(png_buffer, format="PNG")
         embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
         external_texture = self.root / "assets/imports/textures/external.png"
         external_texture.parent.mkdir(parents=True, exist_ok=True)
