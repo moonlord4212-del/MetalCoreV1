@@ -323,11 +323,17 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
     assets_by_target_role = {}
     worldgen = []
     seen_worldgen_blocks = set()
+    seen_worldgen_ids = set()
     for index, record in enumerate(expanded["worldgen"]):
         where = f"{source} worldgen[{index}]"
         fields = {"id", "block_id", "drop_id", "world", "attempts", "rarity", "tool_tier", "hardness", "resistance"}
         _require_exact_fields(record, fields, where)
-        _nonempty_string(record["id"], where, "id")
+        worldgen_id = _nonempty_string(record["id"], where, "id")
+        if not STABLE_ID.fullmatch(worldgen_id):
+            _fail(where, f"invalid stable worldgen id {worldgen_id!r}")
+        if worldgen_id in seen_worldgen_ids:
+            _fail(where, f"duplicate worldgen id {worldgen_id!r}")
+        seen_worldgen_ids.add(worldgen_id)
         block_id = _metalcore_resource_id(record["block_id"], where, "block_id")
         drop_id = _metalcore_resource_id(record["drop_id"], where, "drop_id")
         if block_id not in block_item_ids and block_id not in set(known_block_ids):
