@@ -19,6 +19,7 @@ class TextureOverlayTests(unittest.TestCase):
         catalogue = generate_catalog.make_catalog()
         new_metal = dict(catalogue["metals"][0])
         new_metal["id"] = "testium"
+        new_metal["ru"] = "Тестиум"
         metals = catalogue["metals"] + [new_metal]
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
