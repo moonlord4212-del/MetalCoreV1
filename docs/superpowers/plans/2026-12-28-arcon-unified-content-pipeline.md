@@ -26,6 +26,7 @@
 - A recipe referencing a vanilla or existing Arcon item must resolve; a missing Arcon dependency must fail with its ID.
 - A generic item/block/recipe must never overwrite a legacy registry ID or generated resource path.
 - Alloy composition must be order-independent, ratio-normalized, reject duplicates against both legacy and new catalogues, reject cycles, and require component plate forms.
+- Generated ore loot must preserve the Arcon Silk Touch rule: intact ore with Silk Touch, raw chunk otherwise; intact ore smelts to one ingot.
 - Recipe groups are opt-in: a material with an empty recipe list must add no generated recipes.
 - Imported model JSON and PNG files must be structurally valid and every Arcon texture reference must resolve.
 
