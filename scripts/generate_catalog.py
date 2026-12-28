@@ -643,6 +643,8 @@ def gen_generic_content_resources(data):
     ru=json.loads(ru_path.read_text(encoding="utf-8"))
     for entry in content["items"]:
         path=entry["registry_id"].split(":",1)[1]
+        if (OUT/f"assets/metalcore/models/item/{path}.json").exists():
+            raise ValueError("generic item registry ID collides with existing Arcon item: "+entry["registry_id"])
         en["item.metalcore."+path]=entry["en"]
         ru["item.metalcore."+path]=entry["ru"]
         if entry["model"]["kind"]=="generated":
@@ -651,6 +653,10 @@ def gen_generic_content_resources(data):
                 "textures":{"layer0":entry["model"]["texture"]}})
     for entry in content["blocks"]:
         path=entry["registry_id"].split(":",1)[1]
+        if (OUT/f"assets/metalcore/blockstates/{path}.json").exists():
+            raise ValueError("generic block registry ID collides with existing Arcon block: "+entry["registry_id"])
+        if (OUT/f"assets/metalcore/models/item/{path}.json").exists():
+            raise ValueError("generic block item registry ID collides with existing Arcon item: "+entry["registry_id"])
         en["block.metalcore."+path]=entry["en"]
         ru["block.metalcore."+path]=entry["ru"]
         if entry["model"]["kind"]=="cube_all":
@@ -663,6 +669,9 @@ def gen_generic_content_resources(data):
         loot(path,path)
     for recipe in content["recipes"]:
         recipe_path=recipe["registry_id"].split(":",1)[1]
+        recipe_file=OUT/f"data/metalcore/recipes/{recipe_path}.json"
+        if recipe_file.exists():
+            raise ValueError("generic recipe ID collides with existing Arcon recipe: "+recipe["registry_id"])
         if recipe["type"]=="shaped":
             recipe_data=shaped(recipe["pattern"],
                 {symbol:item_ref(value) for symbol,value in recipe["key"].items()},
@@ -670,7 +679,7 @@ def gen_generic_content_resources(data):
         else:
             recipe_type="metalcore:press" if recipe["type"]=="press" else "minecraft:crafting_shapeless"
             recipe_data=shapeless(recipe["ingredients"],recipe["output"],recipe["count"],recipe_type)
-        write_json(OUT/f"data/metalcore/recipes/{recipe_path}.json",recipe_data)
+        write_json(recipe_file,recipe_data)
     imported_models=[]
     for asset in content["assets"]:
         source=(ROOT/asset["source"]).resolve()
@@ -713,6 +722,13 @@ def gen_generic_content_resources(data):
                 texture_file=OUT/f"assets/{namespace}/textures/{resource_path}.png"
                 if not texture_file.is_file():
                     raise ValueError("imported model references missing texture "+texture+" from "+source_name)
+    for entry in content["items"]+content["blocks"]:
+        texture=entry["model"]["texture"]
+        if texture.startswith("metalcore:"):
+            namespace,resource_path=texture.split(":",1)
+            texture_file=OUT/f"assets/{namespace}/textures/{resource_path}.png"
+            if not texture_file.is_file():
+                raise ValueError("generic content references missing texture "+texture+" for "+entry["id"])
     write_json(en_path,en)
     write_json(ru_path,ru)
 
