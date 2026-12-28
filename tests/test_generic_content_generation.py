@@ -200,6 +200,17 @@ class GenericContentGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "references missing texture"):
             generate_catalog.gen_generic_content_resources({"content": content})
 
+    def test_refuses_to_overwrite_an_existing_legacy_item_model(self):
+        model_path = self.output / "assets/metalcore/models/item/test_widget.json"
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+        model_path.write_text('{"parent":"minecraft:item/generated"}', encoding="utf-8")
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "collides with existing Arcon item"):
+            generate_catalog.gen_generic_content_resources({"content": self.content()})
+
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
