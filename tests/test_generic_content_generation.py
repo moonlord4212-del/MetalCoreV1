@@ -322,6 +322,12 @@ class GenericContentGenerationTests(unittest.TestCase):
                 project, asset, source, self.root / "second-output", set()
             )
 
+        project["elements"][0]["rotation"] = [0, 15, 0]
+        with self.assertRaisesRegex(ValueError, "element rotation must be -45, -22.5, 0, 22.5 or 45"):
+            generate_catalog.convert_bbmodel_to_java_model(
+                project, asset, source, self.root / "third-output", set()
+            )
+
     def test_imports_blockbench_project_and_extracts_embedded_texture(self):
         content = self.content()
         content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/unused_placeholder"}
