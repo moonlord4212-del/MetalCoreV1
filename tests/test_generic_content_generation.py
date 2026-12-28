@@ -221,7 +221,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         generate_catalog.make_content_java({"content": self.content()})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
         self.assertIn('new Item("test_widget", "tools")', generated)
-        self.assertIn('new Block("test_block", "blocks", 2F, 3F)', generated)
+        self.assertIn('new Block("test_block", "blocks", 2F, 3F, "metal", null)', generated)
 
 
 if __name__ == "__main__":
