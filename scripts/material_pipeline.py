@@ -165,6 +165,8 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             value = record[field]
             if type(value) is not int or value < 1:
                 _fail(where, f"{field} must be a positive integer")
+        if "plate" in recipe_groups and record["plate_input_count"] > 9:
+            _fail(where, "plate press recipes support at most 9 ingredient entries")
         if "ore" in forms:
             if "raw_chunk" not in forms:
                 _fail(where, "ore form requires raw_chunk")
@@ -229,6 +231,13 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 if key in seen_components:
                     _fail(where, f"duplicate composition component {key!r}")
                 seen_components.add(key)
+            if "alloy" in recipe_groups:
+                required_plate_entries = record["component_plate_count"] * sum(
+                    component["parts"] for component in composition
+                )
+                if required_plate_entries > 9:
+                    _fail(where, "alloy press recipe requires "
+                          f"{required_plate_entries} ingredient entries; the current press serializer supports at most 9")
         normalized_record = dict(record)
         normalized_record["id"] = ident
         if kind == "alloy":
