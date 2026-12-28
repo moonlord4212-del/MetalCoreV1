@@ -1132,8 +1132,25 @@ def validate_minecraft_model(model, source_name):
                     )
                 ):
                     raise ValueError("imported model display "+transform_name+" "+vector_name+" must contain three finite numbers: "+source_name)
-    if "overrides" in model and not isinstance(model["overrides"],list):
-        raise ValueError("imported model overrides must be an array: "+source_name)
+    if "overrides" in model:
+        overrides=model["overrides"]
+        if not isinstance(overrides,list):
+            raise ValueError("imported model overrides must be an array: "+source_name)
+        for index,override in enumerate(overrides):
+            where=source_name+" overrides["+str(index)+"]"
+            if not isinstance(override,dict):
+                raise ValueError("imported model override must be an object: "+where)
+            predicate=override.get("predicate")
+            model_reference=override.get("model")
+            if not isinstance(predicate,dict) or not isinstance(model_reference,str) or not model_reference.strip():
+                raise ValueError("imported model override requires a predicate object and model resource: "+where)
+            for predicate_id,predicate_value in predicate.items():
+                predicate_resource=predicate_id if ":" in predicate_id else "minecraft:"+predicate_id
+                content_pipeline._resource_id(predicate_resource,where+" predicate")
+                if isinstance(predicate_value,bool) or not isinstance(predicate_value,(int,float)) or not math.isfinite(predicate_value):
+                    raise ValueError("imported model override predicate values must be finite numbers: "+where)
+            model_resource=model_reference if ":" in model_reference else "minecraft:"+model_reference
+            content_pipeline._resource_id(model_resource,where+" model")
     if "parent" not in model and "elements" not in model:
         raise ValueError("imported model requires parent or elements: "+source_name)
 
