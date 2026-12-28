@@ -695,8 +695,10 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
     if not isinstance(payload, dict):
         raise ValueError("Blockbench project root must be an object: "+asset["source"])
     meta=payload.get("meta",{})
-    model_format=meta.get("model_format") if isinstance(meta,dict) else None
-    if model_format not in (None,"free","java_block"):
+    if not isinstance(meta,dict):
+        raise ValueError("Blockbench project meta must be an object: "+asset["source"])
+    model_format=meta.get("model_format")
+    if model_format is not None and (not isinstance(model_format,str) or model_format not in {"free","java_block"}):
         raise ValueError("unsupported Blockbench model format "+repr(model_format)+" in "+asset["source"])
     elements=payload.get("elements")
     textures=payload.get("textures",[])
@@ -716,8 +718,12 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
         model_textures[key]=resource
         texture_uuid=texture.get("uuid")
         if isinstance(texture_uuid,str) and texture_uuid:
+            if texture_uuid in texture_keys:
+                raise ValueError("Blockbench project contains duplicate texture UUIDs: "+asset["source"])
             texture_keys[texture_uuid]=key
         embedded=texture.get("source")
+        if embedded is not None and not isinstance(embedded,str):
+            raise ValueError("Blockbench texture source must be text or null: "+asset["source"])
         texture_destination=output_root/"assets/metalcore/textures"/(texture_path+".png")
         if isinstance(embedded,str) and embedded.startswith("data:image/png;base64,"):
             try:
@@ -802,17 +808,18 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                     converted_face["rotation"]=rotation
             cullface=face.get("cullface")
             if cullface is not None:
-                if cullface not in directions:
+                if not isinstance(cullface,str) or cullface not in directions:
                     raise ValueError("Blockbench "+where+" has an invalid cullface")
                 converted_face["cullface"]=cullface
             if "tintindex" in face:
                 converted_face["tintindex"]=face["tintindex"]
             converted_faces[direction]=converted_face
-        if converted_faces:
-            converted["faces"]=converted_faces
+        if not converted_faces:
+            raise ValueError("Blockbench "+where+" has no textured faces")
+        converted["faces"]=converted_faces
         rotation=element.get("rotation")
         if rotation is not None:
-            if not isinstance(rotation,dict) or rotation.get("axis") not in {"x","y","z"}:
+            if not isinstance(rotation,dict) or not isinstance(rotation.get("axis"),str) or rotation.get("axis") not in {"x","y","z"}:
                 raise ValueError("Blockbench "+where+" has an invalid element rotation")
             angle=rotation.get("angle")
             if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
@@ -835,7 +842,9 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
     if not converted_elements:
         model["parent"]="minecraft:item/generated" if role=="item_model" else "minecraft:block/cube_all"
     display=payload.get("display")
-    if isinstance(display,dict):
+    if display is not None:
+        if not isinstance(display,dict):
+            raise ValueError("Blockbench display settings must be an object: "+asset["source"])
         model["display"]=display
     return model
 
