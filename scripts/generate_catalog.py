@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
 import base64, binascii, json, colorsys, math, shutil
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import catalogue_sources
 import content_pipeline
 from PIL import Image, ImageDraw
