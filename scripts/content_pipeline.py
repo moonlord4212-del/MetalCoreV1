@@ -281,11 +281,15 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                 if parsed_source.is_absolute() or ".." in parsed_source.parts or "\\" in source_path or ":" in source_path:
                     _fail(where, "source must be a repository-relative path without traversal")
                 resource = _metalcore_resource_id(record["resource"], where, "resource")
-                expected_format = {"item_model": "json", "block_model": "json", "texture": "png"}[record["role"]]
-                if parsed_source.suffix.lower() != "." + expected_format:
-                    _fail(where, f"source extension must be .{expected_format}")
-                if record["format"] != expected_format:
-                    _fail(where, f"asset role {record['role']} requires {expected_format} format")
+                expected_formats = {
+                    "item_model": {"json", "bbmodel"},
+                    "block_model": {"json", "bbmodel"},
+                    "texture": {"png"},
+                }[record["role"]]
+                if not isinstance(record["format"], str) or record["format"] not in expected_formats:
+                    _fail(where, f"asset role {record['role']} requires one of {sorted(expected_formats)} formats")
+                if parsed_source.suffix.lower() != "." + record["format"]:
+                    _fail(where, f"source extension must match declared format {record['format']!r}")
                 for optional in ("provenance", "license", "version"):
                     if record[optional] is not None and not isinstance(record[optional], str):
                         _fail(where, f"{optional} must be text or null")
