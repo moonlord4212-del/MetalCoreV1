@@ -1011,7 +1011,7 @@ def validate_minecraft_model(model, source_name):
         raise ValueError("imported model parent must be non-empty text: "+source_name)
     if "ambientocclusion" in model and type(model["ambientocclusion"]) is not bool:
         raise ValueError("imported model ambientocclusion must be boolean: "+source_name)
-    if "gui_light" in model and model["gui_light"] not in {"front","side"}:
+    if "gui_light" in model and (not isinstance(model["gui_light"],str) or model["gui_light"] not in {"front","side"}):
         raise ValueError("imported model gui_light must be front or side: "+source_name)
     if "textures" in model:
         if not isinstance(model["textures"],dict) or any(not isinstance(value,str) or not value.strip() for value in model["textures"].values()):
