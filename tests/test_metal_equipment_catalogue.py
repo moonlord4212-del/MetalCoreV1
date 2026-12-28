@@ -9,65 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import generate_catalog
 
-
-def legacy_java_hash(value):
-    """Test-only transcription of Java String.hashCode for the old ASCII metal IDs."""
-    result = 0
-    for character in value:
-        result = (31 * result + ord(character)) & 0xFFFFFFFF
-    return result - 0x100000000 if result >= 0x80000000 else result
-
-
-LEGACY_STONE_METALS = {
-    "iron", "copper", "tin", "zinc", "aluminum", "lead", "lithium", "magnesium",
-    "potassium", "sodium", "calcium", "bismuth", "gallium", "indium", "silicon", "boron",
-}
-LEGACY_DIAMOND_METALS = {
-    "titanium", "cobalt", "chromium", "vanadium", "zirconium", "niobium", "tungsten",
-    "iridium", "osmium", "platinum", "rhenium", "tantalum", "ruthenium", "rhodium",
-    "hafnium", "scandium", "yttrium", "uranium", "thorium", "neptunium", "plutonium",
-    "americium", "curium", "berkelium", "californium", "einsteinium", "fermium",
-    "mendelevium", "nobelium", "lawrencium", "actinium", "protactinium", "polonium",
-    "rutherfordium", "dubnium", "seaborgium", "bohrium", "hassium",
-}
-
-
-def legacy_equipment_stats(metal):
-    """Characterize the exact pre-migration MetalEquipment.java behavior."""
-    harvest = 1 if metal in LEGACY_STONE_METALS else 3 if metal in LEGACY_DIAMOND_METALS else 2
-
-    if metal == "aluminum":
-        return {
-            "harvest_level": harvest, "enchantability": 14, "armor_multiplier": 10,
-            "durability": 160, "mining_speed": 6.0, "attack_bonus": 0.8,
-            "toughness": 0.0, "knockback": 0.0, "defense": [1, 5, 4, 1],
-        }
-    if metal in {"titanium", "cobalt", "chromium", "vanadium", "zirconium", "niobium"}:
-        return {
-            "harvest_level": harvest, "enchantability": 19, "armor_multiplier": 30,
-            "durability": 900, "mining_speed": 8.0, "attack_bonus": 2.5,
-            "toughness": 1.5, "knockback": 0.05, "defense": [3, 8, 5, 4],
-        }
-    if metal in {"tungsten", "iridium", "osmium", "platinum", "rhenium", "tantalum"}:
-        return {
-            "harvest_level": harvest, "enchantability": 22, "armor_multiplier": 38,
-            "durability": 1500, "mining_speed": 9.0, "attack_bonus": 3.5,
-            "toughness": 2.5, "knockback": 0.10, "defense": [3, 8, 6, 4],
-        }
-
-    hashed = abs(legacy_java_hash(metal))
-    variation = hashed % 3 - 1
-    return {
-        "harvest_level": harvest,
-        "enchantability": 10 + hashed % 4,
-        "armor_multiplier": 13 + hashed % 3,
-        "durability": 250 + (hashed % 3) * 80,
-        "mining_speed": 5.5 + (hashed % 4) * 0.35,
-        "attack_bonus": 1.0 + (hashed % 3) * 0.2,
-        "toughness": 0.0,
-        "knockback": 0.0,
-        "defense": [max(1, 2 + variation), 6, 5, 2],
-    }
+LEGACY_FIXTURE = ROOT / "tests/fixtures/metal_equipment_legacy.json"
 
 
 class MetalEquipmentCatalogueTests(unittest.TestCase):
@@ -75,6 +17,7 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
         self.metal_ids = [entry["id"] for entry in generate_catalog.load_metal_catalogue()]
         self.source = generate_catalog.METAL_EQUIPMENT_CATALOGUE_FILE
         self.metal_source = generate_catalog.METAL_CATALOGUE_FILE
+        self.legacy = json.loads(LEGACY_FIXTURE.read_text(encoding="utf-8"))["metals"]
 
     def load_source(self):
         return generate_catalog.load_metal_equipment_catalogue()
@@ -82,14 +25,13 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
     def read_metals(self):
         return json.loads(self.metal_source.read_text(encoding="utf-8"))
 
-    def test_all_current_metals_preserve_every_legacy_equipment_value(self):
+    def test_existing_metals_preserve_their_pre_migration_equipment_values(self):
         profiles = self.load_source()["profiles"]
-        metals = generate_catalog.load_metal_catalogue()
-        referenced = {metal["equipment_profile"] for metal in metals}
-        self.assertEqual(referenced, set(profiles))
-        for metal in metals:
-            actual = profiles[metal["equipment_profile"]]
-            self.assertEqual(actual, legacy_equipment_stats(metal["id"]), metal["id"])
+        metals = {entry["id"]: entry for entry in generate_catalog.load_metal_catalogue()}
+        self.assertTrue(set(self.legacy) <= set(metals))
+        for ident, expected in self.legacy.items():
+            actual = profiles[metals[ident]["equipment_profile"]]
+            self.assertEqual(actual, expected, ident)
 
     def test_profiles_are_shared_without_implicit_default(self):
         profiles = self.load_source()["profiles"]
@@ -131,7 +73,7 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
                 generate_catalog.METAL_CATALOGUE_FILE = old_path
         revised = next(entry for entry in catalogue["metals"] if entry["id"] == "tin_revised")
         self.assertEqual(revised["equipment_profile"], profile_id)
-        self.assertEqual(revised["equipment"], legacy_equipment_stats("tin"))
+        self.assertEqual(revised["equipment"], self.legacy["tin"])
 
     def test_missing_profile_reference_is_rejected(self):
         payload = self.read_metals()
