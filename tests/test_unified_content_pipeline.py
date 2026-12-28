@@ -293,6 +293,9 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             known_material_names=names, known_material_colors=colors,
         )
         expected_id = material_pipeline.stable_alloy_id(payload["materials"][0]["composition"])
+        scaled_composition = [dict(component, parts=component["parts"] * 2)
+                              for component in payload["materials"][0]["composition"]]
+        self.assertEqual(expected_id, material_pipeline.stable_alloy_id(scaled_composition))
         generated = first["materials"][0]
         self.assertEqual(generated["id"], expected_id)
         self.assertEqual(generated["ru"], "Сплав Олово + Цинк")
