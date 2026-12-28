@@ -74,6 +74,38 @@ def _validate_model(model, where, allowed_kinds):
     _resource_id(model["texture"], where, "model.texture")
 
 
+PROCESSOR_OUTPUT_KEYS = ("items", "blocks", "recipes", "assets", "materials", "worldgen")
+CONTENT_PROCESSORS = {}
+
+
+def register_content_processor(name, processor):
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+        raise ValueError(f"invalid content processor name {name!r}")
+    if not callable(processor):
+        raise TypeError("content processor must be callable")
+    if name in CONTENT_PROCESSORS:
+        raise ValueError(f"content processor {name!r} is already registered")
+    CONTENT_PROCESSORS[name] = processor
+
+
+def unregister_content_processor(name):
+    CONTENT_PROCESSORS.pop(name, None)
+
+
+def _material_processor(payload, context):
+    return material_pipeline.expand_materials(
+        payload["materials"],
+        known_metal_ids=context["known_metal_ids"],
+        known_alloy_ids=context["known_alloy_ids"],
+        known_material_names=context["known_material_names"],
+        known_material_colors=context["known_material_colors"],
+        world_definitions=context["world_definitions"],
+    )
+
+
+register_content_processor("materials", _material_processor)
+
+
 def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
     """Load the one authored generic-content document and compile its references."""
     source = Path(path) if path is not None else CONTENT_CATALOGUE_FILE
@@ -100,16 +132,27 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
     if payload["catalogue"] != "content":
         _fail(source, "catalogue must be 'content'")
 
-    expanded = material_pipeline.expand_materials(
-        payload["materials"], known_metal_ids=known_metal_ids,
-        known_alloy_ids=known_alloy_ids, known_material_names=known_material_names,
-        known_material_colors=known_material_colors, world_definitions=world_definitions,
-    )
+    processor_context = {
+        "known_metal_ids": known_metal_ids,
+        "known_alloy_ids": known_alloy_ids,
+        "known_material_names": known_material_names or {},
+        "known_material_colors": known_material_colors or {},
+        "world_definitions": world_definitions,
+    }
+    expanded = {key: [] for key in PROCESSOR_OUTPUT_KEYS}
+    for processor_name, processor in sorted(CONTENT_PROCESSORS.items()):
+        processor_result = processor(payload, processor_context)
+        if not isinstance(processor_result, dict) or set(processor_result) != set(PROCESSOR_OUTPUT_KEYS):
+            _fail(source, f"processor {processor_name!r} returned an invalid output contract")
+        for key in PROCESSOR_OUTPUT_KEYS:
+            if not isinstance(processor_result[key], list):
+                _fail(source, f"processor {processor_name!r} output {key!r} must be an array")
+            expanded[key].extend(processor_result[key])
     source_records = {
         "items": list(payload["items"]) + expanded["items"],
         "blocks": list(payload["blocks"]) + expanded["blocks"],
         "recipes": list(payload["recipes"]) + expanded["recipes"],
-        "assets": list(payload["assets"]),
+        "assets": list(payload["assets"]) + expanded["assets"],
     }
     collections = {}
     seen_logical = set()
