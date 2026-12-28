@@ -4,6 +4,7 @@ Family-specific catalogues keep their domain processors. This module owns only
 the cross-family content contract, registry identity and dependency graph.
 """
 import json
+import math
 import re
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def _resource_id(value, where, field):
 
 
 def _positive_number(value, where, field):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
         _fail(where, f"{field} must be a positive number")
 
 
@@ -93,6 +94,8 @@ def compile_content_catalogue(payload, *, source="<memory>"):
     collections = {}
     seen_logical = set()
     seen_registry = set()
+    seen_recipe_registry = set()
+    seen_asset_resources = set()
     for kind, fields in (("items", ITEM_FIELDS), ("blocks", BLOCK_FIELDS), ("recipes", RECIPE_FIELDS), ("assets", ASSET_FIELDS)):
         records = payload[kind]
         if not isinstance(records, list):
@@ -113,7 +116,11 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                 registry_id = _resource_id(record["registry_id"], where, "registry_id")
                 if not registry_id.startswith("metalcore:"):
                     _fail(where, "registry_id must use the metalcore namespace")
-                if kind != "recipes":
+                if kind == "recipes":
+                    if registry_id in seen_recipe_registry:
+                        _fail(where, f"duplicate recipe registry identity {registry_id!r}")
+                    seen_recipe_registry.add(registry_id)
+                else:
                     if registry_id in seen_registry:
                         _fail(where, f"duplicate Forge registry identity {registry_id!r}")
                     seen_registry.add(registry_id)
@@ -197,9 +204,35 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                     _fail(where, f"unknown recipe ingredient {ingredient!r}")
 
     known_targets = item_ids | block_item_ids
+    assets_by_target_role = {}
     for asset in collections["assets"]:
+        where = f"{source} asset {asset['id']}"
         if asset["target"] not in known_targets:
-            _fail(f"{source} asset {asset['id']}", f"unknown asset target {asset['target']!r}")
+            _fail(where, f"unknown asset target {asset['target']!r}")
+        resource_key = (asset["role"], asset["resource"])
+        if resource_key in seen_asset_resources:
+            _fail(where, f"duplicate asset resource {asset['resource']!r} for role {asset['role']}")
+        seen_asset_resources.add(resource_key)
+        assets_by_target_role.setdefault((asset["target"], asset["role"]), []).append(asset)
+    for record in collections["items"]:
+        if record["model"]["kind"] == "custom":
+            target = record["registry_id"]
+            if len(assets_by_target_role.get((target, "item_model"), [])) != 1:
+                _fail(f"{source} item {record['id']}", "custom model requires exactly one item_model asset")
+    for record in collections["blocks"]:
+        if record["model"]["kind"] == "custom":
+            target = record["registry_id"]
+            if len(assets_by_target_role.get((target, "block_model"), [])) != 1:
+                _fail(f"{source} block {record['id']}", "custom model requires exactly one block_model asset")
+    for record in collections["items"] + collections["blocks"]:
+        texture = record["model"]["texture"]
+        if texture.startswith("metalcore:"):
+            has_texture = any(
+                asset["role"] == "texture" and asset["resource"] == texture
+                for asset in collections["assets"]
+            )
+            if not has_texture:
+                _fail(f"{source} content {record['id']}", f"missing texture asset {texture!r}")
 
     return {
         "schema_version": 1,
