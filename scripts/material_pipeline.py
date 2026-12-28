@@ -118,7 +118,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             missing = sorted(fields - set(record)) if isinstance(record, dict) else sorted(fields)
             _fail(where, f"unknown fields={unknown}, missing fields={missing}")
         kind = record["kind"]
-        if kind not in {"metal", "alloy"}:
+        if not isinstance(kind, str) or kind not in {"metal", "alloy"}:
             _fail(where, "kind must be metal or alloy")
         composition = record["composition"]
         ident = record["id"]
@@ -178,7 +178,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             for field in ("attempts", "rarity"):
                 if type(ore[field]) is not int or ore[field] < 1:
                     _fail(where, f"ore.{field} must be a positive integer")
-            if ore["tool_tier"] not in VALID_TOOL_TIERS:
+            if not isinstance(ore["tool_tier"], str) or ore["tool_tier"] not in VALID_TOOL_TIERS:
                 _fail(where, f"unknown ore.tool_tier {ore['tool_tier']!r}")
             _positive_number(ore["hardness"], where, "ore.hardness")
             _positive_number(ore["resistance"], where, "ore.resistance")
@@ -218,7 +218,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             for component in composition:
                 if not isinstance(component, dict) or set(component) != COMPONENT_FIELDS:
                     _fail(where, f"composition components must contain exactly {sorted(COMPONENT_FIELDS)}")
-                if component["kind"] not in {"metal", "alloy"}:
+                if not isinstance(component["kind"], str) or component["kind"] not in {"metal", "alloy"}:
                     _fail(where, "composition component kind must be metal or alloy")
                 component_id = component["id"]
                 if not isinstance(component_id, str) or not STABLE_ID.fullmatch(component_id):
