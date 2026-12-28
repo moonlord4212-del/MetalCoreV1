@@ -23,7 +23,12 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_01"
+      "equipment_profile": "profile_01",
+      "alloy_tags": [
+        "structural",
+        "corrosion_resistant",
+        "conductive"
+      ]
     },
     {
       "id": "zinc",
@@ -46,7 +51,11 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_02"
+      "equipment_profile": "profile_02",
+      "alloy_tags": [
+        "structural",
+        "conductive"
+      ]
     },
     {
       "id": "silver",
@@ -69,7 +78,12 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": [
+        "structural",
+        "corrosion_resistant",
+        "conductive"
+      ]
     },
     {
       "id": "aluminum",
@@ -92,7 +106,13 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_04"
+      "equipment_profile": "profile_04",
+      "alloy_tags": [
+        "structural",
+        "lightweight",
+        "corrosion_resistant",
+        "conductive"
+      ]
     },
     {
       "id": "nickel",
@@ -115,7 +135,15 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_05"
+      "equipment_profile": "profile_05",
+      "alloy_tags": [
+        "structural",
+        "corrosion_resistant",
+        "heat_resistant",
+        "conductive",
+        "magnetic",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "cobalt",
@@ -138,7 +166,14 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_06"
+      "equipment_profile": "profile_06",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "magnetic"
+      ]
     },
     {
       "id": "chromium",
@@ -161,7 +196,15 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_06"
+      "equipment_profile": "profile_06",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "magnetic",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "titanium",
@@ -184,7 +227,14 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_06"
+      "equipment_profile": "profile_06",
+      "alloy_tags": [
+        "structural",
+        "lightweight",
+        "wear_resistant",
+        "corrosion_resistant",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "tungsten",
@@ -207,7 +257,14 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_07"
+      "equipment_profile": "profile_07",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "heat_resistant",
+        "conductive",
+        "refractory"
+      ]
     },
     {
       "id": "lead",
@@ -230,7 +287,11 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_02"
+      "equipment_profile": "profile_02",
+      "alloy_tags": [
+        "structural",
+        "conductive"
+      ]
     },
     {
       "id": "lithium",
@@ -253,7 +314,10 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_08"
+      "equipment_profile": "profile_08",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "magnesium",
@@ -276,7 +340,11 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_09"
+      "equipment_profile": "profile_09",
+      "alloy_tags": [
+        "structural",
+        "lightweight"
+      ]
     },
     {
       "id": "platinum",
@@ -299,7 +367,13 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_07"
+      "equipment_profile": "profile_07",
+      "alloy_tags": [
+        "corrosion_resistant",
+        "heat_resistant",
+        "conductive",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "uranium",
@@ -322,7 +396,11 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_10"
+      "equipment_profile": "profile_10",
+      "alloy_tags": [
+        "structural",
+        "refractory"
+      ]
     },
     {
       "id": "iridium",
@@ -345,7 +423,14 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_07"
+      "equipment_profile": "profile_07",
+      "alloy_tags": [
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "osmium",
@@ -368,7 +453,14 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_07"
+      "equipment_profile": "profile_07",
+      "alloy_tags": [
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "palladium",
@@ -391,7 +483,12 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_11"
+      "equipment_profile": "profile_11",
+      "alloy_tags": [
+        "corrosion_resistant",
+        "conductive",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "vanadium",
@@ -414,7 +511,12 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_06"
+      "equipment_profile": "profile_06",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "heat_resistant"
+      ]
     },
     {
       "id": "molybdenum",
@@ -437,7 +539,14 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_12"
+      "equipment_profile": "profile_12",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "bismuth",
@@ -460,7 +569,10 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_02"
+      "equipment_profile": "profile_02",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "scandium",
@@ -483,7 +595,10 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_13"
+      "equipment_profile": "profile_13",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "yttrium",
@@ -506,7 +621,8 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_14"
+      "equipment_profile": "profile_14",
+      "alloy_tags": []
     },
     {
       "id": "zirconium",
@@ -529,7 +645,15 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_06"
+      "equipment_profile": "profile_06",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "niobium",
@@ -552,7 +676,15 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_06"
+      "equipment_profile": "profile_06",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "ruthenium",
@@ -575,7 +707,14 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_10"
+      "equipment_profile": "profile_10",
+      "alloy_tags": [
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "rhodium",
@@ -598,7 +737,12 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_15"
+      "equipment_profile": "profile_15",
+      "alloy_tags": [
+        "wear_resistant",
+        "corrosion_resistant",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "hafnium",
@@ -621,7 +765,13 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_14"
+      "equipment_profile": "profile_14",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "heat_resistant",
+        "refractory"
+      ]
     },
     {
       "id": "tantalum",
@@ -644,7 +794,15 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_07"
+      "equipment_profile": "profile_07",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "corrosion_resistant",
+        "heat_resistant",
+        "refractory",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "rhenium",
@@ -667,7 +825,12 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_07"
+      "equipment_profile": "profile_07",
+      "alloy_tags": [
+        "wear_resistant",
+        "heat_resistant",
+        "refractory"
+      ]
     },
     {
       "id": "gallium",
@@ -690,7 +853,11 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_01"
+      "equipment_profile": "profile_01",
+      "alloy_tags": [
+        "structural",
+        "conductive"
+      ]
     },
     {
       "id": "indium",
@@ -713,7 +880,10 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_16"
+      "equipment_profile": "profile_16",
+      "alloy_tags": [
+        "conductive"
+      ]
     },
     {
       "id": "thallium",
@@ -736,7 +906,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_17"
+      "equipment_profile": "profile_17",
+      "alloy_tags": []
     },
     {
       "id": "germanium",
@@ -759,7 +930,10 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_18"
+      "equipment_profile": "profile_18",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "antimony",
@@ -782,7 +956,10 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_18"
+      "equipment_profile": "profile_18",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "tellurium",
@@ -805,7 +982,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": []
     },
     {
       "id": "selenium",
@@ -828,7 +1006,8 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_19"
+      "equipment_profile": "profile_19",
+      "alloy_tags": []
     },
     {
       "id": "beryllium",
@@ -851,7 +1030,11 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_20"
+      "equipment_profile": "profile_20",
+      "alloy_tags": [
+        "structural",
+        "lightweight"
+      ]
     },
     {
       "id": "strontium",
@@ -874,7 +1057,11 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_20"
+      "equipment_profile": "profile_20",
+      "alloy_tags": [
+        "structural",
+        "lightweight"
+      ]
     },
     {
       "id": "barium",
@@ -897,7 +1084,10 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_19"
+      "equipment_profile": "profile_19",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "cesium",
@@ -920,7 +1110,10 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_17"
+      "equipment_profile": "profile_17",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "lanthanum",
@@ -943,7 +1136,10 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_19"
+      "equipment_profile": "profile_19",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "cerium",
@@ -966,7 +1162,10 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_20"
+      "equipment_profile": "profile_20",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "praseodymium",
@@ -989,7 +1188,10 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_20"
+      "equipment_profile": "profile_20",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "neodymium",
@@ -1012,7 +1214,11 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_18"
+      "equipment_profile": "profile_18",
+      "alloy_tags": [
+        "structural",
+        "magnetic"
+      ]
     },
     {
       "id": "promethium",
@@ -1035,7 +1241,8 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_17"
+      "equipment_profile": "profile_17",
+      "alloy_tags": []
     },
     {
       "id": "samarium",
@@ -1058,7 +1265,10 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_11"
+      "equipment_profile": "profile_11",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "europium",
@@ -1081,7 +1291,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_12"
+      "equipment_profile": "profile_12",
+      "alloy_tags": []
     },
     {
       "id": "gadolinium",
@@ -1104,7 +1315,10 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_21"
+      "equipment_profile": "profile_21",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "terbium",
@@ -1127,7 +1341,10 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_17"
+      "equipment_profile": "profile_17",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "dysprosium",
@@ -1150,7 +1367,10 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_22"
+      "equipment_profile": "profile_22",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "holmium",
@@ -1173,7 +1393,10 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_18"
+      "equipment_profile": "profile_18",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "erbium",
@@ -1196,7 +1419,10 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_23"
+      "equipment_profile": "profile_23",
+      "alloy_tags": [
+        "magnetic"
+      ]
     },
     {
       "id": "thulium",
@@ -1219,7 +1445,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_12"
+      "equipment_profile": "profile_12",
+      "alloy_tags": []
     },
     {
       "id": "ytterbium",
@@ -1242,7 +1469,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": []
     },
     {
       "id": "lutetium",
@@ -1265,7 +1493,8 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_22"
+      "equipment_profile": "profile_22",
+      "alloy_tags": []
     },
     {
       "id": "actinium",
@@ -1288,7 +1517,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_15"
+      "equipment_profile": "profile_15",
+      "alloy_tags": []
     },
     {
       "id": "thorium",
@@ -1311,7 +1541,11 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_13"
+      "equipment_profile": "profile_13",
+      "alloy_tags": [
+        "structural",
+        "refractory"
+      ]
     },
     {
       "id": "protactinium",
@@ -1334,7 +1568,8 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_24"
+      "equipment_profile": "profile_24",
+      "alloy_tags": []
     },
     {
       "id": "neptunium",
@@ -1357,7 +1592,8 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_25"
+      "equipment_profile": "profile_25",
+      "alloy_tags": []
     },
     {
       "id": "plutonium",
@@ -1380,7 +1616,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_24"
+      "equipment_profile": "profile_24",
+      "alloy_tags": []
     },
     {
       "id": "americium",
@@ -1403,7 +1640,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_26"
+      "equipment_profile": "profile_26",
+      "alloy_tags": []
     },
     {
       "id": "curium",
@@ -1426,7 +1664,8 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_27"
+      "equipment_profile": "profile_27",
+      "alloy_tags": []
     },
     {
       "id": "berkelium",
@@ -1449,7 +1688,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_15"
+      "equipment_profile": "profile_15",
+      "alloy_tags": []
     },
     {
       "id": "californium",
@@ -1472,7 +1712,8 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_28"
+      "equipment_profile": "profile_28",
+      "alloy_tags": []
     },
     {
       "id": "einsteinium",
@@ -1495,7 +1736,8 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_13"
+      "equipment_profile": "profile_13",
+      "alloy_tags": []
     },
     {
       "id": "fermium",
@@ -1518,7 +1760,8 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_10"
+      "equipment_profile": "profile_10",
+      "alloy_tags": []
     },
     {
       "id": "mendelevium",
@@ -1541,7 +1784,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_10"
+      "equipment_profile": "profile_10",
+      "alloy_tags": []
     },
     {
       "id": "nobelium",
@@ -1564,7 +1808,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_24"
+      "equipment_profile": "profile_24",
+      "alloy_tags": []
     },
     {
       "id": "lawrencium",
@@ -1587,7 +1832,8 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_24"
+      "equipment_profile": "profile_24",
+      "alloy_tags": []
     },
     {
       "id": "francium",
@@ -1610,7 +1856,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_22"
+      "equipment_profile": "profile_22",
+      "alloy_tags": []
     },
     {
       "id": "potassium",
@@ -1633,7 +1880,10 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_29"
+      "equipment_profile": "profile_29",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "sodium",
@@ -1656,7 +1906,10 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_30"
+      "equipment_profile": "profile_30",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "calcium",
@@ -1679,7 +1932,10 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_09"
+      "equipment_profile": "profile_09",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "radium",
@@ -1702,7 +1958,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_31"
+      "equipment_profile": "profile_31",
+      "alloy_tags": []
     },
     {
       "id": "rutherfordium",
@@ -1725,7 +1982,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_15"
+      "equipment_profile": "profile_15",
+      "alloy_tags": []
     },
     {
       "id": "dubnium",
@@ -1748,7 +2006,8 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_32"
+      "equipment_profile": "profile_32",
+      "alloy_tags": []
     },
     {
       "id": "seaborgium",
@@ -1771,7 +2030,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_33"
+      "equipment_profile": "profile_33",
+      "alloy_tags": []
     },
     {
       "id": "bohrium",
@@ -1794,7 +2054,8 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_13"
+      "equipment_profile": "profile_13",
+      "alloy_tags": []
     },
     {
       "id": "hassium",
@@ -1817,7 +2078,8 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_14"
+      "equipment_profile": "profile_14",
+      "alloy_tags": []
     },
     {
       "id": "iron",
@@ -1840,7 +2102,12 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_09"
+      "equipment_profile": "profile_09",
+      "alloy_tags": [
+        "structural",
+        "conductive",
+        "magnetic"
+      ]
     },
     {
       "id": "copper",
@@ -1863,7 +2130,12 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_34"
+      "equipment_profile": "profile_34",
+      "alloy_tags": [
+        "structural",
+        "corrosion_resistant",
+        "conductive"
+      ]
     },
     {
       "id": "gold",
@@ -1886,7 +2158,13 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_23"
+      "equipment_profile": "profile_23",
+      "alloy_tags": [
+        "structural",
+        "corrosion_resistant",
+        "conductive",
+        "chemical_resistant"
+      ]
     },
     {
       "id": "manganese",
@@ -1909,7 +2187,12 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_21"
+      "equipment_profile": "profile_21",
+      "alloy_tags": [
+        "structural",
+        "wear_resistant",
+        "magnetic"
+      ]
     },
     {
       "id": "mercury",
@@ -1932,7 +2215,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_21"
+      "equipment_profile": "profile_21",
+      "alloy_tags": []
     },
     {
       "id": "cadmium",
@@ -1955,7 +2239,10 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_05"
+      "equipment_profile": "profile_05",
+      "alloy_tags": [
+        "structural"
+      ]
     },
     {
       "id": "rubidium",
@@ -1978,7 +2265,10 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_21"
+      "equipment_profile": "profile_21",
+      "alloy_tags": [
+        "lightweight"
+      ]
     },
     {
       "id": "polonium",
@@ -2001,7 +2291,8 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_28"
+      "equipment_profile": "profile_28",
+      "alloy_tags": []
     },
     {
       "id": "arsenic",
@@ -2024,7 +2315,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": []
     },
     {
       "id": "silicon",
@@ -2047,7 +2339,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_34"
+      "equipment_profile": "profile_34",
+      "alloy_tags": []
     },
     {
       "id": "boron",
@@ -2070,7 +2363,8 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_02"
+      "equipment_profile": "profile_02",
+      "alloy_tags": []
     },
     {
       "id": "copernicium",
@@ -2093,7 +2387,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_19"
+      "equipment_profile": "profile_19",
+      "alloy_tags": []
     },
     {
       "id": "darmstadtium",
@@ -2116,7 +2411,8 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": []
     },
     {
       "id": "flerovium",
@@ -2139,7 +2435,8 @@
       "hardness": 2.55,
       "resistance": 3.5,
       "plate_ingot_cost": 9,
-      "equipment_profile": "profile_11"
+      "equipment_profile": "profile_11",
+      "alloy_tags": []
     },
     {
       "id": "livermorium",
@@ -2162,7 +2459,8 @@
       "hardness": 2.9,
       "resistance": 4,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_11"
+      "equipment_profile": "profile_11",
+      "alloy_tags": []
     },
     {
       "id": "meitnerium",
@@ -2185,7 +2483,8 @@
       "hardness": 3.25,
       "resistance": 4.5,
       "plate_ingot_cost": 6,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": []
     },
     {
       "id": "moscovium",
@@ -2208,7 +2507,8 @@
       "hardness": 3.6,
       "resistance": 5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_17"
+      "equipment_profile": "profile_17",
+      "alloy_tags": []
     },
     {
       "id": "nihonium",
@@ -2231,7 +2531,8 @@
       "hardness": 3.95,
       "resistance": 5.5,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_18"
+      "equipment_profile": "profile_18",
+      "alloy_tags": []
     },
     {
       "id": "roentgenium",
@@ -2254,7 +2555,8 @@
       "hardness": 4.3,
       "resistance": 6,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_03"
+      "equipment_profile": "profile_03",
+      "alloy_tags": []
     },
     {
       "id": "technetium",
@@ -2277,7 +2579,8 @@
       "hardness": 2.2,
       "resistance": 3,
       "plate_ingot_cost": 3,
-      "equipment_profile": "profile_05"
+      "equipment_profile": "profile_05",
+      "alloy_tags": []
     }
   ]
 }
