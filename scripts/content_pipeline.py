@@ -61,6 +61,13 @@ def _resource_id(value, where, field):
     return value
 
 
+def _metalcore_resource_id(value, where, field):
+    resource_id = _resource_id(value, where, field)
+    if not resource_id.startswith("metalcore:"):
+        _fail(where, f"{field} must use the metalcore namespace")
+    return resource_id
+
+
 def _positive_number(value, where, field):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
         _fail(where, f"{field} must be a positive number")
@@ -178,7 +185,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
             seen_logical.add(logical_key)
 
             if kind in ("items", "blocks", "recipes"):
-                registry_id = _resource_id(record["registry_id"], where, "registry_id")
+                registry_id = _metalcore_resource_id(record["registry_id"], where, "registry_id")
                 if not registry_id.startswith("metalcore:"):
                     _fail(where, "registry_id must use the metalcore namespace")
                 if kind == "recipes":
@@ -303,8 +310,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         fields = {"id", "block_id", "drop_id", "world", "attempts", "rarity", "tool_tier", "hardness", "resistance"}
         _require_exact_fields(record, fields, where)
         _nonempty_string(record["id"], where, "id")
-        block_id = _resource_id(record["block_id"], where, "block_id")
-        drop_id = _resource_id(record["drop_id"], where, "drop_id")
+        block_id = _metalcore_resource_id(record["block_id"], where, "block_id")
+        drop_id = _metalcore_resource_id(record["drop_id"], where, "drop_id")
         if block_id not in block_item_ids and block_id not in set(known_block_ids):
             _fail(where, f"unknown ore block reference {block_id!r}")
         if drop_id not in known_outputs:
