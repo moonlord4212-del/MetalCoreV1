@@ -1102,6 +1102,8 @@ def validate_minecraft_model(model, source_name):
                 origin=rotation.get("origin")
                 if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
                     raise ValueError("imported model "+where+" rotation angle must be finite")
+                if angle not in (-45,-22.5,0,22.5,45):
+                    raise ValueError("imported model "+where+" rotation angle must be -45, -22.5, 0, 22.5 or 45 degrees for Minecraft 1.20.1")
                 if not isinstance(origin,list) or len(origin)!=3 or any(
                     isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
                     for number in origin
