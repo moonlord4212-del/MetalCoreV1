@@ -54,8 +54,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Generate and validate catalogue resources
         run: python scripts/generate_catalog.py
-      - name: Export legacy alloy texture map (one-time migration)
-        run: python scripts/export_legacy_alloy_texture_map.py
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.1.1'
