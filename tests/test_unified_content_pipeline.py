@@ -204,6 +204,36 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         finally:
             content_pipeline.unregister_content_processor("broken_worldgen_test")
 
+    def test_registered_processor_rejects_duplicate_worldgen_ids(self):
+        record = {
+            "id": "duplicate_ore",
+            "block_id": "metalcore:tin_ore",
+            "drop_id": "metalcore:raw_tin_chunk",
+            "world": "overworld",
+            "attempts": 1,
+            "rarity": 1,
+            "tool_tier": "stone",
+            "hardness": 3.0,
+            "resistance": 3.0,
+        }
+        def duplicate_worldgen_processor(payload, context):
+            first = dict(record)
+            second = dict(record, block_id="metalcore:zinc_ore")
+            return {
+                "items": [], "blocks": [], "recipes": [], "assets": [], "materials": [],
+                "worldgen": [first, second],
+            }
+        content_pipeline.register_content_processor("duplicate_worldgen_test", duplicate_worldgen_processor)
+        try:
+            with self.assertRaisesRegex(ValueError, "duplicate worldgen id"):
+                content_pipeline.compile_content_catalogue(
+                    document(),
+                    known_item_ids={"metalcore:raw_tin_chunk"},
+                    known_block_ids={"metalcore:tin_ore", "metalcore:zinc_ore"},
+                )
+        finally:
+            content_pipeline.unregister_content_processor("duplicate_worldgen_test")
+
     def test_rejects_repository_path_traversal_in_assets(self):
         payload = document()
         payload["assets"][0]["source"] = "../outside.png"
