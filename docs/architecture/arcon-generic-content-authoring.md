@@ -37,6 +37,7 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "en": "Testium",
       "color": "#91A7B8",
       "forms": ["ore", "raw_chunk", "ingot", "nugget", "storage_block", "dust", "plate"],
+      "recipes": ["ore_smelting", "raw_chunk_smelting", "raw_chunk_blasting", "nugget_conversion", "storage_block_conversion", "dust", "plate"],
       "composition": null,
       "ore": {
         "world": "overworld",
@@ -56,6 +57,7 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "en": "Test Alloy",
       "color": "#A0B0C0",
       "forms": ["alloy", "alloy_plate"],
+      "recipes": ["alloy", "alloy_plate"],
       "composition": [
         {"kind": "metal", "id": "tin", "parts": 2},
         {"kind": "metal", "id": "zinc", "parts": 1}
@@ -158,7 +160,7 @@ All top-level arrays are required, even when empty. Unknown/missing fields fail 
 
 The `materials` array is the high-level entry point for production chains. The agent should create one material record rather than manually writing every generated item, block and recipe.
 
-Supported forms are `ore`, `raw_chunk`, `ingot`, `nugget`, `storage_block`, `dust`, `plate`, `alloy` and `alloy_plate`. Forms are explicit and optional. Dependencies are validated: for example, ore requires a raw chunk and ingot; nuggets, dust, storage blocks and plates require an ingot; an alloy plate requires an alloy.
+Supported forms are `ore`, `raw_chunk`, `ingot`, `nugget`, `storage_block`, `dust`, `plate`, `alloy` and `alloy_plate`. Forms are explicit and optional. The separate `recipes` array selects recipe groups; an empty array adds the forms without recipes, while `alloy` and `alloy_plate` enable their corresponding press recipes. Dependencies are validated: for example, ore requires a raw chunk and ingot; nuggets, dust, storage blocks and plates require an ingot; an alloy plate requires an alloy.
 
 A metal record has `kind: "metal"` and `composition: null`. An alloy record has `kind: "alloy"` and at least two composition components. Each component has `kind` (`metal` or `alloy`), a referenced ID and positive integer `parts`. The alloy `id` may be null: the processor derives a stable hash-based ID from the canonical composition, independent of component order and display names. Alloy RU/EN names and color may also be null; they are deterministically generated from component names and a parts-weighted color mix. New alloy press recipes use the component plate form and multiply `component_plate_count` by each component's `parts`. Alloy-to-alloy references are checked for missing plates and dependency cycles.
 
