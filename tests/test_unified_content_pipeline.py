@@ -360,8 +360,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         payload["materials"][0]["composition"][0]["parts"] = 4
         payload["materials"][0]["composition"][1]["parts"] = 2
         with self.assertRaisesRegex(ValueError, "duplicate alloy composition"):
-            content_pipeline.compile_content_catalogue(
-                payload, known_metal_ids={"tin", "zinc"},
+            content_pipeline.load_content_catalogue(
+                self.write_document(payload), known_metal_ids={"tin", "zinc"},
                 known_alloy_compositions=legacy_compositions,
             )
 
