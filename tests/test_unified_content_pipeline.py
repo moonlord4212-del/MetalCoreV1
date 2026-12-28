@@ -412,6 +412,57 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic alloy composition"):
             content_pipeline.compile_content_catalogue(payload, known_metal_ids={"tin", "zinc"})
 
+    def test_rejects_generated_alloy_press_recipe_beyond_serializer_limit_before_expansion(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": "test_alloy",
+            "kind": "alloy",
+            "ru": "Тестовый сплав",
+            "en": "Test Alloy",
+            "color": "#A0B0C0",
+            "forms": ["alloy", "alloy_plate"],
+            "recipes": ["alloy"],
+            "composition": [
+                {"kind": "metal", "id": "tin", "parts": 3},
+                {"kind": "metal", "id": "zinc", "parts": 1},
+            ],
+            "ore": None,
+            "plate_input_count": 6,
+            "component_plate_count": 3,
+        }]
+        with self.assertRaisesRegex(ValueError, "current press serializer supports at most 9"):
+            content_pipeline.compile_content_catalogue(
+                payload,
+                known_metal_ids={"tin", "zinc"},
+                known_item_ids={"metalcore:tin_plate", "metalcore:zinc_plate"},
+                known_material_names={
+                    ("metal", "tin"): ("Олово", "Tin"),
+                    ("metal", "zinc"): ("Цинк", "Zinc"),
+                },
+                known_material_colors={
+                    ("metal", "tin"): "#A0A0A0",
+                    ("metal", "zinc"): "#B0B0B0",
+                },
+            )
+
+    def test_rejects_plate_press_recipe_beyond_serializer_limit_before_expansion(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": "testium",
+            "kind": "metal",
+            "ru": "Тестиум",
+            "en": "Testium",
+            "color": "#91A7B8",
+            "forms": ["ingot", "plate"],
+            "recipes": ["plate"],
+            "composition": None,
+            "ore": None,
+            "plate_input_count": 10,
+            "component_plate_count": 1,
+        }]
+        with self.assertRaisesRegex(ValueError, "plate press recipes support at most 9"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_processes_seven_thousand_alloys_deterministically(self):
         from itertools import combinations
 
