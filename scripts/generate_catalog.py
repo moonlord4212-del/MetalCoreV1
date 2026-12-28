@@ -141,9 +141,10 @@ def item_model(i):
         "parent":"minecraft:item/generated",
         "textures":{"layer0":f"metalcore:item/{i}"}
     })
-def block_model(i):
+def block_model(i, texture=None):
+    texture=texture or f"metalcore:block/{i}"
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
-    write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
+    write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":texture}})
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
 ORE_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
 
@@ -729,7 +730,7 @@ def gen_generic_content_resources(data):
         en["block.metalcore."+path]=entry["en"]
         ru["block.metalcore."+path]=entry["ru"]
         if entry["model"]["kind"]=="cube_all":
-            block_model(path)
+            block_model(path,entry["model"]["texture"])
         else:
             write_json(OUT/f"assets/metalcore/blockstates/{path}.json",{
                 "variants":{"":{"model":f"metalcore:block/{path}"}}})
