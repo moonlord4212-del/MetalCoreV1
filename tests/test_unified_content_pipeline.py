@@ -246,6 +246,28 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "custom model requires one item_model asset"):
             content_pipeline.compile_content_catalogue(payload)
 
+    def test_shapeless_recipe_rejects_more_than_nine_ingredients(self):
+        payload = document()
+        recipe = payload["recipes"][0]
+        recipe["type"] = "shapeless"
+        recipe["pattern"] = None
+        recipe["key"] = None
+        recipe["ingredients"] = ["minecraft:iron_ingot"] * 10
+        with self.assertRaisesRegex(ValueError, "shapeless crafting recipes support at most 9"):
+            content_pipeline.compile_content_catalogue(payload)
+
+    def test_cooking_recipe_rejects_multiple_output_items(self):
+        payload = document()
+        recipe = payload["recipes"][0]
+        recipe["type"] = "smelting"
+        recipe["pattern"] = None
+        recipe["key"] = None
+        recipe["experience"] = 0.7
+        recipe["cookingtime"] = 200
+        recipe["count"] = 2
+        with self.assertRaisesRegex(ValueError, "exactly one output item"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_press_recipe_rejects_more_than_nine_serialized_ingredient_entries(self):
         payload = document()
         recipe = payload["recipes"][0]
