@@ -31,6 +31,10 @@ class GenericContentGenerationTests(unittest.TestCase):
         generate_catalog.CONTENT_JAVA = self.root / "GeneratedContentCatalog.java"
         generate_catalog.REF = self.root / "reference"
         self.addCleanup(self.restore_paths)
+        for relative in ("assets/imports/test_widget.png", "assets/imports/test_block.png"):
+            source = self.root / relative
+            source.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGBA", (16, 16), (1, 2, 3, 255)).save(source)
 
     def restore_paths(self):
         generate_catalog.ROOT = self.old_root
@@ -139,7 +143,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(english["item.metalcore.test_widget"], "Test Widget")
         self.assertEqual(russian["block.metalcore.test_block"], "Тестовый блок")
         self.assertTrue((self.output / "assets/metalcore/textures/item/test_widget.png").is_file())
-        self.assertTrue((self.output / "assets/metalcore/textures/block/test_block.png").is_file())
+        self.assertTrue((self.output / "assets/metalcore/textures/block/test_block_surface.png").is_file())
 
     def test_explicitly_replaces_model_for_existing_arcon_block(self):
         source = self.root / "assets/imports/coal_generator_model.json"
