@@ -771,12 +771,22 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
     textures=payload.get("textures",[])
     if not isinstance(elements,list) or not isinstance(textures,list):
         raise ValueError("Blockbench project requires elements and textures arrays: "+asset["source"])
+    resolution=payload.get("resolution",{"width":16,"height":16})
+    if not isinstance(resolution,dict):
+        raise ValueError("Blockbench project resolution must be an object: "+asset["source"])
+    def positive_uv_size(value,field):
+        if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:
+            raise ValueError("Blockbench "+field+" must be a positive finite number: "+asset["source"])
+        return value
+    project_uv_width=positive_uv_size(resolution.get("width",16),"resolution.width")
+    project_uv_height=positive_uv_size(resolution.get("height",16),"resolution.height")
     validate_blockbench_hierarchy(payload, asset["source"])
     role=asset["role"]
     target_path=asset["target"].split(":",1)[1]
     texture_prefix=("item/" if role=="item_model" else "block/")+target_path
     model_textures={}
     texture_keys={}
+    texture_uv_sizes={}
     for index,texture in enumerate(textures):
         if not isinstance(texture,dict):
             raise ValueError("Blockbench texture entries must be objects: "+asset["source"])
@@ -784,6 +794,9 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
         texture_path=texture_prefix if index==0 else texture_prefix+"_texture_"+str(index)
         resource="metalcore:"+texture_path
         model_textures[key]=resource
+        uv_width=positive_uv_size(texture.get("uv_width",project_uv_width),f"textures[{index}].uv_width")
+        uv_height=positive_uv_size(texture.get("uv_height",project_uv_height),f"textures[{index}].uv_height")
+        texture_uv_sizes[key]=(uv_width,uv_height)
         texture_uuid=texture.get("uuid")
         if isinstance(texture_uuid,str) and texture_uuid:
             if texture_uuid in texture_keys:
@@ -880,7 +893,14 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                 for number in uv
             ):
                 raise ValueError("Blockbench "+where+" face UV must contain four finite numbers")
-            converted_face={"uv":uv,"texture":"#"+texture_key}
+            uv_width,uv_height=texture_uv_sizes[texture_key]
+            converted_uv=[
+                uv[0]*16/uv_width,
+                uv[1]*16/uv_height,
+                uv[2]*16/uv_width,
+                uv[3]*16/uv_height,
+            ]
+            converted_face={"uv":converted_uv,"texture":"#"+texture_key}
             rotation=face.get("rotation")
             if rotation is not None:
                 if type(rotation) is not int or rotation not in {0,90,180,270}:
