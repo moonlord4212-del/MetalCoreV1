@@ -335,7 +335,7 @@ class GenericContentGenerationTests(unittest.TestCase):
             "target": "metalcore:test_block",
             "role": "block_model",
             "source": "assets/imports/test_block_model.json",
-            "resource": "metalcore:block/test_block_surface",
+            "resource": "metalcore:block/test_block",
             "format": "json",
             "provenance": "test fixture",
             "license": "test",
@@ -352,11 +352,17 @@ class GenericContentGenerationTests(unittest.TestCase):
         widget_texture.parent.mkdir(parents=True, exist_ok=True)
         Image.new("RGBA", (16, 16), (120, 130, 140, 255)).save(widget_texture)
 
-        generate_catalog.gen_generic_content_resources({"content": content})
+        compiled = content_pipeline.compile_content_catalogue({
+            "schema_version": 1,
+            "catalogue": "content",
+            "materials": [],
+            **content,
+        })
+        generate_catalog.gen_generic_content_resources({"content": compiled})
 
         state = json.loads((self.output / "assets/metalcore/blockstates/test_block.json").read_text())
         imported = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
-        self.assertEqual(state["variants"][""]["model"], "metalcore:block/test_block_surface")
+        self.assertEqual(state["variants"][""]["model"], "metalcore:block/test_block")
         self.assertEqual(imported["textures"]["all"], "metalcore:block/test_block_surface")
         self.assertTrue((self.output / "assets/metalcore/models/item/test_block.json").is_file())
 
