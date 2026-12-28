@@ -170,6 +170,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         for key in PROCESSOR_OUTPUT_KEYS:
             if not isinstance(processor_result[key], list):
                 _fail(source, f"processor {processor_name!r} output {key!r} must be an array")
+            if key == "materials" and processor_name != "materials" and processor_result[key]:
+                _fail(source, f"processor {processor_name!r} cannot bypass the material-family validator")
             expanded[key].extend(processor_result[key])
     source_records = {
         "items": list(payload["items"]) + expanded["items"],
