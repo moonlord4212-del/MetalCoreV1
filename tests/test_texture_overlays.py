@@ -14,6 +14,29 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TextureOverlayTests(unittest.TestCase):
+
+    def test_new_metal_keeps_procedural_plate_texture_when_archive_has_no_plate(self):
+        catalogue = generate_catalog.make_catalog()
+        new_metal = dict(catalogue["metals"][0])
+        new_metal["id"] = "testium"
+        metals = catalogue["metals"] + [new_metal]
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            fallback = b"procedural testium plate"
+            item_dir = output / "assets/metalcore/textures/item"
+            item_dir.mkdir(parents=True)
+            (item_dir / "testium_plate.png").write_bytes(fallback)
+            report = apply_texture_overlays(
+                ROOT / "assets/texture_packs/arcon_pressed.zip",
+                ROOT / "assets/texture_packs/ARCON_SPLAVY_250.zip",
+                output,
+                metals,
+                catalogue["alloys"],
+            )
+            self.assertEqual((item_dir / "testium_plate.png").read_bytes(), fallback)
+            self.assertEqual(report["catalogue_metal_plates_without_archive"], ["testium"])
+            self.assertEqual(report["pressed_metal_textures"], 99)
+
     def test_real_archives_overlay_all_599_textures_byte_for_byte(self):
         catalogue = generate_catalog.make_catalog()
         with tempfile.TemporaryDirectory() as temp:
