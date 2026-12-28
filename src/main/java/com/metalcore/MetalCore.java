@@ -17,6 +17,7 @@ public final class MetalCore {
         ModEnchantments.ENCHANTMENTS.register(modBus);
         ArconMobEffects.EFFECTS.register(modBus);
         ModCreativeTabs.CREATIVE_TABS.register(modBus);
+        modBus.addListener(ModCreativeTabs::buildGenericContents);
         ModMenuTypes.MENU_TYPES.register(modBus);
         ModRecipes.RECIPE_SERIALIZERS.register(modBus);
         WeaponAttachmentLayouts.all(); // Load and validate bundled weapon mount layouts at startup.
