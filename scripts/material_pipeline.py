@@ -235,19 +235,20 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 if key in seen_components:
                     _fail(where, f"duplicate composition component {key!r}")
                 seen_components.add(key)
+            normalized_composition = canonical_composition(composition)
             if "alloy" in recipe_groups:
                 required_plate_entries = record["component_plate_count"] * sum(
-                    component["parts"] for component in composition
+                    parts for _, _, parts in normalized_composition
                 )
                 if required_plate_entries > 9:
                     _fail(where, "alloy press recipe requires "
-                          f"{required_plate_entries} ingredient entries; the current press serializer supports at most 9")
+                          f"{required_plate_entries} ingredient entries after ratio normalization; the current press serializer supports at most 9")
         normalized_record = dict(record)
         normalized_record["id"] = ident
         if kind == "alloy":
             normalized_record["composition"] = [
                 {"kind": component_kind, "id": component_id, "parts": parts}
-                for component_kind, component_id, parts in canonical_composition(composition)
+                for component_kind, component_id, parts in normalized_composition
             ]
         local_by_id[ident] = normalized_record
 
