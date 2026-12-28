@@ -50,6 +50,7 @@ def document():
             "version": None,
             "scale": None,
             "pivot": None,
+                "replace": False,
         }],
     }
 
@@ -149,6 +150,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "version": None,
             "scale": None,
             "pivot": None,
+                "replace": False,
         })
         first = content_pipeline.compile_content_catalogue(payload)
         payload["items"].reverse()
