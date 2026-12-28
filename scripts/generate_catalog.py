@@ -853,6 +853,73 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
     return model
 
 
+def validate_minecraft_model(model, source_name):
+    if not isinstance(model,dict):
+        raise ValueError("imported model root must be a JSON object: "+source_name)
+    if "parent" in model and (not isinstance(model["parent"],str) or not model["parent"].strip()):
+        raise ValueError("imported model parent must be non-empty text: "+source_name)
+    if "textures" in model:
+        if not isinstance(model["textures"],dict) or any(not isinstance(value,str) or not value.strip() for value in model["textures"].values()):
+            raise ValueError("imported model textures must map names to non-empty strings: "+source_name)
+    if "elements" in model:
+        if not isinstance(model["elements"],list):
+            raise ValueError("imported model elements must be an array: "+source_name)
+        directions={"north","south","east","west","up","down"}
+        for index,element in enumerate(model["elements"]):
+            where=f"{source_name} elements[{index}]"
+            if not isinstance(element,dict):
+                raise ValueError("imported model "+where+" must be an object")
+            for field in ("from","to"):
+                value=element.get(field)
+                if not isinstance(value,list) or len(value)!=3 or any(
+                    isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
+                    for number in value
+                ):
+                    raise ValueError("imported model "+where+" "+field+" must contain three finite numbers")
+            faces=element.get("faces")
+            if not isinstance(faces,dict) or not faces:
+                raise ValueError("imported model "+where+" must contain at least one face")
+            for direction,face in faces.items():
+                if direction not in directions or not isinstance(face,dict):
+                    raise ValueError("imported model "+where+" contains an invalid face")
+                texture=face.get("texture")
+                if not isinstance(texture,str) or not texture.strip():
+                    raise ValueError("imported model "+where+" face texture must be non-empty text")
+                uv=face.get("uv")
+                if uv is not None and (
+                    not isinstance(uv,list) or len(uv)!=4 or any(
+                        isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
+                        for number in uv
+                    )
+                ):
+                    raise ValueError("imported model "+where+" face UV must contain four finite numbers")
+                rotation=face.get("rotation")
+                if rotation is not None and (type(rotation) is not int or rotation not in {0,90,180,270}):
+                    raise ValueError("imported model "+where+" face rotation is invalid")
+                cullface=face.get("cullface")
+                if cullface is not None and (not isinstance(cullface,str) or cullface not in directions):
+                    raise ValueError("imported model "+where+" cullface is invalid")
+            rotation=element.get("rotation")
+            if rotation is not None:
+                if not isinstance(rotation,dict) or not isinstance(rotation.get("axis"),str) or rotation["axis"] not in {"x","y","z"}:
+                    raise ValueError("imported model "+where+" rotation axis is invalid")
+                angle=rotation.get("angle")
+                origin=rotation.get("origin")
+                if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
+                    raise ValueError("imported model "+where+" rotation angle must be finite")
+                if not isinstance(origin,list) or len(origin)!=3 or any(
+                    isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
+                    for number in origin
+                ):
+                    raise ValueError("imported model "+where+" rotation origin must contain three finite numbers")
+    if "display" in model and not isinstance(model["display"],dict):
+        raise ValueError("imported model display must be an object: "+source_name)
+    if "overrides" in model and not isinstance(model["overrides"],list):
+        raise ValueError("imported model overrides must be an array: "+source_name)
+    if "parent" not in model and "elements" not in model:
+        raise ValueError("imported model requires parent or elements: "+source_name)
+
+
 def gen_generic_content_resources(data):
     content=data["content"]
     generated_texture_resources=set()
@@ -954,6 +1021,7 @@ def gen_generic_content_resources(data):
             except (UnicodeDecodeError,json.JSONDecodeError) as exc:
                 raise ValueError("invalid Blockbench project JSON: "+asset["source"]) from exc
             model=convert_bbmodel_to_java_model(project,asset,source,OUT,generated_texture_resources)
+            validate_minecraft_model(model,asset["source"])
             write_json(destination,model)
             imported_models.append((asset["source"],model))
         elif asset["format"]=="json":
@@ -962,14 +1030,7 @@ def gen_generic_content_resources(data):
                 model=json.loads(destination.read_text(encoding="utf-8"))
             except (UnicodeDecodeError,json.JSONDecodeError) as exc:
                 raise ValueError("invalid imported model JSON: "+asset["source"]) from exc
-            if not isinstance(model,dict):
-                raise ValueError("imported model root must be a JSON object: "+asset["source"])
-            if "parent" in model and not isinstance(model["parent"],str):
-                raise ValueError("imported model parent must be text: "+asset["source"])
-            if "elements" in model and not isinstance(model["elements"],list):
-                raise ValueError("imported model elements must be an array: "+asset["source"])
-            if "parent" not in model and "elements" not in model:
-                raise ValueError("imported model requires parent or elements: "+asset["source"])
+            validate_minecraft_model(model,asset["source"])
             imported_models.append((asset["source"],model))
         else:
             shutil.copy2(source,destination)
