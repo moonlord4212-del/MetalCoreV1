@@ -297,13 +297,25 @@ class GenericContentGenerationTests(unittest.TestCase):
             "registry_id": f"metalcore:generated_item_{index:05d}",
             "creative_tab": "tools",
         } for index in range(14000)]
-        generate_catalog.make_content_java({"content": {"items": items, "blocks": []}})
+        blocks = [{
+            "registry_id": f"metalcore:generated_block_{index:05d}",
+            "creative_tab": "blocks",
+            "hardness": 3.0,
+            "resistance": 6.0,
+            "sound": "metal",
+            "tool_tier": "iron",
+        } for index in range(7000)]
+        generate_catalog.make_content_java({"content": {"items": items, "blocks": blocks}})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
         self.assertEqual(generated.count('new Item("'), 14000)
         self.assertIn('new Item("generated_item_00000", "tools")', generated)
         self.assertIn('new Item("generated_item_13999", "tools")', generated)
         self.assertEqual(generated.count("private static void addItems"), 70)
         self.assertIn("addItems69", generated)
+        self.assertEqual(generated.count('new Block("'), 7000)
+        self.assertEqual(generated.count("private static void addBlocks"), 35)
+        self.assertIn('new Block("generated_block_06999", "blocks", 3F, 6F, "metal", "iron")', generated)
+        self.assertIn("addBlocks34", generated)
         self.assertIn("return List.copyOf(values);", generated)
         javac = shutil.which("javac")
         if javac is None:
