@@ -711,7 +711,19 @@ def gen_generic_content_resources(data):
                 raise ValueError("invalid imported model JSON: "+asset["source"]) from exc
             if not isinstance(model,dict):
                 raise ValueError("imported model root must be a JSON object: "+asset["source"])
+            if "parent" in model and not isinstance(model["parent"],str):
+                raise ValueError("imported model parent must be text: "+asset["source"])
+            if "elements" in model and not isinstance(model["elements"],list):
+                raise ValueError("imported model elements must be an array: "+asset["source"])
+            if "parent" not in model and "elements" not in model:
+                raise ValueError("imported model requires parent or elements: "+asset["source"])
             imported_models.append((asset["source"],model))
+        else:
+            try:
+                with Image.open(destination) as imported_image:
+                    imported_image.verify()
+            except Exception as exc:
+                raise ValueError("invalid imported PNG texture: "+asset["source"]) from exc
     for source_name,model in imported_models:
         textures=model.get("textures",{})
         if not isinstance(textures,dict):
