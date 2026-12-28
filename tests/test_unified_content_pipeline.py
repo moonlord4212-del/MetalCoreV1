@@ -120,13 +120,14 @@ class UnifiedContentPipelineTests(unittest.TestCase):
     def test_processes_large_synthetic_catalogue_deterministically(self):
         payload = document()
         payload["recipes"] = []
+        payload["assets"] = []
         payload["items"] = [{
             "id": f"generated_{index:05d}",
             "registry_id": f"metalcore:generated_{index:05d}",
             "ru": f"Предмет {index}",
             "en": f"Item {index}",
             "creative_tab": "tools",
-            "model": {"kind": "generated", "texture": f"metalcore:item/generated_{index:05d}"},
+            "model": {"kind": "generated", "texture": "minecraft:item/paper"},
         } for index in range(7000)]
         result = content_pipeline.compile_content_catalogue(payload)
         self.assertEqual(len(result["items"]), 7000)
