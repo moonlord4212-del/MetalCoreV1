@@ -236,6 +236,9 @@ class GenericContentGenerationTests(unittest.TestCase):
         (lang / "en_us.json").write_text("{}", encoding="utf-8")
         (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
 
+        imported_texture = self.root / "assets/imports/testium_ingot.png"
+        imported_texture.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (16, 16), (1, 2, 3, 255)).save(imported_texture)
         payload = {
             "schema_version": 1,
             "catalogue": "content",
@@ -262,7 +265,19 @@ class GenericContentGenerationTests(unittest.TestCase):
             "items": [],
             "blocks": [],
             "recipes": [],
-            "assets": [],
+            "assets": [{
+                "id": "testium_ingot_texture",
+                "target": "metalcore:testium_ingot",
+                "role": "texture",
+                "source": "assets/imports/testium_ingot.png",
+                "resource": "metalcore:item/testium_ingot",
+                "format": "png",
+                "provenance": "test fixture",
+                "license": None,
+                "version": None,
+                "scale": None,
+                "pivot": None,
+            }],
         }
         compiled = content_pipeline.compile_content_catalogue(
             payload, world_definitions=generate_catalog.WORLD
@@ -277,6 +292,8 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertTrue((self.output / "assets/metalcore/textures/item/testium_ingot.png").is_file())
         self.assertTrue((self.output / "assets/metalcore/textures/item/testium_plate.png").is_file())
         self.assertTrue((self.output / "assets/metalcore/textures/block/testium_ore.png").is_file())
+        with Image.open(self.output / "assets/metalcore/textures/item/testium_ingot.png") as imported:
+            self.assertEqual(imported.getpixel((0, 0)), (1, 2, 3, 255))
         self.assertTrue((self.output / "assets/metalcore/models/item/testium_ingot.json").is_file())
         self.assertTrue((self.output / "assets/metalcore/models/block/testium_ore.json").is_file())
         self.assertTrue((self.output / "data/metalcore/recipes/testium_ore_smelting.json").is_file())
