@@ -37,7 +37,10 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
             return path.endsWith("_ingot") || path.endsWith("_plate") || path.endsWith("_alloy");
         }
-        @Override protected void onContentsChanged(int slot) { setChanged(); }
+        @Override protected void onContentsChanged(int slot) {
+            if (slot < INPUT_SLOTS) invalidateRecipeCache();
+            setChanged();
+        }
     };
     private final ContainerData data = new ContainerData() {
         @Override public int get(int index) { return index == 0 ? energyStored : index == 1 ? progress : 0; }
