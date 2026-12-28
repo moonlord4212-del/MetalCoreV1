@@ -50,7 +50,7 @@
 - Java consumes generated `GeneratedContentCatalog.ITEMS` and `BLOCKS`.
 
 - [x] Add tests for exact schema, duplicate registry IDs, unresolved recipe references and deterministic ordering.
-- [x] Add strict loader/validator and canonical sorting.
+- [x] Add strict loader/validator, deterministic named processor registry and canonical sorting.
 - [x] Generate Java item/block descriptors and resources from the same source.
 - [x] Register through existing DeferredRegister and populate Creative tabs from declared tab IDs.
 - [x] Reject collisions with legacy item, block and recipe resources.
