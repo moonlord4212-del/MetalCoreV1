@@ -9,6 +9,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import generate_catalog
+import content_pipeline
 
 
 class GenericContentGenerationTests(unittest.TestCase):
@@ -20,15 +21,18 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.old_root = generate_catalog.ROOT
         self.old_out = generate_catalog.OUT
         self.old_java = generate_catalog.CONTENT_JAVA
+        self.old_ref = generate_catalog.REF
         generate_catalog.ROOT = self.root
         generate_catalog.OUT = self.output
         generate_catalog.CONTENT_JAVA = self.root / "GeneratedContentCatalog.java"
+        generate_catalog.REF = self.root / "reference"
         self.addCleanup(self.restore_paths)
 
     def restore_paths(self):
         generate_catalog.ROOT = self.old_root
         generate_catalog.OUT = self.old_out
         generate_catalog.CONTENT_JAVA = self.old_java
+        generate_catalog.REF = self.old_ref
 
     def content(self):
         return {
@@ -216,6 +220,67 @@ class GenericContentGenerationTests(unittest.TestCase):
         (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "collides with existing Arcon item"):
             generate_catalog.gen_generic_content_resources({"content": self.content()})
+
+    def test_material_profile_generates_full_chain_textures_recipes_and_ore_data(self):
+        for name in (
+            "ingot_16x16.png", "nugget_16x16.png", "raw_chunk_16x16.png",
+            "ore_16x16.png", "crystal_16x16.png",
+        ):
+            path = generate_catalog.REF / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGBA", (16, 16), (120, 130, 140, 255)).save(path)
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+
+        payload = {
+            "schema_version": 1,
+            "catalogue": "content",
+            "materials": [{
+                "id": "testium",
+                "kind": "metal",
+                "ru": "Тестиум",
+                "en": "Testium",
+                "color": "#91A7B8",
+                "forms": ["ore", "raw_chunk", "ingot", "nugget", "storage_block", "dust", "plate"],
+                "composition": None,
+                "ore": {
+                    "world": "overworld",
+                    "attempts": 6,
+                    "rarity": 2,
+                    "tool_tier": "stone",
+                    "hardness": 3.0,
+                    "resistance": 3.0,
+                },
+                "plate_input_count": 6,
+                "component_plate_count": 3,
+            }],
+            "items": [],
+            "blocks": [],
+            "recipes": [],
+            "assets": [],
+        }
+        compiled = content_pipeline.compile_content_catalogue(
+            payload, world_definitions=generate_catalog.WORLD
+        )
+        data = {
+            "metals": [], "mineral_dusts": [], "crystals": [], "alloys": [],
+            "content": compiled,
+        }
+        generate_catalog.make_textures(data)
+        generate_catalog.gen_generic_content_resources({"content": compiled})
+
+        self.assertTrue((self.output / "assets/metalcore/textures/item/testium_ingot.png").is_file())
+        self.assertTrue((self.output / "assets/metalcore/textures/item/testium_plate.png").is_file())
+        self.assertTrue((self.output / "assets/metalcore/textures/block/testium_ore.png").is_file())
+        self.assertTrue((self.output / "assets/metalcore/models/item/testium_ingot.json").is_file())
+        self.assertTrue((self.output / "assets/metalcore/models/block/testium_ore.json").is_file())
+        self.assertTrue((self.output / "data/metalcore/recipes/testium_ore_smelting.json").is_file())
+        self.assertTrue((self.output / "data/metalcore/recipes/testium_plate.json").is_file())
+        self.assertTrue((self.output / "data/metalcore/worldgen/configured_feature/ore_testium.json").is_file())
+        tool_tag = json.loads((self.output / "data/minecraft/tags/blocks/needs_stone_tool.json").read_text())
+        self.assertIn("metalcore:testium_ore", tool_tag["values"])
 
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
