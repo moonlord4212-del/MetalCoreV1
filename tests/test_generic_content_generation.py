@@ -48,6 +48,8 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "creative_tab": "blocks",
                 "hardness": 2.0,
                 "resistance": 3.0,
+                "sound": "metal",
+                "tool_tier": None,
                 "model": {"kind": "cube_all", "texture": "metalcore:block/test_block"},
             }],
             "recipes": [{
@@ -59,6 +61,8 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "ingredients": ["minecraft:iron_ingot"],
                 "output": "metalcore:test_widget",
                 "count": 1,
+                "experience": None,
+                "cookingtime": None,
             }, {
                 "id": "test_block_press_recipe",
                 "registry_id": "metalcore:test_block_press_recipe",
@@ -68,6 +72,8 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "ingredients": ["metalcore:test_widget"],
                 "output": "metalcore:test_block",
                 "count": 1,
+                "experience": None,
+                "cookingtime": None,
             }],
             "assets": [{
                 "id": "widget_texture",
