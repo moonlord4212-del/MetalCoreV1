@@ -74,7 +74,8 @@ class MetalCatalogueSourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_payload(payload, directory)
             output = Path(directory) / "generated"
-            with patch.object(generate_catalog, "METAL_CATALOGUE_FILE", path), patch.object(generate_catalog, "OUT", output):
+            java_output = Path(directory) / "GeneratedCatalog.java"
+            with patch.object(generate_catalog, "METAL_CATALOGUE_FILE", path), patch.object(generate_catalog, "OUT", output), patch.object(generate_catalog, "JAVA", java_output):
                 catalogue = generate_catalog.make_catalog()
                 generate_catalog.validate(catalogue)
                 generate_catalog.main()
@@ -94,6 +95,9 @@ class MetalCatalogueSourceTests(unittest.TestCase):
                 "assets/metalcore/models/item/testium_ingot.json",
             ):
                 self.assertTrue((output / relative).is_file(), f"missing data-driven output: {relative}")
+            generated_java = java_output.read_text(encoding="utf-8")
+            self.assertIn('"testium"', generated_java)
+            self.assertIn("VANILLA_BASE_METALS", generated_java)
             full_manifest = json.loads((output / "data/metalcore/catalog/claude_full_texture_manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(full_manifest["metal_ids_without_archive"], ["testium"])
             texture_manifest = json.loads((output / "data/metalcore/catalog/claude_texture_manifest.json").read_text(encoding="utf-8"))
