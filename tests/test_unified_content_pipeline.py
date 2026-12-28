@@ -768,22 +768,6 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         _, peak_memory = tracemalloc.get_traced_memory()
         tracemalloc.stop()
         print(f"7000 alloy chains: {elapsed:.3f}s, peak traced memory {peak_memory / (1024 * 1024):.2f} MiB")
-        if elapsed >= 10.0:
-            import cProfile
-            import io
-            import pstats
-
-            profiler = cProfile.Profile()
-            profiler.enable()
-            content_pipeline.compile_content_catalogue(
-                payload, known_metal_ids=metal_ids, known_item_ids=known_item_ids,
-                known_material_names=known_material_names,
-                known_material_colors=known_material_colors,
-            )
-            profiler.disable()
-            profile_output = io.StringIO()
-            pstats.Stats(profiler, stream=profile_output).sort_stats("cumtime").print_stats(30)
-            print("7000-alloy profile (diagnostic):\n" + profile_output.getvalue())
         self.assertLess(elapsed, 10.0)
         self.assertLess(peak_memory, 128 * 1024 * 1024)
         self.assertEqual(len(result["materials"]), 7000)
