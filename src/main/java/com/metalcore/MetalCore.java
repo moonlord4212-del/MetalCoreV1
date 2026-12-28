@@ -31,6 +31,6 @@ public final class MetalCore {
         // This listener is installed for every server datapack reload, including /reload.
         // It runs as part of the reload barrier, so presses see the new generation before ticking again.
         event.addListener((ResourceManagerReloadListener) resourceManager ->
-                PressBlockEntity.invalidateAllRecipeCaches());
+                PressRecipeCacheEpoch.invalidate());
     }
 }
