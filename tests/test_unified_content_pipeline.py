@@ -657,6 +657,50 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "plate press recipes support at most 9"):
             content_pipeline.compile_content_catalogue(payload)
 
+    def test_resolves_alloy_dependency_chains_deeper_than_python_recursion_limit(self):
+        payload = document()
+        payload["items"] = []
+        payload["blocks"] = []
+        payload["recipes"] = []
+        payload["assets"] = []
+        materials = []
+        for index in range(1200):
+            composition = [
+                {"kind": "metal", "id": "tin", "parts": 1},
+                {"kind": "metal", "id": "zinc", "parts": 1},
+            ] if index == 0 else [
+                {"kind": "alloy", "id": f"alloy_{index - 1:04d}", "parts": 1},
+                {"kind": "metal", "id": "tin", "parts": 1},
+            ]
+            materials.append({
+                "id": f"alloy_{index:04d}",
+                "kind": "alloy",
+                "ru": None,
+                "en": None,
+                "color": None,
+                "forms": ["alloy"],
+                "recipes": [],
+                "composition": composition,
+                "ore": None,
+                "plate_input_count": 1,
+                "component_plate_count": 1,
+            })
+        payload["materials"] = materials
+        result = content_pipeline.compile_content_catalogue(
+            payload,
+            known_metal_ids={"tin", "zinc"},
+            known_material_names={
+                ("metal", "tin"): ("Олово", "Tin"),
+                ("metal", "zinc"): ("Цинк", "Zinc"),
+            },
+            known_material_colors={
+                ("metal", "tin"): "#A0A0A0",
+                ("metal", "zinc"): "#B0B0B0",
+            },
+        )
+        self.assertEqual(len(result["materials"]), 1200)
+        self.assertTrue(result["materials"][-1]["ru"].startswith("Сплав "))
+
     def test_processes_seven_thousand_alloys_deterministically(self):
         from itertools import combinations
 
