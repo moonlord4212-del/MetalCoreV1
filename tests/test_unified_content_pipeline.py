@@ -589,14 +589,12 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(recipe_by_id["test_alloy_raw_chunk_blasting"]["output"], primary)
         self.assertEqual(recipe_by_id["test_alloy_dust"]["ingredients"], [primary])
         self.assertEqual(recipe_by_id["test_alloy_plate"]["ingredients"], [primary, primary])
-        self.assertEqual(
-            recipe_by_id["test_alloy_alloys_to_block"]["ingredients"],
-            [primary] * 9,
-        )
-        self.assertEqual(
-            recipe_by_id["test_alloy_alloys_to_block"]["output"],
-            "metalcore:test_alloy_block",
-        )
+        alloys_to_block = recipe_by_id["test_alloy_alloys_to_block"]
+        self.assertEqual(alloys_to_block["ingredients"], [primary])
+        self.assertEqual(alloys_to_block["pattern"], ["III", "III", "III"])
+        self.assertEqual(alloys_to_block["key"], {"I": primary})
+        self.assertEqual(alloys_to_block["output"], "metalcore:test_alloy_block")
+        self.assertEqual(alloys_to_block["count"], 1)
         self.assertEqual(
             recipe_by_id["test_alloy_block_to_alloys"]["ingredients"],
             ["metalcore:test_alloy_block"],
