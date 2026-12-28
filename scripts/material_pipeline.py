@@ -52,7 +52,7 @@ def canonical_composition(composition):
         else:
             raise ValueError("alloy composition components must contain kind, id and parts")
         kind, ident, parts = entry
-        if kind not in {"metal", "alloy"}:
+        if not isinstance(kind, str) or kind not in {"metal", "alloy"}:
             raise ValueError("alloy component kind must be metal or alloy")
         if not isinstance(ident, str) or not STABLE_ID.fullmatch(ident):
             raise ValueError("alloy component ID must be a stable identifier")
