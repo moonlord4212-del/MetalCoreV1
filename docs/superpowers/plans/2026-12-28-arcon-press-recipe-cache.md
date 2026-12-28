@@ -1,6 +1,6 @@
 # Arcon Press Recipe Cache Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Stop repeating the press recipe-manager search and recipe-derived calculations while its input inventory and recipe manager remain unchanged.
 
@@ -41,13 +41,13 @@
 - `invalidateRecipeCache()` marks the cache unresolved and clears cached recipe-derived values.
 - The server tick consumes only the cached recipe, plan and result after refresh.
 
-- [ ] Add failing source-contract tests for input invalidation, output-slot isolation, manager replacement, preserved recipe filtering and runtime-only cache state.
-- [ ] Run `python -m unittest tests.test_press`; expected: the new cache contract tests fail because no cache exists.
-- [ ] Add runtime-only cache fields and resolve the current manager once per refresh.
-- [ ] Invalidate on any input slot mutation and after NBT load; do not invalidate for output-slot mutation.
-- [ ] Reuse cached consumption plan and result in the server tick; retain copies at mutable ItemStack boundaries.
-- [ ] Run `python -m unittest tests.test_press` and `python -m unittest discover -s tests -v`.
-- [ ] Commit the tested implementation.
+- [x] Add failing source-contract tests for input invalidation, output-slot isolation, manager replacement, preserved recipe filtering and runtime-only cache state.
+- [x] Run `python -m unittest tests.test_press`; expected: the new cache contract tests fail because no cache exists.
+- [x] Add runtime-only cache fields and resolve the current manager once per refresh.
+- [x] Invalidate on any input slot mutation and after NBT load; do not invalidate for output-slot mutation.
+- [x] Reuse cached consumption plan and result in the server tick; retain copies at mutable ItemStack boundaries.
+- [x] Run `python -m unittest tests.test_press` and `python -m unittest discover -s tests -v`.
+- [x] Commit the tested implementation.
 
 ## Final verification
 - Run the full repository CI workflow: Python tests, resource generation, Gradle Forge build, JAR validation and dedicated Forge server startup.
@@ -55,3 +55,15 @@
 - Report source-contract coverage separately from actual Minecraft client/world QA.
 - Perform a separate whole-branch self-review if no independent reviewer is available; disclose that limitation.
 - Keep the PR open/draft and do not merge.
+
+
+## Execution record — 2026-12-28
+
+- RED proof: workflow run [#52257942323](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52257942323) ran 285 tests and failed on the missing cache contract as expected.
+- Final implementation head: `f2b0ed58a525302cc53f27f198abd196863b30ad`.
+- GREEN/full CI: workflow run [#52258696581](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52258696581) passed all 285 unit tests, catalogue/resource generation, Gradle setup, Forge build, packaged-JAR validation, dedicated Forge server startup reaching `Done`, SHA-256 generation and artifact upload.
+- Artifact: `Arcon-0.5.9.zip`, ID `18034752386`, 2,465,423 bytes, expires 2027-01-27 08:43:58 UTC. ZIP SHA-256 verified against GitHub's artifact digest: `135d6c67cff71f0833f674b4c992681f8156841b76ba7710edf81c74ed490e3a`.
+- JAR SHA-256 in the archive verified locally against the included checksum: `8dcdcbf3540358dda8f57ad505c82c840bd8282520c07aa4407c40596eb9cb0e`.
+- Manual whole-branch review: no Critical or Important issue found in the changed code. No independent reviewer was available in this session; this is not an independent review.
+- Verification boundary: CI and dedicated-server startup passed. No Minecraft client/world QA or measured TPS benchmark has been performed. The source-level optimization is the removal of per-tick recipe enumeration, input-container copying, consumption-plan calculation and result assembly when inputs and RecipeManager are unchanged.
+- PR #85 remains open/draft/unmerged. Do not merge without explicit user approval.
