@@ -257,8 +257,7 @@ class GenericContentGenerationTests(unittest.TestCase):
 
     def test_imports_blockbench_project_and_extracts_embedded_texture(self):
         content = self.content()
-        content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/test_block"}
-        content["assets"] = []
+        content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/unused_placeholder"}
         png_buffer = BytesIO()
         Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
         embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
@@ -321,6 +320,7 @@ class GenericContentGenerationTests(unittest.TestCase):
     def test_imports_custom_blockbench_exported_json_and_connects_blockstate(self):
         content = self.content()
         content["blocks"][0]["model"]["kind"] = "custom"
+        content["blocks"][0]["model"]["texture"] = "metalcore:block/unused_placeholder"
         model_source = self.root / "assets/imports/test_block_model.json"
         texture_source = self.root / "assets/imports/test_block.png"
         model_source.parent.mkdir(parents=True, exist_ok=True)
@@ -344,36 +344,6 @@ class GenericContentGenerationTests(unittest.TestCase):
             "pivot": [8, 8, 8],
             "replace": False,
         })
-        content["assets"].extend([
-            {
-                "id": "test_block_surface_texture",
-                "target": "metalcore:test_block",
-                "role": "texture",
-                "source": "assets/imports/test_block.png",
-                "resource": "metalcore:block/test_block_surface",
-                "format": "png",
-                "provenance": "test fixture",
-                "license": "test",
-                "version": "1",
-                "scale": None,
-                "pivot": None,
-                "replace": False,
-            },
-            {
-                "id": "test_widget_texture",
-                "target": "metalcore:test_widget",
-                "role": "texture",
-                "source": "assets/imports/test_widget.png",
-                "resource": "metalcore:item/test_widget",
-                "format": "png",
-                "provenance": "test fixture",
-                "license": "test",
-                "version": "1",
-                "scale": None,
-                "pivot": None,
-                "replace": False,
-            },
-        ])
         lang = self.output / "assets/metalcore/lang"
         lang.mkdir(parents=True, exist_ok=True)
         (lang / "en_us.json").write_text("{}", encoding="utf-8")
