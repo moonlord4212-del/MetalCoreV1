@@ -40,7 +40,7 @@ Target experience: “Add N alloys with their required forms and processing reci
 ## First implementation slice
 
 - Add a versioned generic content manifest for simple items and static blocks, with localized names, explicit Forge IDs, optional model/texture references, creative-tab placement and optional typed recipes.
-- Add a shared loader/validator and typed processor interface around the current catalogue generator.
+- Add a shared loader/validator and deterministic named processor registry around the current catalogue generator. Each domain processor emits the same typed collections; the core merges and validates them once.
 - Generate a deterministic descriptor consumed by Java registration and generate resource/localization files from the same source.
 - Add an asset import manifest contract for externally supplied models/textures, with strict path/format/reference checks. Do not invent conversions for unsupported source formats.
 - Preserve all current catalogue outputs byte-for-byte or by a complete deterministic path/hash manifest.
