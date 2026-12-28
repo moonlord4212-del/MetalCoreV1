@@ -1,6 +1,8 @@
 import json
 import sys
 import tempfile
+import time
+import tracemalloc
 import unittest
 from pathlib import Path
 
@@ -155,7 +157,15 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "creative_tab": "tools",
             "model": {"kind": "generated", "texture": "minecraft:item/paper"},
         } for index in range(7000)]
+        tracemalloc.start()
+        started = time.perf_counter()
         result = content_pipeline.compile_content_catalogue(payload)
+        elapsed = time.perf_counter() - started
+        _, peak_memory = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
+        print(f"7000 content records: {elapsed:.3f}s, peak traced memory {peak_memory / (1024 * 1024):.2f} MiB")
+        self.assertLess(elapsed, 10.0)
+        self.assertLess(peak_memory, 64 * 1024 * 1024)
         self.assertEqual(len(result["items"]), 7000)
         self.assertEqual(result["items"][0]["id"], "generated_00000")
         self.assertEqual(result["items"][-1]["id"], "generated_06999")
