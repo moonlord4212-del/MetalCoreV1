@@ -731,7 +731,7 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
             except (binascii.Error,ValueError) as exc:
                 raise ValueError("invalid embedded Blockbench PNG texture: "+asset["source"]) from exc
             if texture_destination.exists():
-                generated_fallback=texture_path in generated_texture_resources
+                generated_fallback=(texture_path,asset["target"]) in generated_texture_resources
                 if not generated_fallback and not asset["replace"]:
                     raise ValueError("embedded Blockbench texture collides with existing Arcon resource: "+resource)
             texture_destination.parent.mkdir(parents=True,exist_ok=True)
@@ -749,7 +749,7 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                 raise ValueError("Blockbench external texture escapes repository root: "+embedded) from exc
             if external.is_file():
                 if texture_destination.exists():
-                    generated_fallback=texture_path in generated_texture_resources
+                    generated_fallback=(texture_path,asset["target"]) in generated_texture_resources
                     if not generated_fallback and not asset["replace"]:
                         raise ValueError("Blockbench texture collides with existing Arcon resource: "+resource)
                 texture_destination.parent.mkdir(parents=True,exist_ok=True)
@@ -926,11 +926,13 @@ def gen_generic_content_resources(data):
     for material in content["materials"]:
         ident=material["id"]
         forms=set(material["forms"])
-        if "ore" in forms: generated_texture_resources.add("block/"+ident+"_ore")
-        if "raw_chunk" in forms: generated_texture_resources.add("item/raw_"+ident+"_chunk")
+        if "ore" in forms: generated_texture_resources.add(("block/"+ident+"_ore","metalcore:"+ident+"_ore"))
+        if "raw_chunk" in forms: generated_texture_resources.add(("item/raw_"+ident+"_chunk","metalcore:raw_"+ident+"_chunk"))
         for form in ("ingot","nugget","dust","plate","alloy","alloy_plate"):
-            if form in forms: generated_texture_resources.add("item/"+ident+"_"+form)
-        if "storage_block" in forms: generated_texture_resources.add("block/"+ident+"_block")
+            if form in forms:
+                registry_path=("raw_"+ident+"_chunk") if form=="raw_chunk" else ident+"_"+form
+                generated_texture_resources.add(("item/"+ident+"_"+form,"metalcore:"+registry_path))
+        if "storage_block" in forms: generated_texture_resources.add(("block/"+ident+"_block","metalcore:"+ident+"_block"))
     en_path=OUT/"assets/metalcore/lang/en_us.json"
     ru_path=OUT/"assets/metalcore/lang/ru_ru.json"
     en=json.loads(en_path.read_text(encoding="utf-8"))
@@ -1011,7 +1013,7 @@ def gen_generic_content_resources(data):
             destination=OUT/f"assets/metalcore/textures/{resource_path}.png"
         if destination.exists():
             resource_path=asset["resource"].split(":",1)[1]
-            generated_fallback=(asset["role"]=="texture" and resource_path in generated_texture_resources)
+            generated_fallback=(asset["role"]=="texture" and (resource_path,asset["target"]) in generated_texture_resources)
             if not generated_fallback and not asset["replace"]:
                 raise ValueError("content asset destination collides with existing Arcon resource; set replace=true only for an intentional replacement: "+asset["resource"])
         destination.parent.mkdir(parents=True,exist_ok=True)
