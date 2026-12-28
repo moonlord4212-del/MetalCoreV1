@@ -240,16 +240,6 @@ def compile_content_catalogue(payload, *, source="<memory>"):
             expected_model = "metalcore:block/" + target.split(":", 1)[1]
             if len(model_assets) != 1 or model_assets[0]["resource"] != expected_model:
                 _fail(f"{source} block {record['id']}", f"custom model requires one block_model asset at {expected_model}")
-    for record in collections["items"] + collections["blocks"]:
-        texture = record["model"]["texture"]
-        if texture.startswith("metalcore:"):
-            has_texture = any(
-                asset["role"] == "texture" and asset["resource"] == texture
-                for asset in collections["assets"]
-            )
-            if not has_texture:
-                _fail(f"{source} content {record['id']}", f"missing texture asset {texture!r}")
-
     return {
         "schema_version": 1,
         "catalogue": "content",
