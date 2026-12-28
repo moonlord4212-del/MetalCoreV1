@@ -281,6 +281,13 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertTrue((self.output / "data/metalcore/worldgen/configured_feature/ore_testium.json").is_file())
         tool_tag = json.loads((self.output / "data/minecraft/tags/blocks/needs_stone_tool.json").read_text())
         self.assertIn("metalcore:testium_ore", tool_tag["values"])
+        ore_loot = json.loads((self.output / "data/metalcore/loot_tables/blocks/testium_ore.json").read_text())
+        entries = ore_loot["pools"][0]["entries"]
+        silk_entry = next(entry for entry in entries if entry["name"] == "metalcore:testium_ore")
+        normal_entry = next(entry for entry in entries if entry["name"] == "metalcore:raw_testium_chunk")
+        self.assertEqual(silk_entry["conditions"][0]["condition"], "minecraft:match_tool")
+        self.assertEqual(silk_entry["conditions"][0]["predicate"]["enchantments"][0]["enchantment"], "minecraft:silk_touch")
+        self.assertEqual(normal_entry["conditions"][0]["condition"], "minecraft:inverted")
 
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
