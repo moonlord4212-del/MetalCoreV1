@@ -255,6 +255,25 @@ class GenericContentGenerationTests(unittest.TestCase):
         with Image.open(self.output / "assets/metalcore/textures/item/ak47.png") as imported:
             self.assertEqual(imported.getpixel((0, 0)), (20, 40, 60, 255))
 
+    def test_rejects_unsupported_rotated_blockbench_groups(self):
+        project = {
+            "groups": [{
+                "uuid": "group-uuid",
+                "origin": [8, 8, 8],
+                "rotation": [0, 45, 0],
+            }],
+            "outliner": [{
+                "uuid": "group-uuid",
+                "children": ["element-uuid"],
+            }],
+            "elements": [{"uuid": "element-uuid"}],
+        }
+        with self.assertRaisesRegex(ValueError, "rotated Blockbench group transforms are not supported"):
+            generate_catalog.validate_blockbench_hierarchy(project, "assets/imports/test.bbmodel")
+
+        project["groups"][0]["rotation"] = [0, 0, 0]
+        generate_catalog.validate_blockbench_hierarchy(project, "assets/imports/test.bbmodel")
+
     def test_imports_blockbench_project_and_extracts_embedded_texture(self):
         content = self.content()
         content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/unused_placeholder"}
