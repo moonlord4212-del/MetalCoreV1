@@ -137,10 +137,11 @@ class MetalCatalogueSourceTests(unittest.TestCase):
     def test_metal_equipment_profiles_are_referenced_from_the_metal_entry(self):
         catalogue = generate_catalog.make_catalog()
         profile_ids = {metal["equipment_profile"] for metal in catalogue["metals"]}
+        profiles = generate_catalog.load_metal_equipment_catalogue()["profiles"]
         for metal in catalogue["metals"]:
             with self.subTest(metal=metal["id"]):
-                self.assertIn(metal["equipment_profile"], catalogue["metal_equipment"]["profiles"])
-        self.assertEqual(profile_ids, set(catalogue["metal_equipment"]["profiles"]))
+                self.assertIn(metal["equipment_profile"], profiles)
+        self.assertEqual(profile_ids, set(profiles))
 
     def test_vanilla_base_metals_keep_arcon_processing_without_duplicate_ore_chains(self):
         catalogue = generate_catalog.make_catalog()
