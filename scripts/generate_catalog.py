@@ -293,25 +293,54 @@ def make_content_java(data):
     items=[]
     for entry in content["items"]:
         path=entry["registry_id"].split(":",1)[1]
-        items.append('new Item("%s", "%s")' % (path, entry["creative_tab"]))
+        items.append('values.add(new Item("%s", "%s"));' % (path, entry["creative_tab"]))
     blocks=[]
     for entry in content["blocks"]:
         path=entry["registry_id"].split(":",1)[1]
         tool_tier="null" if entry["tool_tier"] is None else '"'+entry["tool_tier"]+'"'
-        blocks.append('new Block("%s", "%s", %.8gF, %.8gF, "%s", %s)' % (
+        blocks.append('values.add(new Block("%s", "%s", %.8gF, %.8gF, "%s", %s));' % (
             path, entry["creative_tab"], entry["hardness"], entry["resistance"], entry["sound"], tool_tier))
+
+    def chunk_methods(kind, statements, chunk_size=200):
+        methods=[]
+        for index in range(0,len(statements),chunk_size):
+            method_name=f"add{kind}{index//chunk_size}"
+            body="\n".join("  "+line for line in statements[index:index+chunk_size])
+            methods.append(f" private static void {method_name}(List<{kind[:-1]}> values) {{\n{body}\n }}")
+        return methods, [f"  add{kind}{index} (values);" for index in range((len(statements)+chunk_size-1)//chunk_size)]
+
+    item_methods,item_calls=chunk_methods("Items",items)
+    block_methods,block_calls=chunk_methods("Blocks",blocks)
     CONTENT_JAVA.parent.mkdir(parents=True,exist_ok=True)
-    CONTENT_JAVA.write_text("""package com.metalcore;
+    source="""package com.metalcore;
+import java.util.ArrayList;
 import java.util.List;
 /** Generated from data/metalcore/catalog/content.json. */
 public final class GeneratedContentCatalog {
  public record Item(String id, String creativeTab) {}
  public record Block(String id, String creativeTab, float hardness, float resistance, String sound, String toolTier) {}
- public static final List<Item> ITEMS=List.of("""+", ".join(items)+""");
- public static final List<Block> BLOCKS=List.of("""+", ".join(blocks)+""");
+ public static final List<Item> ITEMS=createItems();
+ public static final List<Block> BLOCKS=createBlocks();
+ private static List<Item> createItems() {
+  List<Item> values=new ArrayList<>(%d);
+%s
+  return List.copyOf(values);
+ }
+ private static List<Block> createBlocks() {
+  List<Block> values=new ArrayList<>(%d);
+%s
+  return List.copyOf(values);
+ }
+%s
+%s
  private GeneratedContentCatalog() {}
 }
-""",encoding="utf-8")
+""" % (
+        len(items), "\n".join(item_calls),
+        len(blocks), "\n".join(block_calls),
+        "\n".join(item_methods), "\n".join(block_methods),
+    )
+    CONTENT_JAVA.write_text(source,encoding="utf-8")
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
