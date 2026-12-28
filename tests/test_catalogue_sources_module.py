@@ -9,6 +9,20 @@ import generate_catalog
 
 
 class ArconCatalogueSourceModuleTests(unittest.TestCase):
+    def test_source_module_default_paths_resolve_from_the_repository(self):
+        self.assertEqual(
+            catalogue_sources.load_mineral_catalogue(),
+            generate_catalog.load_mineral_catalogue(),
+        )
+        self.assertEqual(
+            catalogue_sources.load_metal_equipment_catalogue(),
+            generate_catalog.load_metal_equipment_catalogue(),
+        )
+        self.assertEqual(
+            catalogue_sources.load_enchantment_catalogue(),
+            generate_catalog.load_enchantment_catalogue(),
+        )
+
     def test_extracted_source_loaders_match_legacy_generator_entry_points(self):
         self.assertEqual(
             catalogue_sources.load_mineral_catalogue(generate_catalog.MINERAL_CATALOGUE_FILE),
