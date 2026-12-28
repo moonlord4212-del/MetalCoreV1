@@ -466,6 +466,56 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic alloy composition"):
             content_pipeline.compile_content_catalogue(payload, known_metal_ids={"tin", "zinc"})
 
+    def test_alloy_can_use_the_same_optional_base_material_chain(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": "test_alloy",
+            "kind": "alloy",
+            "ru": "Тестовый сплав",
+            "en": "Test Alloy",
+            "color": "#A0B0C0",
+            "forms": ["ore", "raw_chunk", "alloy", "nugget", "storage_block", "dust", "plate"],
+            "recipes": [
+                "ore_smelting", "raw_chunk_smelting", "raw_chunk_blasting",
+                "nugget_conversion", "storage_block_conversion", "dust", "plate",
+            ],
+            "composition": [
+                {"kind": "metal", "id": "tin", "parts": 1},
+                {"kind": "metal", "id": "zinc", "parts": 1},
+            ],
+            "ore": {
+                "world": "overworld",
+                "attempts": 1,
+                "rarity": 1,
+                "tool_tier": "stone",
+                "hardness": 3.0,
+                "resistance": 3.0,
+            },
+            "plate_input_count": 2,
+            "component_plate_count": 1,
+        }]
+        result = content_pipeline.compile_content_catalogue(
+            payload,
+            known_metal_ids={"tin", "zinc"},
+            known_material_names={
+                ("metal", "tin"): ("Олово", "Tin"),
+                ("metal", "zinc"): ("Цинк", "Zinc"),
+            },
+            known_material_colors={
+                ("metal", "tin"): "#A0A0A0",
+                ("metal", "zinc"): "#B0B0B0",
+            },
+            world_definitions={"overworld": ("minecraft:is_overworld", "minecraft:stone_ore_replaceables", -64, 64)},
+        )
+        recipe_by_id = {recipe["id"]: recipe for recipe in result["recipes"]}
+        primary = "metalcore:test_alloy_alloy"
+        self.assertEqual(recipe_by_id["test_alloy_ore_smelting"]["output"], primary)
+        self.assertEqual(recipe_by_id["test_alloy_raw_chunk_smelting"]["output"], primary)
+        self.assertEqual(recipe_by_id["test_alloy_raw_chunk_blasting"]["output"], primary)
+        self.assertEqual(recipe_by_id["test_alloy_dust"]["ingredients"], [primary])
+        self.assertEqual(recipe_by_id["test_alloy_plate"]["ingredients"], [primary, primary])
+        self.assertEqual(result["worldgen"][0]["drop_id"], "metalcore:raw_test_alloy_chunk")
+
     def test_alloy_without_recipe_does_not_require_component_plate_forms(self):
         payload = document()
         payload["materials"] = [
