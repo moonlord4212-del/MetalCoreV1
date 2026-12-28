@@ -1278,6 +1278,39 @@ def gen_generic_content_resources(data):
                 texture_file=OUT/f"assets/{namespace}/textures/{resource_path}.png"
                 if not texture_file.is_file():
                     raise ValueError("imported model references missing texture "+texture+" from "+source_name)
+    model_root=OUT/"assets/metalcore/models"
+    parent_by_model={}
+    for model_file in sorted(model_root.rglob("*.json")):
+        try:
+            model_data=json.loads(model_file.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError,json.JSONDecodeError) as exc:
+            raise ValueError("invalid generated model JSON: "+str(model_file)) from exc
+        if not isinstance(model_data,dict):
+            raise ValueError("generated model root must be an object: "+str(model_file))
+        parent=model_data.get("parent")
+        if isinstance(parent,str) and parent.startswith("metalcore:"):
+            content_pipeline._resource_id(parent,str(model_file)+" parent model")
+            parent_path=parent.split(":",1)[1]
+            parent_file=model_root/(parent_path+".json")
+            if not parent_file.is_file():
+                raise ValueError("model references missing parent model "+parent+" from "+str(model_file))
+            model_resource="metalcore:"+model_file.relative_to(model_root).with_suffix("").as_posix()
+            parent_by_model[model_resource]=parent
+    completed_models=set()
+    for start_model in sorted(parent_by_model):
+        if start_model in completed_models:
+            continue
+        path_models=[]
+        path_positions={}
+        current_model=start_model
+        while current_model in parent_by_model and current_model not in completed_models:
+            if current_model in path_positions:
+                cycle=path_models[path_positions[current_model]:]+[current_model]
+                raise ValueError("model parent cycle: "+" -> ".join(cycle))
+            path_positions[current_model]=len(path_models)
+            path_models.append(current_model)
+            current_model=parent_by_model[current_model]
+        completed_models.update(path_models)
     for entry in content["items"]+content["blocks"]:
         model_kind=entry["model"]["kind"]
         if model_kind not in {"generated","cube_all"}:
