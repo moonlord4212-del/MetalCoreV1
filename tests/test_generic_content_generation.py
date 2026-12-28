@@ -261,6 +261,9 @@ class GenericContentGenerationTests(unittest.TestCase):
         png_buffer = BytesIO()
         Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
         embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
+        external_texture = self.root / "assets/imports/textures/external.png"
+        external_texture.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (16, 16), (10, 20, 30, 255)).save(external_texture)
         project = {
             "meta": {"format_version": "4.10", "model_format": "java_block"},
             "resolution": {"width": 16, "height": 16},
@@ -269,13 +272,20 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "to": [16, 16, 16],
                 "faces": {
                     "north": {"uv": [0, 0, 16, 16], "texture": 0},
-                    "south": {"uv": [0, 0, 16, 16], "texture": 0},
+                    "south": {"uv": [0, 0, 16, 16], "texture": 1},
                 },
             }],
             "textures": [{
                 "uuid": "texture-uuid",
                 "name": "test_block",
                 "source": embedded_png,
+                "width": 16,
+                "height": 16,
+            }, {
+                "uuid": "external-texture-uuid",
+                "name": "external",
+                "source": None,
+                "relative_path": "textures/external.png",
                 "width": 16,
                 "height": 16,
             }],
@@ -311,11 +321,15 @@ class GenericContentGenerationTests(unittest.TestCase):
         generate_catalog.gen_generic_content_resources({"content": compiled})
         model = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
         self.assertEqual(model["textures"]["texture0"], "metalcore:block/test_block")
+        self.assertEqual(model["textures"]["texture1"], "metalcore:block/test_block_texture_1")
         self.assertEqual(model["elements"][0]["faces"]["north"]["texture"], "#texture0")
+        self.assertEqual(model["elements"][0]["faces"]["south"]["texture"], "#texture1")
         self.assertEqual(model["elements"][0]["from"], [-8, 0, 0])
         self.assertEqual(model["elements"][0]["to"], [24, 16, 16])
         with Image.open(self.output / "assets/metalcore/textures/block/test_block.png") as imported:
             self.assertEqual(imported.getpixel((0, 0)), (40, 80, 120, 255))
+        with Image.open(self.output / "assets/metalcore/textures/block/test_block_texture_1.png") as imported:
+            self.assertEqual(imported.getpixel((0, 0)), (10, 20, 30, 255))
 
     def test_imports_custom_blockbench_exported_json_and_connects_blockstate(self):
         content = self.content()
