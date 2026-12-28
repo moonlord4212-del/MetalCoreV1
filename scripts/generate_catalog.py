@@ -3,6 +3,7 @@
 import json, colorsys, shutil
 from pathlib import Path
 import catalogue_sources
+import content_pipeline
 from PIL import Image, ImageDraw
 from claude_armor import ARCHIVE_PATH, apply_claude_armor
 from claude_texture_packs import (
@@ -19,6 +20,7 @@ from texture_overlays import apply_texture_overlays
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
 JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
+CONTENT_JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedContentCatalog.java"
 REF=ROOT/"assets/reference"
 METAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/metals.json"
 ALLOY_COMPATIBILITY_FILE=ROOT/"src/main/resources/data/metalcore/catalog/alloy_compatibility.json"
@@ -257,6 +259,31 @@ public final class GeneratedCatalog {
  public static final List<Ore> ORES=List.of(
         """+ore_java+""");
  private GeneratedCatalog() {}
+}
+""",encoding="utf-8")
+    make_content_java(data)
+
+def make_content_java(data):
+    content=data["content"]
+    items=[]
+    for entry in content["items"]:
+        path=entry["registry_id"].split(":",1)[1]
+        items.append('new Item("%s", "%s")' % (path, entry["creative_tab"]))
+    blocks=[]
+    for entry in content["blocks"]:
+        path=entry["registry_id"].split(":",1)[1]
+        blocks.append('new Block("%s", "%s", %.8gF, %.8gF)' % (
+            path, entry["creative_tab"], entry["hardness"], entry["resistance"]))
+    CONTENT_JAVA.parent.mkdir(parents=True,exist_ok=True)
+    CONTENT_JAVA.write_text("""package com.metalcore;
+import java.util.List;
+/** Generated from data/metalcore/catalog/content.json. */
+public final class GeneratedContentCatalog {
+ public record Item(String id, String creativeTab) {}
+ public record Block(String id, String creativeTab, float hardness, float resistance) {}
+ public static final List<Item> ITEMS=List.of("""+", ".join(items)+""");
+ public static final List<Block> BLOCKS=List.of("""+", ".join(blocks)+""");
+ private GeneratedContentCatalog() {}
 }
 """,encoding="utf-8")
 
@@ -608,6 +635,64 @@ def gen_resources(data):
     write_json(OUT/"data/metalcore/catalog/resources.json",data)
     make_java(data)
 
+def gen_generic_content_resources(data):
+    content=data["content"]
+    en_path=OUT/"assets/metalcore/lang/en_us.json"
+    ru_path=OUT/"assets/metalcore/lang/ru_ru.json"
+    en=json.loads(en_path.read_text(encoding="utf-8"))
+    ru=json.loads(ru_path.read_text(encoding="utf-8"))
+    for entry in content["items"]:
+        path=entry["registry_id"].split(":",1)[1]
+        en["item.metalcore."+path]=entry["en"]
+        ru["item.metalcore."+path]=entry["ru"]
+        if entry["model"]["kind"]=="generated":
+            write_json(OUT/f"assets/metalcore/models/item/{path}.json",{
+                "parent":"minecraft:item/generated",
+                "textures":{"layer0":entry["model"]["texture"]}})
+    for entry in content["blocks"]:
+        path=entry["registry_id"].split(":",1)[1]
+        en["block.metalcore."+path]=entry["en"]
+        ru["block.metalcore."+path]=entry["ru"]
+        if entry["model"]["kind"]=="cube_all":
+            block_model(path)
+        loot(path,path)
+    for recipe in content["recipes"]:
+        recipe_path=recipe["registry_id"].split(":",1)[1]
+        if recipe["type"]=="shaped":
+            recipe_data=shaped(recipe["pattern"],
+                {symbol:item_ref(value) for symbol,value in recipe["key"].items()},
+                recipe["output"],recipe["count"])
+        else:
+            recipe_type="metalcore:press" if recipe["type"]=="press" else "minecraft:crafting_shapeless"
+            recipe_data=shapeless(recipe["ingredients"],recipe["output"],recipe["count"],recipe_type)
+        write_json(OUT/f"data/metalcore/recipes/{recipe_path}.json",recipe_data)
+    for asset in content["assets"]:
+        source=(ROOT/asset["source"]).resolve()
+        try:
+            source.relative_to(ROOT.resolve())
+        except ValueError as exc:
+            raise ValueError("content asset source escapes repository root: "+asset["source"]) from exc
+        if not source.is_file():
+            raise FileNotFoundError("missing content asset source: "+str(source))
+        namespace,resource_path=asset["resource"].split(":",1)
+        if namespace!="metalcore":
+            raise ValueError("content assets must use the metalcore namespace")
+        if asset["role"]=="item_model":
+            destination=OUT/f"assets/metalcore/models/item/{resource_path}.json"
+        elif asset["role"]=="block_model":
+            destination=OUT/f"assets/metalcore/models/block/{resource_path}.json"
+        else:
+            destination=OUT/f"assets/metalcore/textures/{resource_path}.png"
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(source,destination)
+        if asset["format"]=="json":
+            try:
+                json.loads(destination.read_text(encoding="utf-8"))
+            except (UnicodeDecodeError,json.JSONDecodeError) as exc:
+                raise ValueError("invalid imported model JSON: "+asset["source"]) from exc
+    write_json(en_path,en)
+    write_json(ru_path,ru)
+
 def make_textures(data):
     item_dir=OUT/"assets/metalcore/textures/item"; block_dir=OUT/"assets/metalcore/textures/block"
     item_dir.mkdir(parents=True,exist_ok=True); block_dir.mkdir(parents=True,exist_ok=True)
@@ -828,8 +913,9 @@ def make_catalog():
             color=colour(i+900,0.3,0.9),tier=2,family=fid,
             composition=[dict(alloy=a["id"],parts=ratio[0]),dict(alloy=b["id"],parts=ratio[1])]))
     alloy_candidates = find_compatible_alloy_candidates(metals, alloy_rules)
+    content=content_pipeline.load_content_catalogue()
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys,
-                alloy_compatibility=alloy_rules,alloy_candidates=alloy_candidates)
+                alloy_compatibility=alloy_rules,alloy_candidates=alloy_candidates,content=content)
 
 def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
@@ -898,7 +984,7 @@ def validate(data):
 def main():
     data=make_catalog(); validate(data)
     if OUT.exists(): shutil.rmtree(OUT)
-    gen_resources(data); make_textures(data)
+    gen_resources(data); make_textures(data); gen_generic_content_resources(data)
     texture_report=apply_claude_texture_packs(
         RESOURCE_ARCHIVE_PATH, TOOL_ARCHIVE_PATH, OUT,
         {m["id"] for m in data["metals"]},
