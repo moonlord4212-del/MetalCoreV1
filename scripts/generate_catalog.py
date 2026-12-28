@@ -800,8 +800,10 @@ def gen_generic_content_resources(data):
             "attempts":ore["attempts"],"rarity":ore["rarity"],"tool_tier":ore["tool_tier"],
             "hardness":ore["hardness"],"resistance":ore["resistance"],
         }
-        worldgen(ore_data,ore["block_id"])
-        loot_ore(ore["block_id"],ore["drop_id"],ORE_DROP_WEIGHTS)
+        block_path=ore["block_id"].split(":",1)[1]
+        drop_path=ore["drop_id"].split(":",1)[1]
+        worldgen(ore_data,block_path)
+        loot_ore(block_path,drop_path,ORE_DROP_WEIGHTS)
     write_json(en_path,en)
     write_json(ru_path,ru)
 
