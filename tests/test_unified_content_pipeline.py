@@ -73,6 +73,30 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must use the metalcore namespace"):
             content_pipeline.compile_content_catalogue(payload)
 
+    def test_generic_item_and_block_ids_cannot_collide_with_legacy_registry(self):
+        item_payload = document()
+        with self.assertRaisesRegex(ValueError, "collides with existing Arcon content"):
+            content_pipeline.compile_content_catalogue(
+                item_payload, known_item_ids={"metalcore:test_widget"}
+            )
+        block_payload = document()
+        block_payload["blocks"] = [{
+            "id": "test_block",
+            "registry_id": "metalcore:coal_generator",
+            "ru": "Тестовый блок",
+            "en": "Test Block",
+            "creative_tab": "blocks",
+            "hardness": 3.0,
+            "resistance": 6.0,
+            "sound": "metal",
+            "tool_tier": "iron",
+            "model": {"kind": "cube_all", "texture": "minecraft:block/iron_block"},
+        }]
+        with self.assertRaisesRegex(ValueError, "collides with existing Arcon content"):
+            content_pipeline.compile_content_catalogue(
+                block_payload, known_block_ids={"metalcore:coal_generator"}
+            )
+
     def test_rejects_duplicate_forge_registry_ids_across_content_kinds(self):
         payload = document()
         payload["blocks"] = [{
