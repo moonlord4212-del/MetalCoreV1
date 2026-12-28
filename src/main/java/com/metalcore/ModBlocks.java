@@ -40,15 +40,19 @@ public final class ModBlocks {
         GAS_PIPE = registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
         ITEM_PIPE = registerCustom("item_pipe", () -> new TransportPipeBlock("item_pipe"));
         for (GeneratedContentCatalog.Block block : GeneratedContentCatalog.BLOCKS) {
-            register(block.id(), true, block.hardness(), block.resistance());
+            register(block.id(), block.sound().equals("metal"), block.hardness(), block.resistance(), block.toolTier() != null);
         }
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
+        return register(id, storage, hardness, resistance, true);
+    }
+
+    private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance, boolean requiresTool) {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
                 .strength(hardness, resistance)
-                .requiresCorrectToolForDrops()
                 .sound(storage ? SoundType.METAL : SoundType.STONE);
+        if (requiresTool) properties = properties.requiresCorrectToolForDrops();
         RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties));
         BY_ID.put(id, block);
         ModItems.registerBlockItem(id, block);
