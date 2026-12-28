@@ -695,9 +695,11 @@ def gen_generic_content_resources(data):
         if namespace!="metalcore":
             raise ValueError("content assets must use the metalcore namespace")
         if asset["role"]=="item_model":
-            destination=OUT/f"assets/metalcore/models/item/{resource_path}.json"
+            model_path=resource_path.removeprefix("item/")
+            destination=OUT/f"assets/metalcore/models/item/{model_path}.json"
         elif asset["role"]=="block_model":
-            destination=OUT/f"assets/metalcore/models/block/{resource_path}.json"
+            model_path=resource_path.removeprefix("block/")
+            destination=OUT/f"assets/metalcore/models/block/{model_path}.json"
         else:
             destination=OUT/f"assets/metalcore/textures/{resource_path}.png"
         destination.parent.mkdir(parents=True,exist_ok=True)
