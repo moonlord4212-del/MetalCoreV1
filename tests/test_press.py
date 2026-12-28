@@ -1,6 +1,7 @@
 import hashlib
 import json
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -250,10 +251,13 @@ class ArconPressTests(unittest.TestCase):
                     plate_recipe = recipes[alloy["id"] + "_alloy_plate"]
                     self.assertEqual(alloy_recipe["type"], "metalcore:press")
                     self.assertEqual(plate_recipe["type"], "metalcore:press")
+                    self.assertEqual(alloy_recipe["result"],
+                                     {"item": "metalcore:" + alloy["id"] + "_alloy", "count": 1})
+                    self.assertEqual(plate_recipe["result"],
+                                     {"item": "metalcore:" + alloy["id"] + "_alloy_plate", "count": 1})
                     self.assertEqual(len(alloy_recipe["ingredients"]), 6)
-                    self.assertEqual(len(plate_recipe["ingredients"]), 1)
-                    self.assertEqual(plate_recipe["ingredients"][0],
-                                     {"item": "metalcore:" + alloy["id"] + "_alloy"})
+                    self.assertEqual(plate_recipe["ingredients"],
+                                     [{"item": "metalcore:" + alloy["id"] + "_alloy"}])
                     for suffix in ("_alloy", "_alloy_plate"):
                         self.assertTrue((generate_catalog.OUT / "assets/metalcore/models/item" /
                                          (alloy["id"] + suffix + ".json")).is_file())
@@ -268,7 +272,7 @@ class ArconPressTests(unittest.TestCase):
                         expected = []
                         for component in alloy["composition"]:
                             expected.extend([{"item": "metalcore:" + component["alloy"] + "_alloy_plate"}] * 3)
-                    self.assertCountEqual(alloy_recipe["ingredients"], expected)
+                    self.assertEqual(alloy_recipe["ingredients"], expected)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
@@ -284,7 +288,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
         self.assertIn("ingredient.test(stack)", recipe)
         self.assertIn("if (!compatible) return null;", recipe)
-        self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
+        self.assertIn("cachedRecipe.getConsumptionPlan(inputs)", entity)
         self.assertIn("consumeItems(consumptionPlan)", entity)
         self.assertIn("extractItem(i, amount, false)", entity)
         self.assertNotIn("consumeOnePerOccupiedSlot", entity)
@@ -402,6 +406,148 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("press.pullRearEnergy()", press)
         self.assertIn("EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput)", press)
         self.assertNotIn("receiveEnergy(", press)
+
+
+    def test_press_recipe_cache_is_invalidated_by_server_datapack_reload(self):
+        main = (JAVA / "MetalCore.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        epoch = (JAVA / "PressRecipeCacheEpoch.java").read_text(encoding="utf-8")
+        self.assertIn("MinecraftForge.EVENT_BUS.addListener(MetalCore::onAddReloadListeners)", main)
+        self.assertIn("AddReloadListenerEvent event", main)
+        self.assertIn("event.addListener((ResourceManagerReloadListener)", main)
+        self.assertIn("PressRecipeCacheEpoch.invalidate()", main)
+        self.assertIn("GENERATION.incrementAndGet()", epoch)
+        self.assertIn("PressRecipeCacheEpoch.current()", entity)
+        self.assertIn("!PressRecipeCacheEpoch.isCurrent(cachedRecipeReloadGeneration)", entity)
+        self.assertIn("cachedRecipeReloadGeneration = reloadGeneration", entity)
+
+    def test_press_recipe_cache_invalidates_negative_results_after_datapack_reload(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        refresh = entity[
+            entity.index("private void refreshRecipeCache(Level level)"):
+            entity.index("private void invalidateRecipeCache()")
+        ]
+        invalidate = entity[
+            entity.index("private void invalidateRecipeCache()"):
+            entity.index("private void setLit(boolean lit)")
+        ]
+        self.assertIn("recipeCacheResolved = true", refresh)
+        self.assertIn("cachedRecipe = null", invalidate)
+        self.assertIn("recipeCacheResolved = false", invalidate)
+        self.assertIn("cachedRecipeReloadGeneration = -1L", invalidate)
+
+
+    def test_all_250_alloy_press_recipes_match_pre_pipeline_baseline(self):
+        # PR #87's final base commit is the pre-pipeline golden implementation.
+        baseline_commit = "208321e8f0c89e45443c13c0fb157019277cf80c"
+        completed = subprocess.run(
+            ["git", "show", f"{baseline_commit}:scripts/generate_catalog.py"],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        )
+        namespace = {
+            "__file__": str(ROOT / "scripts" / "generate_catalog_pre_pipeline.py"),
+            "__name__": "generate_catalog_pre_pipeline",
+        }
+        exec(compile(completed.stdout, namespace["__file__"], "exec"), namespace)
+
+        current_out, current_java = generate_catalog.OUT, generate_catalog.JAVA
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                temp = Path(directory)
+                namespace["OUT"] = temp / "baseline" / "resources"
+                namespace["JAVA"] = temp / "baseline" / "java" / "GeneratedCatalog.java"
+                baseline_data = namespace["make_catalog"]()
+                namespace["validate"](baseline_data)
+                namespace["gen_resources"](baseline_data)
+
+                generate_catalog.OUT = temp / "current" / "resources"
+                generate_catalog.JAVA = temp / "current" / "java" / "GeneratedCatalog.java"
+                current_data = generate_catalog.make_catalog()
+                generate_catalog.validate(current_data)
+                generate_catalog.gen_resources(current_data)
+
+                def alloy_records(data):
+                    return [
+                        {key: alloy[key] for key in ("id", "tier", "composition", "ru", "en", "color")}
+                        for alloy in data["alloys"]
+                    ]
+
+                self.assertEqual(len(baseline_data["alloys"]), 250)
+                self.assertEqual(alloy_records(current_data), alloy_records(baseline_data))
+
+                baseline_dir = namespace["OUT"] / "data/metalcore/recipes/press"
+                current_dir = generate_catalog.OUT / "data/metalcore/recipes/press"
+                baseline_files = {path.name for path in baseline_dir.glob("*_alloy*.json")}
+                current_files = {path.name for path in current_dir.glob("*_alloy*.json")}
+                self.assertEqual(len(baseline_files), 500)
+                self.assertEqual(current_files, baseline_files)
+                for name in sorted(baseline_files):
+                    with self.subTest(recipe=name):
+                        self.assertEqual(
+                            json.loads((current_dir / name).read_text(encoding="utf-8")),
+                            json.loads((baseline_dir / name).read_text(encoding="utf-8")),
+                        )
+        finally:
+            generate_catalog.OUT, generate_catalog.JAVA = current_out, current_java
+
+    def test_press_recipe_cache_invalidates_only_input_slots_and_after_nbt_load(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
+        load = entity[entity.index("@Override public void load(CompoundTag tag)"):]
+        save = entity[entity.index("@Override protected void saveAdditional(CompoundTag tag)"):
+                      entity.index("@Override public void load(CompoundTag tag)")]
+        self.assertIn("if (slot < INPUT_SLOTS) invalidateRecipeCache()", handler)
+        self.assertEqual(handler.count("invalidateRecipeCache()"), 1)
+        self.assertIn("invalidateRecipeCache()", load)
+        self.assertNotIn("cachedRecipe", save)
+        self.assertNotIn("cachedConsumptionPlan", save)
+        self.assertNotIn("cachedResult", save)
+
+    def test_press_server_tick_uses_cached_recipe_without_rescanning_unchanged_inputs(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        tick = entity[entity.index("public static void serverTick"):
+                      entity.index("private void refreshRecipeCache(Level level)")]
+        self.assertIn("press.refreshRecipeCache(level)", tick)
+        self.assertIn("press.cachedConsumptionPlan", tick)
+        self.assertIn("press.cachedResult", tick)
+        self.assertNotIn("getRecipesFor(", tick)
+        self.assertNotIn("createInputContainer()", tick)
+
+
+    def test_press_recipe_cache_epoch_invalidates_positive_and_negative_results(self):
+        helper = JAVA / "PressRecipeCacheEpoch.java"
+        harness = """public final class PressRecipeCacheEpochHarness {
+    public static void main(String[] args) {
+        long positiveCacheGeneration = com.metalcore.PressRecipeCacheEpoch.current();
+        long negativeCacheGeneration = com.metalcore.PressRecipeCacheEpoch.current();
+        if (!com.metalcore.PressRecipeCacheEpoch.isCurrent(positiveCacheGeneration)) {
+            throw new AssertionError("fresh positive cache generation must be current");
+        }
+        com.metalcore.PressRecipeCacheEpoch.invalidate();
+        if (com.metalcore.PressRecipeCacheEpoch.isCurrent(positiveCacheGeneration)) {
+            throw new AssertionError("reload must invalidate a cached recipe");
+        }
+        if (com.metalcore.PressRecipeCacheEpoch.isCurrent(negativeCacheGeneration)) {
+            throw new AssertionError("reload must invalidate a cached no-recipe result");
+        }
+        long refreshedGeneration = com.metalcore.PressRecipeCacheEpoch.current();
+        if (!com.metalcore.PressRecipeCacheEpoch.isCurrent(refreshedGeneration)) {
+            throw new AssertionError("cache resolved after reload must use the new generation");
+        }
+    }
+}"""
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            harness_path = temp / "PressRecipeCacheEpochHarness.java"
+            harness_path.write_text(harness, encoding="utf-8")
+            subprocess.run(
+                ["javac", "-d", str(temp), str(helper), str(harness_path)],
+                cwd=ROOT, check=True, capture_output=True, text=True,
+            )
+            subprocess.run(
+                ["java", "-cp", str(temp), "PressRecipeCacheEpochHarness"],
+                cwd=ROOT, check=True, capture_output=True, text=True,
+            )
 
 
 if __name__ == "__main__":

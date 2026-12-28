@@ -43,6 +43,7 @@ public final class ModItems {
   for(String m:GeneratedCatalog.MINERAL_DUSTS) register(m+"_dust");
   for(String m:GeneratedCatalog.CRYSTALS) register(m+"_crystal");
   for(String m:GeneratedCatalog.ALLOYS){ register(m+"_alloy"); register(m+"_alloy_plate"); }
+  for(GeneratedContentCatalog.Item item:GeneratedContentCatalog.ITEMS) register(item.id());
  }
  static Ingredient repairIngredient(String metal){
   return switch(metal){

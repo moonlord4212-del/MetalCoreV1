@@ -16,6 +16,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +31,10 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
             return path.endsWith("_ingot") || path.endsWith("_plate") || path.endsWith("_alloy");
         }
-        @Override protected void onContentsChanged(int slot) { setChanged(); }
+        @Override protected void onContentsChanged(int slot) {
+            if (slot < INPUT_SLOTS) invalidateRecipeCache();
+            setChanged();
+        }
     };
     private final ContainerData data = new ContainerData() {
         @Override public int get(int index) { return index == 0 ? energyStored : index == 1 ? progress : 0; }
@@ -42,16 +46,19 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
     };
     private int energyStored, progress;
     private ResourceLocation activeRecipe;
+    private RecipeManager cachedRecipeManager;
+    private long cachedRecipeReloadGeneration = -1L;
+    private boolean recipeCacheResolved;
+    private PressRecipe cachedRecipe;
+    private int[] cachedConsumptionPlan;
+    private ItemStack cachedResult = ItemStack.EMPTY;
     public PressBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PRESS.get(), pos, state); }
     public static void serverTick(Level level, BlockPos pos, BlockState state, PressBlockEntity press) {
         if (level.isClientSide) return;
         press.pullRearEnergy();
 
-        CraftingContainer inputs = press.createInputContainer();
-        PressRecipe recipe = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, inputs, level).stream()
-                .filter(PressRecipe.class::isInstance)
-                .map(PressRecipe.class::cast)
-                .findFirst().orElse(null);
+        press.refreshRecipeCache(level);
+        PressRecipe recipe = press.cachedRecipe;
         if (recipe == null) {
             press.progress = 0;
             press.activeRecipe = null;
@@ -60,7 +67,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             return;
         }
 
-        int[] consumptionPlan = recipe.getConsumptionPlan(inputs);
+        int[] consumptionPlan = press.cachedConsumptionPlan;
         if (consumptionPlan == null) {
             press.progress = 0;
             press.activeRecipe = null;
@@ -74,7 +81,7 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
             press.progress = 0;
         }
 
-        ItemStack result = recipe.assemble(inputs, level.registryAccess());
+        ItemStack result = press.cachedResult;
         if (!press.canAcceptOutput(result)) {
             press.setLit(false);
             press.setChanged();
@@ -99,6 +106,40 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         }
         press.setChanged();
     }
+    private void refreshRecipeCache(Level level) {
+        RecipeManager recipeManager = level.getRecipeManager();
+        long reloadGeneration = PressRecipeCacheEpoch.current();
+        if (recipeCacheResolved
+                && (cachedRecipeManager != recipeManager
+                || !PressRecipeCacheEpoch.isCurrent(cachedRecipeReloadGeneration))) {
+            invalidateRecipeCache();
+        }
+        if (recipeCacheResolved) return;
+
+        CraftingContainer inputs = createInputContainer();
+        cachedRecipe = recipeManager.getRecipesFor(RecipeType.CRAFTING, inputs, level).stream()
+                .filter(PressRecipe.class::isInstance)
+                .map(PressRecipe.class::cast)
+                .findFirst().orElse(null);
+        cachedConsumptionPlan = cachedRecipe == null ? null : cachedRecipe.getConsumptionPlan(inputs);
+        cachedResult = cachedRecipe == null
+                ? ItemStack.EMPTY
+                : cachedRecipe.assemble(inputs, level.registryAccess()).copy();
+        cachedRecipeManager = recipeManager;
+        cachedRecipeReloadGeneration = reloadGeneration;
+        // A null recipe is also cached; the reload generation invalidates this negative result.
+        recipeCacheResolved = true;
+    }
+
+    private void invalidateRecipeCache() {
+        recipeCacheResolved = false;
+        cachedRecipeManager = null;
+        cachedRecipeReloadGeneration = -1L;
+        cachedRecipe = null;
+        cachedConsumptionPlan = null;
+        cachedResult = ItemStack.EMPTY;
+    }
+
     private void setLit(boolean lit) {
         if (level == null || level.isClientSide || !getBlockState().hasProperty(PressBlock.LIT)) return;
         BlockState current = getBlockState();
@@ -192,5 +233,6 @@ public final class PressBlockEntity extends BlockEntity implements net.minecraft
         energyStored=Math.max(0,Math.min(ENERGY_CAPACITY,tag.getInt("EnergyStored")));
         progress=Math.max(0,Math.min(PROCESSING_TICKS,tag.getInt("Progress")));
         activeRecipe=tag.contains("ActiveRecipe")?ResourceLocation.tryParse(tag.getString("ActiveRecipe")):null;
+        invalidateRecipeCache();
     }
 }

@@ -8,6 +8,7 @@ import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -181,6 +182,16 @@ public final class ModCreativeTabs {
                 o.accept(ModItems.get("item_pipe").get());
             })
             .build());
+
+    public static void buildGenericContents(BuildCreativeModeTabContentsEvent event) {
+        String tab = event.getTabKey().location().getPath();
+        for (GeneratedContentCatalog.Item item : GeneratedContentCatalog.ITEMS) {
+            if (item.creativeTab().equals(tab)) event.accept(ModItems.get(item.id()).get());
+        }
+        for (GeneratedContentCatalog.Block block : GeneratedContentCatalog.BLOCKS) {
+            if (block.creativeTab().equals(tab)) event.accept(ModItems.get(block.id()).get());
+        }
+    }
 
     private ModCreativeTabs() {}
 }

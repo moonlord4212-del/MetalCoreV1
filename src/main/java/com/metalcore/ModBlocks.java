@@ -39,13 +39,25 @@ public final class ModBlocks {
         FLUID_PIPE = registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
         GAS_PIPE = registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
         ITEM_PIPE = registerCustom("item_pipe", () -> new TransportPipeBlock("item_pipe"));
+        for (GeneratedContentCatalog.Block block : GeneratedContentCatalog.BLOCKS) {
+            register(block.id(), block.sound(), block.hardness(), block.resistance(), block.toolTier() != null);
+        }
     }
 
     private static RegistryObject<Block> register(String id, boolean storage, float hardness, float resistance) {
+        return register(id, storage ? "metal" : "stone", hardness, resistance, true);
+    }
+
+    private static RegistryObject<Block> register(String id, String sound, float hardness, float resistance, boolean requiresTool) {
+        SoundType soundType = switch (sound) {
+            case "metal" -> SoundType.METAL;
+            case "wood" -> SoundType.WOOD;
+            default -> SoundType.STONE;
+        };
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
                 .strength(hardness, resistance)
-                .requiresCorrectToolForDrops()
-                .sound(storage ? SoundType.METAL : SoundType.STONE);
+                .sound(soundType);
+        if (requiresTool) properties.requiresCorrectToolForDrops();
         RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties));
         BY_ID.put(id, block);
         ModItems.registerBlockItem(id, block);
