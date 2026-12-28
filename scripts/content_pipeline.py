@@ -104,6 +104,7 @@ def _material_processor(payload, context):
         payload["materials"],
         known_metal_ids=context["known_metal_ids"],
         known_alloy_ids=context["known_alloy_ids"],
+        known_item_ids=context["known_item_ids"],
         known_material_names=context["known_material_names"],
         known_material_colors=context["known_material_colors"],
         known_alloy_compositions=context["known_alloy_compositions"],
