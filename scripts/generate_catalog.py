@@ -1054,6 +1054,10 @@ def gen_generic_content_resources(data):
                 if not texture_file.is_file():
                     raise ValueError("imported model references missing texture "+texture+" from "+source_name)
     for entry in content["items"]+content["blocks"]:
+        model_kind=entry["model"]["kind"]
+        if model_kind not in {"generated","cube_all"}:
+            # Custom models own their texture references; validate those from the imported model itself.
+            continue
         texture=entry["model"]["texture"]
         if texture.startswith("metalcore:"):
             namespace,resource_path=texture.split(":",1)
