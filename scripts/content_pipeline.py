@@ -154,6 +154,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
     processor_context = {
         "known_metal_ids": known_metal_ids,
         "known_alloy_ids": known_alloy_ids,
+        "known_item_ids": known_item_ids,
         "known_material_names": known_material_names or {},
         "known_material_colors": known_material_colors or {},
         "known_alloy_compositions": known_alloy_compositions,
