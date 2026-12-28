@@ -117,6 +117,32 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         second = content_pipeline.compile_content_catalogue(payload)
         self.assertEqual(first, second)
 
+    def test_rejects_repository_path_traversal_in_assets(self):
+        payload = document()
+        payload["assets"][0]["source"] = "../outside.png"
+        with self.assertRaisesRegex(ValueError, "repository-relative"):
+            content_pipeline.compile_content_catalogue(payload)
+
+    def test_custom_model_requires_exact_registered_model_asset(self):
+        payload = document()
+        payload["items"][0]["model"]["kind"] = "custom"
+        with self.assertRaisesRegex(ValueError, "custom model requires one item_model asset"):
+            content_pipeline.compile_content_catalogue(payload)
+
+    def test_rejects_duplicate_recipe_registry_ids(self):
+        payload = document()
+        duplicate = dict(payload["recipes"][0])
+        duplicate["id"] = "another_recipe_alias"
+        payload["recipes"].append(duplicate)
+        with self.assertRaisesRegex(ValueError, "duplicate recipe registry"):
+            content_pipeline.compile_content_catalogue(payload)
+
+    def test_rejects_resource_path_traversal(self):
+        payload = document()
+        payload["items"][0]["model"]["texture"] = "metalcore:item/../paper"
+        with self.assertRaisesRegex(ValueError, "invalid path segment"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_processes_large_synthetic_catalogue_deterministically(self):
         payload = document()
         payload["recipes"] = []
