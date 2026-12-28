@@ -76,7 +76,7 @@ def _positive_number(value, where, field):
 def _validate_model(model, where, allowed_kinds):
     if not isinstance(model, dict) or set(model) != {"kind", "texture"}:
         _fail(where, "model must contain exactly kind and texture")
-    if model["kind"] not in allowed_kinds:
+    if not isinstance(model["kind"], str) or model["kind"] not in allowed_kinds:
         _fail(where, f"unsupported model kind {model['kind']!r}")
     _resource_id(model["texture"], where, "model.texture")
 
@@ -141,6 +141,10 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
     if payload["catalogue"] != "content":
         _fail(source, "catalogue must be 'content'")
 
+    for collection_name in ("items", "blocks", "recipes", "assets"):
+        if not isinstance(payload[collection_name], list):
+            _fail(source, f"{collection_name} must be an array")
+
     processor_context = {
         "known_metal_ids": known_metal_ids,
         "known_alloy_ids": known_alloy_ids,
@@ -200,7 +204,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _nonempty_string(record["en"], where, "en")
 
             if kind == "items":
-                if record["creative_tab"] not in VALID_TABS:
+                if not isinstance(record["creative_tab"], str) or record["creative_tab"] not in VALID_TABS:
                     _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
                 _validate_model(record["model"], where, {"generated", "custom"})
             elif kind == "blocks":
@@ -208,13 +212,16 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
                 _positive_number(record["hardness"], where, "hardness")
                 _positive_number(record["resistance"], where, "resistance")
-                if record["sound"] not in {"stone", "metal", "wood"}:
+                if not isinstance(record["sound"], str) or record["sound"] not in {"stone", "metal", "wood"}:
                     _fail(where, f"unknown block sound {record['sound']!r}")
-                if record["tool_tier"] is not None and record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}:
+                if record["tool_tier"] is not None and (
+                    not isinstance(record["tool_tier"], str)
+                    or record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}
+                ):
                     _fail(where, f"unknown block tool tier {record['tool_tier']!r}")
                 _validate_model(record["model"], where, {"cube_all", "custom"})
             elif kind == "recipes":
-                if record["type"] not in {"shaped", "shapeless", "press", "smelting", "blasting"}:
+                if not isinstance(record["type"], str) or record["type"] not in {"shaped", "shapeless", "press", "smelting", "blasting"}:
                     _fail(where, f"unsupported recipe type {record['type']!r}")
                 if not isinstance(record["ingredients"], list) or not record["ingredients"]:
                     _fail(where, "ingredients must be a non-empty array")
@@ -254,7 +261,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _fail(where, "pattern and key must be null for shapeless/press recipes")
             else:
                 _resource_id(record["target"], where, "target")
-                if record["role"] not in {"item_model", "block_model", "texture"}:
+                if not isinstance(record["role"], str) or record["role"] not in {"item_model", "block_model", "texture"}:
                     _fail(where, f"unsupported asset role {record['role']!r}")
                 source_path = _nonempty_string(record["source"], where, "source")
                 parsed_source = PurePosixPath(source_path)
