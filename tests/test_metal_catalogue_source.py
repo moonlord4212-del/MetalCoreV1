@@ -73,14 +73,31 @@ class MetalCatalogueSourceTests(unittest.TestCase):
         payload["metals"].append(source)
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_payload(payload, directory)
-            with patch.object(generate_catalog, "METAL_CATALOGUE_FILE", path):
+            output = Path(directory) / "generated"
+            with patch.object(generate_catalog, "METAL_CATALOGUE_FILE", path), patch.object(generate_catalog, "OUT", output):
                 catalogue = generate_catalog.make_catalog()
                 generate_catalog.validate(catalogue)
-        added = next(item for item in catalogue["metals"] if item["id"] == "testium")
-        self.assertEqual(added["ru"], "Тестиум")
-        self.assertEqual(added["equipment_profile"], source["equipment_profile"])
-        self.assertEqual(added["plate_ingot_cost"], 3)
-        self.assertEqual(added["color"], "#12ABEF")
+                generate_catalog.main()
+            added = next(item for item in catalogue["metals"] if item["id"] == "testium")
+            self.assertEqual(added["ru"], "Тестиум")
+            self.assertEqual(added["equipment_profile"], source["equipment_profile"])
+            self.assertEqual(added["plate_ingot_cost"], 3)
+            self.assertEqual(added["color"], "#12ABEF")
+            for relative in (
+                "assets/metalcore/textures/item/testium_ingot.png",
+                "assets/metalcore/textures/item/testium_dust.png",
+                "assets/metalcore/textures/item/testium_plate.png",
+                "assets/metalcore/textures/item/testium_helmet.png",
+                "assets/metalcore/textures/item/testium_pickaxe.png",
+                "assets/metalcore/textures/block/testium_ore.png",
+                "data/metalcore/worldgen/configured_feature/ore_testium.json",
+                "assets/metalcore/models/item/testium_ingot.json",
+            ):
+                self.assertTrue((output / relative).is_file(), f"missing data-driven output: {relative}")
+            full_manifest = json.loads((output / "data/metalcore/catalog/claude_full_texture_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(full_manifest["metal_ids_without_archive"], ["testium"])
+            texture_manifest = json.loads((output / "data/metalcore/catalog/claude_texture_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(texture_manifest["catalogue_ids_without_dust_archive"], ["testium"])
 
     def test_new_metal_properties_remain_attached_to_id_when_source_records_are_reordered(self):
         payload = self.read_payload()
