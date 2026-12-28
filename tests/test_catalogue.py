@@ -8,7 +8,6 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import generate_catalog
 
-EXPECTED_METAL_IDS = set("actinium aluminum americium antimony arsenic barium berkelium beryllium bismuth bohrium boron cadmium calcium californium cerium cesium chromium cobalt copernicium copper curium darmstadtium dubnium dysprosium einsteinium erbium europium fermium flerovium francium gadolinium gallium germanium gold hafnium hassium holmium indium iridium iron lanthanum lawrencium lead lithium livermorium lutetium magnesium manganese meitnerium mendelevium mercury molybdenum moscovium neodymium neptunium nickel nihonium niobium nobelium osmium palladium platinum plutonium polonium potassium praseodymium promethium protactinium radium rhenium rhodium roentgenium rubidium ruthenium rutherfordium samarium scandium seaborgium selenium silicon silver sodium strontium tantalum technetium tellurium terbium thallium thorium thulium tin titanium tungsten uranium vanadium ytterbium yttrium zinc zirconium".split())
 
 
 class Arcon052CatalogueTests(unittest.TestCase):
