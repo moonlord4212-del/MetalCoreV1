@@ -288,11 +288,11 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             first, second = pairs[index // 2]
             first_parts = 1 if index % 2 == 0 else 2
             materials.append({
-                "id": f"generated_alloy_{index:05d}",
+                "id": None,
                 "kind": "alloy",
-                "ru": f"Синтетический сплав {index}",
-                "en": f"Synthetic Alloy {index}",
-                "color": "#91A7B8",
+                "ru": None,
+                "en": None,
+                "color": None,
                 "forms": ["alloy"],
                 "composition": [
                     {"kind": "metal", "id": first, "parts": first_parts},
@@ -304,10 +304,14 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             })
         payload["materials"] = materials
         known_item_ids = {"metalcore:" + ident + "_plate" for ident in metal_ids}
+        known_material_names = {("metal", ident): (ident, ident) for ident in metal_ids}
+        known_material_colors = {("metal", ident): "#91A7B8" for ident in metal_ids}
         tracemalloc.start()
         started = time.perf_counter()
         result = content_pipeline.compile_content_catalogue(
-            payload, known_metal_ids=metal_ids, known_item_ids=known_item_ids
+            payload, known_metal_ids=metal_ids, known_item_ids=known_item_ids,
+            known_material_names=known_material_names,
+            known_material_colors=known_material_colors,
         )
         elapsed = time.perf_counter() - started
         _, peak_memory = tracemalloc.get_traced_memory()
@@ -318,8 +322,18 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(len(result["materials"]), 7000)
         self.assertEqual(len(result["items"]), 7000)
         self.assertEqual(len(result["recipes"]), 7000)
-        self.assertEqual(result["items"][0]["id"], "generated_alloy_00000_alloy")
-        self.assertEqual(result["items"][-1]["id"], "generated_alloy_06999_alloy")
+        self.assertTrue(all(entry["id"].startswith("alloy_") for entry in result["materials"]))
+        self.assertTrue(all(entry["ru"].startswith("Сплав ") for entry in result["materials"]))
+        self.assertTrue(all(entry["color"] == "#91A7B8" for entry in result["materials"]))
+        first_output = json.dumps(result, ensure_ascii=False, sort_keys=True)
+        del result
+        payload["materials"].reverse()
+        reordered = content_pipeline.compile_content_catalogue(
+            payload, known_metal_ids=metal_ids, known_item_ids=known_item_ids,
+            known_material_names=known_material_names,
+            known_material_colors=known_material_colors,
+        )
+        self.assertEqual(first_output, json.dumps(reordered, ensure_ascii=False, sort_keys=True))
 
 
 
