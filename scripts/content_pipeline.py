@@ -6,6 +6,7 @@ the cross-family content contract, registry identity and dependency graph.
 import json
 import math
 import re
+import material_pipeline
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,15 +18,15 @@ VALID_TABS = {
 }
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
 STABLE_ID = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
-ROOT_FIELDS = {"schema_version", "catalogue", "items", "blocks", "recipes", "assets"}
+ROOT_FIELDS = {"schema_version", "catalogue", "materials", "items", "blocks", "recipes", "assets"}
 ITEM_FIELDS = {"id", "registry_id", "ru", "en", "creative_tab", "model"}
 BLOCK_FIELDS = {
     "id", "registry_id", "ru", "en", "creative_tab",
-    "hardness", "resistance", "model",
+    "hardness", "resistance", "sound", "tool_tier", "model",
 }
 RECIPE_FIELDS = {
     "id", "registry_id", "type", "pattern", "key",
-    "ingredients", "output", "count",
+    "ingredients", "output", "count", "experience", "cookingtime",
 }
 ASSET_FIELDS = {
     "id", "target", "role", "source", "resource", "format",
@@ -73,17 +74,20 @@ def _validate_model(model, where, allowed_kinds):
     _resource_id(model["texture"], where, "model.texture")
 
 
-def load_content_catalogue(path=None):
+def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), world_definitions=None):
     """Load the one authored generic-content document and compile its references."""
     source = Path(path) if path is not None else CONTENT_CATALOGUE_FILE
     try:
         payload = json.loads(source.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"cannot read Arcon content catalogue {source}: {exc}") from exc
-    return compile_content_catalogue(payload, source=str(source))
+    return compile_content_catalogue(
+        payload, source=str(source), known_metal_ids=known_metal_ids,
+        known_alloy_ids=known_alloy_ids, world_definitions=world_definitions,
+    )
 
 
-def compile_content_catalogue(payload, *, source="<memory>"):
+def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(), known_alloy_ids=(), world_definitions=None):
     """Validate all records/references and return stable, sorted descriptors."""
     if not isinstance(payload, dict):
         _fail(source, "root must be an object")
@@ -94,13 +98,23 @@ def compile_content_catalogue(payload, *, source="<memory>"):
     if payload["catalogue"] != "content":
         _fail(source, "catalogue must be 'content'")
 
+    expanded = material_pipeline.expand_materials(
+        payload["materials"], known_metal_ids=known_metal_ids,
+        known_alloy_ids=known_alloy_ids, world_definitions=world_definitions,
+    )
+    source_records = {
+        "items": list(payload["items"]) + expanded["items"],
+        "blocks": list(payload["blocks"]) + expanded["blocks"],
+        "recipes": list(payload["recipes"]) + expanded["recipes"],
+        "assets": list(payload["assets"]),
+    }
     collections = {}
     seen_logical = set()
     seen_registry = set()
     seen_recipe_registry = set()
     seen_asset_resources = set()
     for kind, fields in (("items", ITEM_FIELDS), ("blocks", BLOCK_FIELDS), ("recipes", RECIPE_FIELDS), ("assets", ASSET_FIELDS)):
-        records = payload[kind]
+        records = source_records[kind]
         if not isinstance(records, list):
             _fail(source, f"{kind} must be an array")
         normalized = []
@@ -140,9 +154,13 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                     _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
                 _positive_number(record["hardness"], where, "hardness")
                 _positive_number(record["resistance"], where, "resistance")
+                if record["sound"] not in {"stone", "metal", "wood"}:
+                    _fail(where, f"unknown block sound {record['sound']!r}")
+                if record["tool_tier"] is not None and record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}:
+                    _fail(where, f"unknown block tool tier {record['tool_tier']!r}")
                 _validate_model(record["model"], where, {"cube_all", "custom"})
             elif kind == "recipes":
-                if record["type"] not in {"shaped", "shapeless", "press"}:
+                if record["type"] not in {"shaped", "shapeless", "press", "smelting", "blasting"}:
                     _fail(where, f"unsupported recipe type {record['type']!r}")
                 if not isinstance(record["ingredients"], list) or not record["ingredients"]:
                     _fail(where, "ingredients must be a non-empty array")
@@ -151,6 +169,16 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                 _resource_id(record["output"], where, "output")
                 if type(record["count"]) is not int or record["count"] < 1:
                     _fail(where, "count must be a positive integer")
+                if record["type"] in {"smelting", "blasting"}:
+                    if record["pattern"] is not None or record["key"] is not None or len(record["ingredients"]) != 1:
+                        _fail(where, "smelting/blasting recipes require one ingredient and null pattern/key")
+                    experience = record["experience"]
+                    if isinstance(experience, bool) or not isinstance(experience, (int, float)) or not math.isfinite(experience) or experience < 0:
+                        _fail(where, "experience must be a non-negative finite number")
+                    if type(record["cookingtime"]) is not int or record["cookingtime"] < 1:
+                        _fail(where, "cookingtime must be a positive integer")
+                elif record["experience"] is not None or record["cookingtime"] is not None:
+                    _fail(where, "experience and cookingtime must be null for crafting/press recipes")
                 if record["type"] == "shaped":
                     pattern, key = record["pattern"], record["key"]
                     if (not isinstance(pattern, list) or not 1 <= len(pattern) <= 3
@@ -254,4 +282,6 @@ def compile_content_catalogue(payload, *, source="<memory>"):
         "blocks": collections["blocks"],
         "recipes": collections["recipes"],
         "assets": collections["assets"],
+        "materials": expanded["materials"],
+        "worldgen": expanded["worldgen"],
     }
