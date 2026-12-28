@@ -36,7 +36,11 @@ def canonical_composition(composition):
         if isinstance(component, dict) else tuple(component)
         for component in composition
     ]
+    if not entries:
+        raise ValueError("alloy composition cannot be empty")
     divisor = math.gcd(*(entry[2] for entry in entries))
+    if divisor < 1:
+        raise ValueError("alloy component parts must have a positive common divisor")
     return tuple(sorted((kind, ident, parts // divisor) for kind, ident, parts in entries))
 
 
@@ -121,7 +125,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         if ident is None and kind == "alloy" and isinstance(composition, list):
             try:
                 ident = stable_alloy_id(composition)
-            except (KeyError, TypeError) as exc:
+            except (KeyError, TypeError, ValueError) as exc:
                 _fail(where, "cannot derive alloy ID from malformed composition")
         if not isinstance(ident, str) or not STABLE_ID.fullmatch(ident):
             _fail(where, f"invalid stable id {ident!r}")
