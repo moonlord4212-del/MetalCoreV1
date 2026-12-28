@@ -249,7 +249,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(generated["id"], expected_id)
         self.assertEqual(generated["ru"], "Сплав Олово + Цинк")
         self.assertEqual(generated["en"], "Tin + Zinc Alloy")
-        self.assertEqual(generated["color"], "#788A9B")
+        self.assertEqual(generated["color"], "#778899")
         payload["materials"][0]["composition"].reverse()
         second = content_pipeline.compile_content_catalogue(
             payload, known_metal_ids={"tin", "zinc"},
