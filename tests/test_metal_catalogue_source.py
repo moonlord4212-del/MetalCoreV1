@@ -35,7 +35,7 @@ class MetalCatalogueSourceTests(unittest.TestCase):
             "id", "ru", "en", "genitive_ru", "adjective_ru", "color",
             "catalogue_order", "dust", "vanilla_base", "ore_enabled",
             "world", "attempts", "rarity", "hardness", "resistance",
-            "plate_ingot_cost", "equipment_profile",
+            "plate_ingot_cost", "equipment_profile", "alloy_tags",
         }
         for entry in generate_catalog.load_metal_catalogue():
             with self.subTest(metal=entry["id"]):
