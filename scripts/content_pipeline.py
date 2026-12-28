@@ -233,14 +233,17 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _fail(where, f"unsupported recipe type {record['type']!r}")
                 if not isinstance(record["ingredients"], list) or not record["ingredients"]:
                     _fail(where, "ingredients must be a non-empty array")
-                if record["type"] == "press" and len(record["ingredients"]) > 9:
-                    _fail(where, "press recipes support at most 9 ingredient entries in the current Forge serializer")
+                if record["type"] in {"press", "shapeless"} and len(record["ingredients"]) > 9:
+                    limit_name = "press" if record["type"] == "press" else "shapeless crafting"
+                    _fail(where, f"{limit_name} recipes support at most 9 ingredient entries")
                 for ingredient in record["ingredients"]:
                     _resource_id(ingredient, where, "ingredient")
                 _resource_id(record["output"], where, "output")
-                if type(record["count"]) is not int or record["count"] < 1:
-                    _fail(where, "count must be a positive integer")
+                if type(record["count"]) is not int or not 1 <= record["count"] <= 64:
+                    _fail(where, "count must be an integer from 1 to 64")
                 if record["type"] in {"smelting", "blasting"}:
+                    if record["count"] != 1:
+                        _fail(where, "smelting/blasting recipes support exactly one output item")
                     if record["pattern"] is not None or record["key"] is not None or len(record["ingredients"]) != 1:
                         _fail(where, "smelting/blasting recipes require one ingredient and null pattern/key")
                     experience = record["experience"]
