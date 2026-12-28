@@ -1009,6 +1009,10 @@ def validate_minecraft_model(model, source_name):
         raise ValueError("imported model root must be a JSON object: "+source_name)
     if "parent" in model and (not isinstance(model["parent"],str) or not model["parent"].strip()):
         raise ValueError("imported model parent must be non-empty text: "+source_name)
+    if "ambientocclusion" in model and type(model["ambientocclusion"]) is not bool:
+        raise ValueError("imported model ambientocclusion must be boolean: "+source_name)
+    if "gui_light" in model and model["gui_light"] not in {"front","side"}:
+        raise ValueError("imported model gui_light must be front or side: "+source_name)
     if "textures" in model:
         if not isinstance(model["textures"],dict) or any(not isinstance(value,str) or not value.strip() for value in model["textures"].values()):
             raise ValueError("imported model textures must map names to non-empty strings: "+source_name)
@@ -1056,6 +1060,11 @@ def validate_minecraft_model(model, source_name):
                 cullface=face.get("cullface")
                 if cullface is not None and (not isinstance(cullface,str) or cullface not in directions):
                     raise ValueError("imported model "+where+" cullface is invalid")
+                tintindex=face.get("tintindex")
+                if tintindex is not None and (isinstance(tintindex,bool) or not isinstance(tintindex,int)):
+                    raise ValueError("imported model "+where+" tintindex must be an integer")
+            if "shade" in element and type(element["shade"]) is not bool:
+                raise ValueError("imported model "+where+" shade must be boolean")
             rotation=element.get("rotation")
             if rotation is not None:
                 if not isinstance(rotation,dict) or not isinstance(rotation.get("axis"),str) or rotation["axis"] not in {"x","y","z"}:
@@ -1069,6 +1078,8 @@ def validate_minecraft_model(model, source_name):
                     for number in origin
                 ):
                     raise ValueError("imported model "+where+" rotation origin must contain three finite numbers")
+                if "rescale" in rotation and type(rotation["rescale"]) is not bool:
+                    raise ValueError("imported model "+where+" rotation rescale must be boolean")
     if "display" in model and not isinstance(model["display"],dict):
         raise ValueError("imported model display must be an object: "+source_name)
     if "overrides" in model and not isinstance(model["overrides"],list):
