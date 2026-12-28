@@ -51,7 +51,7 @@ def _nonempty_string(value, where, field):
     return value
 
 
-def _resource_id(value, where, field):
+def _resource_id(value, where, field="resource ID"):
     _nonempty_string(value, where, field)
     if not RESOURCE_ID.fullmatch(value):
         _fail(where, f"{field} must be a namespaced resource location")
