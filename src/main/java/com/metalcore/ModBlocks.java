@@ -57,7 +57,7 @@ public final class ModBlocks {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
                 .strength(hardness, resistance)
                 .sound(soundType);
-        if (requiresTool) properties = properties.requiresCorrectToolForDrops();
+        if (requiresTool) properties.requiresCorrectToolForDrops();
         RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties));
         BY_ID.put(id, block);
         ModItems.registerBlockItem(id, block);
