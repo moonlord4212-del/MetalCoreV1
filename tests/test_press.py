@@ -250,10 +250,13 @@ class ArconPressTests(unittest.TestCase):
                     plate_recipe = recipes[alloy["id"] + "_alloy_plate"]
                     self.assertEqual(alloy_recipe["type"], "metalcore:press")
                     self.assertEqual(plate_recipe["type"], "metalcore:press")
+                    self.assertEqual(alloy_recipe["result"],
+                                     {"item": "metalcore:" + alloy["id"] + "_alloy", "count": 1})
+                    self.assertEqual(plate_recipe["result"],
+                                     {"item": "metalcore:" + alloy["id"] + "_alloy_plate", "count": 1})
                     self.assertEqual(len(alloy_recipe["ingredients"]), 6)
-                    self.assertEqual(len(plate_recipe["ingredients"]), 1)
-                    self.assertEqual(plate_recipe["ingredients"][0],
-                                     {"item": "metalcore:" + alloy["id"] + "_alloy"})
+                    self.assertEqual(plate_recipe["ingredients"],
+                                     [{"item": "metalcore:" + alloy["id"] + "_alloy"}])
                     for suffix in ("_alloy", "_alloy_plate"):
                         self.assertTrue((generate_catalog.OUT / "assets/metalcore/models/item" /
                                          (alloy["id"] + suffix + ".json")).is_file())
@@ -268,7 +271,7 @@ class ArconPressTests(unittest.TestCase):
                         expected = []
                         for component in alloy["composition"]:
                             expected.extend([{"item": "metalcore:" + component["alloy"] + "_alloy_plate"}] * 3)
-                    self.assertCountEqual(alloy_recipe["ingredients"], expected)
+                    self.assertEqual(alloy_recipe["ingredients"], expected)
         finally:
             generate_catalog.OUT, generate_catalog.JAVA = old_out, old_java
 
@@ -284,7 +287,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
         self.assertIn("ingredient.test(stack)", recipe)
         self.assertIn("if (!compatible) return null;", recipe)
-        self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
+        self.assertIn("cachedRecipe.getConsumptionPlan(inputs)", entity)
         self.assertIn("consumeItems(consumptionPlan)", entity)
         self.assertIn("extractItem(i, amount, false)", entity)
         self.assertNotIn("consumeOnePerOccupiedSlot", entity)
