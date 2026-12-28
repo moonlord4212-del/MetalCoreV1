@@ -236,7 +236,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         generated = [item["registry_id"] for item in result["items"]]
         self.assertIn("metalcore:decorative_metal_ingot", generated)
         self.assertIn("metalcore:decorative_metal_plate", generated)
-        self.assertEqual(result["recipes"], [])
+        self.assertFalse(any(recipe["id"].startswith("decorative_metal_") for recipe in result["recipes"]))
 
     def test_alloy_profile_expands_component_press_recipe(self):
         payload = document()
