@@ -272,15 +272,16 @@ def make_content_java(data):
     blocks=[]
     for entry in content["blocks"]:
         path=entry["registry_id"].split(":",1)[1]
-        blocks.append('new Block("%s", "%s", %.8gF, %.8gF)' % (
-            path, entry["creative_tab"], entry["hardness"], entry["resistance"]))
+        tool_tier="null" if entry["tool_tier"] is None else '"'+entry["tool_tier"]+'"'
+        blocks.append('new Block("%s", "%s", %.8gF, %.8gF, "%s", %s)' % (
+            path, entry["creative_tab"], entry["hardness"], entry["resistance"], entry["sound"], tool_tier))
     CONTENT_JAVA.parent.mkdir(parents=True,exist_ok=True)
     CONTENT_JAVA.write_text("""package com.metalcore;
 import java.util.List;
 /** Generated from data/metalcore/catalog/content.json. */
 public final class GeneratedContentCatalog {
  public record Item(String id, String creativeTab) {}
- public record Block(String id, String creativeTab, float hardness, float resistance) {}
+ public record Block(String id, String creativeTab, float hardness, float resistance, String sound, String toolTier) {}
  public static final List<Item> ITEMS=List.of("""+", ".join(items)+""");
  public static final List<Block> BLOCKS=List.of("""+", ".join(blocks)+""");
  private GeneratedContentCatalog() {}
@@ -966,7 +967,11 @@ def make_catalog():
             color=colour(i+900,0.3,0.9),tier=2,family=fid,
             composition=[dict(alloy=a["id"],parts=ratio[0]),dict(alloy=b["id"],parts=ratio[1])]))
     alloy_candidates = find_compatible_alloy_candidates(metals, alloy_rules)
-    content=content_pipeline.load_content_catalogue()
+    content=content_pipeline.load_content_catalogue(
+        known_metal_ids={metal["id"] for metal in metals},
+        known_alloy_ids={alloy["id"] for alloy in alloys},
+        world_definitions=WORLD,
+    )
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys,
                 alloy_compatibility=alloy_rules,alloy_candidates=alloy_candidates,content=content)
 
