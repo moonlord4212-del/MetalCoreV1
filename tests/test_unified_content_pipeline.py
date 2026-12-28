@@ -125,6 +125,30 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         second = content_pipeline.compile_content_catalogue(payload)
         self.assertEqual(first, second)
 
+    def test_registered_processor_uses_the_same_validation_and_registration_contract(self):
+        def sample_processor(payload, context):
+            return {
+                "items": [{
+                    "id": "processor_item",
+                    "registry_id": "metalcore:processor_item",
+                    "ru": "Предмет процессора",
+                    "en": "Processor Item",
+                    "creative_tab": "tools",
+                    "model": {"kind": "generated", "texture": "minecraft:item/paper"},
+                }],
+                "blocks": [],
+                "recipes": [],
+                "assets": [],
+                "materials": [],
+                "worldgen": [],
+            }
+        content_pipeline.register_content_processor("test_processor", sample_processor)
+        try:
+            result = content_pipeline.compile_content_catalogue(document())
+        finally:
+            content_pipeline.unregister_content_processor("test_processor")
+        self.assertIn("metalcore:processor_item", {item["registry_id"] for item in result["items"]})
+
     def test_rejects_repository_path_traversal_in_assets(self):
         payload = document()
         payload["assets"][0]["source"] = "../outside.png"
