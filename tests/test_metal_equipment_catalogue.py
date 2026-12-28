@@ -101,7 +101,6 @@ class MetalEquipmentCatalogueTests(unittest.TestCase):
         payload = self.read_metals()
         expected = {entry["id"]: entry["equipment_profile"] for entry in payload["metals"]}
         payload["metals"].reverse()
-        payload["metals"].reverse()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "metals.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
