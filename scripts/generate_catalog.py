@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil
+import base64, binascii, json, colorsys, math, shutil
 from pathlib import Path
 import catalogue_sources
 import content_pipeline
@@ -690,6 +690,155 @@ def gen_resources(data):
         icon.save(effect_dir/(ident+".png"))
     write_json(OUT/"data/metalcore/catalog/resources.json",{key:value for key,value in data.items() if key!="content"})
     make_java(data)
+
+def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated_texture_resources):
+    if not isinstance(payload, dict):
+        raise ValueError("Blockbench project root must be an object: "+asset["source"])
+    meta=payload.get("meta",{})
+    model_format=meta.get("model_format") if isinstance(meta,dict) else None
+    if model_format not in (None,"free","java_block"):
+        raise ValueError("unsupported Blockbench model format "+repr(model_format)+" in "+asset["source"])
+    elements=payload.get("elements")
+    textures=payload.get("textures",[])
+    if not isinstance(elements,list) or not isinstance(textures,list):
+        raise ValueError("Blockbench project requires elements and textures arrays: "+asset["source"])
+    role=asset["role"]
+    target_path=asset["target"].split(":",1)[1]
+    texture_prefix=("item/" if role=="item_model" else "block/")+target_path
+    model_textures={}
+    texture_keys={}
+    for index,texture in enumerate(textures):
+        if not isinstance(texture,dict):
+            raise ValueError("Blockbench texture entries must be objects: "+asset["source"])
+        key=("layer" if role=="item_model" else "texture")+str(index)
+        texture_path=texture_prefix if index==0 else texture_prefix+"_texture_"+str(index)
+        resource="metalcore:"+texture_path
+        model_textures[key]=resource
+        texture_uuid=texture.get("uuid")
+        if isinstance(texture_uuid,str) and texture_uuid:
+            texture_keys[texture_uuid]=key
+        embedded=texture.get("source")
+        texture_destination=output_root/"assets/metalcore/textures"/(texture_path+".png")
+        if isinstance(embedded,str) and embedded.startswith("data:image/png;base64,"):
+            try:
+                raw=base64.b64decode(embedded.split(",",1)[1],validate=True)
+            except (binascii.Error,ValueError) as exc:
+                raise ValueError("invalid embedded Blockbench PNG texture: "+asset["source"]) from exc
+            if texture_destination.exists():
+                generated_fallback=texture_path in generated_texture_resources
+                if not generated_fallback and not asset["replace"]:
+                    raise ValueError("embedded Blockbench texture collides with existing Arcon resource: "+resource)
+            texture_destination.parent.mkdir(parents=True,exist_ok=True)
+            texture_destination.write_bytes(raw)
+            try:
+                with Image.open(texture_destination) as image_file:
+                    image_file.verify()
+            except Exception as exc:
+                raise ValueError("embedded Blockbench texture is not a valid PNG: "+asset["source"]) from exc
+        elif isinstance(embedded,str) and embedded:
+            external=(source.parent/embedded).resolve()
+            try:
+                external.relative_to(ROOT.resolve())
+            except ValueError as exc:
+                raise ValueError("Blockbench external texture escapes repository root: "+embedded) from exc
+            if external.is_file():
+                if texture_destination.exists():
+                    generated_fallback=texture_path in generated_texture_resources
+                    if not generated_fallback and not asset["replace"]:
+                        raise ValueError("Blockbench texture collides with existing Arcon resource: "+resource)
+                texture_destination.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(external,texture_destination)
+                try:
+                    with Image.open(texture_destination) as image_file:
+                        image_file.verify()
+                except Exception as exc:
+                    raise ValueError("Blockbench external texture is not a valid PNG: "+embedded) from exc
+    converted_elements=[]
+    directions={"north","south","east","west","up","down"}
+    for index,element in enumerate(elements):
+        where=f"{asset['source']} elements[{index}]"
+        if not isinstance(element,dict):
+            raise ValueError("Blockbench "+where+" must be an object")
+        origin=element.get("from")
+        destination=element.get("to")
+        def vector(value,field):
+            if not isinstance(value,list) or len(value)!=3 or any(
+                isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
+                for number in value
+            ):
+                raise ValueError("Blockbench "+where+" "+field+" must contain three finite numbers")
+            return value
+        converted={"from":vector(origin,"from"),"to":vector(destination,"to")}
+        faces=element.get("faces",{})
+        if not isinstance(faces,dict):
+            raise ValueError("Blockbench "+where+" faces must be an object")
+        converted_faces={}
+        for direction,face in faces.items():
+            if direction not in directions or not isinstance(face,dict):
+                raise ValueError("Blockbench "+where+" contains an invalid face")
+            texture_ref=face.get("texture")
+            if texture_ref is None or texture_ref == -1:
+                continue
+            if isinstance(texture_ref,int) and not isinstance(texture_ref,bool):
+                if texture_ref < 0 or texture_ref >= len(textures):
+                    raise ValueError("Blockbench "+where+" references an unknown texture index")
+                texture_key=("layer" if role=="item_model" else "texture")+str(texture_ref)
+            elif isinstance(texture_ref,str) and texture_ref in texture_keys:
+                texture_key=texture_keys[texture_ref]
+            else:
+                raise ValueError("Blockbench "+where+" face texture must reference a declared texture")
+            uv=face.get("uv")
+            if not isinstance(uv,list) or len(uv)!=4 or any(
+                isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number)
+                for number in uv
+            ):
+                raise ValueError("Blockbench "+where+" face UV must contain four finite numbers")
+            converted_face={"uv":uv,"texture":"#"+texture_key}
+            rotation=face.get("rotation")
+            if rotation is not None:
+                if type(rotation) is not int or rotation not in {0,90,180,270}:
+                    raise ValueError("Blockbench "+where+" face rotation must be 0, 90, 180 or 270")
+                if rotation:
+                    converted_face["rotation"]=rotation
+            cullface=face.get("cullface")
+            if cullface is not None:
+                if cullface not in directions:
+                    raise ValueError("Blockbench "+where+" has an invalid cullface")
+                converted_face["cullface"]=cullface
+            if "tintindex" in face:
+                converted_face["tintindex"]=face["tintindex"]
+            converted_faces[direction]=converted_face
+        if converted_faces:
+            converted["faces"]=converted_faces
+        rotation=element.get("rotation")
+        if rotation is not None:
+            if not isinstance(rotation,dict) or rotation.get("axis") not in {"x","y","z"}:
+                raise ValueError("Blockbench "+where+" has an invalid element rotation")
+            angle=rotation.get("angle")
+            if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
+                raise ValueError("Blockbench "+where+" rotation angle must be finite")
+            converted["rotation"]={
+                "origin":vector(rotation.get("origin"),"rotation.origin"),
+                "axis":rotation["axis"],
+                "angle":angle,
+            }
+            if "rescale" in rotation:
+                if type(rotation["rescale"]) is not bool:
+                    raise ValueError("Blockbench "+where+" rotation rescale must be boolean")
+                converted["rotation"]["rescale"]=rotation["rescale"]
+        if "shade" in element:
+            if type(element["shade"]) is not bool:
+                raise ValueError("Blockbench "+where+" shade must be boolean")
+            converted["shade"]=element["shade"]
+        converted_elements.append(converted)
+    model={"textures":model_textures,"elements":converted_elements}
+    if not converted_elements:
+        model["parent"]="minecraft:item/generated" if role=="item_model" else "minecraft:block/cube_all"
+    display=payload.get("display")
+    if isinstance(display,dict):
+        model["display"]=display
+    return model
+
 
 def gen_generic_content_resources(data):
     content=data["content"]
