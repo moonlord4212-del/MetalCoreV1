@@ -404,5 +404,32 @@ class ArconPressTests(unittest.TestCase):
         self.assertNotIn("receiveEnergy(", press)
 
 
+    def test_press_recipe_cache_is_invalidated_by_server_datapack_reload(self):
+        main = (JAVA / "MetalCore.java").read_text(encoding="utf-8")
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("MinecraftForge.EVENT_BUS.addListener(MetalCore::onAddReloadListeners)", main)
+        self.assertIn("AddReloadListenerEvent event", main)
+        self.assertIn("event.addListener((ResourceManagerReloadListener)", main)
+        self.assertIn("PressBlockEntity.invalidateAllRecipeCaches()", main)
+        self.assertIn("RECIPE_RELOAD_GENERATION.incrementAndGet()", entity)
+        self.assertIn("cachedRecipeReloadGeneration != reloadGeneration", entity)
+        self.assertIn("cachedRecipeReloadGeneration = reloadGeneration", entity)
+
+    def test_press_recipe_cache_invalidates_negative_results_after_datapack_reload(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        refresh = entity[
+            entity.index("private void refreshRecipeCache(Level level)"):
+            entity.index("private void invalidateRecipeCache()")
+        ]
+        invalidate = entity[
+            entity.index("private void invalidateRecipeCache()"):
+            entity.index("private void setLit(boolean lit)")
+        ]
+        self.assertIn("recipeCacheResolved = true", refresh)
+        self.assertIn("cachedRecipe = null", invalidate)
+        self.assertIn("recipeCacheResolved = false", invalidate)
+        self.assertIn("cachedRecipeReloadGeneration = -1L", invalidate)
+
+
 if __name__ == "__main__":
     unittest.main()
