@@ -6,7 +6,7 @@ The matrix is a bounded allow-list for proposing future alloy combinations. It i
 
 ## Material properties
 
-Each metal record in `metals.json` owns an `alloy_tags` array. Tags describe material properties, not the metal's intended product category. A metal may have several properties; a metal with an empty list is deliberately not eligible for new alloy proposals until its properties are assigned.
+Each metal record in `metals.json` owns an `alloy_tags` array. Tags describe material properties, not the metal's intended product category. A metal may have several properties; a metal with an empty list is deliberately not eligible for new alloy proposals until its properties are assigned. This keeps highly reactive, toxic, liquid or poorly characterized entries out of the matrix until a concrete gameplay role is chosen.
 
 The initial property vocabulary is:
 
@@ -36,7 +36,7 @@ These are gameplay classifications, not claims that every element is a pure engi
 8. structural + heat-resistant
 9. structural + corrosion-resistant
 
-Each rule has explicit result properties and a per-rule candidate limit. Candidate generation is deterministic, sorted by stable material IDs, and runs during catalogue generation only. It does not scan combinations at runtime. Overlapping rules for the same pair are merged into one candidate with the union of approved result tags.
+Each rule has explicit result properties and a per-rule candidate limit. Candidate generation is deterministic, sorted by stable material IDs, and runs during catalogue generation only. With the current 99-metal snapshot, the nine per-rule caps produce 105 unique candidate pairs after overlapping rules are merged. It does not scan combinations at runtime. Overlapping rules for the same pair are merged into one candidate with the union of approved result tags.
 
 ## Candidate versus actual alloy
 
