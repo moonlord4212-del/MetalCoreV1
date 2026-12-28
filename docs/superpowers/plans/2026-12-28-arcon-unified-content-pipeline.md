@@ -19,15 +19,18 @@ Spec: `docs/superpowers/specs/2026-12-28-arcon-unified-content-pipeline-design.m
 - Expected: existing tests pass and the manifest captures current resources without modifying source data.
 
 ### Task 2 — Shared content contract and loader
-- Add versioned generic content source for simple items/static blocks, localized names, explicit registry IDs, creative tab, optional asset refs and typed recipes.
-- Add strict shared validation for schema, IDs, namespace/path, duplicate registry identities, required localization, supported content kinds and references.
-- Add TDD cases for invalid schema, duplicate IDs, unresolved dependencies, unsupported kinds and deterministic source reordering.
+- Add versioned generic content source for simple items/static blocks and high-level metal/alloy profiles.
+- Expand material forms, component composition, press/smelting recipes, optional ore worldgen and pixel textures into generic descriptors.
+- Derive stable alloy IDs, RU/EN names and weighted colors from composition when omitted; verify component-order invariance and reject cycles.
+- Add strict shared validation for schema, IDs, namespace/path, duplicate registry identities, supported content kinds, recipe dependencies and material forms.
+- Add TDD cases for invalid schema, duplicate IDs, unresolved dependencies, unsupported kinds, deterministic source reordering and 7,000 alloy expansion.
 - Expected: new tests fail before implementation and pass after; legacy loaders remain unchanged.
 
 ### Task 3 — Typed processors and deterministic generation
 - Implement focused processors for generic item, static block, recipe and asset-manifest records.
 - Resolve a dependency graph before writing resources; reject cycles and missing dependencies.
-- Generate model/blockstate/localization/recipe resources and a deterministic Java descriptor from the same canonical records.
+- Generate model/blockstate/localization/recipe resources and deterministic Java descriptors from the same canonical records.
+- Generate standard pixel textures for declared material forms; imported user assets override generated fallbacks after the legacy texture packs are applied.
 - Keep generated output paths stable and do not infer IDs from names or array positions.
 - Expected: fixture content creates complete, internally consistent output; reordered input creates byte-identical output.
 
@@ -39,15 +42,15 @@ Spec: `docs/superpowers/specs/2026-12-28-arcon-unified-content-pipeline-design.m
 
 ### Task 5 — Asset import contract
 - Add manifest-driven import/copy for supported Minecraft JSON models and PNG textures.
-- Validate source containment, file existence, extension, resource namespace/path, referenced texture existence and model JSON shape.
+- Validate source containment, file existence, extension, resource namespace/path, referenced texture existence and model JSON shape/PNG bytes.
 - Preserve source asset files separately; do not rewrite user originals.
 - Record provenance/license/version/scale/pivot where supplied; report unknown metadata rather than inventing it.
 - Expected: fixture imports resolve, missing/corrupt assets fail clearly, originals remain byte-identical.
 
 ### Task 6 — Regression and scale verification
 - Prove existing 99 metals, 24 minerals, 24 crystals and 250 alloys remain unchanged.
-- Test deterministic processing with synthetic large fixtures (including 7,000 logical records) without registering all of them in Minecraft during the test.
-- Measure generator time/memory on repeatable synthetic input; record actual results, not estimates.
+- Test deterministic processing with 7,000 generated alloy profiles (each producing an item and press recipe) without registering all of them in Minecraft during the test.
+- Measure processor time and traced peak memory on repeatable synthetic input; record actual CI results, not estimates.
 - Expected: bounded and deterministic processing; no legacy catalogue diffs.
 
 ### Task 7 — Final verification and delivery
