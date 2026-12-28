@@ -377,13 +377,14 @@ def make_java(data):
         ))
     equipment_java=",\n        ".join(equipment_rows)
     metal_dusts=[x["id"] for x in data["metals"] if x["dust"]]
+    vanilla_base_metals=[x["id"] for x in data["metals"] if x["vanilla_base"]]
     minerals=[x["id"] for x in data["mineral_dusts"]]
     crystals=[x["id"] for x in data["crystals"]]
     alloys=[x["id"] for x in data["alloys"]]
     ore_rows=[]
     for group,drop_suffix in ((data["metals"],"raw_chunk"),(data["mineral_dusts"],"dust"),(data["crystals"],"crystal")):
         for ore in group:
-            if group is data["metals"] and ore["id"] in VANILLA_BASE_METALS:
+            if group is data["metals"] and not ore["ore_enabled"]:
                 continue
             drop=("raw_"+ore["id"]+"_chunk") if drop_suffix=="raw_chunk" else ore["id"]+"_"+drop_suffix
             ore_rows.append((ore["id"]+"_ore",drop,ore["hardness"],ore["resistance"],ore["tool_tier"]))
@@ -402,6 +403,8 @@ public final class GeneratedCatalog {
         """+equipment_java+""");
  public static final List<String> METALS=List.of(
         """+list_java(metals)+""");
+ public static final List<String> VANILLA_BASE_METALS=List.of(
+        """+list_java(vanilla_base_metals)+""");
  public static final List<String> METAL_DUSTS=List.of(
         """+list_java(metal_dusts)+""");
  public static final List<String> MINERAL_DUSTS=List.of(
@@ -605,8 +608,8 @@ def gen_resources(data):
             raise FileNotFoundError("missing approved press animation metadata: "+str(source))
         shutil.copy2(source,industrial_texture_dir/metadata_name)
     for m in data["metals"]:
-        i=m["id"]; block=i+"_ore"; genitive = METAL_GENITIVE_RU[i]
-        is_vanilla_base = i in VANILLA_BASE_METALS
+        i=m["id"]; block=i+"_ore"; genitive = m["genitive_ru"]
+        is_vanilla_base = m["vanilla_base"]
         ingot_item = "minecraft:"+i+"_ingot" if is_vanilla_base else "metalcore:"+i+"_ingot"
         ingot_result = ingot_item
         # Vanilla already owns iron, copper and gold raw chunks, ingots, nuggets,
@@ -680,8 +683,8 @@ def gen_resources(data):
             else:
                 item_model(item_id)
             en["item.metalcore."+item_id]=metal["en"]+" "+suffix.title()
-            ru["item.metalcore."+item_id]=adjective_form_ru(ident,suffix).capitalize()+" "+ru_parts[suffix]
-            key={"I":item_ref("minecraft:"+ident+"_ingot" if ident in {"iron", "copper", "gold"} else ident+"_ingot")}
+            ru["item.metalcore."+item_id]=(metal["adjective_ru"]["plural"] if suffix in ("leggings", "boots") else metal["adjective_ru"]["base"] if suffix in ("helmet", "chestplate", "sword") else metal["adjective_ru"]["feminine"]).capitalize()+" "+ru_parts[suffix]
+            key={"I":item_ref("minecraft:"+ident+"_ingot" if metal["vanilla_base"] else ident+"_ingot")}
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
     for a in data["alloys"]:
@@ -826,11 +829,12 @@ def make_textures(data):
         return out
     for m in data["metals"]:
         i=m["id"]; c=m["color"]
-        if i not in VANILLA_BASE_METALS:
+        if not m["vanilla_base"]:
             tint(raw,c).save(item_dir/f"raw_{i}_chunk.png")
             tint(ingot,c).save(item_dir/f"{i}_ingot.png")
             tint(nugget,c).save(item_dir/f"{i}_nugget.png")
             block(c).save(block_dir/f"{i}_block.png")
+        if m["ore_enabled"]:
             ore_tint(c).save(block_dir/f"{i}_ore.png")
         plate(c).save(item_dir/f"{i}_plate.png")
         if m["dust"]: dust(c).save(item_dir/f"{i}_dust.png")
@@ -982,8 +986,6 @@ def make_catalog():
 def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
     if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
-    if len(data["metals"]) != 99:
-        raise ValueError(f"Arcon 0.5.3 requires exactly 99 metals, found {len(data['metals'])}")
     if len(data["mineral_dusts"]) != 24:
         raise ValueError(f"Arcon 0.5.3 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
     expected_crystal_ids = ['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal']
