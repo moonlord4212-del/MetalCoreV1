@@ -868,6 +868,17 @@ def make_textures(data):
     for a in data["alloys"]:
         plate(a["color"]).save(item_dir/f"{a['id']}_alloy.png")
         plate(a["color"]).save(item_dir/f"{a['id']}_alloy_plate.png")
+    for material in data["content"]["materials"]:
+        ident=material["id"]; c=material["color"]; forms=set(material["forms"])
+        if "raw_chunk" in forms: tint(raw,c).save(item_dir/f"raw_{ident}_chunk.png")
+        if "ingot" in forms: tint(ingot,c).save(item_dir/f"{ident}_ingot.png")
+        if "nugget" in forms: tint(nugget,c).save(item_dir/f"{ident}_nugget.png")
+        if "dust" in forms: dust(c).save(item_dir/f"{ident}_dust.png")
+        if "plate" in forms: plate(c).save(item_dir/f"{ident}_plate.png")
+        if "alloy" in forms: plate(c).save(item_dir/f"{ident}_alloy.png")
+        if "alloy_plate" in forms: plate(c).save(item_dir/f"{ident}_alloy_plate.png")
+        if "ore" in forms: ore_tint(c).save(block_dir/f"{ident}_ore.png")
+        if "storage_block" in forms: block(c).save(block_dir/f"{ident}_block.png")
 
 
 # Arcon 0.4.0 catalogue correction: larger planetary catalogue and two-tier alloys.
