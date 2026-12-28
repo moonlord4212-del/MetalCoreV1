@@ -358,10 +358,11 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             recipes.append(_recipe(ident, "raw_chunk_smelting", "smelting",
                 ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
                 experience=0.7, cookingtime=200))
+        if "raw_chunk_blasting" in record["recipes"]:
             recipes.append(_recipe(ident, "raw_chunk_blasting", "blasting",
                 ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
                 experience=0.7, cookingtime=100))
-        if "nugget" in forms:
+        if "nugget_conversion" in record["recipes"]:
             ingot = "metalcore:" + ident + "_ingot"
             nugget = "metalcore:" + ident + "_nugget"
             recipes.append(_recipe(ident, "ingot_to_nuggets", "shaped", [ingot], nugget, 9,
