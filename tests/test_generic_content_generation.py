@@ -139,6 +139,49 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertTrue((self.output / "assets/metalcore/textures/item/test_widget.png").is_file())
         self.assertTrue((self.output / "assets/metalcore/textures/block/test_block.png").is_file())
 
+    def test_explicitly_replaces_model_for_existing_arcon_block(self):
+        source = self.root / "assets/imports/coal_generator_model.json"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(json.dumps({
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": "minecraft:block/iron_block"},
+        }), encoding="utf-8")
+        payload = {
+            "schema_version": 1,
+            "catalogue": "content",
+            "materials": [],
+            "items": [],
+            "blocks": [],
+            "recipes": [],
+            "assets": [{
+                "id": "coal_generator_model",
+                "target": "metalcore:coal_generator",
+                "role": "block_model",
+                "source": "assets/imports/coal_generator_model.json",
+                "resource": "metalcore:block/coal_generator",
+                "format": "json",
+                "provenance": "Supplied model",
+                "license": None,
+                "version": None,
+                "scale": [1, 1, 1],
+                "pivot": [8, 8, 8],
+                "replace": True,
+            }],
+        }
+        compiled = content_pipeline.compile_content_catalogue(
+            payload, known_block_ids={"metalcore:coal_generator"}
+        )
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        destination = self.output / "assets/metalcore/models/block/coal_generator.json"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(json.dumps({"parent": "minecraft:block/cube_all", "textures": {"all": "minecraft:block/stone"}}))
+        generate_catalog.gen_generic_content_resources({"content": compiled})
+        imported = json.loads(destination.read_text())
+        self.assertEqual(imported["textures"]["all"], "minecraft:block/iron_block")
+
     def test_imports_custom_blockbench_exported_json_and_connects_blockstate(self):
         content = self.content()
         content["blocks"][0]["model"]["kind"] = "custom"
