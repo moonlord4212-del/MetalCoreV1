@@ -677,6 +677,14 @@ def gen_generic_content_resources(data):
             recipe_data=shaped(recipe["pattern"],
                 {symbol:item_ref(value) for symbol,value in recipe["key"].items()},
                 recipe["output"],recipe["count"])
+        elif recipe["type"] in ("smelting","blasting"):
+            recipe_data={
+                "type":"minecraft:"+recipe["type"],
+                "ingredient":item_ref(recipe["ingredients"][0]),
+                "result":recipe["output"],
+                "experience":recipe["experience"],
+                "cookingtime":recipe["cookingtime"],
+            }
         else:
             recipe_type="metalcore:press" if recipe["type"]=="press" else "minecraft:crafting_shapeless"
             recipe_data=shapeless(recipe["ingredients"],recipe["output"],recipe["count"],recipe_type)
@@ -744,6 +752,31 @@ def gen_generic_content_resources(data):
             texture_file=OUT/f"assets/{namespace}/textures/{resource_path}.png"
             if not texture_file.is_file():
                 raise ValueError("generic content references missing texture "+texture+" for "+entry["id"])
+    def append_tag(path, values):
+        tag_path=OUT/path
+        tag_path.parent.mkdir(parents=True,exist_ok=True)
+        tag=json.loads(tag_path.read_text(encoding="utf-8")) if tag_path.is_file() else {"replace":False,"values":[]}
+        current=tag.setdefault("values",[])
+        for value in values:
+            if value not in current: current.append(value)
+        write_json(tag_path,tag)
+    pickaxe_values=["metalcore:"+block["registry_id"].split(":",1)[1] for block in content["blocks"]]
+    append_tag(Path("data/minecraft/tags/blocks/mineable/pickaxe.json"),pickaxe_values)
+    for tier in ("wood","stone","iron","diamond","netherite"):
+        tier_values=["metalcore:"+block["registry_id"].split(":",1)[1]
+                     for block in content["blocks"] if block["tool_tier"]==tier]
+        if tier_values:
+            append_tag(Path(f"data/minecraft/tags/blocks/needs_{tier}_tool.json"),tier_values)
+    for ore in content.get("worldgen",[]):
+        biome,host,y_min,y_max=WORLD[ore["world"]]
+        ore_data={
+            "id":ore["id"],"world":ore["world"],"biome_tag":biome,"host_tag":host,
+            "y_min":y_min,"y_max":y_max,"vein_size_min":1,"vein_size_max":8,
+            "attempts":ore["attempts"],"rarity":ore["rarity"],"tool_tier":ore["tool_tier"],
+            "hardness":ore["hardness"],"resistance":ore["resistance"],
+        }
+        worldgen(ore_data,ore["block_id"])
+        loot(ore["block_id"],ore["drop_id"],ORE_DROP_WEIGHTS)
     write_json(en_path,en)
     write_json(ru_path,ru)
 
