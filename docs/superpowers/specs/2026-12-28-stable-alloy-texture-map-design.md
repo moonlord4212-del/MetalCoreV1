@@ -1,7 +1,7 @@
 # Stable-ID alloy texture source map — Design
 
 **Date:** 2026-12-28  
-**Status:** Approved by the user's instruction to proceed.
+**Status:** Implemented in draft PR #86; automated verification passed on code head `6efe953283f1554d8f1829c98e9fe8c422df210c` (workflow run #890). Minecraft client/world QA remains pending.
 
 ## Intent
 
