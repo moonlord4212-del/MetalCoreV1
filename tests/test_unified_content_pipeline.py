@@ -353,6 +353,42 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertIn("metalcore:decorative_metal_plate", generated)
         self.assertFalse(any(recipe["id"].startswith("decorative_metal_") for recipe in result["recipes"]))
 
+    def test_alloy_press_capacity_uses_ratio_normalized_composition(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": None,
+            "kind": "alloy",
+            "ru": "Нормализованный сплав",
+            "en": "Normalized Alloy",
+            "color": "#A0B0C0",
+            "forms": ["alloy"],
+            "recipes": ["alloy"],
+            "composition": [
+                {"kind": "metal", "id": "tin", "parts": 2},
+                {"kind": "metal", "id": "zinc", "parts": 2},
+            ],
+            "ore": None,
+            "plate_input_count": 1,
+            "component_plate_count": 3,
+        }]
+        result = content_pipeline.compile_content_catalogue(
+            payload,
+            known_metal_ids={"tin", "zinc"},
+            known_item_ids={"metalcore:tin_plate", "metalcore:zinc_plate"},
+            known_material_names={
+                ("metal", "tin"): ("Олово", "Tin"),
+                ("metal", "zinc"): ("Цинк", "Zinc"),
+            },
+            known_material_colors={
+                ("metal", "tin"): "#A0A0A0",
+                ("metal", "zinc"): "#B0B0B0",
+            },
+        )
+        recipe = next(recipe for recipe in result["recipes"] if recipe["type"] == "press")
+        self.assertEqual(len(recipe["ingredients"]), 6)
+        self.assertEqual(recipe["ingredients"].count("metalcore:tin_plate"), 3)
+        self.assertEqual(recipe["ingredients"].count("metalcore:zinc_plate"), 3)
+
     def test_alloy_profile_expands_component_press_recipe(self):
         payload = document()
         payload["materials"] = [{
