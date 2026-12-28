@@ -67,6 +67,12 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(result["items"][0]["id"], "test_widget")
         self.assertEqual(result["recipes"][0]["id"], "test_widget_recipe")
 
+    def test_generic_registry_entries_cannot_claim_vanilla_namespace(self):
+        payload = document()
+        payload["items"][0]["registry_id"] = "minecraft:paper"
+        with self.assertRaisesRegex(ValueError, "must use the metalcore namespace"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_rejects_duplicate_forge_registry_ids_across_content_kinds(self):
         payload = document()
         payload["blocks"] = [{
