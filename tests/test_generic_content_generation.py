@@ -195,6 +195,8 @@ class GenericContentGenerationTests(unittest.TestCase):
         texture_source = self.root / "assets/imports/test_widget.png"
         texture_source.parent.mkdir(parents=True, exist_ok=True)
         Image.new("RGBA", (16, 16), (120, 130, 140, 255)).save(texture_source)
+        block_texture = self.root / "assets/imports/test_block.png"
+        Image.new("RGBA", (16, 16), (90, 100, 110, 255)).save(block_texture)
         with self.assertRaisesRegex(ValueError, "references missing texture"):
             generate_catalog.gen_generic_content_resources({"content": content})
 
