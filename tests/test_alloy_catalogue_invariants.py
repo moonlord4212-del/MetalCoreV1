@@ -51,5 +51,13 @@ class AlloyCatalogueInvariantTests(unittest.TestCase):
             generate_catalog.validate(self._mutated(replace_component))
 
 
+    def test_alloy_component_reference_must_be_a_string(self):
+        def replace_reference(data):
+            data["alloys"][0]["composition"][0]["metal"] = ["tin"]
+
+        with self.assertRaisesRegex(ValueError, "invalid first-stage composition"):
+            generate_catalog.validate(self._mutated(replace_reference))
+
+
 if __name__ == "__main__":
     unittest.main()
