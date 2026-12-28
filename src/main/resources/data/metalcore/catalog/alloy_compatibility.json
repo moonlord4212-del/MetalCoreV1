@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "catalogue": "alloy_compatibility",
+  "description": "Bounded allow-list for candidate alloy combinations. It does not register alloys automatically.",
+  "rules": [
+    {
+      "id": "lightweight_with_lightweight",
+      "left": "lightweight",
+      "right": "lightweight",
+      "result_tags": [
+        "lightweight",
+        "structural"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "wear_with_wear",
+      "left": "wear_resistant",
+      "right": "wear_resistant",
+      "result_tags": [
+        "wear_resistant",
+        "structural"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "lightweight_with_wear",
+      "left": "lightweight",
+      "right": "wear_resistant",
+      "result_tags": [
+        "lightweight",
+        "wear_resistant",
+        "structural"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "lightweight_with_corrosion_resistance",
+      "left": "lightweight",
+      "right": "corrosion_resistant",
+      "result_tags": [
+        "lightweight",
+        "corrosion_resistant",
+        "structural"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "wear_with_heat_resistance",
+      "left": "wear_resistant",
+      "right": "heat_resistant",
+      "result_tags": [
+        "wear_resistant",
+        "heat_resistant",
+        "structural"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "conductive_with_corrosion_resistance",
+      "left": "conductive",
+      "right": "corrosion_resistant",
+      "result_tags": [
+        "conductive",
+        "corrosion_resistant"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "magnetic_with_wear_resistance",
+      "left": "magnetic",
+      "right": "wear_resistant",
+      "result_tags": [
+        "magnetic",
+        "wear_resistant",
+        "structural"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "structural_with_heat_resistance",
+      "left": "structural",
+      "right": "heat_resistant",
+      "result_tags": [
+        "structural",
+        "heat_resistant"
+      ],
+      "max_candidates": 24
+    },
+    {
+      "id": "structural_with_corrosion_resistance",
+      "left": "structural",
+      "right": "corrosion_resistant",
+      "result_tags": [
+        "structural",
+        "corrosion_resistant"
+      ],
+      "max_candidates": 24
+    }
+  ]
+}
