@@ -1329,12 +1329,12 @@ def validate(data):
                 raise ValueError("composition parts must be a positive integer: "+alloy["id"])
         component_ids=[component[component_key] for component in comp]
         if tier==1:
-            if any(component_id not in metal_ids for component_id in component_ids):
+            if any(not isinstance(component_id,str) or component_id not in metal_ids for component_id in component_ids):
                 raise ValueError("invalid first-stage composition: "+alloy["id"])
             if component_ids[0]==component_ids[1]:
                 raise ValueError("tier-1 alloy requires two different metals: "+alloy["id"])
         elif tier==2:
-            if any(component_id not in tier1 for component_id in component_ids):
+            if any(not isinstance(component_id,str) or component_id not in tier1 for component_id in component_ids):
                 raise ValueError("invalid second-stage composition: "+alloy["id"])
             if component_ids[0]==component_ids[1]:
                 raise ValueError("second stage requires two different alloys")
