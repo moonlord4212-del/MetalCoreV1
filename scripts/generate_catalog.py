@@ -24,6 +24,8 @@ OUT=ROOT/"build/generated/resources/catalog"
 JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
 REF=ROOT/"assets/reference"
 METAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/metals.json"
+ALLOY_COMPATIBILITY_FILE=ROOT/"src/main/resources/data/metalcore/catalog/alloy_compatibility.json"
+ALLOY_PROPERTY_TAGS={"structural","lightweight","wear_resistant","corrosion_resistant","heat_resistant","conductive","magnetic","refractory","chemical_resistant"}
 MINERAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/mineral_dusts.json"
 CRYSTAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/crystals.json"
 ENCHANTMENT_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json"
@@ -177,7 +179,7 @@ def load_metal_catalogue(path=None):
     required_fields = (
         "id", "ru", "en", "genitive_ru", "adjective_ru", "color", "catalogue_order",
         "dust", "vanilla_base", "ore_enabled", "world", "attempts", "rarity",
-        "hardness", "resistance", "plate_ingot_cost", "equipment_profile",
+        "hardness", "resistance", "plate_ingot_cost", "equipment_profile", "alloy_tags",
     )
     string_fields = ("id", "ru", "en", "genitive_ru", "color", "world", "equipment_profile")
     result, seen, seen_orders = [], set(), set()
@@ -206,10 +208,79 @@ def load_metal_catalogue(path=None):
             validate_positive_finite_number(entry[field], path, "metals", ident, field)
         if entry["plate_ingot_cost"] not in (3, 6, 9):
             raise ValueError(f"invalid metals catalogue {path}: entry {ident} plate_ingot_cost must be 3, 6 or 9")
+        tags = entry["alloy_tags"]
+        if (not isinstance(tags, list) or len(tags) != len(set(tags))
+                or any(not isinstance(tag, str) or tag not in ALLOY_PROPERTY_TAGS for tag in tags)):
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} has invalid alloy_tags")
         if entry["vanilla_base"] and entry["ore_enabled"]:
             raise ValueError(f"invalid metals catalogue {path}: vanilla base metal {ident} cannot generate a duplicate ore chain")
         result.append(entry)
     return sorted(result, key=lambda metal: metal["catalogue_order"])
+
+
+def load_alloy_compatibility_catalogue(path=None):
+    """Load the bounded, authored allow-list for alloy candidate generation."""
+    path = Path(path) if path is not None else ALLOY_COMPATIBILITY_FILE
+    payload = load_catalogue_document(
+        path, "alloy_compatibility", ("schema_version", "catalogue", "description", "rules")
+    )
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(f"invalid alloy compatibility catalogue {path}: schema_version must be integer 1")
+    if payload["catalogue"] != "alloy_compatibility":
+        raise ValueError("invalid alloy compatibility catalogue name")
+    if not isinstance(payload["description"], str) or not payload["description"].strip():
+        raise ValueError("alloy compatibility description must be non-empty")
+    if not isinstance(payload["rules"], list) or not payload["rules"]:
+        raise ValueError("alloy compatibility rules must be a non-empty list")
+    seen = set()
+    rules = []
+    for index, rule in enumerate(payload["rules"]):
+        if not isinstance(rule, dict) or set(rule) != {"id", "left", "right", "result_tags", "max_candidates"}:
+            raise ValueError(f"invalid alloy compatibility rule at index {index}")
+        ident = rule["id"]
+        if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", ident) or ident in seen:
+            raise ValueError(f"invalid or duplicate alloy compatibility rule id: {ident!r}")
+        seen.add(ident)
+        if rule["left"] not in ALLOY_PROPERTY_TAGS or rule["right"] not in ALLOY_PROPERTY_TAGS:
+            raise ValueError(f"unknown property tag in alloy compatibility rule {ident}")
+        result_tags = rule["result_tags"]
+        if (not isinstance(result_tags, list) or not result_tags or len(result_tags) != len(set(result_tags))
+                or any(not isinstance(tag, str) or tag not in ALLOY_PROPERTY_TAGS for tag in result_tags)):
+            raise ValueError(f"invalid result_tags in alloy compatibility rule {ident}")
+        if type(rule["max_candidates"]) is not int or not 1 <= rule["max_candidates"] <= 100:
+            raise ValueError(f"max_candidates for {ident} must be an integer from 1 to 100")
+        rules.append(dict(rule))
+    return rules
+
+
+def find_compatible_alloy_candidates(materials, rules):
+    """Build a bounded deterministic candidate pool; candidates are not registered content."""
+    ordered = sorted(materials, key=lambda item: item["id"])
+    candidates = {}
+    for rule in rules:
+        matched = 0
+        for index, first in enumerate(ordered):
+            for second in ordered[index + 1:]:
+                first_tags, second_tags = set(first["alloy_tags"]), set(second["alloy_tags"])
+                left, right = rule["left"], rule["right"]
+                compatible = (left in first_tags and right in second_tags) or (right in first_tags and left in second_tags)
+                if not compatible:
+                    continue
+                matched += 1
+                if matched > rule["max_candidates"]:
+                    break
+                pair = (first["id"], second["id"])
+                candidate = candidates.setdefault(pair, {
+                    "id": "candidate_" + pair[0] + "_" + pair[1],
+                    "composition": [{"metal": pair[0], "parts": 1}, {"metal": pair[1], "parts": 1}],
+                    "matched_rules": [], "alloy_tags": set(),
+                })
+                candidate["matched_rules"].append(rule["id"])
+                candidate["alloy_tags"].update(rule["result_tags"])
+            if matched > rule["max_candidates"]:
+                break
+    return [dict(item, alloy_tags=sorted(item["alloy_tags"]))
+            for _, item in sorted(candidates.items())]
 
 
 ENCHANTMENT_CATEGORIES = {
@@ -895,6 +966,7 @@ from itertools import combinations
 
 def make_catalog():
     equipment_catalogue = load_metal_equipment_catalogue()
+    alloy_rules = load_alloy_compatibility_catalogue()
     equipment_profiles = equipment_catalogue["profiles"]
     harvest_tiers = {1: "stone", 2: "iron", 3: "diamond"}
     metals = []
@@ -985,7 +1057,9 @@ def make_catalog():
             en=f"{fen} composite ({a['en']} + {b['en']})",
             color=colour(i+900,0.3,0.9),tier=2,family=fid,
             composition=[dict(alloy=a["id"],parts=ratio[0]),dict(alloy=b["id"],parts=ratio[1])]))
-    return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys)
+    alloy_candidates = find_compatible_alloy_candidates(metals, alloy_rules)
+    return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys,
+                alloy_compatibility=alloy_rules,alloy_candidates=alloy_candidates)
 
 def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
