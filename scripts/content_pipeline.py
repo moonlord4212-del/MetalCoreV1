@@ -6,7 +6,7 @@ the cross-family content contract, registry identity and dependency graph.
 import json
 import math
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_CATALOGUE_FILE = ROOT / "src/main/resources/data/metalcore/catalog/content.json"
@@ -165,9 +165,16 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                 _resource_id(record["target"], where, "target")
                 if record["role"] not in {"item_model", "block_model", "texture"}:
                     _fail(where, f"unsupported asset role {record['role']!r}")
-                _nonempty_string(record["source"], where, "source")
-                _resource_id(record["resource"], where, "resource")
+                source_path = _nonempty_string(record["source"], where, "source")
+                parsed_source = PurePosixPath(source_path)
+                if parsed_source.is_absolute() or ".." in parsed_source.parts or "\\" in source_path:
+                    _fail(where, "source must be a repository-relative path without traversal")
+                resource = _resource_id(record["resource"], where, "resource")
+                if not resource.startswith("metalcore:"):
+                    _fail(where, "asset resource must use the metalcore namespace")
                 expected_format = {"item_model": "json", "block_model": "json", "texture": "png"}[record["role"]]
+                if parsed_source.suffix.lower() != "." + expected_format:
+                    _fail(where, f"source extension must be .{expected_format}")
                 if record["format"] != expected_format:
                     _fail(where, f"asset role {record['role']} requires {expected_format} format")
                 for optional in ("provenance", "license", "version"):
@@ -210,6 +217,10 @@ def compile_content_catalogue(payload, *, source="<memory>"):
         where = f"{source} asset {asset['id']}"
         if asset["target"] not in known_targets:
             _fail(where, f"unknown asset target {asset['target']!r}")
+        if asset["role"] == "item_model" and asset["target"] not in item_ids:
+            _fail(where, "item_model asset target must be an item")
+        if asset["role"] == "block_model" and asset["target"] not in block_item_ids:
+            _fail(where, "block_model asset target must be a block")
         resource_key = (asset["role"], asset["resource"])
         if resource_key in seen_asset_resources:
             _fail(where, f"duplicate asset resource {asset['resource']!r} for role {asset['role']}")
@@ -218,13 +229,17 @@ def compile_content_catalogue(payload, *, source="<memory>"):
     for record in collections["items"]:
         if record["model"]["kind"] == "custom":
             target = record["registry_id"]
-            if len(assets_by_target_role.get((target, "item_model"), [])) != 1:
-                _fail(f"{source} item {record['id']}", "custom model requires exactly one item_model asset")
+            model_assets = assets_by_target_role.get((target, "item_model"), [])
+            expected_model = "metalcore:item/" + target.split(":", 1)[1]
+            if len(model_assets) != 1 or model_assets[0]["resource"] != expected_model:
+                _fail(f"{source} item {record['id']}", f"custom model requires one item_model asset at {expected_model}")
     for record in collections["blocks"]:
         if record["model"]["kind"] == "custom":
             target = record["registry_id"]
-            if len(assets_by_target_role.get((target, "block_model"), [])) != 1:
-                _fail(f"{source} block {record['id']}", "custom model requires exactly one block_model asset")
+            model_assets = assets_by_target_role.get((target, "block_model"), [])
+            expected_model = "metalcore:block/" + target.split(":", 1)[1]
+            if len(model_assets) != 1 or model_assets[0]["resource"] != expected_model:
+                _fail(f"{source} block {record['id']}", f"custom model requires one block_model asset at {expected_model}")
     for record in collections["items"] + collections["blocks"]:
         texture = record["model"]["texture"]
         if texture.startswith("metalcore:"):
