@@ -209,7 +209,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "component_plate_count": 3,
         }]
         result = content_pipeline.compile_content_catalogue(
-            payload, known_metal_ids={"tin", "zinc"}
+            payload, known_metal_ids={"tin", "zinc"},
+            known_item_ids={"metalcore:tin_plate", "metalcore:zinc_plate"},
         )
         alloy_recipe = next(recipe for recipe in result["recipes"] if recipe["id"] == "test_alloy_alloy")
         plate_recipe = next(recipe for recipe in result["recipes"] if recipe["id"] == "test_alloy_alloy_plate")
@@ -233,30 +234,54 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic alloy composition"):
             content_pipeline.compile_content_catalogue(payload, known_metal_ids={"tin", "zinc"})
 
-    def test_processes_large_synthetic_catalogue_deterministically(self):
+    def test_processes_seven_thousand_alloys_deterministically(self):
+        from itertools import combinations
+
         payload = document()
+        payload["items"] = []
+        payload["blocks"] = []
         payload["recipes"] = []
         payload["assets"] = []
-        payload["items"] = [{
-            "id": f"generated_{index:05d}",
-            "registry_id": f"metalcore:generated_{index:05d}",
-            "ru": f"Предмет {index}",
-            "en": f"Item {index}",
-            "creative_tab": "tools",
-            "model": {"kind": "generated", "texture": "minecraft:item/paper"},
-        } for index in range(7000)]
+        metal_ids = {f"metal_{index:03d}" for index in range(100)}
+        pairs = list(combinations(sorted(metal_ids), 2))
+        materials = []
+        for index in range(7000):
+            first, second = pairs[index // 2]
+            first_parts = 1 if index % 2 == 0 else 2
+            materials.append({
+                "id": f"generated_alloy_{index:05d}",
+                "kind": "alloy",
+                "ru": f"Синтетический сплав {index}",
+                "en": f"Synthetic Alloy {index}",
+                "color": "#91A7B8",
+                "forms": ["alloy"],
+                "composition": [
+                    {"kind": "metal", "id": first, "parts": first_parts},
+                    {"kind": "metal", "id": second, "parts": 1},
+                ],
+                "ore": None,
+                "plate_input_count": 6,
+                "component_plate_count": 3,
+            })
+        payload["materials"] = materials
+        known_item_ids = {"metalcore:" + ident + "_plate" for ident in metal_ids}
         tracemalloc.start()
         started = time.perf_counter()
-        result = content_pipeline.compile_content_catalogue(payload)
+        result = content_pipeline.compile_content_catalogue(
+            payload, known_metal_ids=metal_ids, known_item_ids=known_item_ids
+        )
         elapsed = time.perf_counter() - started
         _, peak_memory = tracemalloc.get_traced_memory()
         tracemalloc.stop()
-        print(f"7000 content records: {elapsed:.3f}s, peak traced memory {peak_memory / (1024 * 1024):.2f} MiB")
+        print(f"7000 alloy chains: {elapsed:.3f}s, peak traced memory {peak_memory / (1024 * 1024):.2f} MiB")
         self.assertLess(elapsed, 10.0)
-        self.assertLess(peak_memory, 64 * 1024 * 1024)
+        self.assertLess(peak_memory, 128 * 1024 * 1024)
+        self.assertEqual(len(result["materials"]), 7000)
         self.assertEqual(len(result["items"]), 7000)
-        self.assertEqual(result["items"][0]["id"], "generated_00000")
-        self.assertEqual(result["items"][-1]["id"], "generated_06999")
+        self.assertEqual(len(result["recipes"]), 7000)
+        self.assertEqual(result["items"][0]["id"], "generated_alloy_00000_alloy")
+        self.assertEqual(result["items"][-1]["id"], "generated_alloy_06999_alloy")
+
 
 
 if __name__ == "__main__":
