@@ -721,6 +721,11 @@ def gen_generic_content_resources(data):
             raise ValueError("generic block registry ID collides with existing Arcon block: "+entry["registry_id"])
         if (OUT/f"assets/metalcore/models/item/{path}.json").exists():
             raise ValueError("generic block item registry ID collides with existing Arcon item: "+entry["registry_id"])
+        if (OUT/f"assets/metalcore/models/block/{path}.json").exists():
+            raise ValueError("generic block model collides with existing Arcon resource: "+entry["registry_id"])
+        loot_path=OUT/f"data/metalcore/loot_tables/blocks/{path}.json"
+        if loot_path.exists():
+            raise ValueError("generic block loot table collides with existing Arcon resource: "+entry["registry_id"])
         en["block.metalcore."+path]=entry["en"]
         ru["block.metalcore."+path]=entry["ru"]
         if entry["model"]["kind"]=="cube_all":
