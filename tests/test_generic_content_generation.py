@@ -93,6 +93,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "version": "1",
                 "scale": None,
                 "pivot": None,
+                "replace": False,
             }, {
                 "id": "block_texture",
                 "target": "metalcore:test_block",
@@ -105,6 +106,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "version": "1",
                 "scale": None,
                 "pivot": None,
+                "replace": False,
             }],
         }
 
@@ -161,6 +163,7 @@ class GenericContentGenerationTests(unittest.TestCase):
             "version": "1",
             "scale": [1, 1, 1],
             "pivot": [8, 8, 8],
+            "replace": False,
         })
         lang = self.output / "assets/metalcore/lang"
         lang.mkdir(parents=True, exist_ok=True)
@@ -199,6 +202,7 @@ class GenericContentGenerationTests(unittest.TestCase):
             "version": "1",
             "scale": None,
             "pivot": None,
+                "replace": False,
         })
         lang = self.output / "assets/metalcore/lang"
         lang.mkdir(parents=True, exist_ok=True)
@@ -277,6 +281,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "version": None,
                 "scale": None,
                 "pivot": None,
+                "replace": False,
             }],
         }
         compiled = content_pipeline.compile_content_catalogue(
@@ -336,6 +341,7 @@ class GenericContentGenerationTests(unittest.TestCase):
                 "version": None,
                 "scale": None,
                 "pivot": None,
+                "replace": False,
             }],
         }
         compiled = content_pipeline.compile_content_catalogue(payload)
