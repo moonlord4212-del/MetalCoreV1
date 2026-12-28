@@ -1,9 +1,11 @@
+import base64
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image
@@ -197,6 +199,67 @@ class GenericContentGenerationTests(unittest.TestCase):
         diamond_tag = json.loads((self.output / "data/minecraft/tags/blocks/needs_diamond_tool.json").read_text())
         self.assertIn("metalcore:test_block", diamond_tag["values"])
         self.assertFalse((self.output / "data/minecraft/tags/blocks/needs_netherite_tool.json").exists())
+
+    def test_imports_blockbench_project_and_extracts_embedded_texture(self):
+        content = self.content()
+        content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/test_block"}
+        content["assets"] = []
+        png_buffer = BytesIO()
+        Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
+        embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
+        project = {
+            "meta": {"format_version": "4.10", "model_format": "java_block"},
+            "resolution": {"width": 16, "height": 16},
+            "elements": [{
+                "from": [0, 0, 0],
+                "to": [16, 16, 16],
+                "faces": {
+                    "north": {"uv": [0, 0, 16, 16], "texture": 0},
+                    "south": {"uv": [0, 0, 16, 16], "texture": 0},
+                },
+            }],
+            "textures": [{
+                "uuid": "texture-uuid",
+                "name": "test_block",
+                "source": embedded_png,
+                "width": 16,
+                "height": 16,
+            }],
+        }
+        source = self.root / "assets/imports/test_block.bbmodel"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(json.dumps(project), encoding="utf-8")
+        content["assets"].append({
+            "id": "test_block_blockbench_model",
+            "target": "metalcore:test_block",
+            "role": "block_model",
+            "source": "assets/imports/test_block.bbmodel",
+            "resource": "metalcore:block/test_block",
+            "format": "bbmodel",
+            "provenance": "Blockbench test fixture",
+            "license": None,
+            "version": "4.10",
+            "scale": [1, 1, 1],
+            "pivot": [8, 8, 8],
+            "replace": False,
+        })
+        payload = {
+            "schema_version": 1,
+            "catalogue": "content",
+            "materials": [],
+            **content,
+        }
+        compiled = content_pipeline.compile_content_catalogue(payload)
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        generate_catalog.gen_generic_content_resources({"content": compiled})
+        model = json.loads((self.output / "assets/metalcore/models/block/test_block.json").read_text())
+        self.assertEqual(model["textures"]["texture0"], "metalcore:block/test_block")
+        self.assertEqual(model["elements"][0]["faces"]["north"]["texture"], "#texture0")
+        with Image.open(self.output / "assets/metalcore/textures/block/test_block.png") as imported:
+            self.assertEqual(imported.getpixel((0, 0)), (40, 80, 120, 255))
 
     def test_imports_custom_blockbench_exported_json_and_connects_blockstate(self):
         content = self.content()
