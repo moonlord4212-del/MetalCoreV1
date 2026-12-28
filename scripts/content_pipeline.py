@@ -208,7 +208,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
                 _validate_model(record["model"], where, {"generated", "custom"})
             elif kind == "blocks":
-                if record["creative_tab"] not in VALID_TABS:
+                if not isinstance(record["creative_tab"], str) or record["creative_tab"] not in VALID_TABS:
                     _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
                 _positive_number(record["hardness"], where, "hardness")
                 _positive_number(record["resistance"], where, "resistance")
