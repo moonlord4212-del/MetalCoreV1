@@ -5,6 +5,7 @@ optional world-generation metadata. It emits ordinary content descriptors;
 the generic validator, asset pipeline and Forge registration stay shared.
 """
 import hashlib
+import heapq
 import json
 import math
 import re
@@ -256,81 +257,73 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
     composition_keys = {canonical_composition(composition) for composition in known_alloy_compositions}
     alloy_dependencies = {}
+    dependents = {ident: set() for ident in local_alloys}
     for ident, record in local_by_id.items():
         if record["kind"] == "alloy":
-            alloy_dependencies[ident] = {
+            dependencies = {
                 component["id"] for component in record["composition"]
                 if component["kind"] == "alloy" and component["id"] in local_alloys
             }
-    visiting, visited = set(), set()
-    def visit_alloy(ident):
-        if ident in visiting:
-            _fail(ident, "cyclic alloy composition dependency")
-        if ident in visited:
-            return
-        visiting.add(ident)
-        for dependency in sorted(alloy_dependencies.get(ident, ())):
-            visit_alloy(dependency)
-        visiting.remove(ident)
-        visited.add(ident)
-    for ident in sorted(alloy_dependencies):
-        visit_alloy(ident)
+            alloy_dependencies[ident] = set(dependencies)
+            for dependency in dependencies:
+                dependents[dependency].add(ident)
 
-    resolved = set()
-    resolving = set()
-    def resolve_material(ident):
-        if ident in resolved:
-            return
-        if ident in resolving:
-            _fail(ident, "cyclic alloy property dependency")
-        resolving.add(ident)
+    # Kahn's algorithm avoids Python recursion limits for deep alloy-on-alloy chains.
+    remaining_dependencies = {ident: set(values) for ident, values in alloy_dependencies.items()}
+    ready = [ident for ident, dependencies in remaining_dependencies.items() if not dependencies]
+    heapq.heapify(ready)
+    resolution_order = []
+    while ready:
+        dependency = heapq.heappop(ready)
+        resolution_order.append(dependency)
+        for parent in sorted(dependents[dependency]):
+            remaining_dependencies[parent].remove(dependency)
+            if not remaining_dependencies[parent]:
+                heapq.heappush(ready, parent)
+    if len(resolution_order) != len(local_alloys):
+        cyclic_ids = sorted(ident for ident, dependencies in remaining_dependencies.items() if dependencies)
+        _fail(cyclic_ids[0], "cyclic alloy composition dependency")
+
+    for ident in resolution_order:
         record = local_by_id[ident]
-        if record["kind"] == "alloy":
-            need_names = record["ru"] is None
-            need_color = record["color"] is None
-            component_names, component_colors = [], []
-            ordered_components = sorted(
-                record["composition"],
-                key=lambda component: (component["kind"], component["id"], component["parts"]),
-            )
-            for component in ordered_components:
-                component_id = component["id"]
-                component_kind = component["kind"]
-                if component_id in local_by_id:
-                    if need_names or need_color:
-                        resolve_material(component_id)
-                    source_record = local_by_id[component_id]
-                    if need_names:
-                        component_names.append((source_record["ru"], source_record["en"]))
-                    if need_color:
-                        component_colors.append((source_record["color"], component["parts"]))
-                else:
-                    if need_names:
-                        name = known_names.get((component_kind, component_id))
-                        if name is None:
-                            _fail(ident, f"missing name metadata for {component_kind} component {component_id!r}")
-                        component_names.append(name)
-                    if need_color:
-                        color = known_colors.get((component_kind, component_id))
-                        if color is None:
-                            _fail(ident, f"missing color metadata for {component_kind} component {component_id!r}")
-                        component_colors.append((color, component["parts"]))
-            if need_names:
-                record["ru"] = "Сплав " + " + ".join(name[0] for name in component_names)
-                record["en"] = " + ".join(name[1] for name in component_names) + " Alloy"
-            if need_color:
-                channels = []
-                total_parts = sum(parts for _, parts in component_colors)
-                for offset in (1, 3, 5):
-                    mixed = round(sum(int(color[offset:offset+2], 16) * parts
-                                       for color, parts in component_colors) / total_parts)
-                    channels.append(f"{mixed:02X}")
-                record["color"] = "#" + "".join(channels)
-        resolving.remove(ident)
-        resolved.add(ident)
-
-    for ident in sorted(local_by_id):
-        resolve_material(ident)
+        need_names = record["ru"] is None
+        need_color = record["color"] is None
+        component_names, component_colors = [], []
+        ordered_components = sorted(
+            record["composition"],
+            key=lambda component: (component["kind"], component["id"], component["parts"]),
+        )
+        for component in ordered_components:
+            component_id = component["id"]
+            component_kind = component["kind"]
+            if component_id in local_by_id:
+                source_record = local_by_id[component_id]
+                if need_names:
+                    component_names.append((source_record["ru"], source_record["en"]))
+                if need_color:
+                    component_colors.append((source_record["color"], component["parts"]))
+            else:
+                if need_names:
+                    name = known_names.get((component_kind, component_id))
+                    if name is None:
+                        _fail(ident, f"missing name metadata for {component_kind} component {component_id!r}")
+                    component_names.append(name)
+                if need_color:
+                    color = known_colors.get((component_kind, component_id))
+                    if color is None:
+                        _fail(ident, f"missing color metadata for {component_kind} component {component_id!r}")
+                    component_colors.append((color, component["parts"]))
+        if need_names:
+            record["ru"] = "Сплав " + " + ".join(name[0] for name in component_names)
+            record["en"] = " + ".join(name[1] for name in component_names) + " Alloy"
+        if need_color:
+            channels = []
+            total_parts = sum(parts for _, parts in component_colors)
+            for offset in (1, 3, 5):
+                mixed = round(sum(int(color[offset:offset+2], 16) * parts
+                                   for color, parts in component_colors) / total_parts)
+                channels.append(f"{mixed:02X}")
+            record["color"] = "#" + "".join(channels)
 
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
