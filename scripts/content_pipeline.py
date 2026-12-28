@@ -349,6 +349,18 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
             _fail(where, "item_model asset target must be an item")
         if asset["role"] == "block_model" and asset["target"] not in block_item_ids:
             _fail(where, "block_model asset target must be a block")
+        if asset["role"] == "texture":
+            resource_path = asset["resource"].split(":", 1)[1]
+            if not (resource_path.startswith("item/") or resource_path.startswith("block/")):
+                _fail(where, "texture resource must be under item/ or block/")
+            target_path = asset["target"].split(":", 1)[1]
+            texture_path = resource_path.split("/", 1)[1]
+            if not (
+                texture_path == target_path
+                or texture_path.startswith(target_path + "_")
+                or texture_path.startswith(target_path + "/")
+            ):
+                _fail(where, "texture resource path must be scoped to its target ID")
         resource_key = (asset["role"], asset["resource"])
         if resource_key in seen_asset_resources:
             _fail(where, f"duplicate asset resource {asset['resource']!r} for role {asset['role']}")
