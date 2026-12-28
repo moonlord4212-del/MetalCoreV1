@@ -389,7 +389,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 experience=0.7, cookingtime=200))
         if "raw_chunk_blasting" in record["recipes"]:
             recipes.append(_recipe(ident, "raw_chunk_blasting", "blasting",
-                ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
+                ["metalcore:raw_" + ident + "_chunk"], primary_item,
                 experience=0.7, cookingtime=100))
         if "nugget_conversion" in record["recipes"]:
             base_item = primary_item
