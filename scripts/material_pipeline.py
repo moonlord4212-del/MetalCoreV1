@@ -15,6 +15,11 @@ FORMS = {
     "ore", "raw_chunk", "ingot", "nugget", "storage_block",
     "dust", "plate", "alloy", "alloy_plate",
 }
+RECIPE_GROUPS = {
+    "ore_smelting", "raw_chunk_smelting", "raw_chunk_blasting",
+    "nugget_conversion", "storage_block_conversion", "dust", "plate",
+    "alloy", "alloy_plate",
+}
 ORE_FIELDS = {"world", "attempts", "rarity", "tool_tier", "hardness", "resistance"}
 COMPONENT_FIELDS = {"kind", "id", "parts"}
 VALID_TOOL_TIERS = {"wood", "stone", "iron", "diamond", "netherite"}
@@ -94,7 +99,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     for index, record in enumerate(materials):
         where = f"materials[{index}]"
         fields = {
-            "id", "kind", "ru", "en", "color", "forms",
+            "id", "kind", "ru", "en", "color", "forms", "recipes",
             "composition", "ore", "plate_input_count", "component_plate_count",
         }
         if not isinstance(record, dict) or set(record) != fields:
@@ -134,8 +139,14 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             ):
                 _fail(where, "alloy color must be a six-digit hexadecimal color or null")
         forms = record["forms"]
-        if not isinstance(forms, list) or not forms or len(forms) != len(set(forms)):
-            _fail(where, "forms must be a non-empty array without duplicates")
+        if not isinstance(forms, list) or not forms or any(not isinstance(form, str) for form in forms) or len(forms) != len(set(forms)):
+            _fail(where, "forms must be a non-empty array of strings without duplicates")
+        recipe_groups = record["recipes"]
+        if not isinstance(recipe_groups, list) or any(not isinstance(group, str) for group in recipe_groups) or len(recipe_groups) != len(set(recipe_groups)):
+            _fail(where, "recipes must be an array of unique recipe-group strings")
+        unknown_recipe_groups = set(recipe_groups) - RECIPE_GROUPS
+        if unknown_recipe_groups:
+            _fail(where, f"unsupported recipe groups {sorted(unknown_recipe_groups)}")
         unknown_forms = set(forms) - FORMS
         if unknown_forms:
             _fail(where, f"unsupported forms {sorted(unknown_forms)}")
@@ -165,6 +176,21 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         composition = record["composition"]
         if any(form in forms for form in ("raw_chunk", "nugget", "storage_block", "dust", "plate", "ore")) and "ingot" not in forms:
             _fail(where, "raw_chunk, ore, nugget, storage_block, dust and plate forms require ingot")
+        required_recipe_forms = {
+            "ore_smelting": {"ore", "ingot"},
+            "raw_chunk_smelting": {"raw_chunk", "ingot"},
+            "raw_chunk_blasting": {"raw_chunk", "ingot"},
+            "nugget_conversion": {"nugget", "ingot"},
+            "storage_block_conversion": {"storage_block", "ingot"},
+            "dust": {"dust", "ingot"},
+            "plate": {"plate", "ingot"},
+            "alloy": {"alloy"},
+            "alloy_plate": {"alloy", "alloy_plate"},
+        }
+        for group in recipe_groups:
+            missing_forms = required_recipe_forms[group] - set(forms)
+            if missing_forms:
+                _fail(where, f"recipe group {group!r} requires forms {sorted(missing_forms)}")
         if record["kind"] == "metal":
             if composition is not None:
                 _fail(where, "metal composition must be null")
@@ -324,11 +350,11 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         if "storage_block" in forms:
             blocks.append(_block(ident, "block", "Блок " + ru, en + " Block", "blocks",
                                  5.0, 6.0, "metal", "iron"))
-        if "ore" in forms:
+        if "ore_smelting" in record["recipes"]:
             recipes.append(_recipe(ident, "ore_smelting", "smelting",
                 ["metalcore:" + ident + "_ore"], "metalcore:" + ident + "_ingot",
                 experience=0.7, cookingtime=200))
-        if "raw_chunk" in forms and "ingot" in forms:
+        if "raw_chunk_smelting" in record["recipes"]:
             recipes.append(_recipe(ident, "raw_chunk_smelting", "smelting",
                 ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
                 experience=0.7, cookingtime=200))
@@ -342,20 +368,20 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 ["III", "III", "III"], {"I": ingot}))
             recipes.append(_recipe(ident, "nuggets_to_ingot", "shaped", [nugget], ingot, 1,
                 ["NNN", "NNN", "NNN"], {"N": nugget}))
-        if "storage_block" in forms:
+        if "storage_block_conversion" in record["recipes"]:
             ingot = "metalcore:" + ident + "_ingot"
             block = "metalcore:" + ident + "_block"
             recipes.append(_recipe(ident, "ingots_to_block", "shaped", [ingot], block, 1,
                 ["III", "III", "III"], {"I": ingot}))
             recipes.append(_recipe(ident, "block_to_ingots", "shapeless", [block], ingot, 9))
-        if "dust" in forms:
+        if "dust" in record["recipes"]:
             recipes.append(_recipe(ident, "dust", "shapeless",
                 ["metalcore:" + ident + "_ingot"], "metalcore:" + ident + "_dust"))
-        if "plate" in forms:
+        if "plate" in record["recipes"]:
             ingredients = ["metalcore:" + ident + "_ingot"] * record["plate_input_count"]
             recipes.append(_recipe(ident, "plate", "press", ingredients,
                 "metalcore:" + ident + "_plate"))
-        if "alloy" in forms:
+        if "alloy" in record["recipes"]:
             ingredients = []
             for component in sorted(record["composition"], key=lambda value: (value["kind"], value["id"], value["parts"])):
                 suffix = "_plate" if component["kind"] == "metal" else "_alloy_plate"
@@ -363,7 +389,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 ingredients.extend([ingredient] * (record["component_plate_count"] * component["parts"]))
             recipes.append(_recipe(ident, "alloy", "press", ingredients,
                 "metalcore:" + ident + "_alloy"))
-        if "alloy_plate" in forms:
+        if "alloy_plate" in record["recipes"]:
             recipes.append(_recipe(ident, "alloy_plate", "press",
                 ["metalcore:" + ident + "_alloy"], "metalcore:" + ident + "_alloy_plate"))
     return {"items": items, "blocks": blocks, "recipes": recipes, "assets": [],
