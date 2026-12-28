@@ -70,7 +70,9 @@ def _metalcore_resource_id(value, where, field):
 
 def _positive_number(value, where, field):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
-        _fail(where, f"{field} must be a positive number")
+        _fail(where, f"{field} must be a positive finite number")
+    if value > 3.4028235e38:
+        _fail(where, f"{field} exceeds the maximum Java float value")
 
 
 def _validate_model(model, where, allowed_kinds):
