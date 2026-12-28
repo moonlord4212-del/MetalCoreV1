@@ -74,7 +74,7 @@ def _validate_model(model, where, allowed_kinds):
     _resource_id(model["texture"], where, "model.texture")
 
 
-def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), world_definitions=None):
+def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
     """Load the one authored generic-content document and compile its references."""
     source = Path(path) if path is not None else CONTENT_CATALOGUE_FILE
     try:
@@ -84,11 +84,12 @@ def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(),
     return compile_content_catalogue(
         payload, source=str(source), known_metal_ids=known_metal_ids,
         known_alloy_ids=known_alloy_ids, known_item_ids=known_item_ids,
-        known_block_ids=known_block_ids, world_definitions=world_definitions,
+        known_block_ids=known_block_ids, known_material_names=known_material_names,
+        known_material_colors=known_material_colors, world_definitions=world_definitions,
     )
 
 
-def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), world_definitions=None):
+def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
     """Validate all records/references and return stable, sorted descriptors."""
     if not isinstance(payload, dict):
         _fail(source, "root must be an object")
@@ -101,7 +102,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
 
     expanded = material_pipeline.expand_materials(
         payload["materials"], known_metal_ids=known_metal_ids,
-        known_alloy_ids=known_alloy_ids, world_definitions=world_definitions,
+        known_alloy_ids=known_alloy_ids, known_material_names=known_material_names,
+        known_material_colors=known_material_colors, world_definitions=world_definitions,
     )
     source_records = {
         "items": list(payload["items"]) + expanded["items"],
