@@ -87,6 +87,8 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "creative_tab": "blocks",
       "hardness": 2.0,
       "resistance": 3.0,
+      "sound": "stone",
+      "tool_tier": "iron",
       "model": {
         "kind": "cube_all",
         "texture": "metalcore:block/test_block"
@@ -102,7 +104,9 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "key": {"I": "minecraft:iron_ingot"},
       "ingredients": ["minecraft:iron_ingot"],
       "output": "metalcore:test_widget",
-      "count": 1
+      "count": 1,
+      "experience": null,
+      "cookingtime": null
     },
     {
       "id": "test_block_press_recipe",
@@ -112,7 +116,9 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "key": null,
       "ingredients": ["metalcore:test_widget"],
       "output": "metalcore:test_block",
-      "count": 1
+      "count": 1,
+      "experience": null,
+      "cookingtime": null
     }
   ],
   "assets": [
@@ -154,7 +160,7 @@ The `materials` array is the high-level entry point for production chains. The a
 
 Supported forms are `ore`, `raw_chunk`, `ingot`, `nugget`, `storage_block`, `dust`, `plate`, `alloy` and `alloy_plate`. Forms are explicit and optional. Dependencies are validated: for example, ore requires a raw chunk and ingot; nuggets, dust, storage blocks and plates require an ingot; an alloy plate requires an alloy.
 
-A metal record has `kind: "metal"` and `composition: null`. An alloy record has `kind: "alloy"`, a stable ID and at least two composition components. Each component has `kind` (`metal` or `alloy`), a referenced ID and positive integer `parts`. New alloy press recipes use the component plate form and multiply `component_plate_count` by each component's `parts`. Alloy-to-alloy references are checked for missing plates and dependency cycles.
+A metal record has `kind: "metal"` and `composition: null`. An alloy record has `kind: "alloy"` and at least two composition components. Each component has `kind` (`metal` or `alloy`), a referenced ID and positive integer `parts`. The alloy `id` may be null: the processor derives a stable hash-based ID from the canonical composition, independent of component order and display names. Alloy RU/EN names and color may also be null; they are deterministically generated from component names and a parts-weighted color mix. New alloy press recipes use the component plate form and multiply `component_plate_count` by each component's `parts`. Alloy-to-alloy references are checked for missing plates and dependency cycles.
 
 The material processor creates the forms, RU/EN names, model descriptors, pixel textures, smelting/blasting recipes, nugget/block conversions, press recipes, ore loot tables and optional world generation. Ore records include world, attempts, rarity, tool tier, hardness and resistance. The processor's generated descriptors then pass through the same shared ID/reference validator and Forge registration pipeline as hand-authored items and blocks.
 
