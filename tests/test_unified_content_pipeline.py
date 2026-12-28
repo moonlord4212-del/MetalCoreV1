@@ -700,6 +700,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         )
         self.assertEqual(len(result["materials"]), 1200)
         self.assertTrue(result["materials"][-1]["ru"].startswith("Сплав "))
+        self.assertLessEqual(len(result["materials"][-1]["ru"]), 120)
+        self.assertLessEqual(len(result["materials"][-1]["en"]), 120)
 
     def test_processes_seven_thousand_alloys_deterministically(self):
         from itertools import combinations
