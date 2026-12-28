@@ -1,0 +1,256 @@
+"""Typed material-family processor for Arcon's unified content pipeline.
+
+One material record expands into registered forms, processing recipes and
+optional world-generation metadata. It emits ordinary content descriptors;
+the generic validator, asset pipeline and Forge registration stay shared.
+"""
+import math
+import re
+
+STABLE_ID = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
+COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
+FORMS = {
+    "ore", "raw_chunk", "ingot", "nugget", "storage_block",
+    "dust", "plate", "alloy", "alloy_plate",
+}
+ORE_FIELDS = {"world", "attempts", "rarity", "tool_tier", "hardness", "resistance"}
+COMPONENT_FIELDS = {"kind", "id", "parts"}
+VALID_TOOL_TIERS = {"wood", "stone", "iron", "diamond", "netherite"}
+
+
+def _fail(where, message):
+    raise ValueError(f"invalid Arcon material {where}: {message}")
+
+
+def _positive_number(value, where, field):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        _fail(where, f"{field} must be a positive finite number")
+
+
+def _item(ident, path, ru, en, tab):
+    return {
+        "id": ident + "_" + path,
+        "registry_id": "metalcore:" + ident + "_" + path,
+        "ru": ru,
+        "en": en,
+        "creative_tab": tab,
+        "model": {"kind": "generated", "texture": "metalcore:item/" + ident + "_" + path},
+    }
+
+
+def _block(ident, path, ru, en, tab, hardness, resistance, sound, tool_tier):
+    return {
+        "id": ident + "_" + path,
+        "registry_id": "metalcore:" + ident + "_" + path,
+        "ru": ru,
+        "en": en,
+        "creative_tab": tab,
+        "hardness": hardness,
+        "resistance": resistance,
+        "sound": sound,
+        "tool_tier": tool_tier,
+        "model": {"kind": "cube_all", "texture": "metalcore:block/" + ident + "_" + path},
+    }
+
+
+def _recipe(ident, suffix, kind, ingredients, output, count=1, pattern=None, key=None,
+            experience=None, cookingtime=None):
+    return {
+        "id": ident + "_" + suffix,
+        "registry_id": "metalcore:" + ident + "_" + suffix,
+        "type": kind,
+        "pattern": pattern,
+        "key": key,
+        "ingredients": ingredients,
+        "output": output,
+        "count": count,
+        "experience": experience,
+        "cookingtime": cookingtime,
+    }
+
+
+def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), world_definitions=None):
+    """Expand high-level material profiles into generic items, blocks, recipes and ores."""
+    if not isinstance(materials, list):
+        _fail("catalogue", "materials must be an array")
+    known_metals = set(known_metal_ids)
+    known_alloys = set(known_alloy_ids)
+    local_by_id = {}
+    for index, record in enumerate(materials):
+        where = f"materials[{index}]"
+        fields = {
+            "id", "kind", "ru", "en", "color", "forms",
+            "composition", "ore", "plate_input_count", "component_plate_count",
+        }
+        if not isinstance(record, dict) or set(record) != fields:
+            unknown = sorted(set(record) - fields) if isinstance(record, dict) else []
+            missing = sorted(fields - set(record)) if isinstance(record, dict) else sorted(fields)
+            _fail(where, f"unknown fields={unknown}, missing fields={missing}")
+        ident = record["id"]
+        if not isinstance(ident, str) or not STABLE_ID.fullmatch(ident):
+            _fail(where, f"invalid stable id {ident!r}")
+        if ident in local_by_id or ident in known_metals or ident in known_alloys:
+            _fail(where, f"duplicate material identity {ident!r}")
+        if record["kind"] not in {"metal", "alloy"}:
+            _fail(where, "kind must be metal or alloy")
+        for field in ("ru", "en"):
+            if not isinstance(record[field], str) or not record[field].strip():
+                _fail(where, f"{field} must be non-empty text")
+        if not isinstance(record["color"], str) or not COLOR.fullmatch(record["color"]):
+            _fail(where, "color must be a six-digit hexadecimal color")
+        forms = record["forms"]
+        if not isinstance(forms, list) or not forms or len(forms) != len(set(forms)):
+            _fail(where, "forms must be a non-empty array without duplicates")
+        unknown_forms = set(forms) - FORMS
+        if unknown_forms:
+            _fail(where, f"unsupported forms {sorted(unknown_forms)}")
+        for field in ("plate_input_count", "component_plate_count"):
+            value = record[field]
+            if type(value) is not int or value < 1:
+                _fail(where, f"{field} must be a positive integer")
+        if "ore" in forms:
+            if "raw_chunk" not in forms:
+                _fail(where, "ore form requires raw_chunk")
+            ore = record["ore"]
+            if not isinstance(ore, dict) or set(ore) != ORE_FIELDS:
+                _fail(where, f"ore must contain exactly {sorted(ORE_FIELDS)}")
+            if not isinstance(ore["world"], str) or not ore["world"].strip():
+                _fail(where, "ore.world must be non-empty text")
+            if world_definitions is not None and ore["world"] not in world_definitions:
+                _fail(where, f"unknown ore world {ore['world']!r}")
+            for field in ("attempts", "rarity"):
+                if type(ore[field]) is not int or ore[field] < 1:
+                    _fail(where, f"ore.{field} must be a positive integer")
+            if ore["tool_tier"] not in VALID_TOOL_TIERS:
+                _fail(where, f"unknown ore.tool_tier {ore['tool_tier']!r}")
+            _positive_number(ore["hardness"], where, "ore.hardness")
+            _positive_number(ore["resistance"], where, "ore.resistance")
+        elif record["ore"] is not None:
+            _fail(where, "ore must be null when the ore form is disabled")
+        composition = record["composition"]
+        if record["kind"] == "metal":
+            if composition is not None:
+                _fail(where, "metal composition must be null")
+            if "alloy" in forms or "alloy_plate" in forms:
+                _fail(where, "metal cannot use alloy forms")
+            if "ingot" not in forms and any(form in forms for form in ("raw_chunk", "nugget", "storage_block", "dust", "plate", "ore")):
+                _fail(where, "raw_chunk, ore, nugget, storage_block, dust and plate forms require ingot")
+        else:
+            if not isinstance(composition, list) or len(composition) < 2:
+                _fail(where, "alloy requires at least two composition components")
+            if "alloy" not in forms:
+                _fail(where, "alloy form is required for alloy materials")
+            if "alloy_plate" in forms and "alloy" not in forms:
+                _fail(where, "alloy_plate requires alloy form")
+            seen_components = set()
+            for component in composition:
+                if not isinstance(component, dict) or set(component) != COMPONENT_FIELDS:
+                    _fail(where, f"composition components must contain exactly {sorted(COMPONENT_FIELDS)}")
+                if component["kind"] not in {"metal", "alloy"}:
+                    _fail(where, "composition component kind must be metal or alloy")
+                component_id = component["id"]
+                if not isinstance(component_id, str) or not STABLE_ID.fullmatch(component_id):
+                    _fail(where, f"invalid component id {component_id!r}")
+                if type(component["parts"]) is not int or component["parts"] < 1:
+                    _fail(where, "composition parts must be a positive integer")
+                key = (component["kind"], component_id)
+                if key in seen_components:
+                    _fail(where, f"duplicate composition component {key!r}")
+                seen_components.add(key)
+        local_by_id[ident] = dict(record)
+
+    local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
+    local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
+    composition_keys = set()
+    for ident, record in local_by_id.items():
+        if record["kind"] != "alloy":
+            continue
+        key = tuple(sorted((component["kind"], component["id"], component["parts"]) for component in record["composition"]))
+        if key in composition_keys:
+            _fail(ident, "duplicate alloy composition")
+        composition_keys.add(key)
+        for component in record["composition"]:
+            if component["kind"] == "metal":
+                if component["id"] not in known_metals and component["id"] not in local_metals:
+                    _fail(ident, f"unknown metal component {component['id']!r}")
+                if component["id"] in local_by_id and "plate" not in local_by_id[component["id"]]["forms"]:
+                    _fail(ident, f"metal component {component['id']!r} has no plate form")
+            else:
+                if component["id"] not in known_alloys and component["id"] not in local_alloys:
+                    _fail(ident, f"unknown alloy component {component['id']!r}")
+                if component["id"] in local_by_id and "alloy_plate" not in local_by_id[component["id"]]["forms"]:
+                    _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form")
+
+    items, blocks, recipes, worldgen = [], [], [], []
+    for ident in sorted(local_by_id):
+        record = local_by_id[ident]
+        ru, en, forms = record["ru"], record["en"], set(record["forms"])
+        if "raw_chunk" in forms:
+            items.append(_item(ident, "raw_chunk", "Кусок " + ru, en + " Raw Chunk", "ores"))
+        if "ingot" in forms:
+            items.append(_item(ident, "ingot", "Слиток " + ru, en + " Ingot", "ingots"))
+        if "nugget" in forms:
+            items.append(_item(ident, "nugget", "Самородок " + ru, en + " Nugget", "ingots"))
+        if "dust" in forms:
+            items.append(_item(ident, "dust", "Пыль " + ru, en + " Dust", "dust"))
+        if "plate" in forms:
+            items.append(_item(ident, "plate", "Пластина " + ru, en + " Plate", "ingots"))
+        if "alloy" in forms:
+            items.append(_item(ident, "alloy", ru, en, "alloys"))
+        if "alloy_plate" in forms:
+            items.append(_item(ident, "alloy_plate", "Пластина: " + ru, en + " Plate", "alloys"))
+        if "ore" in forms:
+            ore = record["ore"]
+            blocks.append(_block(ident, "ore", "Руда: " + ru, en + " Ore", "ores",
+                                 ore["hardness"], ore["resistance"], "stone", ore["tool_tier"]))
+            worldgen.append({
+                "id": ident, "block_id": ident + "_ore", "drop_id": "raw_" + ident + "_chunk",
+                **ore,
+            })
+        if "storage_block" in forms:
+            blocks.append(_block(ident, "block", "Блок " + ru, en + " Block", "blocks",
+                                 5.0, 6.0, "metal", "iron"))
+        if "ore" in forms:
+            recipes.append(_recipe(ident, "ore_smelting", "smelting",
+                ["metalcore:" + ident + "_ore"], "metalcore:" + ident + "_ingot",
+                experience=0.7, cookingtime=200))
+        if "raw_chunk" in forms and "ingot" in forms:
+            recipes.append(_recipe(ident, "raw_chunk_smelting", "smelting",
+                ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
+                experience=0.7, cookingtime=200))
+            recipes.append(_recipe(ident, "raw_chunk_blasting", "blasting",
+                ["metalcore:raw_" + ident + "_chunk"], "metalcore:" + ident + "_ingot",
+                experience=0.7, cookingtime=100))
+        if "nugget" in forms:
+            ingot = "metalcore:" + ident + "_ingot"
+            nugget = "metalcore:" + ident + "_nugget"
+            recipes.append(_recipe(ident, "ingot_to_nuggets", "shaped", [ingot], nugget, 9,
+                ["III", "III", "III"], {"I": ingot}))
+            recipes.append(_recipe(ident, "nuggets_to_ingot", "shaped", [nugget], ingot, 1,
+                ["NNN", "NNN", "NNN"], {"N": nugget}))
+        if "storage_block" in forms:
+            ingot = "metalcore:" + ident + "_ingot"
+            block = "metalcore:" + ident + "_block"
+            recipes.append(_recipe(ident, "ingots_to_block", "shaped", [ingot], block, 1,
+                ["III", "III", "III"], {"I": ingot}))
+            recipes.append(_recipe(ident, "block_to_ingots", "shapeless", [block], ingot, 9))
+        if "dust" in forms:
+            recipes.append(_recipe(ident, "dust", "shapeless",
+                ["metalcore:" + ident + "_ingot"], "metalcore:" + ident + "_dust"))
+        if "plate" in forms:
+            ingredients = ["metalcore:" + ident + "_ingot"] * record["plate_input_count"]
+            recipes.append(_recipe(ident, "plate", "press", ingredients,
+                "metalcore:" + ident + "_plate"))
+        if "alloy" in forms:
+            ingredients = []
+            for component in record["composition"]:
+                suffix = "_plate" if component["kind"] == "metal" else "_alloy_plate"
+                ingredient = "metalcore:" + component["id"] + suffix
+                ingredients.extend([ingredient] * (record["component_plate_count"] * component["parts"]))
+            recipes.append(_recipe(ident, "alloy", "press", ingredients,
+                "metalcore:" + ident + "_alloy"))
+        if "alloy_plate" in forms:
+            recipes.append(_recipe(ident, "alloy_plate", "press",
+                ["metalcore:" + ident + "_alloy"], "metalcore:" + ident + "_alloy_plate"))
+    return {"items": items, "blocks": blocks, "recipes": recipes, "worldgen": worldgen,
+            "materials": [local_by_id[key] for key in sorted(local_by_id)]}
