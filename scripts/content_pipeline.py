@@ -30,7 +30,7 @@ RECIPE_FIELDS = {
 }
 ASSET_FIELDS = {
     "id", "target", "role", "source", "resource", "format",
-    "provenance", "license", "version", "scale", "pivot",
+    "provenance", "license", "version", "scale", "pivot", "replace",
 }
 
 
@@ -144,6 +144,12 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
     for collection_name in ("items", "blocks", "recipes", "assets"):
         if not isinstance(payload[collection_name], list):
             _fail(source, f"{collection_name} must be an array")
+
+    known_metal_ids = set(known_metal_ids)
+    known_alloy_ids = set(known_alloy_ids)
+    known_item_ids = set(known_item_ids)
+    known_block_ids = set(known_block_ids)
+    legacy_registry_ids = known_item_ids | known_block_ids
 
     processor_context = {
         "known_metal_ids": known_metal_ids,
@@ -286,6 +292,8 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                         isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0 for value in scale
                     ):
                         _fail(where, "scale must be three positive numbers or null")
+                if type(record["replace"]) is not bool:
+                    _fail(where, "replace must be a boolean")
                 if record["pivot"] is not None:
                     pivot = record["pivot"]
                     if not isinstance(pivot, list) or len(pivot) != 3 or any(
@@ -297,7 +305,6 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
 
     item_ids = {record["registry_id"] for record in collections["items"]}
     block_item_ids = {record["registry_id"] for record in collections["blocks"]}
-    legacy_registry_ids = set(known_item_ids) | set(known_block_ids)
     known_outputs = item_ids | block_item_ids | legacy_registry_ids
     known_inputs = known_outputs
     for recipe in collections["recipes"]:
@@ -312,7 +319,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                 if ingredient.startswith("metalcore:") and ingredient not in known_inputs:
                     _fail(where, f"unknown recipe ingredient {ingredient!r}")
 
-    known_targets = item_ids | block_item_ids
+    known_targets = item_ids | block_item_ids | known_item_ids | known_block_ids
     assets_by_target_role = {}
     worldgen = []
     seen_worldgen_blocks = set()
@@ -348,10 +355,17 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         where = f"{source} asset {asset['id']}"
         if asset["target"] not in known_targets:
             _fail(where, f"unknown asset target {asset['target']!r}")
-        if asset["role"] == "item_model" and asset["target"] not in item_ids:
-            _fail(where, "item_model asset target must be an item")
-        if asset["role"] == "block_model" and asset["target"] not in block_item_ids:
-            _fail(where, "block_model asset target must be a block")
+        if asset["role"] == "item_model" and asset["target"] not in item_ids | known_item_ids:
+            _fail(where, "item_model asset target must be a registered item")
+        if asset["role"] == "block_model" and asset["target"] not in block_item_ids | known_block_ids:
+            _fail(where, "block_model asset target must be a registered block")
+        if asset["role"] in {"item_model", "block_model"}:
+            target_path = asset["target"].split(":", 1)[1]
+            expected_prefix = "item/" if asset["role"] == "item_model" else "block/"
+            if asset["resource"] != "metalcore:" + expected_prefix + target_path:
+                _fail(where, f"{asset['role']} resource must exactly match its target registry path")
+        if asset["target"] in legacy_registry_ids and asset["role"] in {"item_model", "block_model"} and not asset["replace"]:
+            _fail(where, "replacing a legacy model requires replace=true")
         if asset["role"] == "texture":
             resource_path = asset["resource"].split(":", 1)[1]
             if not (resource_path.startswith("item/") or resource_path.startswith("block/")):
