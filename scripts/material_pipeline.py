@@ -229,26 +229,39 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
         resolving.add(ident)
         record = local_by_id[ident]
         if record["kind"] == "alloy":
+            need_names = record["ru"] is None
+            need_color = record["color"] is None
             component_names, component_colors = [], []
-            for component in record["composition"]:
+            ordered_components = sorted(
+                record["composition"],
+                key=lambda component: (component["kind"], component["id"], component["parts"]),
+            )
+            for component in ordered_components:
                 component_id = component["id"]
                 component_kind = component["kind"]
                 if component_id in local_by_id:
-                    resolve_material(component_id)
+                    if need_names or need_color:
+                        resolve_material(component_id)
                     source_record = local_by_id[component_id]
-                    component_names.append((source_record["ru"], source_record["en"]))
-                    component_colors.append((source_record["color"], component["parts"]))
+                    if need_names:
+                        component_names.append((source_record["ru"], source_record["en"]))
+                    if need_color:
+                        component_colors.append((source_record["color"], component["parts"]))
                 else:
-                    name = known_names.get((component_kind, component_id))
-                    color = known_colors.get((component_kind, component_id))
-                    if name is None or color is None:
-                        _fail(ident, f"missing name or color metadata for {component_kind} component {component_id!r}")
-                    component_names.append(name)
-                    component_colors.append((color, component["parts"]))
-            if record["ru"] is None:
+                    if need_names:
+                        name = known_names.get((component_kind, component_id))
+                        if name is None:
+                            _fail(ident, f"missing name metadata for {component_kind} component {component_id!r}")
+                        component_names.append(name)
+                    if need_color:
+                        color = known_colors.get((component_kind, component_id))
+                        if color is None:
+                            _fail(ident, f"missing color metadata for {component_kind} component {component_id!r}")
+                        component_colors.append((color, component["parts"]))
+            if need_names:
                 record["ru"] = "Сплав " + " + ".join(name[0] for name in component_names)
                 record["en"] = " + ".join(name[1] for name in component_names) + " Alloy"
-            if record["color"] is None:
+            if need_color:
                 channels = []
                 total_parts = sum(parts for _, parts in component_colors)
                 for offset in (1, 3, 5):
@@ -343,7 +356,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 "metalcore:" + ident + "_plate"))
         if "alloy" in forms:
             ingredients = []
-            for component in record["composition"]:
+            for component in sorted(record["composition"], key=lambda value: (value["kind"], value["id"], value["parts"])):
                 suffix = "_plate" if component["kind"] == "metal" else "_alloy_plate"
                 ingredient = "metalcore:" + component["id"] + suffix
                 ingredients.extend([ingredient] * (record["component_plate_count"] * component["parts"]))
