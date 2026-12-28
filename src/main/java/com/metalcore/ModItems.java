@@ -1,6 +1,7 @@
 package com.metalcore;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -11,7 +12,9 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -19,11 +22,12 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
  public static final DeferredRegister<Item> ITEMS=DeferredRegister.create(ForgeRegistries.ITEMS,MetalCore.MOD_ID);
  private static final Map<String,RegistryObject<Item>> BY_ID=new LinkedHashMap<>();
+ private static final Set<String> VANILLA_BASE_METALS=Set.of("iron", "copper", "gold");
  static {
   register("bolt",()->new BoltItem(new Item.Properties()));
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
-   boolean vanillaBase = java.util.Set.of("iron", "copper", "gold").contains(m);
+   boolean vanillaBase = VANILLA_BASE_METALS.contains(m);
    if (!vanillaBase) { register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); }
    register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);
@@ -41,6 +45,14 @@ public final class ModItems {
   for(String m:GeneratedCatalog.MINERAL_DUSTS) register(m+"_dust");
   for(String m:GeneratedCatalog.CRYSTALS) register(m+"_crystal");
   for(String m:GeneratedCatalog.ALLOYS){ register(m+"_alloy"); register(m+"_alloy_plate"); }
+ }
+ static Ingredient repairIngredient(String metal){
+  return switch(metal){
+   case "iron" -> Ingredient.of(Items.IRON_INGOT);
+   case "copper" -> Ingredient.of(Items.COPPER_INGOT);
+   case "gold" -> Ingredient.of(Items.GOLD_INGOT);
+   default -> Ingredient.of(get(metal + "_ingot").get());
+  };
  }
  private static RegistryObject<Item> register(String id){
   return register(id,()->new Item(new Item.Properties()));

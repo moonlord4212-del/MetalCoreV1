@@ -1313,16 +1313,32 @@ def validate(data):
                 raise ValueError("ore world/host tag mismatch: "+ore["id"])
     compositions=set()
     for alloy in data["alloys"]:
-        comp=alloy.get("composition",[])
-        if alloy.get("tier")==1:
-            if len(comp)!=2 or any(x.get("metal") not in metal_ids or x.get("parts",0)<1 for x in comp):
+        tier=alloy.get("tier")
+        comp=alloy.get("composition")
+        if not isinstance(comp,list) or len(comp)!=2:
+            raise ValueError("invalid composition: "+alloy["id"])
+        component_key="metal" if tier==1 else "alloy" if tier==2 else None
+        if component_key is None:
+            raise ValueError("unknown alloy tier: "+alloy["id"])
+        expected_fields={component_key,"parts"}
+        for component in comp:
+            if not isinstance(component,dict) or set(component)!=expected_fields:
+                raise ValueError("invalid composition component: "+alloy["id"])
+            parts=component["parts"]
+            if not isinstance(parts,int) or isinstance(parts,bool) or parts<=0:
+                raise ValueError("composition parts must be a positive integer: "+alloy["id"])
+        component_ids=[component[component_key] for component in comp]
+        if tier==1:
+            if any(not isinstance(component_id,str) or component_id not in metal_ids for component_id in component_ids):
                 raise ValueError("invalid first-stage composition: "+alloy["id"])
-        elif alloy.get("tier")==2:
-            if len(comp)!=2 or any(x.get("alloy") not in tier1 or x.get("parts",0)<1 for x in comp):
+            if component_ids[0]==component_ids[1]:
+                raise ValueError("tier-1 alloy requires two different metals: "+alloy["id"])
+        elif tier==2:
+            if any(not isinstance(component_id,str) or component_id not in tier1 for component_id in component_ids):
                 raise ValueError("invalid second-stage composition: "+alloy["id"])
-            if comp[0]["alloy"]==comp[1]["alloy"]: raise ValueError("second stage requires two different alloys")
-        else: raise ValueError("unknown alloy tier: "+alloy["id"])
-        key=(alloy["tier"],tuple(sorted((x.get("metal") or x.get("alloy"),x["parts"]) for x in comp)))
+            if component_ids[0]==component_ids[1]:
+                raise ValueError("second stage requires two different alloys")
+        key=(tier,tuple(sorted((component[component_key],component["parts"]) for component in comp)))
         if key in compositions: raise ValueError("duplicate alloy composition: "+alloy["id"])
         compositions.add(key)
 

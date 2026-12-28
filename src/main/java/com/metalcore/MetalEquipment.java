@@ -37,7 +37,7 @@ public final class MetalEquipment {
             @Override public int getEnchantmentValue() { return stats.enchantability(); }
             @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_IRON; }
             @Override public Ingredient getRepairIngredient() {
-                return Ingredient.of(ModItems.get(metal + "_ingot").get());
+                return ModItems.repairIngredient(metal);
             }
             @Override public String getName() { return "metalcore:" + metal; }
             @Override public float getToughness() { return stats.toughness(); }
@@ -54,7 +54,7 @@ public final class MetalEquipment {
             @Override public int getLevel() { return stats.harvestLevel(); }
             @Override public int getEnchantmentValue() { return stats.enchantability(); }
             @Override public Ingredient getRepairIngredient() {
-                return Ingredient.of(ModItems.get(metal + "_ingot").get());
+                return ModItems.repairIngredient(metal);
             }
         };
     }
