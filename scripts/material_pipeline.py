@@ -344,7 +344,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             blocks.append(_block(ident, "ore", "Руда: " + ru, en + " Ore", "ores",
                                  ore["hardness"], ore["resistance"], "stone", ore["tool_tier"]))
             worldgen.append({
-                "id": ident, "block_id": ident + "_ore", "drop_id": "raw_" + ident + "_chunk",
+                "id": ident, "block_id": "metalcore:" + ident + "_ore", "drop_id": "metalcore:raw_" + ident + "_chunk",
                 **ore,
             })
         if "storage_block" in forms:
