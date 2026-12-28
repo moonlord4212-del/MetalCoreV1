@@ -912,6 +912,10 @@ def make_catalog():
             "equipment": equipment,
         })
         metals.append(metal)
+    used_profiles = {metal["equipment_profile"] for metal in metals}
+    unused_profiles = sorted(set(equipment_profiles) - used_profiles)
+    if unused_profiles:
+        raise ValueError("unused metal equipment profiles: " + ", ".join(unused_profiles))
     mineral_src=load_mineral_catalogue()
     minerals=[]
     for entry in mineral_src:
