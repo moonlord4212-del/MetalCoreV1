@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import zipfile
 from io import BytesIO
@@ -11,6 +12,93 @@ from PIL import Image
 
 EXPECTED_PRESSED_ARCHIVE_SHA256 = "acbb7225c88117b74d8d087fbca259124f9bfc240b85ab7cc4efbbeab86cb666"
 EXPECTED_ALLOY_ARCHIVE_SHA256 = "39e6b62b47172d609e2f9b75c7a9fec78c0c742e40b13cc229e4091bbdaca454"
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+ALLOY_TEXTURE_SOURCES_FILE = (
+    REPOSITORY_ROOT
+    / "src/main/resources/data/metalcore/catalog/alloy_texture_sources.json"
+)
+
+
+def load_alloy_texture_source_map(
+    path: Path | None,
+    alloys: list[dict],
+) -> dict[str, str]:
+    """Load a strict source-filename to stable-alloy-ID mapping."""
+    source_path = Path(path) if path is not None else ALLOY_TEXTURE_SOURCES_FILE
+    try:
+        payload = json.loads(source_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            f"cannot read alloy texture source catalogue {source_path}: {exc}"
+        ) from exc
+
+    root_fields = {"schema_version", "catalogue", "archive_sha256", "entries"}
+    if not isinstance(payload, dict) or set(payload) != root_fields:
+        raise ValueError(
+            f"invalid alloy texture source catalogue {source_path}: "
+            "root fields must be schema_version, catalogue, archive_sha256 and entries"
+        )
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(
+            f"invalid alloy texture source catalogue {source_path}: schema_version must be integer 1"
+        )
+    if payload["catalogue"] != "alloy_texture_sources":
+        raise ValueError(
+            f"invalid alloy texture source catalogue {source_path}: wrong catalogue name"
+        )
+    if payload["archive_sha256"] != EXPECTED_ALLOY_ARCHIVE_SHA256:
+        raise ValueError(
+            f"alloy texture source catalogue archive SHA-256 mismatch: "
+            f"expected {EXPECTED_ALLOY_ARCHIVE_SHA256}, got {payload['archive_sha256']!r}"
+        )
+
+    if not isinstance(alloys, list) or len(alloys) != 250:
+        raise ValueError("alloy texture source map requires exactly 250 registered alloys")
+    alloy_ids = [alloy.get("id") if isinstance(alloy, dict) else None for alloy in alloys]
+    if any(not isinstance(ident, str) or not ident for ident in alloy_ids):
+        raise ValueError("alloy catalogue contains a missing or invalid registry ID")
+    if len(set(alloy_ids)) != 250:
+        raise ValueError("alloy catalogue contains duplicate registry IDs")
+
+    entries = payload["entries"]
+    if not isinstance(entries, list) or len(entries) != 250:
+        raise ValueError("alloy texture source catalogue must contain exactly 250 entries")
+
+    expected_sources = [f"alloy_{index:03d}.png" for index in range(1, 251)]
+    mapping: dict[str, str] = {}
+    mapped_ids: set[str] = set()
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict) or set(entry) != {"source", "alloy_id"}:
+            raise ValueError(
+                f"invalid alloy texture source entry at index {index}: "
+                "expected exactly source and alloy_id"
+            )
+        source = entry["source"]
+        alloy_id = entry["alloy_id"]
+        if source != expected_sources[index]:
+            raise ValueError(
+                f"invalid alloy texture source at index {index}: "
+                f"expected {expected_sources[index]!r}, got {source!r}"
+            )
+        if not isinstance(alloy_id, str) or alloy_id not in set(alloy_ids):
+            raise ValueError(
+                f"alloy texture source {source} references unknown alloy ID {alloy_id!r}"
+            )
+        if alloy_id in mapped_ids:
+            raise ValueError(f"duplicate alloy texture registry ID: {alloy_id}")
+        mapping[source] = alloy_id
+        mapped_ids.add(alloy_id)
+
+    if mapped_ids != set(alloy_ids):
+        missing = sorted(set(alloy_ids) - mapped_ids)
+        extra = sorted(mapped_ids - set(alloy_ids))
+        raise ValueError(
+            f"alloy texture source map does not cover the current catalogue: "
+            f"missing={missing}, extra={extra}"
+        )
+    return mapping
+
 
 
 def _sha256(data: bytes) -> str:
