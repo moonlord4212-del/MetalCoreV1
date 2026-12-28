@@ -209,8 +209,9 @@ def load_metal_catalogue(path=None):
         if entry["plate_ingot_cost"] not in (3, 6, 9):
             raise ValueError(f"invalid metals catalogue {path}: entry {ident} plate_ingot_cost must be 3, 6 or 9")
         tags = entry["alloy_tags"]
-        if (not isinstance(tags, list) or len(tags) != len(set(tags))
-                or any(not isinstance(tag, str) or tag not in ALLOY_PROPERTY_TAGS for tag in tags)):
+        if (not isinstance(tags, list)
+                or any(not isinstance(tag, str) or tag not in ALLOY_PROPERTY_TAGS for tag in tags)
+                or len(tags) != len(set(tags))):
             raise ValueError(f"invalid metals catalogue {path}: entry {ident} has invalid alloy_tags")
         if entry["vanilla_base"] and entry["ore_enabled"]:
             raise ValueError(f"invalid metals catalogue {path}: vanilla base metal {ident} cannot generate a duplicate ore chain")
@@ -244,8 +245,9 @@ def load_alloy_compatibility_catalogue(path=None):
         if rule["left"] not in ALLOY_PROPERTY_TAGS or rule["right"] not in ALLOY_PROPERTY_TAGS:
             raise ValueError(f"unknown property tag in alloy compatibility rule {ident}")
         result_tags = rule["result_tags"]
-        if (not isinstance(result_tags, list) or not result_tags or len(result_tags) != len(set(result_tags))
-                or any(not isinstance(tag, str) or tag not in ALLOY_PROPERTY_TAGS for tag in result_tags)):
+        if (not isinstance(result_tags, list) or not result_tags
+                or any(not isinstance(tag, str) or tag not in ALLOY_PROPERTY_TAGS for tag in result_tags)
+                or len(result_tags) != len(set(result_tags))):
             raise ValueError(f"invalid result_tags in alloy compatibility rule {ident}")
         if type(rule["max_candidates"]) is not int or not 1 <= rule["max_candidates"] <= 100:
             raise ValueError(f"max_candidates for {ident} must be an integer from 1 to 100")
