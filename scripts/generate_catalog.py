@@ -1078,5 +1078,5 @@ def main():
         ROOT/"assets/texture_packs/ARCON_SPLAVY_250.zip",
         OUT, data["metals"], data["alloys"],
     )
-    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report,"texture_overlays":texture_overlay_report},ensure_ascii=False))
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":sum(m["ore_enabled"] for m in data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report,"texture_overlays":texture_overlay_report},ensure_ascii=False))
 if __name__=="__main__": main()
