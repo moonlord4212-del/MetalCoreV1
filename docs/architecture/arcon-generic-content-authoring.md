@@ -135,7 +135,8 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "license": null,
       "version": null,
       "scale": null,
-      "pivot": null
+      "pivot": null,
+      "replace": false
     },
     {
       "id": "test_block_texture",
@@ -148,7 +149,8 @@ It does not invent a new runtime mechanic from a model file. Complex behavior re
       "license": null,
       "version": null,
       "scale": null,
-      "pivot": null
+      "pivot": null,
+      "replace": false
     }
   ]
 }
@@ -179,6 +181,7 @@ The seven-thousand-alloy stress test exercises the same high-level material proc
 - Any declared Arcon texture resource must have a matching `texture` asset. Imported JSON models are checked for missing Arcon texture references after all assets are copied.
 - Current import formats are PNG textures and Minecraft JSON models. A native Blockbench `.bbmodel` is a source project, not a Minecraft runtime model; it must be exported/converted to Minecraft JSON before it can be registered. Keep the original source separately when supplied.
 - Asset `source` is a repository-relative path, must remain inside the repository, and must have the extension matching `format`. The agent, not the user, chooses and maintains the path.
+- Asset `replace` is required. Keep it `false` by default. Set it to `true` only when intentionally replacing an existing Arcon model or texture (for example, importing a supplied model for an existing machine). Generated fallback textures for newly authored material forms may be overridden without this flag; unrelated existing resources may not.
 
 ## Recipes
 
