@@ -655,6 +655,11 @@ def gen_generic_content_resources(data):
         ru["block.metalcore."+path]=entry["ru"]
         if entry["model"]["kind"]=="cube_all":
             block_model(path)
+        else:
+            write_json(OUT/f"assets/metalcore/blockstates/{path}.json",{
+                "variants":{"":{"model":f"metalcore:block/{path}"}}})
+            write_json(OUT/f"assets/metalcore/models/item/{path}.json",{
+                "parent":f"metalcore:block/{path}"})
         loot(path,path)
     for recipe in content["recipes"]:
         recipe_path=recipe["registry_id"].split(":",1)[1]
@@ -984,7 +989,7 @@ def validate(data):
 def main():
     data=make_catalog(); validate(data)
     if OUT.exists(): shutil.rmtree(OUT)
-    gen_resources(data); make_textures(data); gen_generic_content_resources(data)
+    gen_resources(data); make_textures(data)
     texture_report=apply_claude_texture_packs(
         RESOURCE_ARCHIVE_PATH, TOOL_ARCHIVE_PATH, OUT,
         {m["id"] for m in data["metals"]},
@@ -1008,5 +1013,6 @@ def main():
         ROOT/"assets/texture_packs/ARCON_SPLAVY_250.zip",
         OUT, data["metals"], data["alloys"],
     )
+    gen_generic_content_resources(data)
     print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":sum(m["ore_enabled"] for m in data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report,"texture_overlays":texture_overlay_report},ensure_ascii=False))
 if __name__=="__main__": main()
