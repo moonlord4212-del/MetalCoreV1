@@ -105,7 +105,7 @@ class ArconPressTests(unittest.TestCase):
 
     def test_press_does_not_consume_energy_while_idle_or_when_output_is_blocked(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
-        tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
+        tick = entity[entity.index("public static void serverTick"):entity.index("private void refreshRecipeCache")]
         self.assertIn("press.pullRearEnergy();", tick)
         self.assertIn("if (recipe == null)", tick)
         self.assertIn("if (!press.canAcceptOutput(result))", tick)
@@ -284,7 +284,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
         self.assertIn("ingredient.test(stack)", recipe)
         self.assertIn("if (!compatible) return null;", recipe)
-        self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
+        self.assertIn("cachedRecipe.getConsumptionPlan(inputs)", entity)
         self.assertIn("consumeItems(consumptionPlan)", entity)
         self.assertIn("extractItem(i, amount, false)", entity)
         self.assertNotIn("consumeOnePerOccupiedSlot", entity)
@@ -402,6 +402,54 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("press.pullRearEnergy()", press)
         self.assertIn("EnergyNetworkManager.extractEnergyForConsumer(level, cablePos, this, maxInput)", press)
         self.assertNotIn("receiveEnergy(", press)
+
+
+    def test_press_recipe_lookup_is_cached_until_input_inventory_changes(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
+        tick = entity[entity.index("public static void serverTick"):entity.index("private void refreshRecipeCache(Level level)")]
+        self.assertIn("invalidateRecipeCache()", handler)
+        self.assertIn("private void invalidateRecipeCache()", entity)
+        self.assertIn("private void refreshRecipeCache(Level level)", entity)
+        self.assertIn("press.refreshRecipeCache(level);", tick)
+        self.assertIn("press.cachedConsumptionPlan", tick)
+        self.assertIn("press.cachedResult", tick)
+        self.assertNotIn("createInputContainer()", tick)
+        self.assertNotIn("getRecipesFor(RecipeType.CRAFTING", tick)
+
+    def test_press_recipe_cache_rechecks_when_recipe_manager_is_replaced_after_reload(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("RecipeManager cachedRecipeManager", entity)
+        self.assertIn("cachedRecipeManager != recipeManager", entity)
+        self.assertIn("cachedRecipeManager = recipeManager", entity)
+        self.assertIn("level.getRecipeManager()", entity)
+
+    def test_press_recipe_cache_keeps_original_recipe_filtering_and_selection_order(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        refresh = entity[
+            entity.index("private void refreshRecipeCache(Level level)"):
+            entity.index("private void invalidateRecipeCache()")
+        ]
+        self.assertIn("getRecipesFor(RecipeType.CRAFTING, inputs, level)", refresh)
+        self.assertIn(".filter(PressRecipe.class::isInstance)", refresh)
+        self.assertIn(".map(PressRecipe.class::cast)", refresh)
+        self.assertIn(".findFirst().orElse(null)", refresh)
+
+    def test_press_recipe_cache_is_runtime_only_and_not_written_to_world_saves(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        save = entity[entity.index("protected void saveAdditional"):entity.index("@Override public void load")]
+        load = entity[entity.index("@Override public void load"):]
+        for cache_name in ("cachedRecipeManager", "cachedRecipe", "cachedConsumptionPlan", "cachedResult"):
+            with self.subTest(cache_name=cache_name):
+                self.assertNotIn(cache_name, save)
+                self.assertNotIn(cache_name, load)
+        self.assertIn("invalidateRecipeCache();", load)
+
+    def test_press_output_slot_changes_do_not_invalidate_input_recipe_cache(self):
+        entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        handler = entity.split("private final ItemStackHandler inventory", 1)[1].split("};", 1)[0]
+        self.assertIn("if (slot < INPUT_SLOTS) invalidateRecipeCache();", handler)
+        self.assertIn("if (slot == OUTPUT_SLOT) return false;", handler)
 
 
 if __name__ == "__main__":
