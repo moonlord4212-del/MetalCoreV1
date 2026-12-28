@@ -1145,6 +1145,8 @@ def validate_minecraft_model(model, source_name):
             if not isinstance(predicate,dict) or not isinstance(model_reference,str) or not model_reference.strip():
                 raise ValueError("imported model override requires a predicate object and model resource: "+where)
             for predicate_id,predicate_value in predicate.items():
+                if not isinstance(predicate_id,str) or not predicate_id.strip():
+                    raise ValueError("imported model override predicate keys must be resource IDs: "+where)
                 predicate_resource=predicate_id if ":" in predicate_id else "minecraft:"+predicate_id
                 content_pipeline._resource_id(predicate_resource,where+" predicate")
                 if isinstance(predicate_value,bool) or not isinstance(predicate_value,(int,float)) or not math.isfinite(predicate_value):
