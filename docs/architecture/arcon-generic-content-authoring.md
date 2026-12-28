@@ -164,6 +164,8 @@ A metal record has `kind: "metal"` and `composition: null`. An alloy record has 
 
 The material processor creates the forms, RU/EN names, model descriptors, pixel textures, smelting/blasting recipes, nugget/block conversions, press recipes, ore loot tables and optional world generation. Ore records include world, attempts, rarity, tool tier, hardness and resistance. The processor's generated descriptors then pass through the same shared ID/reference validator and Forge registration pipeline as hand-authored items and blocks.
 
+Specialized processors register under a unique stable name and return the same typed output contract: items, blocks, recipes, assets, materials and worldgen. The core runs them in deterministic name order, merges their outputs and validates the merged result once. A future weapon, vehicle, NPC or machine processor therefore supplies domain-specific expansion only; it does not create its own registration, ID, recipe-reference or resource-generation pipeline.
+
 The seven-thousand-alloy stress test exercises the same high-level material processor. It is a build-time data expansion test; it does not attempt to load 7,000 new objects into a running Minecraft registry during the test.
 
 ## Models and textures
