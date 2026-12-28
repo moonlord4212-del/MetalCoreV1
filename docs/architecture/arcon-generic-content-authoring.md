@@ -186,8 +186,9 @@ The seven-thousand-alloy stress test exercises the same high-level material proc
 ## Recipes
 
 - `shaped`: `pattern` and `key` describe the grid. `ingredients` lists the unique dependency IDs for validation. Output and ingredient references must resolve.
-- `shapeless`: `pattern` and `key` are null; `ingredients` contains the inputs.
-- `press`: `pattern` and `key` are null; `ingredients` contains the inputs and the generated recipe uses the Arcon press recipe type. The current Forge serializer accepts at most nine ingredient entries per press recipe; material expansion checks this before allocating the ingredient list and fails with a clear message if the selected component ratio and plate multiplier exceed it.
+- `shapeless`: `pattern` and `key` are null; `ingredients` contains 1–9 inputs.
+- `press`: `pattern` and `key` are null; `ingredients` contains 1–9 inputs and the generated recipe uses the Arcon press recipe type. Material expansion checks this before allocating the ingredient list and fails with a clear message if the selected component ratio and plate multiplier exceed it.
+- Recipe output count is 1–64. Smelting and blasting recipes currently produce exactly one item, matching the Forge 1.20.1 recipe format used by Arcon.
 - Recipe IDs and output/ingredient IDs are explicit. The processor does not infer a recipe from item names or textures.
 
 ## Build behavior
