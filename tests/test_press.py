@@ -105,7 +105,7 @@ class ArconPressTests(unittest.TestCase):
 
     def test_press_does_not_consume_energy_while_idle_or_when_output_is_blocked(self):
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
-        tick = entity[entity.index("public static void serverTick"):entity.index("private void setLit")]
+        tick = entity[entity.index("public static void serverTick"):entity.index("private void refreshRecipeCache")]
         self.assertIn("press.pullRearEnergy();", tick)
         self.assertIn("if (recipe == null)", tick)
         self.assertIn("if (!press.canAcceptOutput(result))", tick)
@@ -284,7 +284,7 @@ class ArconPressTests(unittest.TestCase):
         self.assertIn("getConsumptionPlan(CraftingContainer container)", recipe)
         self.assertIn("ingredient.test(stack)", recipe)
         self.assertIn("if (!compatible) return null;", recipe)
-        self.assertIn("recipe.getConsumptionPlan(inputs)", entity)
+        self.assertIn("cachedRecipe.getConsumptionPlan(inputs)", entity)
         self.assertIn("consumeItems(consumptionPlan)", entity)
         self.assertIn("extractItem(i, amount, false)", entity)
         self.assertNotIn("consumeOnePerOccupiedSlot", entity)
