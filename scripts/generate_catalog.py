@@ -935,8 +935,11 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                     if declared_axis is not None and declared_axis!=axis:
                         raise ValueError("Blockbench "+where+" rotation_axis does not match its rotation vector")
                     angle=angles[("x","y","z").index(axis)]
-                    if not any(math.isclose(angle,allowed,rel_tol=0.0,abs_tol=1e-6) for allowed in (-45,-22.5,0,22.5,45)):
+                    allowed_angles=(-45,-22.5,0,22.5,45)
+                    matching_angle=next((allowed for allowed in allowed_angles if math.isclose(angle,allowed,rel_tol=0.0,abs_tol=1e-6)),None)
+                    if matching_angle is None:
                         raise ValueError("Blockbench "+where+" element rotation must be -45, -22.5, 0, 22.5 or 45 degrees for Minecraft 1.20.1")
+                    angle=matching_angle
                     if not all(math.isclose(scale[0],value,rel_tol=0.0,abs_tol=1e-9) for value in scale[1:]):
                         raise ValueError("Blockbench "+where+" rotated elements require uniform asset scale")
                     origin_value=element.get("origin")
@@ -958,8 +961,11 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                 angle=rotation.get("angle")
                 if isinstance(angle,bool) or not isinstance(angle,(int,float)) or not math.isfinite(angle):
                     raise ValueError("Blockbench "+where+" rotation angle must be finite")
-                if not any(math.isclose(angle,allowed,rel_tol=0.0,abs_tol=1e-6) for allowed in (-45,-22.5,0,22.5,45)):
+                allowed_angles=(-45,-22.5,0,22.5,45)
+                matching_angle=next((allowed for allowed in allowed_angles if math.isclose(angle,allowed,rel_tol=0.0,abs_tol=1e-6)),None)
+                if matching_angle is None:
                     raise ValueError("Blockbench "+where+" element rotation must be -45, -22.5, 0, 22.5 or 45 degrees for Minecraft 1.20.1")
+                angle=matching_angle
                 if not all(math.isclose(scale[0],value,rel_tol=0.0,abs_tol=1e-9) for value in scale[1:]):
                     raise ValueError("Blockbench "+where+" rotated elements require uniform asset scale")
                 converted["rotation"]={
