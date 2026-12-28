@@ -214,6 +214,14 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "custom model requires one item_model asset"):
             content_pipeline.compile_content_catalogue(payload)
 
+    def test_press_recipe_rejects_more_than_nine_serialized_ingredient_entries(self):
+        payload = document()
+        recipe = payload["recipes"][0]
+        recipe["type"] = "press"
+        recipe["ingredients"] = ["minecraft:iron_ingot"] * 10
+        with self.assertRaisesRegex(ValueError, "at most 9 ingredient entries"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_rejects_duplicate_recipe_registry_ids(self):
         payload = document()
         duplicate = dict(payload["recipes"][0])
