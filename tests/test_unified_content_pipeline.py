@@ -214,8 +214,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "metalcore:testium_raw_chunk_blasting", "metalcore:testium_plate",
             "metalcore:testium_ingots_to_block",
         }.issubset(recipe_ids))
-        self.assertEqual(result["worldgen"][0]["block_id"], "testium_ore")
-        self.assertEqual(result["worldgen"][0]["drop_id"], "raw_testium_chunk")
+        self.assertEqual(result["worldgen"][0]["block_id"], "metalcore:testium_ore")
+        self.assertEqual(result["worldgen"][0]["drop_id"], "metalcore:raw_testium_chunk")
 
     def test_material_forms_can_be_added_without_generating_recipes(self):
         payload = document()
