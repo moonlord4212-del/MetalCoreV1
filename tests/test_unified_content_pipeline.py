@@ -276,6 +276,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "en": None,
             "color": None,
             "forms": ["alloy", "alloy_plate"],
+            "recipes": ["alloy", "alloy_plate"],
             "composition": [
                 {"kind": "metal", "id": "tin", "parts": 2},
                 {"kind": "metal", "id": "zinc", "parts": 1},
