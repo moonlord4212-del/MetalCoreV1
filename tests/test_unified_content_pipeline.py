@@ -150,6 +150,89 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid path segment"):
             content_pipeline.compile_content_catalogue(payload)
 
+    def test_material_profile_expands_full_metal_chain_and_worldgen(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": "testium",
+            "kind": "metal",
+            "ru": "Тестиум",
+            "en": "Testium",
+            "color": "#91A7B8",
+            "forms": ["ore", "raw_chunk", "ingot", "nugget", "storage_block", "dust", "plate"],
+            "composition": None,
+            "ore": {
+                "world": "overworld",
+                "attempts": 6,
+                "rarity": 2,
+                "tool_tier": "stone",
+                "hardness": 3.0,
+                "resistance": 3.0,
+            },
+            "plate_input_count": 6,
+            "component_plate_count": 3,
+        }]
+        result = content_pipeline.compile_content_catalogue(
+            payload, world_definitions={"overworld": {}}
+        )
+        item_ids = {entry["registry_id"] for entry in result["items"]}
+        block_ids = {entry["registry_id"] for entry in result["blocks"]}
+        recipe_ids = {entry["registry_id"] for entry in result["recipes"]}
+        self.assertTrue({
+            "metalcore:raw_testium_chunk", "metalcore:testium_ingot",
+            "metalcore:testium_nugget", "metalcore:testium_dust",
+            "metalcore:testium_plate",
+        }.issubset(item_ids))
+        self.assertTrue({"metalcore:testium_ore", "metalcore:testium_block"}.issubset(block_ids))
+        self.assertTrue({
+            "metalcore:testium_ore_smelting", "metalcore:testium_raw_chunk_smelting",
+            "metalcore:testium_raw_chunk_blasting", "metalcore:testium_plate",
+            "metalcore:testium_ingots_to_block",
+        }.issubset(recipe_ids))
+        self.assertEqual(result["worldgen"][0]["block_id"], "testium_ore")
+        self.assertEqual(result["worldgen"][0]["drop_id"], "raw_testium_chunk")
+
+    def test_alloy_profile_expands_component_press_recipe(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": "test_alloy",
+            "kind": "alloy",
+            "ru": "Тестовый сплав",
+            "en": "Test Alloy",
+            "color": "#A0B0C0",
+            "forms": ["alloy", "alloy_plate"],
+            "composition": [
+                {"kind": "metal", "id": "tin", "parts": 2},
+                {"kind": "metal", "id": "zinc", "parts": 1},
+            ],
+            "ore": None,
+            "plate_input_count": 6,
+            "component_plate_count": 3,
+        }]
+        result = content_pipeline.compile_content_catalogue(
+            payload, known_metal_ids={"tin", "zinc"}
+        )
+        alloy_recipe = next(recipe for recipe in result["recipes"] if recipe["id"] == "test_alloy_alloy")
+        plate_recipe = next(recipe for recipe in result["recipes"] if recipe["id"] == "test_alloy_alloy_plate")
+        self.assertEqual(len(alloy_recipe["ingredients"]), 9)
+        self.assertEqual(alloy_recipe["ingredients"].count("metalcore:tin_plate"), 6)
+        self.assertEqual(alloy_recipe["ingredients"].count("metalcore:zinc_plate"), 3)
+        self.assertEqual(plate_recipe["ingredients"], ["metalcore:test_alloy_alloy"])
+
+    def test_rejects_cyclic_alloy_dependencies(self):
+        payload = document()
+        base = {
+            "kind": "alloy", "ru": "Сплав", "en": "Alloy", "color": "#A0B0C0",
+            "forms": ["alloy", "alloy_plate"], "ore": None,
+            "plate_input_count": 6, "component_plate_count": 3,
+        }
+        first = dict(base, id="alloy_a", composition=[{"kind": "alloy", "id": "alloy_b", "parts": 1},
+                                                        {"kind": "metal", "id": "tin", "parts": 1}])
+        second = dict(base, id="alloy_b", composition=[{"kind": "alloy", "id": "alloy_a", "parts": 1},
+                                                         {"kind": "metal", "id": "zinc", "parts": 1}])
+        payload["materials"] = [first, second]
+        with self.assertRaisesRegex(ValueError, "cyclic alloy composition"):
+            content_pipeline.compile_content_catalogue(payload, known_metal_ids={"tin", "zinc"})
+
     def test_processes_large_synthetic_catalogue_deterministically(self):
         payload = document()
         payload["recipes"] = []
