@@ -1016,14 +1016,29 @@ def validate_minecraft_model(model, source_name):
         raise ValueError("imported model ambientocclusion must be boolean: "+source_name)
     if "gui_light" in model and (not isinstance(model["gui_light"],str) or model["gui_light"] not in {"front","side"}):
         raise ValueError("imported model gui_light must be front or side: "+source_name)
-    if "textures" in model:
-        if not isinstance(model["textures"],dict) or any(not isinstance(value,str) or not value.strip() for value in model["textures"].values()):
-            raise ValueError("imported model textures must map names to non-empty strings: "+source_name)
-        for texture_name,texture_value in model["textures"].items():
-            if texture_value.startswith("#"):
-                continue
-            texture_resource=texture_value if ":" in texture_value else "minecraft:"+texture_value
-            content_pipeline._resource_id(texture_resource,source_name+" texture "+texture_name)
+    textures=model.get("textures",{})
+    if not isinstance(textures,dict) or any(
+        not isinstance(name,str) or not name.strip()
+        or not isinstance(value,str) or not value.strip()
+        for name,value in textures.items()
+    ):
+        raise ValueError("imported model textures must map non-empty names to non-empty strings: "+source_name)
+    for texture_name,texture_value in textures.items():
+        if texture_value.startswith("#"):
+            continue
+        texture_resource=texture_value if ":" in texture_value else "minecraft:"+texture_value
+        content_pipeline._resource_id(texture_resource,source_name+" texture "+texture_name)
+    for texture_name in textures:
+        visited=set()
+        current=texture_name
+        while textures[current].startswith("#"):
+            if current in visited:
+                raise ValueError("imported model texture alias cycle at #"+current+": "+source_name)
+            visited.add(current)
+            alias=textures[current][1:]
+            if not alias or alias not in textures:
+                raise ValueError("imported model texture alias #"+current+" references missing texture slot: "+source_name)
+            current=alias
     if "elements" in model:
         if not isinstance(model["elements"],list):
             raise ValueError("imported model elements must be an array: "+source_name)
@@ -1054,6 +1069,12 @@ def validate_minecraft_model(model, source_name):
                 texture=face.get("texture")
                 if not isinstance(texture,str) or not texture.strip():
                     raise ValueError("imported model "+where+" face texture must be non-empty text")
+                if texture.startswith("#"):
+                    if texture[1:] not in textures:
+                        raise ValueError("imported model "+where+" face references missing texture slot "+texture)
+                else:
+                    texture_resource=texture if ":" in texture else "minecraft:"+texture
+                    content_pipeline._resource_id(texture_resource,where+" face texture")
                 uv=face.get("uv")
                 if uv is not None and (
                     not isinstance(uv,list) or len(uv)!=4 or any(
