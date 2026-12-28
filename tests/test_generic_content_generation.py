@@ -490,6 +490,43 @@ class GenericContentGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "references missing texture"):
             generate_catalog.gen_generic_content_resources({"content": content})
 
+    def test_validates_imported_model_element_bounds(self):
+        valid_model = {
+            "elements": [{
+                "from": [-16, 0, 0],
+                "to": [32, 16, 16],
+                "faces": {"north": {"texture": "minecraft:block/stone"}},
+            }],
+        }
+        generate_catalog.validate_minecraft_model(valid_model, "valid_bounds.json")
+
+        invalid_models = [
+            {
+                "elements": [{
+                    "from": [-17, 0, 0],
+                    "to": [16, 16, 16],
+                    "faces": {"north": {"texture": "minecraft:block/stone"}},
+                }],
+            },
+            {
+                "elements": [{
+                    "from": [0, 0, 0],
+                    "to": [33, 16, 16],
+                    "faces": {"north": {"texture": "minecraft:block/stone"}},
+                }],
+            },
+            {
+                "elements": [{
+                    "from": [8, 0, 0],
+                    "to": [4, 16, 16],
+                    "faces": {"north": {"texture": "minecraft:block/stone"}},
+                }],
+            },
+        ]
+        for model in invalid_models:
+            with self.assertRaisesRegex(ValueError, "coordinates"):
+                generate_catalog.validate_minecraft_model(model, "invalid_bounds.json")
+
     def test_rejects_imported_model_with_missing_metalcore_parent(self):
         content = self.content()
         content["items"][0]["model"]["kind"] = "custom"
