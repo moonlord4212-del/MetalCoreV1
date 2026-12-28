@@ -124,8 +124,9 @@ def compile_content_catalogue(payload, *, source="<memory>"):
                     if registry_id in seen_registry:
                         _fail(where, f"duplicate Forge registry identity {registry_id!r}")
                     seen_registry.add(registry_id)
-                _nonempty_string(record["ru"], where, "ru")
-                _nonempty_string(record["en"], where, "en")
+                if kind in ("items", "blocks"):
+                    _nonempty_string(record["ru"], where, "ru")
+                    _nonempty_string(record["en"], where, "en")
 
             if kind == "items":
                 if record["creative_tab"] not in VALID_TABS:
