@@ -1019,6 +1019,12 @@ def validate_minecraft_model(model, source_name):
                     for number in value
                 ):
                     raise ValueError("imported model "+where+" "+field+" must contain three finite numbers")
+            from_values=element["from"]
+            to_values=element["to"]
+            if any(value < -16 or value > 32 for value in from_values+to_values):
+                raise ValueError("imported model "+where+" coordinates must stay within Minecraft 1.20.1 bounds [-16, 32]")
+            if any(start > end for start,end in zip(from_values,to_values)):
+                raise ValueError("imported model "+where+" from coordinates must not exceed to coordinates")
             faces=element.get("faces")
             if not isinstance(faces,dict) or not faces:
                 raise ValueError("imported model "+where+" must contain at least one face")
