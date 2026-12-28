@@ -60,6 +60,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
                 f"assets/metalcore/textures/item/{ident}_{suffix}.png",
                 (16, 16),
                 "metal",
+                ident,
             )
         add(
             f"item/raw_{ident}.png",
@@ -86,6 +87,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
                 f"assets/metalcore/textures/item/{ident}_{kind}.png",
                 (16, 16),
                 "metal",
+                ident,
             )
         for layer in (1, 2):
             add(
@@ -93,6 +95,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
                 f"assets/metalcore/textures/models/armor/{ident}_layer_{layer}.png",
                 (64, 32),
                 "metal",
+                ident,
             )
 
     for ident in sorted(mineral_ids):
