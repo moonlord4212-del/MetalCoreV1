@@ -45,6 +45,12 @@ The generator derives registry entries, localization, recipes, worldgen, models 
 
 The current 250 alloy definitions are intentionally preserved. Their generator still selects the first 90 metals in catalogue order as alloy inputs. Appending a new metal therefore does not silently rewrite existing alloy IDs, compositions or recipes, but it also does not automatically add that metal to alloy combinations. Expanding alloy participation is a separate content decision and must be handled without changing the existing 250 definitions unintentionally.
 
+## Alloy texture source mapping
+
+`alloy_texture_sources.json` is the canonical mapping from the 250 filenames in the pinned alloy texture archive to stable alloy registry IDs. Normal texture generation validates this mapping against the current alloy ID roster and the archive SHA-256; it does not parse localized labels from `spisok.txt`.
+
+The archive's `spisok.txt` remains intact as source provenance, but changing Russian or English display names no longer changes texture destinations. If alloy registry IDs or the source archive intentionally change, update the mapping explicitly and verify all 250 destinations and source PNG bytes.
+
 ## Verification boundary
 
 The automated pipeline covers catalogue validation, full resource generation, Forge compilation, packaged-JAR validation and dedicated-server startup. The end-to-end synthetic-metal test adds a temporary metal record and runs the full generation/overlay path. CI and dedicated-server startup do not replace Minecraft client/world QA.
