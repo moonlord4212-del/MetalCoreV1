@@ -1043,11 +1043,21 @@ def make_catalog():
     for alloy in alloys:
         known_item_ids.add("metalcore:"+alloy["id"]+"_alloy")
         known_item_ids.add("metalcore:"+alloy["id"]+"_alloy_plate")
+    known_material_names={
+        **{("metal",metal["id"]):(metal["ru"],metal["en"]) for metal in metals},
+        **{("alloy",alloy["id"]):(alloy["ru"],alloy["en"]) for alloy in alloys},
+    }
+    known_material_colors={
+        **{("metal",metal["id"]):metal["color"] for metal in metals},
+        **{("alloy",alloy["id"]):alloy["color"] for alloy in alloys},
+    }
     content=content_pipeline.load_content_catalogue(
         known_metal_ids=known_metal_ids,
         known_alloy_ids=known_alloy_ids,
         known_item_ids=known_item_ids,
         known_block_ids=known_block_ids,
+        known_material_names=known_material_names,
+        known_material_colors=known_material_colors,
         world_definitions=WORLD,
     )
     return dict(schema_version=2,metals=metals,mineral_dusts=minerals,crystals=crystals,alloys=alloys,
