@@ -1,4 +1,3 @@
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -14,17 +13,24 @@ def read_java(name):
 
 
 class MetalRepairIngredientContractTests(unittest.TestCase):
-    """Source-contract checks for all metal repair materials; Forge runtime QA is separate."""
+    """Source-contract checks for repair materials and vanilla duplicate exclusions."""
 
-    def test_vanilla_base_metal_set_is_exact_and_shared_with_registration(self):
-        source = read_java("ModItems.java")
-        self.assertRegex(
-            source,
-            r'VANILLA_BASE_METALS\s*=\s*Set\.of\("iron",\s*"copper",\s*"gold"\)',
-        )
-        self.assertIn("boolean vanillaBase = VANILLA_BASE_METALS.contains(m);", source)
-        self.assertIn("if (!vanillaBase)", source)
-        self.assertIn('register(m+"_ingot")', source)
+    def test_vanilla_base_flags_drive_item_and_block_registration(self):
+        metals = generate_catalog.load_metal_catalogue()
+        vanilla = {metal["id"] for metal in metals if metal["vanilla_base"]}
+        self.assertEqual(vanilla, {"iron", "copper", "gold"})
+        for metal in metals:
+            if metal["vanilla_base"]:
+                self.assertTrue(metal["dust"])
+                self.assertFalse(metal["ore_enabled"])
+
+        items = read_java("ModItems.java")
+        blocks = read_java("ModBlocks.java")
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn("GeneratedCatalog.VANILLA_BASE_METALS.contains(m)", items)
+        self.assertIn("GeneratedCatalog.VANILLA_BASE_METALS.contains(metal)", blocks)
+        self.assertIn('vanilla_base_metals=[x["id"] for x in data["metals"] if x["vanilla_base"]]', generator)
+        self.assertNotIn('Set.of("iron", "copper", "gold")', items + blocks)
 
     def test_vanilla_base_metals_resolve_to_vanilla_ingots(self):
         source = read_java("ModItems.java")
@@ -42,11 +48,9 @@ class MetalRepairIngredientContractTests(unittest.TestCase):
         source = read_java("ModItems.java")
         helper = source[source.index("static Ingredient repairIngredient("):]
         self.assertIn('default -> Ingredient.of(get(metal + "_ingot").get())', helper)
-
-        metal_ids = {row[0] for row in generate_catalog.rows(generate_catalog.METAL_ROWS)}
-        self.assertEqual(len(metal_ids), 99)
-        self.assertEqual(metal_ids & {"iron", "copper", "gold"}, {"iron", "copper", "gold"})
-        self.assertEqual(len(metal_ids - {"iron", "copper", "gold"}), 96)
+        metals = generate_catalog.load_metal_catalogue()
+        vanilla = {metal["id"] for metal in metals if metal["vanilla_base"]}
+        self.assertTrue({metal["id"] for metal in metals} - vanilla)
 
     def test_armor_and_tools_share_the_single_repair_material_resolver(self):
         source = read_java("MetalEquipment.java")

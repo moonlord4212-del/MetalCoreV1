@@ -8,7 +8,6 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import generate_catalog
 
-EXPECTED_METAL_IDS = set("actinium aluminum americium antimony arsenic barium berkelium beryllium bismuth bohrium boron cadmium calcium californium cerium cesium chromium cobalt copernicium copper curium darmstadtium dubnium dysprosium einsteinium erbium europium fermium flerovium francium gadolinium gallium germanium gold hafnium hassium holmium indium iridium iron lanthanum lawrencium lead lithium livermorium lutetium magnesium manganese meitnerium mendelevium mercury molybdenum moscovium neodymium neptunium nickel nihonium niobium nobelium osmium palladium platinum plutonium polonium potassium praseodymium promethium protactinium radium rhenium rhodium roentgenium rubidium ruthenium rutherfordium samarium scandium seaborgium selenium silicon silver sodium strontium tantalum technetium tellurium terbium thallium thorium thulium tin titanium tungsten uranium vanadium ytterbium yttrium zinc zirconium".split())
 
 
 class Arcon052CatalogueTests(unittest.TestCase):
@@ -17,25 +16,25 @@ class Arcon052CatalogueTests(unittest.TestCase):
         cls.catalogue = generate_catalog.make_catalog()
         generate_catalog.validate(cls.catalogue)
 
-    def test_exact_primary_roster_sizes_and_ids(self):
-        self.assertEqual(len(self.catalogue["metals"]), 99)
+    def test_primary_catalogues_have_unique_ids_without_a_fixed_metal_roster_size(self):
+        metal_ids = [metal["id"] for metal in self.catalogue["metals"]]
+        self.assertEqual(len(metal_ids), len(set(metal_ids)))
+        self.assertTrue({"iron", "copper", "gold", "tin", "zinc"} <= set(metal_ids))
         self.assertEqual(len(self.catalogue["mineral_dusts"]), 24)
-        self.assertEqual({m["id"] for m in self.catalogue["metals"]}, EXPECTED_METAL_IDS)
         expected_crystals = set("amethyst ruby sapphire topaz emeraldine garnet opal tourmaline zircon quartz_crystal void_crystal energy_crystal xenocrystal luminite heliodor selenite mars_opal red_beryl sulfur_crystal obsidian_crystal ice_crystal iridescent_crystal plasma_crystal deep_core_crystal".split())
         self.assertEqual({x["id"] for x in self.catalogue["crystals"]}, expected_crystals)
         self.assertEqual(len(self.catalogue["crystals"]), 24)
         self.assertFalse(any("_planetary_" in x["id"] for x in self.catalogue["crystals"]))
 
-    def test_russian_metal_item_names_use_explicit_genitive_forms(self):
-        self.assertEqual(set(generate_catalog.METAL_GENITIVE_RU), {m["id"] for m in self.catalogue["metals"]})
-        self.assertEqual(generate_catalog.METAL_GENITIVE_RU["iridium"], "иридия")
-        self.assertEqual(generate_catalog.METAL_GENITIVE_RU["copper"], "меди")
-        self.assertEqual(generate_catalog.METAL_GENITIVE_RU["iron"], "железа")
-        self.assertEqual(set(generate_catalog.METAL_ADJECTIVE_RU), {m["id"] for m in self.catalogue["metals"]})
-        self.assertEqual(generate_catalog.adjective_form_ru("iridium", "helmet"), "иридиевый")
-        self.assertEqual(generate_catalog.adjective_form_ru("copper", "sword"), "медный")
-        self.assertEqual(generate_catalog.adjective_form_ru("copper", "pickaxe"), "медная")
-        self.assertEqual(generate_catalog.adjective_form_ru("silver", "leggings"), "серебряные")
+    def test_russian_metal_item_names_use_explicit_genitive_and_adjective_forms(self):
+        metals = {metal["id"]: metal for metal in self.catalogue["metals"]}
+        self.assertEqual(metals["iridium"]["genitive_ru"], "иридия")
+        self.assertEqual(metals["copper"]["genitive_ru"], "меди")
+        self.assertEqual(metals["iron"]["genitive_ru"], "железа")
+        self.assertEqual(metals["iridium"]["adjective_ru"]["base"], "иридиевый")
+        self.assertEqual(metals["copper"]["adjective_ru"]["base"], "медный")
+        self.assertEqual(metals["copper"]["adjective_ru"]["feminine"], "медная")
+        self.assertEqual(metals["silver"]["adjective_ru"]["plural"], "серебряные")
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
             with patch.object(generate_catalog, "OUT", output):
@@ -58,7 +57,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 with self.subTest(key=key):
                     self.assertEqual(locale[key], value)
 
-    def test_all_metals_have_dust_and_overworld_ore(self):
+    def test_all_metals_have_dust_and_explicit_overworld_assignment(self):
         for metal in self.catalogue["metals"]:
             with self.subTest(metal=metal["id"]):
                 self.assertTrue(metal["dust"])
@@ -112,7 +111,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
                 recipe = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(recipe["type"], "metalcore:press")
                 self.assertEqual(len(recipe["ingredients"]), expected[ident])
-                source_ingot = f"minecraft:{ident}_ingot" if ident in {"iron", "copper", "gold"} else f"metalcore:{ident}_ingot"
+                source_ingot = f"minecraft:{ident}_ingot" if metal["vanilla_base"] else f"metalcore:{ident}_ingot"
                 self.assertTrue(all(x == {"item": source_ingot} for x in recipe["ingredients"]))
                 self.assertEqual(recipe["result"], {"item": f"metalcore:{ident}_plate", "count": 1})
 
@@ -156,7 +155,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
             for group in ("metals", "mineral_dusts", "crystals"):
                 for ore in self.catalogue[group]:
                     ident = ore["id"]
-                    if group == "metals" and ident in generate_catalog.VANILLA_BASE_METALS:
+                    if group == "metals" and not ore["ore_enabled"]:
                         continue
                     base = output / "data/metalcore/worldgen/configured_feature"
                     selector = json.loads((base / f"ore_{ident}.json").read_text(encoding="utf-8"))
@@ -201,7 +200,7 @@ class Arcon052CatalogueTests(unittest.TestCase):
             for metal in self.catalogue["metals"]:
                 ident = metal["id"]
                 recipe_path = output / "data/metalcore/recipes" / f"{ident}_ore_smelting.json"
-                if ident in generate_catalog.VANILLA_BASE_METALS:
+                if not metal["ore_enabled"]:
                     self.assertFalse(recipe_path.exists(), f"Arcon must not duplicate vanilla ore: {ident}")
                     continue
                 self.assertTrue(recipe_path.is_file(), f"missing intact ore smelting recipe: {ident}")

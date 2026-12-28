@@ -1,0 +1,1591 @@
+{
+  "schema_version": 1,
+  "description": "Test-only snapshot of pre-catalogue equipment behavior; not used at runtime.",
+  "source_commit": "806476b4d66c22b9526c0ece8798b9340f486673",
+  "metals": {
+    "tin": {
+      "harvest_level": 1,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "zinc": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "silver": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "aluminum": {
+      "harvest_level": 1,
+      "enchantability": 14,
+      "armor_multiplier": 10,
+      "durability": 160,
+      "mining_speed": 6,
+      "attack_bonus": 0.8,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        5,
+        4,
+        1
+      ]
+    },
+    "nickel": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "cobalt": {
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    "chromium": {
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    "titanium": {
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    "tungsten": {
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    "lead": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "lithium": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "magnesium": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "platinum": {
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    "uranium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "iridium": {
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    "osmium": {
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    "palladium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "vanadium": {
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    "molybdenum": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "bismuth": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "scandium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "yttrium": {
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "zirconium": {
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    "niobium": {
+      "harvest_level": 3,
+      "enchantability": 19,
+      "armor_multiplier": 30,
+      "durability": 900,
+      "mining_speed": 8,
+      "attack_bonus": 2.5,
+      "toughness": 1.5,
+      "knockback": 0.05,
+      "defense": [
+        3,
+        8,
+        5,
+        4
+      ]
+    },
+    "ruthenium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "rhodium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "hafnium": {
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "tantalum": {
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    "rhenium": {
+      "harvest_level": 3,
+      "enchantability": 22,
+      "armor_multiplier": 38,
+      "durability": 1500,
+      "mining_speed": 9,
+      "attack_bonus": 3.5,
+      "toughness": 2.5,
+      "knockback": 0.1,
+      "defense": [
+        3,
+        8,
+        6,
+        4
+      ]
+    },
+    "gallium": {
+      "harvest_level": 1,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "indium": {
+      "harvest_level": 1,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "thallium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "germanium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "antimony": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "tellurium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "selenium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "beryllium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "strontium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "barium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "cesium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "lanthanum": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "cerium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "praseodymium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "neodymium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "promethium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "samarium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "europium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "gadolinium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "terbium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "dysprosium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "holmium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "erbium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "thulium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "ytterbium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "lutetium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "actinium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "thorium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "protactinium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "neptunium": {
+      "harvest_level": 3,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "plutonium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "americium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "curium": {
+      "harvest_level": 3,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "berkelium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "californium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "einsteinium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "fermium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "mendelevium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "nobelium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "lawrencium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "francium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "potassium": {
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "sodium": {
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "calcium": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "radium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "rutherfordium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "dubnium": {
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "seaborgium": {
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "bohrium": {
+      "harvest_level": 3,
+      "enchantability": 12,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "hassium": {
+      "harvest_level": 3,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "iron": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "copper": {
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "gold": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "manganese": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "mercury": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "cadmium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "rubidium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 15,
+      "durability": 410,
+      "mining_speed": 6.55,
+      "attack_bonus": 1.4,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        3,
+        6,
+        5,
+        2
+      ]
+    },
+    "polonium": {
+      "harvest_level": 3,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "arsenic": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "silicon": {
+      "harvest_level": 1,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "boron": {
+      "harvest_level": 1,
+      "enchantability": 10,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.5,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "copernicium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.2,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "darmstadtium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "flerovium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "livermorium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 5.85,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    },
+    "meitnerium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "moscovium": {
+      "harvest_level": 2,
+      "enchantability": 10,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.5,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "nihonium": {
+      "harvest_level": 2,
+      "enchantability": 11,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 5.85,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "roentgenium": {
+      "harvest_level": 2,
+      "enchantability": 13,
+      "armor_multiplier": 13,
+      "durability": 250,
+      "mining_speed": 6.55,
+      "attack_bonus": 1,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        1,
+        6,
+        5,
+        2
+      ]
+    },
+    "technetium": {
+      "harvest_level": 2,
+      "enchantability": 12,
+      "armor_multiplier": 14,
+      "durability": 330,
+      "mining_speed": 6.2,
+      "attack_bonus": 1.2,
+      "toughness": 0,
+      "knockback": 0,
+      "defense": [
+        2,
+        6,
+        5,
+        2
+      ]
+    }
+  }
+}

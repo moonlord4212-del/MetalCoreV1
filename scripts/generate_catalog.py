@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Arcon 0.4.x resource catalogue, registrations, JSON data and 16x16 textures."""
-import json, colorsys, shutil, math
+import json, colorsys, shutil, math, re
 from pathlib import Path
 from catalogue_validation import (
     load_catalogue_document, load_catalogue_entries, validate_catalogue_entry,
@@ -23,110 +23,13 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/generated/resources/catalog"
 JAVA=ROOT/"build/generated/sources/catalog/java/com/metalcore/GeneratedCatalog.java"
 REF=ROOT/"assets/reference"
+METAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/metals.json"
 MINERAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/mineral_dusts.json"
 CRYSTAL_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/crystals.json"
 ENCHANTMENT_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json"
 METAL_EQUIPMENT_CATALOGUE_FILE=ROOT/"src/main/resources/data/metalcore/catalog/metal_equipment.json"
 
-METAL_ROWS="""tin|Олово|Tin|overworld
-zinc|Цинк|Zinc|overworld
-silver|Серебро|Silver|overworld
-aluminum|Алюминий|Aluminum|overworld
-nickel|Никель|Nickel|overworld
-cobalt|Кобальт|Cobalt|overworld
-chromium|Хром|Chromium|overworld
-titanium|Титан|Titanium|overworld
-tungsten|Вольфрам|Tungsten|overworld
-lead|Свинец|Lead|overworld
-lithium|Литий|Lithium|overworld
-magnesium|Магний|Magnesium|overworld
-platinum|Платина|Platinum|overworld
-uranium|Уран|Uranium|overworld
-iridium|Иридий|Iridium|overworld
-osmium|Осмий|Osmium|overworld
-palladium|Палладий|Palladium|overworld
-vanadium|Ванадий|Vanadium|overworld
-molybdenum|Молибден|Molybdenum|overworld
-bismuth|Висмут|Bismuth|overworld
-scandium|Скандий|Scandium|overworld
-yttrium|Иттрий|Yttrium|overworld
-zirconium|Цирконий|Zirconium|overworld
-niobium|Ниобий|Niobium|overworld
-ruthenium|Рутений|Ruthenium|overworld
-rhodium|Родий|Rhodium|overworld
-hafnium|Гафний|Hafnium|overworld
-tantalum|Тантал|Tantalum|overworld
-rhenium|Рений|Rhenium|overworld
-gallium|Галлий|Gallium|overworld
-indium|Индий|Indium|overworld
-thallium|Таллий|Thallium|overworld
-germanium|Германий|Germanium|overworld
-antimony|Сурьма|Antimony|overworld
-tellurium|Теллур|Tellurium|overworld
-selenium|Селен|Selenium|overworld
-beryllium|Бериллий|Beryllium|overworld
-strontium|Стронций|Strontium|overworld
-barium|Барий|Barium|overworld
-cesium|Цезий|Cesium|overworld
-lanthanum|Лантан|Lanthanum|overworld
-cerium|Церий|Cerium|overworld
-praseodymium|Празеодим|Praseodymium|overworld
-neodymium|Неодим|Neodymium|overworld
-promethium|Прометий|Promethium|overworld
-samarium|Самарий|Samarium|overworld
-europium|Европий|Europium|overworld
-gadolinium|Гадолиний|Gadolinium|overworld
-terbium|Тербий|Terbium|overworld
-dysprosium|Диспрозий|Dysprosium|overworld
-holmium|Гольмий|Holmium|overworld
-erbium|Эрбий|Erbium|overworld
-thulium|Тулий|Thulium|overworld
-ytterbium|Иттербий|Ytterbium|overworld
-lutetium|Лютеций|Lutetium|overworld
-actinium|Актиний|Actinium|overworld
-thorium|Торий|Thorium|overworld
-protactinium|Протактиний|Protactinium|overworld
-neptunium|Нептуний|Neptunium|overworld
-plutonium|Плутоний|Plutonium|overworld
-americium|Америций|Americium|overworld
-curium|Кюрий|Curium|overworld
-berkelium|Берклий|Berkelium|overworld
-californium|Калифорний|Californium|overworld
-einsteinium|Эйнштейний|Einsteinium|overworld
-fermium|Фермий|Fermium|overworld
-mendelevium|Менделевий|Mendelevium|overworld
-nobelium|Нобелий|Nobelium|overworld
-lawrencium|Лоуренсий|Lawrencium|overworld
-francium|Франций|Francium|overworld
-potassium|Калий|Potassium|overworld
-sodium|Натрий|Sodium|overworld
-calcium|Кальций|Calcium|overworld
-radium|Радий|Radium|overworld
-rutherfordium|Резерфордий|Rutherfordium|overworld
-dubnium|Дубний|Dubnium|overworld
-seaborgium|Сиборгий|Seaborgium|overworld
-bohrium|Борий|Bohrium|overworld
-hassium|Хассий|Hassium|overworld
-iron|Железо|Iron|overworld
-copper|Медь|Copper|overworld
-gold|Золото|Gold|overworld
-manganese|Марганец|Manganese|overworld
-mercury|Ртуть|Mercury|overworld
-cadmium|Кадмий|Cadmium|overworld
-rubidium|Рубидий|Rubidium|overworld
-polonium|Полоний|Polonium|overworld
-arsenic|Мышьяк|Arsenic|overworld
-silicon|Кремний|Silicon|overworld
-boron|Бор|Boron|overworld
-copernicium|Коперниций|Copernicium|overworld
-darmstadtium|Дармштадий|Darmstadtium|overworld
-flerovium|Флеровий|Flerovium|overworld
-livermorium|Ливерморий|Livermorium|overworld
-meitnerium|Мейтнерий|Meitnerium|overworld
-moscovium|Московий|Moscovium|overworld
-nihonium|Нихоний|Nihonium|overworld
-roentgenium|Рентгений|Roentgenium|overworld
-technetium|Технеций|Technetium|overworld"""
+
 ALLOY_ROWS="""tin_zinc|Оловянно-цинковый сплав|Tin-Zinc Alloy|tin:1,zinc:1
 zinc_nickel|Цинк-никелевый сплав|Zinc-Nickel Alloy|zinc:2,nickel:1
 chromium_nickel_titanium|Хром-никель-титановый сплав|Chromium-Nickel-Titanium Alloy|chromium:2,nickel:1,titanium:1
@@ -168,222 +71,6 @@ WORLD={
  "mars":("metalcore:planet/mars","metalcore:planet/mars_host",-32,96),
  "venus":("metalcore:planet/venus","metalcore:planet/venus_host",-16,112),
  "mercury":("metalcore:planet/mercury","metalcore:planet/mercury_host",-64,48)}
-
-METAL_GENITIVE_RU = {
-    "tin": "олова",
-    "zinc": "цинка",
-    "silver": "серебра",
-    "aluminum": "алюминия",
-    "nickel": "никеля",
-    "cobalt": "кобальта",
-    "chromium": "хрома",
-    "titanium": "титана",
-    "tungsten": "вольфрама",
-    "lead": "свинца",
-    "lithium": "лития",
-    "magnesium": "магния",
-    "platinum": "платины",
-    "uranium": "урана",
-    "iridium": "иридия",
-    "osmium": "осмия",
-    "palladium": "палладия",
-    "vanadium": "ванадия",
-    "molybdenum": "молибдена",
-    "bismuth": "висмута",
-    "scandium": "скандия",
-    "yttrium": "иттрия",
-    "zirconium": "циркония",
-    "niobium": "ниобия",
-    "ruthenium": "рутения",
-    "rhodium": "родия",
-    "hafnium": "гафния",
-    "tantalum": "тантала",
-    "rhenium": "рения",
-    "gallium": "галлия",
-    "indium": "индия",
-    "thallium": "таллия",
-    "germanium": "германия",
-    "antimony": "сурьмы",
-    "tellurium": "теллура",
-    "selenium": "селена",
-    "beryllium": "бериллия",
-    "strontium": "стронция",
-    "barium": "бария",
-    "cesium": "цезия",
-    "lanthanum": "лантана",
-    "cerium": "церия",
-    "praseodymium": "празеодима",
-    "neodymium": "неодима",
-    "promethium": "прометия",
-    "samarium": "самария",
-    "europium": "европия",
-    "gadolinium": "гадолиния",
-    "terbium": "тербия",
-    "dysprosium": "диспрозия",
-    "holmium": "гольмия",
-    "erbium": "эрбия",
-    "thulium": "тулия",
-    "ytterbium": "иттербия",
-    "lutetium": "лютеция",
-    "actinium": "актиния",
-    "thorium": "тория",
-    "protactinium": "протактиния",
-    "neptunium": "нептуния",
-    "plutonium": "плутония",
-    "americium": "америция",
-    "curium": "кюрия",
-    "berkelium": "берклия",
-    "californium": "калифорния",
-    "einsteinium": "эйнштейния",
-    "fermium": "фермия",
-    "mendelevium": "менделевия",
-    "nobelium": "нобелия",
-    "lawrencium": "лоуренсия",
-    "francium": "франция",
-    "potassium": "калия",
-    "sodium": "натрия",
-    "calcium": "кальция",
-    "radium": "радия",
-    "rutherfordium": "резерфордия",
-    "dubnium": "дубния",
-    "seaborgium": "сиборгия",
-    "bohrium": "бория",
-    "hassium": "хассия",
-    "iron": "железа",
-    "copper": "меди",
-    "gold": "золота",
-    "manganese": "марганца",
-    "mercury": "ртути",
-    "cadmium": "кадмия",
-    "rubidium": "рубидия",
-    "polonium": "полония",
-    "arsenic": "мышьяка",
-    "silicon": "кремния",
-    "boron": "бора",
-    "copernicium": "коперниция",
-    "darmstadtium": "дармштадтия",
-    "flerovium": "флеровия",
-    "livermorium": "ливермория",
-    "meitnerium": "мейтнерия",
-    "moscovium": "московия",
-    "nihonium": "нихония",
-    "roentgenium": "рентгения",
-    "technetium": "технеция"
-}
-
-METAL_ADJECTIVE_RU = {
-    "tin": "оловянный",
-    "zinc": "цинковый",
-    "silver": "серебряный",
-    "aluminum": "алюминиевый",
-    "nickel": "никелевый",
-    "cobalt": "кобальтовый",
-    "chromium": "хромовый",
-    "titanium": "титановый",
-    "tungsten": "вольфрамовый",
-    "lead": "свинцовый",
-    "lithium": "литиевый",
-    "magnesium": "магниевый",
-    "platinum": "платиновый",
-    "uranium": "урановый",
-    "iridium": "иридиевый",
-    "osmium": "осмиевый",
-    "palladium": "палладиевый",
-    "vanadium": "ванадиевый",
-    "molybdenum": "молибденовый",
-    "bismuth": "висмутовый",
-    "scandium": "скандиевый",
-    "yttrium": "иттриевый",
-    "zirconium": "циркониевый",
-    "niobium": "ниобиевый",
-    "ruthenium": "рутениевый",
-    "rhodium": "родиевый",
-    "hafnium": "гафниевый",
-    "tantalum": "танталовый",
-    "rhenium": "рениевый",
-    "gallium": "галлиевый",
-    "indium": "индиевый",
-    "thallium": "таллиевый",
-    "germanium": "германиевый",
-    "antimony": "сурьмяный",
-    "tellurium": "теллуровый",
-    "selenium": "селеновый",
-    "beryllium": "бериллиевый",
-    "strontium": "стронциевый",
-    "barium": "бариевый",
-    "cesium": "цезиевый",
-    "lanthanum": "лантановый",
-    "cerium": "цериевый",
-    "praseodymium": "празеодимовый",
-    "neodymium": "неодимовый",
-    "promethium": "прометиевый",
-    "samarium": "самариевый",
-    "europium": "европиевый",
-    "gadolinium": "гадолиниевый",
-    "terbium": "тербиевый",
-    "dysprosium": "диспрозиевый",
-    "holmium": "гольмиевый",
-    "erbium": "эрбиевый",
-    "thulium": "тулиевый",
-    "ytterbium": "иттербиевый",
-    "lutetium": "лютециевый",
-    "actinium": "актиниевый",
-    "thorium": "ториевый",
-    "protactinium": "протактиниевый",
-    "neptunium": "нептуниевый",
-    "plutonium": "плутониевый",
-    "americium": "америциевый",
-    "curium": "кюриевый",
-    "berkelium": "берклиевый",
-    "californium": "калифорниевый",
-    "einsteinium": "эйнштейниевый",
-    "fermium": "фермиевый",
-    "mendelevium": "менделевиевый",
-    "nobelium": "нобелиевый",
-    "lawrencium": "лоуренсиевый",
-    "francium": "франциевый",
-    "potassium": "калиевый",
-    "sodium": "натриевый",
-    "calcium": "кальциевый",
-    "radium": "радиевый",
-    "rutherfordium": "резерфордиевый",
-    "dubnium": "дубниевый",
-    "seaborgium": "сиборгиевый",
-    "bohrium": "бориевый",
-    "hassium": "хассиевый",
-    "iron": "железный",
-    "copper": "медный",
-    "gold": "золотой",
-    "manganese": "марганцевый",
-    "mercury": "ртутный",
-    "cadmium": "кадмиевый",
-    "rubidium": "рубидиевый",
-    "polonium": "полониевый",
-    "arsenic": "мышьяковый",
-    "silicon": "кремниевый",
-    "boron": "борный",
-    "copernicium": "копернициевый",
-    "darmstadtium": "дармштадтиевый",
-    "flerovium": "флеровиевый",
-    "livermorium": "ливермориевый",
-    "meitnerium": "мейтнериевый",
-    "moscovium": "московиевый",
-    "nihonium": "нихониевый",
-    "roentgenium": "рентгениевый",
-    "technetium": "технециевый"
-}
-
-def adjective_form_ru(ident, suffix):
-    adjective = METAL_ADJECTIVE_RU[ident]
-    if suffix in ("helmet", "chestplate", "sword"):
-        return adjective
-    if suffix in ("leggings", "boots"):
-        return adjective[:-2] + ("ие" if adjective.endswith("ий") else "ые")
-    if suffix in ("pickaxe", "axe", "shovel", "hoe"):
-        return adjective[:-2] + ("яя" if adjective.endswith("ий") else "ая")
-    raise ValueError("unknown equipment suffix: " + suffix)
-
-
 
 def rows(source):
     return [line.split("|") for line in source.strip().splitlines() if line.strip()]
@@ -434,17 +121,16 @@ def load_crystal_catalogue(path=None):
 
 
 def load_metal_equipment_catalogue(path=None):
-    """Load explicit per-metal equipment profiles and their stable-ID assignments."""
+    """Load reusable equipment profiles; individual metals select them in metals.json."""
     path = Path(path) if path is not None else METAL_EQUIPMENT_CATALOGUE_FILE
-    root_fields = ("schema_version", "catalogue", "profiles", "assignments")
+    root_fields = ("schema_version", "catalogue", "profiles")
     payload = load_catalogue_document(path, "metal_equipment", root_fields)
     if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
         raise ValueError(f"invalid metal_equipment catalogue {path}: schema_version must be integer 1")
     if payload["catalogue"] != "metal_equipment":
-        raise ValueError(f"invalid metal_equipment catalogue {path}: catalogue must be 'metal_equipment'")
-    if not isinstance(payload["profiles"], list) or not isinstance(payload["assignments"], list):
-        raise ValueError(f"invalid metal_equipment catalogue {path}: profiles and assignments must be lists")
-
+        raise ValueError("invalid metal_equipment catalogue: catalogue must be metal_equipment")
+    if not isinstance(payload["profiles"], list):
+        raise ValueError(f"invalid metal_equipment catalogue {path}: profiles must be a list")
     profile_fields = (
         "id", "harvest_level", "enchantability", "armor_multiplier", "durability",
         "mining_speed", "attack_bonus", "toughness", "knockback", "defense",
@@ -475,35 +161,55 @@ def load_metal_equipment_catalogue(path=None):
                 or any(type(value) is not int or value < 0 for value in defense)):
             raise ValueError(f"invalid metal_equipment catalogue {path}: profile {ident} defense must contain four non-negative integers")
         profiles[ident] = {field: entry[field] for field in profile_fields if field != "id"}
+    return {"profiles": profiles}
 
-    assignment_fields = ("metal", "profile")
-    assignments = {}
-    used_profiles = set()
-    seen_metals = set()
-    for index, entry in enumerate(payload["assignments"]):
-        prefix = f"invalid metal_equipment catalogue {path}: assignment {index}"
-        if not isinstance(entry, dict) or set(entry) != set(assignment_fields):
-            raise ValueError(f"{prefix} must contain exactly metal and profile")
-        identity = validate_catalogue_entry(
-            {"id": entry["metal"], "profile": entry["profile"]},
-            path, "metal_equipment assignments", index, ("id", "profile"), ("id", "profile"), seen_metals,
-        )
-        profile_id = entry["profile"]
-        if profile_id not in profiles:
-            raise ValueError(f"{prefix} references unknown profile {profile_id!r}")
-        assignments[identity] = profile_id
-        used_profiles.add(profile_id)
 
-    expected_metals = {row[0] for row in rows(METAL_ROWS)}
-    actual_metals = set(assignments)
-    if actual_metals != expected_metals:
-        missing = sorted(expected_metals - actual_metals)
-        unknown = sorted(actual_metals - expected_metals)
-        raise ValueError(f"invalid metal_equipment catalogue {path}: missing metals={missing}, unknown metals={unknown}")
-    unused_profiles = sorted(set(profiles) - used_profiles)
-    if unused_profiles:
-        raise ValueError(f"invalid metal_equipment catalogue {path}: unused profiles={unused_profiles}")
-    return {"profiles": profiles, "assignments": assignments}
+def load_metal_catalogue(path=None):
+    """Load complete, stable-ID metal records from the authored source of truth."""
+    path = Path(path) if path is not None else METAL_CATALOGUE_FILE
+    payload = load_catalogue_document(path, "metals", ("schema_version", "catalogue", "metals"))
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        raise ValueError(f"invalid metals catalogue {path}: schema_version must be integer 1")
+    if payload["catalogue"] != "metals":
+        raise ValueError("invalid metals catalogue: catalogue must be metals")
+    if not isinstance(payload["metals"], list):
+        raise ValueError(f"invalid metals catalogue {path}: metals must be a list")
+    required_fields = (
+        "id", "ru", "en", "genitive_ru", "adjective_ru", "color", "catalogue_order",
+        "dust", "vanilla_base", "ore_enabled", "world", "attempts", "rarity",
+        "hardness", "resistance", "plate_ingot_cost", "equipment_profile",
+    )
+    string_fields = ("id", "ru", "en", "genitive_ru", "color", "world", "equipment_profile")
+    result, seen, seen_orders = [], set(), set()
+    for index, entry in enumerate(payload["metals"]):
+        ident = validate_catalogue_entry(entry, path, "metals", index, required_fields, string_fields, seen)
+        adjective = entry["adjective_ru"]
+        if not isinstance(adjective, dict) or set(adjective) != {"base", "plural", "feminine"}:
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} adjective_ru must contain base, plural and feminine")
+        if any(not isinstance(adjective[key], str) or not adjective[key].strip() for key in ("base", "plural", "feminine")):
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} adjective_ru values must be non-empty strings")
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", entry["color"]):
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} has invalid color")
+        order = entry["catalogue_order"]
+        if type(order) is not int or order < 0 or order in seen_orders:
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} catalogue_order must be a unique non-negative integer")
+        seen_orders.add(order)
+        for field in ("dust", "vanilla_base", "ore_enabled"):
+            if type(entry[field]) is not bool:
+                raise ValueError(f"invalid metals catalogue {path}: entry {ident} field {field} must be boolean")
+        if entry["world"] not in WORLD:
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} has unknown world")
+        for field in ("attempts", "rarity"):
+            if type(entry[field]) is not int or entry[field] < 1:
+                raise ValueError(f"invalid metals catalogue {path}: entry {ident} field {field} must be a positive integer")
+        for field in ("hardness", "resistance"):
+            validate_positive_finite_number(entry[field], path, "metals", ident, field)
+        if entry["plate_ingot_cost"] not in (3, 6, 9):
+            raise ValueError(f"invalid metals catalogue {path}: entry {ident} plate_ingot_cost must be 3, 6 or 9")
+        if entry["vanilla_base"] and entry["ore_enabled"]:
+            raise ValueError(f"invalid metals catalogue {path}: vanilla base metal {ident} cannot generate a duplicate ore chain")
+        result.append(entry)
+    return sorted(result, key=lambda metal: metal["catalogue_order"])
 
 
 ENCHANTMENT_CATEGORIES = {
@@ -596,8 +302,6 @@ def block_model(i):
     write_json(OUT/f"assets/metalcore/blockstates/{i}.json",{"variants":{"":{"model":f"metalcore:block/{i}"}}})
     write_json(OUT/f"assets/metalcore/models/block/{i}.json",{"parent":"minecraft:block/cube_all","textures":{"all":f"metalcore:block/{i}"}})
     write_json(OUT/f"assets/metalcore/models/item/{i}.json",{"parent":f"metalcore:block/{i}"})
-VANILLA_BASE_METALS = {"iron", "copper", "gold"}
-
 ORE_DROP_WEIGHTS = ((1, 80), (2, 15), (3, 5))
 
 def loot(i,drop,weighted_counts=None):
@@ -673,13 +377,14 @@ def make_java(data):
         ))
     equipment_java=",\n        ".join(equipment_rows)
     metal_dusts=[x["id"] for x in data["metals"] if x["dust"]]
+    vanilla_base_metals=[x["id"] for x in data["metals"] if x["vanilla_base"]]
     minerals=[x["id"] for x in data["mineral_dusts"]]
     crystals=[x["id"] for x in data["crystals"]]
     alloys=[x["id"] for x in data["alloys"]]
     ore_rows=[]
     for group,drop_suffix in ((data["metals"],"raw_chunk"),(data["mineral_dusts"],"dust"),(data["crystals"],"crystal")):
         for ore in group:
-            if group is data["metals"] and ore["id"] in VANILLA_BASE_METALS:
+            if group is data["metals"] and not ore["ore_enabled"]:
                 continue
             drop=("raw_"+ore["id"]+"_chunk") if drop_suffix=="raw_chunk" else ore["id"]+"_"+drop_suffix
             ore_rows.append((ore["id"]+"_ore",drop,ore["hardness"],ore["resistance"],ore["tool_tier"]))
@@ -698,6 +403,8 @@ public final class GeneratedCatalog {
         """+equipment_java+""");
  public static final List<String> METALS=List.of(
         """+list_java(metals)+""");
+ public static final List<String> VANILLA_BASE_METALS=List.of(
+        """+list_java(vanilla_base_metals)+""");
  public static final List<String> METAL_DUSTS=List.of(
         """+list_java(metal_dusts)+""");
  public static final List<String> MINERAL_DUSTS=List.of(
@@ -901,8 +608,8 @@ def gen_resources(data):
             raise FileNotFoundError("missing approved press animation metadata: "+str(source))
         shutil.copy2(source,industrial_texture_dir/metadata_name)
     for m in data["metals"]:
-        i=m["id"]; block=i+"_ore"; genitive = METAL_GENITIVE_RU[i]
-        is_vanilla_base = i in VANILLA_BASE_METALS
+        i=m["id"]; block=i+"_ore"; genitive = m["genitive_ru"]
+        is_vanilla_base = m["vanilla_base"]
         ingot_item = "minecraft:"+i+"_ingot" if is_vanilla_base else "metalcore:"+i+"_ingot"
         ingot_result = ingot_item
         # Vanilla already owns iron, copper and gold raw chunks, ingots, nuggets,
@@ -925,10 +632,6 @@ def gen_resources(data):
             item_model(i+"_dust"); ru["item.metalcore."+i+"_dust"]="Пыль "+genitive; en["item.metalcore."+i+"_dust"]=m["en"]+" Dust"
             write_json(OUT/f"data/metalcore/recipes/{i}_dust.json",shapeless([ingot_item],i+"_dust"))
         if not is_vanilla_base:
-            blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
-            block_model(block); loot(block,"raw_"+i+"_chunk")
-            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
-            ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
             storage_block=i+"_block"
             block_model(storage_block); loot(storage_block,storage_block); blocks.append(storage_block); tool[m["tool_tier"]].append("metalcore:"+storage_block)
             ru["block.metalcore."+storage_block]="Блок "+genitive; en["block.metalcore."+storage_block]=m["en"]+" Block"
@@ -938,7 +641,11 @@ def gen_resources(data):
             write_json(OUT/f"data/metalcore/recipes/{i}_nuggets_to_ingot.json",shaped(["NNN","NNN","NNN"],{"N":item_ref(i+"_nugget")},ingot_result))
             write_json(OUT/f"data/metalcore/recipes/{i}_ingots_to_block.json",shaped(["III","III","III"],{"I":item_ref(ingot_item)},storage_block))
             write_json(OUT/f"data/metalcore/recipes/{i}_block_to_ingots.json",shapeless([storage_block],ingot_result,9))
-            # Plate recipes are produced by the industrial press; no crafting-table placeholder recipe.
+        if m["ore_enabled"]:
+            blocks.append(block); tool[m["tool_tier"]].append("metalcore:"+block)
+            block_model(block); loot(block,"raw_"+i+"_chunk")
+            write_json(OUT/f"data/metalcore/recipes/{i}_ore_smelting.json",{"type":"minecraft:smelting","ingredient":item_ref(block),"result":ingot_result,"experience":0.7,"cookingtime":200})
+            ru["block.metalcore."+block]="Руда: "+genitive; en["block.metalcore."+block]=m["en"]+" Ore"
             worldgen(m,block)
     for group,suffix,drop_suffix in ((data["mineral_dusts"],"dust","dust"),(data["crystals"],"crystal","crystal")):
         for ore in group:
@@ -952,7 +659,7 @@ def gen_resources(data):
             worldgen(ore,block)
             en["item.metalcore."+drop]=ore["en"]+" "+drop_suffix.title(); ru["item.metalcore."+drop]=ore["ru"]
             en["block.metalcore."+block]=ore["en"]+" Ore"; ru["block.metalcore."+block]="Руда: "+ore["ru"]
-    # Complete vanilla-shaped equipment sets for all 99 base metals.
+    # Generate the existing vanilla-shaped equipment set for every catalogue metal.
     equipment = {
         "helmet": ["III","I I"],
         "chestplate": ["I I","III","III"],
@@ -976,8 +683,8 @@ def gen_resources(data):
             else:
                 item_model(item_id)
             en["item.metalcore."+item_id]=metal["en"]+" "+suffix.title()
-            ru["item.metalcore."+item_id]=adjective_form_ru(ident,suffix).capitalize()+" "+ru_parts[suffix]
-            key={"I":item_ref("minecraft:"+ident+"_ingot" if ident in {"iron", "copper", "gold"} else ident+"_ingot")}
+            ru["item.metalcore."+item_id]=(metal["adjective_ru"]["plural"] if suffix in ("leggings", "boots") else metal["adjective_ru"]["base"] if suffix in ("helmet", "chestplate", "sword") else metal["adjective_ru"]["feminine"]).capitalize()+" "+ru_parts[suffix]
+            key={"I":item_ref("minecraft:"+ident+"_ingot" if metal["vanilla_base"] else ident+"_ingot")}
             if "S" in "".join(pattern): key["S"]={"item":"minecraft:stick"}
             write_json(OUT/f"data/metalcore/recipes/{item_id}.json",shaped(pattern,key,item_id))
     for a in data["alloys"]:
@@ -1122,11 +829,12 @@ def make_textures(data):
         return out
     for m in data["metals"]:
         i=m["id"]; c=m["color"]
-        if i not in VANILLA_BASE_METALS:
+        if not m["vanilla_base"]:
             tint(raw,c).save(item_dir/f"raw_{i}_chunk.png")
             tint(ingot,c).save(item_dir/f"{i}_ingot.png")
             tint(nugget,c).save(item_dir/f"{i}_nugget.png")
             block(c).save(block_dir/f"{i}_block.png")
+        if m["ore_enabled"]:
             ore_tint(c).save(block_dir/f"{i}_ore.png")
         plate(c).save(item_dir/f"{i}_plate.png")
         if m["dust"]: dust(c).save(item_dir/f"{i}_dust.png")
@@ -1187,25 +895,27 @@ from itertools import combinations
 
 def make_catalog():
     equipment_catalogue = load_metal_equipment_catalogue()
+    equipment_profiles = equipment_catalogue["profiles"]
     harvest_tiers = {1: "stone", 2: "iron", 3: "diamond"}
-    metals=[]
-    for i,(ident,ru,en,_old_world) in enumerate(rows(METAL_ROWS)):
-        biome,host,y0,y1=WORLD["overworld"]
-        profile_id = equipment_catalogue["assignments"][ident]
-        equipment = equipment_catalogue["profiles"][profile_id]
-        metals.append(dict(id=ident,ru=ru,en=en,color=colour(i,0.42,0.86),
-            dust=True,world="overworld",biome_tag=biome,host_tag=host,
-            y_min=y0,y_max=y1,vein_size_min=1,vein_size_max=8,attempts=8+i%5,rarity=2+i%9,
-            tool_tier=harvest_tiers[equipment["harvest_level"]],equipment_profile=profile_id,
-            equipment=equipment,hardness=2.2+(i%7)*0.35,resistance=3.0+(i%7)*0.5))
-    # Plate cost follows relative ore availability: abundant ores are more expensive,
-    # rare ores are cheaper. Rank by configured attempts/rarity; vein-size distribution
-    # is shared by all metal ores, so it does not change their relative ordering.
-    by_frequency=sorted(metals,key=lambda m:(-(m["attempts"]/m["rarity"]),m["id"]))
-    frequent={m["id"] for m in by_frequency[:33]}
-    medium={m["id"] for m in by_frequency[33:66]}
-    for metal in metals:
-        metal["plate_ingot_cost"]=9 if metal["id"] in frequent else 6 if metal["id"] in medium else 3
+    metals = []
+    for entry in load_metal_catalogue():
+        profile_id = entry["equipment_profile"]
+        if profile_id not in equipment_profiles:
+            raise ValueError("metal " + entry["id"] + " references unknown equipment profile " + repr(profile_id))
+        equipment = equipment_profiles[profile_id]
+        biome, host, y0, y1 = WORLD[entry["world"]]
+        metal = dict(entry)
+        metal.update({
+            "biome_tag": biome, "host_tag": host, "y_min": y0, "y_max": y1,
+            "vein_size_min": 1, "vein_size_max": 8,
+            "tool_tier": harvest_tiers[equipment["harvest_level"]],
+            "equipment": equipment,
+        })
+        metals.append(metal)
+    used_profiles = {metal["equipment_profile"] for metal in metals}
+    unused_profiles = sorted(set(equipment_profiles) - used_profiles)
+    if unused_profiles:
+        raise ValueError("unused metal equipment profiles: " + ", ".join(unused_profiles))
     mineral_src=load_mineral_catalogue()
     minerals=[]
     for entry in mineral_src:
@@ -1280,8 +990,6 @@ def make_catalog():
 def validate(data):
     ids=[x["id"] for group in ("metals","mineral_dusts","crystals","alloys") for x in data[group]]
     if len(ids)!=len(set(ids)): raise ValueError("duplicate resource catalogue ID")
-    if len(data["metals"]) != 99:
-        raise ValueError(f"Arcon 0.5.3 requires exactly 99 metals, found {len(data['metals'])}")
     if len(data["mineral_dusts"]) != 24:
         raise ValueError(f"Arcon 0.5.3 requires exactly 24 natural mineral dusts, found {len(data['mineral_dusts'])}")
     expected_crystal_ids = ['amethyst','ruby','sapphire','topaz','emeraldine','garnet','opal','tourmaline','zircon','quartz_crystal','void_crystal','energy_crystal','xenocrystal','luminite','heliodor','selenite','mars_opal','red_beryl','sulfur_crystal','obsidian_crystal','ice_crystal','iridescent_crystal','plasma_crystal','deep_core_crystal']
@@ -1370,5 +1078,5 @@ def main():
         ROOT/"assets/texture_packs/ARCON_SPLAVY_250.zip",
         OUT, data["metals"], data["alloys"],
     )
-    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":len(data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report,"texture_overlays":texture_overlay_report},ensure_ascii=False))
+    print(json.dumps({"metals":len(data["metals"]),"metal_dusts":sum(m["dust"] for m in data["metals"]),"mineral_dusts":len(data["mineral_dusts"]),"crystals":len(data["crystals"]),"alloys":len(data["alloys"]),"ores":sum(m["ore_enabled"] for m in data["metals"])+len(data["mineral_dusts"])+len(data["crystals"]),"claude_textures":texture_report,"claude_armor":armor_report,"claude_full_texture_pack":full_texture_report,"texture_overlays":texture_overlay_report},ensure_ascii=False))
 if __name__=="__main__": main()

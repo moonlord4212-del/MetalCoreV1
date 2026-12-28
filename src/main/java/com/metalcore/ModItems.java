@@ -1,7 +1,6 @@
 package com.metalcore;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -22,12 +21,11 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
  public static final DeferredRegister<Item> ITEMS=DeferredRegister.create(ForgeRegistries.ITEMS,MetalCore.MOD_ID);
  private static final Map<String,RegistryObject<Item>> BY_ID=new LinkedHashMap<>();
- private static final Set<String> VANILLA_BASE_METALS=Set.of("iron", "copper", "gold");
  static {
   register("bolt",()->new BoltItem(new Item.Properties()));
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
-   boolean vanillaBase = VANILLA_BASE_METALS.contains(m);
+   boolean vanillaBase = GeneratedCatalog.VANILLA_BASE_METALS.contains(m);
    if (!vanillaBase) { register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); }
    register(m+"_plate");
    ArmorMaterial armor=MetalEquipment.armor(m); Tier tier=MetalEquipment.tool(m);

@@ -41,13 +41,14 @@ def _validate_png(payload, source_path, expected_size):
 def _expected_files(metal_ids, mineral_ids, crystal_ids):
     expected = {}
 
-    def add(source, destination, size, family):
+    def add(source, destination, size, family, material_id):
         if source in expected:
             raise ValueError(f"Duplicate expected source path: {source}")
         expected[source] = {
             "destination": destination,
             "size": size,
             "family": family,
+            "material_id": material_id,
         }
 
     for ident in sorted(metal_ids):
@@ -59,24 +60,28 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
                 f"assets/metalcore/textures/item/{ident}_{suffix}.png",
                 (16, 16),
                 "metal",
+                ident,
             )
         add(
             f"item/raw_{ident}.png",
             f"assets/metalcore/textures/item/raw_{ident}_chunk.png",
             (16, 16),
             "metal",
+            ident,
         )
         add(
             f"block/{ident}_ore.png",
             f"assets/metalcore/textures/block/{ident}_ore.png",
             (16, 16),
             "metal",
+            ident,
         )
         add(
             f"block/{ident}_block.png",
             f"assets/metalcore/textures/block/{ident}_block.png",
             (32, 32),
             "metal",
+            ident,
         )
         for kind in TOOLS + ARMOR_ITEMS:
             add(
@@ -84,6 +89,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
                 f"assets/metalcore/textures/item/{ident}_{kind}.png",
                 (16, 16),
                 "metal",
+                ident,
             )
         for layer in (1, 2):
             add(
@@ -91,6 +97,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
                 f"assets/metalcore/textures/models/armor/{ident}_layer_{layer}.png",
                 (64, 32),
                 "metal",
+                ident,
             )
 
     for ident in sorted(mineral_ids):
@@ -101,12 +108,14 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
             f"assets/metalcore/textures/block/{ident}_ore.png",
             (16, 16),
             "mineral",
+            ident,
         )
         add(
             f"item/{ident}_dust.png",
             f"assets/metalcore/textures/item/{ident}_dust.png",
             (16, 16),
             "mineral",
+            ident,
         )
 
     for ident in sorted(crystal_ids):
@@ -117,6 +126,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
             f"assets/metalcore/textures/block/{ident}_ore.png",
             (16, 16),
             "crystal",
+            ident,
         )
         # Claude's source uses the bare crystal ID; Arcon's registry item is <id>_crystal.
         add(
@@ -124,6 +134,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
             f"assets/metalcore/textures/item/{ident}_crystal.png",
             (32, 32),
             "crystal",
+            ident,
         )
 
     return expected
@@ -170,13 +181,32 @@ def apply_full_texture_pack(
 
         actual = set(names)
         expected_names = set(expected)
-        missing = sorted(expected_names - actual)
+        missing = expected_names - actual
         unexpected = sorted(actual - expected_names)
-        if missing or unexpected:
+        expected_by_id = {}
+        for source_path, spec in expected.items():
+            expected_by_id.setdefault(spec["material_id"], set()).add(source_path)
+        missing_ids = set()
+        partial_missing = {}
+        for ident, paths in expected_by_id.items():
+            absent = paths & missing
+            if absent == paths:
+                missing_ids.add(ident)
+            elif absent:
+                partial_missing[ident] = sorted(absent)
+        if partial_missing or unexpected:
             raise ValueError(
                 "Full texture archive path set mismatch; "
-                f"missing={missing[:20]}, unexpected={unexpected[:20]}"
+                f"partial_missing={partial_missing}, unexpected={unexpected[:20]}"
             )
+        # Complete material sets absent from this older approved archive use the
+        # procedural textures generated earlier in the pipeline.
+        active_expected = {
+            source_path for source_path, spec in expected.items()
+            if spec["material_id"] not in missing_ids
+        }
+        if actual != active_expected:
+            raise ValueError("Full texture archive contains an unexpected or incomplete material set")
 
         for info in members:
             source_path = info.filename
@@ -190,6 +220,7 @@ def apply_full_texture_pack(
                 "source_path": source_path,
                 "destination": spec["destination"],
                 "family": spec["family"],
+                "material_id": spec["material_id"],
                 "payload": payload,
                 "sha256": _sha256(payload),
                 "width": width,
@@ -210,6 +241,10 @@ def apply_full_texture_pack(
         family: sum(1 for entry in pending if entry["family"] == family)
         for family in ("metal", "mineral", "crystal")
     }
+    copied_ids = {
+        family: {entry["material_id"] for entry in pending if entry["family"] == family}
+        for family in ("metal", "mineral", "crystal")
+    }
     manifest_entries = [
         {key: value for key, value in entry.items() if key not in ("payload", "family")}
         for entry in sorted(pending, key=lambda item: item["destination"])
@@ -221,6 +256,9 @@ def apply_full_texture_pack(
         "source_pngs": len(pending),
         "copied_pngs": len(pending),
         "metal_ids": sorted(metal_ids),
+        "metal_ids_without_archive": sorted(metal_ids - copied_ids["metal"]),
+        "mineral_ids_without_archive": sorted(mineral_ids - copied_ids["mineral"]),
+        "crystal_ids_without_archive": sorted(crystal_ids - copied_ids["crystal"]),
         "mineral_ids": sorted(mineral_ids),
         "crystal_ids": sorted(crystal_ids),
         "family_png_counts": counts,
@@ -244,6 +282,9 @@ def apply_full_texture_pack(
         "mineral_pngs": counts["mineral"],
         "crystal_pngs": counts["crystal"],
         "metal_ids": len(metal_ids),
+        "metal_ids_without_archive": sorted(metal_ids - copied_ids["metal"]),
+        "mineral_ids_without_archive": sorted(mineral_ids - copied_ids["mineral"]),
+        "crystal_ids_without_archive": sorted(crystal_ids - copied_ids["crystal"]),
         "mineral_ids": len(mineral_ids),
         "crystal_ids": len(crystal_ids),
         "manifest": "data/metalcore/catalog/claude_full_texture_manifest.json",

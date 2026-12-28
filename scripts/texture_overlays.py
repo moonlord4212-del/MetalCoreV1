@@ -142,12 +142,16 @@ def apply_texture_overlays(
         metal_ids = {metal["id"] for metal in metals}
         expected_plate_names = {f"{ident}_plate.png" for ident in metal_ids}
         pressed_names = set(pressed_archive.namelist())
-        if pressed_names != expected_plate_names or len(pressed_archive.namelist()) != 99:
+        unexpected_pressed = sorted(pressed_names - expected_plate_names)
+        if unexpected_pressed:
             raise ValueError(
-                "pressed-metal archive roster mismatch: "
-                f"missing={sorted(expected_plate_names - pressed_names)}, "
-                f"unexpected={sorted(pressed_names - expected_plate_names)}"
+                "pressed-metal archive contains metals absent from catalogue: "
+                f"{unexpected_pressed}"
             )
+        # New metals without approved plate artwork keep the procedural plate texture.
+        missing_pressed_ids = sorted(metal_ids - {
+            name[:-len("_plate.png")] for name in pressed_names
+        })
 
         alloy_names = set(alloy_archive.namelist())
         expected_alloy_names = {f"alloy_{index:03d}.png" for index in range(1, 251)}
@@ -163,7 +167,7 @@ def apply_texture_overlays(
 
         item_dir = Path(output_root) / "assets/metalcore/textures/item"
         item_dir.mkdir(parents=True, exist_ok=True)
-        for filename in sorted(expected_plate_names):
+        for filename in sorted(pressed_names):
             data = pressed_archive.read(filename)
             _validate_png(data, filename)
             (item_dir / filename).write_bytes(data)
@@ -175,7 +179,8 @@ def apply_texture_overlays(
             (item_dir / f"{registry_id}_alloy_plate.png").write_bytes(data)
 
         return {
-            "pressed_metal_textures": len(expected_plate_names),
+            "pressed_metal_textures": len(pressed_names),
+            "catalogue_metal_plates_without_archive": missing_pressed_ids,
             "alloy_source_textures": len(mapping),
             "alloy_item_textures": len(mapping),
             "alloy_plate_textures": len(mapping),

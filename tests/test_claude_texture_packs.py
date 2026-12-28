@@ -135,6 +135,33 @@ class ClaudeTexturePackTests(unittest.TestCase):
             self.assertEqual(report["dust_mineral_ids"], ["calcite"])
             self.assertEqual(report["copied_pngs"], 12)
 
+
+    def test_new_catalogue_metal_keeps_generated_dust_when_archive_has_no_texture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            resource_zip, tool_zip = self.make_archives(root)
+            dust_zip = root / "dust.zip"
+            with zipfile.ZipFile(dust_zip, "w") as archive:
+                archive.writestr("metal/iron_dust.png", self.make_png((16, 16), (1, 2, 3, 255)))
+                archive.writestr("mineral/calcite_dust.png", self.make_png((16, 16), (4, 5, 6, 255)))
+            output = root / "generated"
+            fallback = self.make_png((16, 16), (90, 91, 92, 255))
+            fallback_path = output / "assets/metalcore/textures/item/copper_dust.png"
+            fallback_path.parent.mkdir(parents=True)
+            fallback_path.write_bytes(fallback)
+
+            report = apply_claude_texture_packs(
+                resource_zip, tool_zip, output, {"iron", "copper"},
+                expected_material_count=1,
+                dust_archive=dust_zip,
+                mineral_catalogue_ids={"calcite"},
+                expected_metal_dust_count=1,
+                expected_mineral_dust_count=1,
+            )
+            self.assertEqual(fallback_path.read_bytes(), fallback)
+            self.assertEqual(report["catalogue_ids_without_dust_archive"], ["copper"])
+            self.assertEqual(report["dust_archive_only_ids"], [])
+
     def test_rejects_dust_pack_metal_catalogue_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -85,6 +85,29 @@ class FullTexturePackTests(unittest.TestCase):
             self.assertEqual(manifest["source_pngs"], 21)
             self.assertFalse(manifest["alloys_and_pressed_metal_sheets_included"])
 
+
+    def test_new_catalogue_metal_uses_procedural_fallback_when_pack_has_no_set(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive = root / "pack.zip"
+            self.make_archive(archive)
+            output = root / "generated"
+            fallback = self.make_png((16, 16), (90, 91, 92, 255))
+            fallback_path = output / "assets/metalcore/textures/item/copper_ingot.png"
+            fallback_path.parent.mkdir(parents=True)
+            fallback_path.write_bytes(fallback)
+
+            report = apply_full_texture_pack(
+                archive, output, {"iron", "copper"}, {"calcite"}, {"amethyst"}
+            )
+            self.assertEqual(fallback_path.read_bytes(), fallback)
+            self.assertEqual(report["metal_ids_without_archive"], ["copper"])
+            self.assertEqual(report["metal_pngs"], 17)
+            manifest = json.loads(
+                (output / "data/metalcore/catalog/claude_full_texture_manifest.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(manifest["metal_ids_without_archive"], ["copper"])
+
     def test_rejects_missing_or_unexpected_paths_before_writing(self):
         for options, message in (
             ({"omit": "item/amethyst.png"}, "path set mismatch"),

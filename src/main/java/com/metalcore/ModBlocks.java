@@ -29,7 +29,7 @@ public final class ModBlocks {
             register(ore.blockId(), false, ore.hardness(), ore.resistance());
         }
         for (String metal : GeneratedCatalog.METALS) {
-            if (!java.util.Set.of("iron", "copper", "gold").contains(metal)) {
+            if (!GeneratedCatalog.VANILLA_BASE_METALS.contains(metal)) {
                 register(metal + "_block", true, 5.0F, 6.0F);
             }
         }
