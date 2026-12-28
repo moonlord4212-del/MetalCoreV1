@@ -294,6 +294,36 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
 
     known_targets = item_ids | block_item_ids
     assets_by_target_role = {}
+    worldgen = []
+    seen_worldgen_blocks = set()
+    for index, record in enumerate(expanded["worldgen"]):
+        where = f"{source} worldgen[{index}]"
+        fields = {"id", "block_id", "drop_id", "world", "attempts", "rarity", "tool_tier", "hardness", "resistance"}
+        _require_exact_fields(record, fields, where)
+        _nonempty_string(record["id"], where, "id")
+        block_id = _resource_id(record["block_id"], where, "block_id")
+        drop_id = _resource_id(record["drop_id"], where, "drop_id")
+        if block_id not in block_item_ids and block_id not in set(known_block_ids):
+            _fail(where, f"unknown ore block reference {block_id!r}")
+        if drop_id not in known_outputs:
+            _fail(where, f"unknown ore drop item {drop_id!r}")
+        if not isinstance(record["world"], str) or not record["world"].strip():
+            _fail(where, "world must be non-empty text")
+        if world_definitions is not None and record["world"] not in world_definitions:
+            _fail(where, f"unknown world {record['world']!r}")
+        for field in ("attempts", "rarity"):
+            if type(record[field]) is not int or record[field] < 1:
+                _fail(where, f"{field} must be a positive integer")
+        if record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}:
+            _fail(where, f"unknown tool tier {record['tool_tier']!r}")
+        _positive_number(record["hardness"], where, "hardness")
+        _positive_number(record["resistance"], where, "resistance")
+        if block_id in seen_worldgen_blocks:
+            _fail(where, f"duplicate worldgen block {block_id!r}")
+        seen_worldgen_blocks.add(block_id)
+        worldgen.append(record)
+    worldgen.sort(key=lambda entry: entry["id"])
+
     for asset in collections["assets"]:
         where = f"{source} asset {asset['id']}"
         if asset["target"] not in known_targets:
@@ -329,5 +359,5 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         "recipes": collections["recipes"],
         "assets": collections["assets"],
         "materials": expanded["materials"],
-        "worldgen": expanded["worldgen"],
+        "worldgen": worldgen,
     }
