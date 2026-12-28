@@ -9,7 +9,7 @@ Canonical source: `src/main/resources/data/metalcore/catalog/content.json`.
 - Simple registered items with RU/EN names, a Creative tab and generated or imported item model.
 - Static cube-all blocks or blocks with an imported Minecraft block model.
 - Shaped crafting, shapeless crafting and industrial press recipes.
-- PNG textures and Minecraft JSON item/block models imported from supplied files.
+- PNG textures, Minecraft JSON item/block models, and Blockbench `.bbmodel` projects imported from supplied files.
 - Provenance, license, source version, model scale and pivot metadata when known.
 
 It does not invent a new runtime mechanic from a model file. Complex behavior requires a supported gameplay processor and code.
@@ -179,7 +179,7 @@ The seven-thousand-alloy stress test exercises the same high-level material proc
 - `custom` item models require exactly one `item_model` asset at `metalcore:item/<registry path>`.
 - `custom` block models require exactly one `block_model` asset at `metalcore:block/<registry path>`.
 - Any declared Arcon texture resource must have a matching `texture` asset. Imported JSON models are checked for missing Arcon texture references after all assets are copied.
-- Current import formats are PNG textures and Minecraft JSON models. A native Blockbench `.bbmodel` is a source project, not a Minecraft runtime model; it must be exported/converted to Minecraft JSON before it can be registered. Keep the original source separately when supplied.
+- Current import formats are PNG textures, Minecraft JSON models and Blockbench `.bbmodel` projects. Blockbench Java/free models are converted into Minecraft JSON during resource generation. Embedded PNG textures are extracted automatically; external texture references must resolve to supplied/imported PNG assets. Keep the original Blockbench source in the repository as provenance.
 - Asset `source` is a repository-relative path, must remain inside the repository, and must have the extension matching `format`. The agent, not the user, chooses and maintains the path.
 - Asset `replace` is required. Keep it `false` by default. Set it to `true` only when intentionally replacing an existing Arcon model or texture (for example, importing a supplied model for an existing machine). Generated fallback textures for newly authored material forms may be overridden without this flag; unrelated existing resources may not.
 
