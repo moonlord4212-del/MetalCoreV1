@@ -306,6 +306,31 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         )
         self.assertEqual(first, second)
 
+    def test_rejects_duplicate_composition_already_present_in_legacy_alloys(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": None,
+            "kind": "alloy",
+            "ru": "Повторный сплав",
+            "en": "Duplicate Alloy",
+            "color": "#778899",
+            "forms": ["alloy"],
+            "recipes": [],
+            "composition": [
+                {"kind": "metal", "id": "tin", "parts": 2},
+                {"kind": "metal", "id": "zinc", "parts": 1},
+            ],
+            "ore": None,
+            "plate_input_count": 6,
+            "component_plate_count": 3,
+        }]
+        legacy_compositions = [(("metal", "tin", 2), ("metal", "zinc", 1))]
+        with self.assertRaisesRegex(ValueError, "duplicate alloy composition"):
+            content_pipeline.compile_content_catalogue(
+                payload, known_metal_ids={"tin", "zinc"},
+                known_alloy_compositions=legacy_compositions,
+            )
+
     def test_rejects_cyclic_alloy_dependencies(self):
         payload = document()
         base = {
