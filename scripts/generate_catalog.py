@@ -725,7 +725,9 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
         if embedded is not None and not isinstance(embedded,str):
             raise ValueError("Blockbench texture source must be text or null: "+asset["source"])
         texture_destination=output_root/"assets/metalcore/textures"/(texture_path+".png")
-        if isinstance(embedded,str) and embedded.startswith("data:image/png;base64,"):
+        if isinstance(embedded,str) and embedded.startswith("data:"):
+            if not embedded.startswith("data:image/png;base64,"):
+                raise ValueError("Blockbench embedded textures must be PNG data: "+asset["source"])
             try:
                 raw=base64.b64decode(embedded.split(",",1)[1],validate=True)
             except (binascii.Error,ValueError) as exc:
@@ -741,24 +743,31 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
                     image_file.verify()
             except Exception as exc:
                 raise ValueError("embedded Blockbench texture is not a valid PNG: "+asset["source"]) from exc
-        elif isinstance(embedded,str) and embedded:
-            external=(source.parent/embedded).resolve()
-            try:
-                external.relative_to(ROOT.resolve())
-            except ValueError as exc:
-                raise ValueError("Blockbench external texture escapes repository root: "+embedded) from exc
-            if external.is_file():
-                if texture_destination.exists():
-                    generated_fallback=(texture_path,asset["target"]) in generated_texture_resources
-                    if not generated_fallback and not asset["replace"]:
-                        raise ValueError("Blockbench texture collides with existing Arcon resource: "+resource)
-                texture_destination.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copy2(external,texture_destination)
+        else:
+            external_ref=texture.get("relative_path") or texture.get("path") or embedded
+            if external_ref is not None:
+                if not isinstance(external_ref,str) or not external_ref.strip():
+                    raise ValueError("Blockbench external texture path must be non-empty text: "+asset["source"])
+                external_path=PurePosixPath(external_ref)
+                if external_path.is_absolute() or ".." in external_path.parts or "\\" in external_ref:
+                    raise ValueError("Blockbench external texture path must stay inside the repository: "+external_ref)
+                external=(source.parent/external_ref).resolve()
                 try:
-                    with Image.open(texture_destination) as image_file:
-                        image_file.verify()
-                except Exception as exc:
-                    raise ValueError("Blockbench external texture is not a valid PNG: "+embedded) from exc
+                    external.relative_to(ROOT.resolve())
+                except ValueError as exc:
+                    raise ValueError("Blockbench external texture escapes repository root: "+external_ref) from exc
+                if external.is_file():
+                    if texture_destination.exists():
+                        generated_fallback=(texture_path,asset["target"]) in generated_texture_resources
+                        if not generated_fallback and not asset["replace"]:
+                            raise ValueError("Blockbench texture collides with existing Arcon resource: "+resource)
+                    texture_destination.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(external,texture_destination)
+                    try:
+                        with Image.open(texture_destination) as image_file:
+                            image_file.verify()
+                    except Exception as exc:
+                        raise ValueError("Blockbench external texture is not a valid PNG: "+external_ref) from exc
     converted_elements=[]
     directions={"north","south","east","west","up","down"}
     scale=asset.get("scale") or [1,1,1]
