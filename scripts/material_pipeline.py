@@ -98,12 +98,13 @@ def _recipe(ident, suffix, kind, ingredients, output, count=1, pattern=None, key
     }
 
 
-def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known_material_names=None, known_material_colors=None, known_alloy_compositions=(), world_definitions=None):
+def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_material_names=None, known_material_colors=None, known_alloy_compositions=(), world_definitions=None):
     """Expand high-level material profiles into generic items, blocks, recipes and ores."""
     if not isinstance(materials, list):
         _fail("catalogue", "materials must be an array")
     known_metals = set(known_metal_ids)
     known_alloys = set(known_alloy_ids)
+    known_items = set(known_item_ids)
     known_names = known_material_names or {}
     known_colors = known_material_colors or {}
     local_by_id = {}
@@ -341,13 +342,23 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
             if component["kind"] == "metal":
                 if component["id"] not in known_metals and component["id"] not in local_metals:
                     _fail(ident, f"unknown metal component {component['id']!r}")
-                if "alloy" in record["recipes"] and component["id"] in local_by_id and "plate" not in local_by_id[component["id"]]["forms"]:
-                    _fail(ident, f"metal component {component['id']!r} has no plate form required by the alloy recipe")
+                if "alloy" in record["recipes"]:
+                    if component["id"] in local_by_id:
+                        has_plate = "plate" in local_by_id[component["id"]]["forms"]
+                    else:
+                        has_plate = "metalcore:" + component["id"] + "_plate" in known_items
+                    if not has_plate:
+                        _fail(ident, f"metal component {component['id']!r} has no plate form required by the alloy recipe")
             else:
                 if component["id"] not in known_alloys and component["id"] not in local_alloys:
                     _fail(ident, f"unknown alloy component {component['id']!r}")
-                if "alloy" in record["recipes"] and component["id"] in local_by_id and "alloy_plate" not in local_by_id[component["id"]]["forms"]:
-                    _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form required by the alloy recipe")
+                if "alloy" in record["recipes"]:
+                    if component["id"] in local_by_id:
+                        has_plate = "alloy_plate" in local_by_id[component["id"]]["forms"]
+                    else:
+                        has_plate = "metalcore:" + component["id"] + "_alloy_plate" in known_items
+                    if not has_plate:
+                        _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form required by the alloy recipe")
 
     items, blocks, recipes, worldgen = [], [], [], []
     for ident in sorted(local_by_id):
