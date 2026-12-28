@@ -99,6 +99,7 @@ def _material_processor(payload, context):
         known_alloy_ids=context["known_alloy_ids"],
         known_material_names=context["known_material_names"],
         known_material_colors=context["known_material_colors"],
+        known_alloy_compositions=context["known_alloy_compositions"],
         world_definitions=context["world_definitions"],
     )
 
@@ -106,7 +107,7 @@ def _material_processor(payload, context):
 register_content_processor("materials", _material_processor)
 
 
-def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
+def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, known_alloy_compositions=(), world_definitions=None):
     """Load the one authored generic-content document and compile its references."""
     source = Path(path) if path is not None else CONTENT_CATALOGUE_FILE
     try:
@@ -137,6 +138,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         "known_alloy_ids": known_alloy_ids,
         "known_material_names": known_material_names or {},
         "known_material_colors": known_material_colors or {},
+        "known_alloy_compositions": known_alloy_compositions,
         "world_definitions": world_definitions,
     }
     expanded = {key: [] for key in PROCESSOR_OUTPUT_KEYS}
