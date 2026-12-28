@@ -99,8 +99,6 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "creative_tab": "tools",
             "model": {"kind": "generated", "texture": "metalcore:item/another_widget"},
         })
-        first = content_pipeline.compile_content_catalogue(payload)
-        payload["items"].reverse()
         payload["assets"].append({
             "id": "another_widget_texture",
             "target": "metalcore:another_widget",
@@ -114,6 +112,8 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "scale": None,
             "pivot": None,
         })
+        first = content_pipeline.compile_content_catalogue(payload)
+        payload["items"].reverse()
         second = content_pipeline.compile_content_catalogue(payload)
         self.assertEqual(first, second)
 
