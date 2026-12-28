@@ -671,6 +671,7 @@ def gen_generic_content_resources(data):
             recipe_type="metalcore:press" if recipe["type"]=="press" else "minecraft:crafting_shapeless"
             recipe_data=shapeless(recipe["ingredients"],recipe["output"],recipe["count"],recipe_type)
         write_json(OUT/f"data/metalcore/recipes/{recipe_path}.json",recipe_data)
+    imported_models=[]
     for asset in content["assets"]:
         source=(ROOT/asset["source"]).resolve()
         try:
@@ -679,6 +680,8 @@ def gen_generic_content_resources(data):
             raise ValueError("content asset source escapes repository root: "+asset["source"]) from exc
         if not source.is_file():
             raise FileNotFoundError("missing content asset source: "+str(source))
+        if source.suffix.lower()!="."+asset["format"]:
+            raise ValueError("content asset extension does not match declared format: "+asset["source"])
         namespace,resource_path=asset["resource"].split(":",1)
         if namespace!="metalcore":
             raise ValueError("content assets must use the metalcore namespace")
@@ -692,9 +695,24 @@ def gen_generic_content_resources(data):
         shutil.copy2(source,destination)
         if asset["format"]=="json":
             try:
-                json.loads(destination.read_text(encoding="utf-8"))
+                model=json.loads(destination.read_text(encoding="utf-8"))
             except (UnicodeDecodeError,json.JSONDecodeError) as exc:
                 raise ValueError("invalid imported model JSON: "+asset["source"]) from exc
+            if not isinstance(model,dict):
+                raise ValueError("imported model root must be a JSON object: "+asset["source"])
+            imported_models.append((asset["source"],model))
+    for source_name,model in imported_models:
+        textures=model.get("textures",{})
+        if not isinstance(textures,dict):
+            raise ValueError("imported model textures must be an object: "+source_name)
+        for texture in textures.values():
+            if not isinstance(texture,str) or texture.startswith("#") or ":" not in texture:
+                continue
+            namespace,resource_path=texture.split(":",1)
+            if namespace=="metalcore":
+                texture_file=OUT/f"assets/{namespace}/textures/{resource_path}.png"
+                if not texture_file.is_file():
+                    raise ValueError("imported model references missing texture "+texture+" from "+source_name)
     write_json(en_path,en)
     write_json(ru_path,ru)
 
