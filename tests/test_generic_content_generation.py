@@ -536,6 +536,25 @@ class GenericContentGenerationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate_catalog.validate_minecraft_model(model, "invalid_resources.json")
 
+    def test_validates_imported_model_display_transforms(self):
+        valid_model = {
+            "parent": "minecraft:item/generated",
+            "display": {
+                "gui": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+                "firstperson_righthand": {"rotation": [0, -90, 25]},
+            },
+        }
+        generate_catalog.validate_minecraft_model(valid_model, "valid_display.json")
+
+        invalid_models = [
+            {"parent": "minecraft:item/generated", "display": {"gui": "bad"}},
+            {"parent": "minecraft:item/generated", "display": {"gui": {"rotation": [0, 0]}}},
+            {"parent": "minecraft:item/generated", "display": {"unknown_transform": {}}},
+        ]
+        for model in invalid_models:
+            with self.assertRaisesRegex(ValueError, "display"):
+                generate_catalog.validate_minecraft_model(model, "invalid_display.json")
+
     def test_validates_imported_model_element_rotation_angles(self):
         valid_model = {
             "elements": [{
