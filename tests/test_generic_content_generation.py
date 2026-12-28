@@ -723,6 +723,39 @@ class GenericContentGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "references missing parent model"):
             generate_catalog.gen_generic_content_resources({"content": content})
 
+    def test_rejects_imported_model_with_missing_metalcore_override(self):
+        content = self.content()
+        content["items"][0]["model"]["kind"] = "custom"
+        model_source = self.root / "assets/imports/test_widget_model.json"
+        model_source.parent.mkdir(parents=True, exist_ok=True)
+        model_source.write_text(json.dumps({
+            "parent": "minecraft:item/generated",
+            "overrides": [{
+                "predicate": {"minecraft:custom_model_data": 1},
+                "model": "metalcore:item/missing_override_model",
+            }],
+        }), encoding="utf-8")
+        content["assets"].append({
+            "id": "test_widget_model",
+            "target": "metalcore:test_widget",
+            "role": "item_model",
+            "source": "assets/imports/test_widget_model.json",
+            "resource": "metalcore:item/test_widget",
+            "format": "json",
+            "provenance": "test fixture",
+            "license": "test",
+            "version": "1",
+            "scale": None,
+            "pivot": None,
+            "replace": False,
+        })
+        lang = self.output / "assets/metalcore/lang"
+        lang.mkdir(parents=True, exist_ok=True)
+        (lang / "en_us.json").write_text("{}", encoding="utf-8")
+        (lang / "ru_ru.json").write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "missing override model"):
+            generate_catalog.gen_generic_content_resources({"content": content})
+
     def test_rejects_imported_model_parent_cycles(self):
         content = self.content()
         content["items"][0]["model"]["kind"] = "custom"
