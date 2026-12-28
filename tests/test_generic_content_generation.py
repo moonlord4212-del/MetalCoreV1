@@ -289,6 +289,17 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(silk_entry["conditions"][0]["predicate"]["enchantments"][0]["enchantment"], "minecraft:silk_touch")
         self.assertEqual(normal_entry["conditions"][0]["condition"], "minecraft:inverted")
 
+    def test_generates_seven_thousand_forge_item_descriptors(self):
+        items = [{
+            "registry_id": f"metalcore:generated_item_{index:05d}",
+            "creative_tab": "tools",
+        } for index in range(7000)]
+        generate_catalog.make_content_java({"content": {"items": items, "blocks": []}})
+        generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
+        self.assertEqual(generated.count('new Item("'), 7000)
+        self.assertIn('new Item("generated_item_00000", "tools")', generated)
+        self.assertIn('new Item("generated_item_06999", "tools")', generated)
+
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
