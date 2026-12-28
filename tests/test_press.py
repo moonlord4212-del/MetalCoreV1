@@ -411,11 +411,14 @@ class ArconPressTests(unittest.TestCase):
     def test_press_recipe_cache_is_invalidated_by_server_datapack_reload(self):
         main = (JAVA / "MetalCore.java").read_text(encoding="utf-8")
         entity = (JAVA / "PressBlockEntity.java").read_text(encoding="utf-8")
+        epoch = (JAVA / "PressRecipeCacheEpoch.java").read_text(encoding="utf-8")
         self.assertIn("MinecraftForge.EVENT_BUS.addListener(MetalCore::onAddReloadListeners)", main)
         self.assertIn("AddReloadListenerEvent event", main)
         self.assertIn("event.addListener((ResourceManagerReloadListener)", main)
         self.assertIn("PressRecipeCacheEpoch.invalidate()", main)
-        self.assertIn("PressRecipeCacheEpoch.invalidate()", entity)
+        self.assertIn("PressRecipeCacheEpoch.invalidate()", main)
+        self.assertIn("GENERATION.incrementAndGet()", epoch)
+        self.assertIn("PressRecipeCacheEpoch.current()", entity)
         self.assertIn("!PressRecipeCacheEpoch.isCurrent(cachedRecipeReloadGeneration)", entity)
         self.assertIn("cachedRecipeReloadGeneration = reloadGeneration", entity)
 
