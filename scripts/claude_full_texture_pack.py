@@ -74,12 +74,14 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
             f"assets/metalcore/textures/block/{ident}_ore.png",
             (16, 16),
             "metal",
+            ident,
         )
         add(
             f"block/{ident}_block.png",
             f"assets/metalcore/textures/block/{ident}_block.png",
             (32, 32),
             "metal",
+            ident,
         )
         for kind in TOOLS + ARMOR_ITEMS:
             add(
@@ -113,6 +115,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
             f"assets/metalcore/textures/item/{ident}_dust.png",
             (16, 16),
             "mineral",
+            ident,
         )
 
     for ident in sorted(crystal_ids):
@@ -131,6 +134,7 @@ def _expected_files(metal_ids, mineral_ids, crystal_ids):
             f"assets/metalcore/textures/item/{ident}_crystal.png",
             (32, 32),
             "crystal",
+            ident,
         )
 
     return expected
