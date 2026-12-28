@@ -549,6 +549,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         invalid_models = [
             {"parent": "minecraft:item/generated", "overrides": [{"predicate": [], "model": "minecraft:item/stone"}]},
             {"parent": "minecraft:item/generated", "overrides": [{"predicate": {"minecraft:pulling": True}, "model": "minecraft:item/stone"}]},
+            {"parent": "minecraft:item/generated", "overrides": [{"predicate": {1: 1}, "model": "minecraft:item/stone"}]},
             {"parent": "minecraft:item/generated", "overrides": [{"predicate": {}, "model": ""}]},
         ]
         for model in invalid_models:
