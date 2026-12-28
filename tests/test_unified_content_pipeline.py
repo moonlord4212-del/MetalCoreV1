@@ -68,6 +68,25 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(result["items"][0]["id"], "test_widget")
         self.assertEqual(result["recipes"][0]["id"], "test_widget_recipe")
 
+    def test_materials_field_can_be_omitted_or_empty(self):
+        omitted_payload = document()
+        del omitted_payload["materials"]
+        empty_payload = document()
+        empty_payload["materials"] = []
+
+        omitted_result = content_pipeline.compile_content_catalogue(omitted_payload)
+        empty_result = content_pipeline.compile_content_catalogue(empty_payload)
+
+        self.assertEqual(omitted_result["materials"], [])
+        self.assertEqual(omitted_result, empty_result)
+        self.assertEqual(omitted_result["items"][0]["registry_id"], "metalcore:test_widget")
+
+    def test_materials_field_rejects_non_array_values(self):
+        payload = document()
+        payload["materials"] = None
+        with self.assertRaisesRegex(ValueError, "materials must be an array"):
+            content_pipeline.compile_content_catalogue(payload)
+
     def test_generic_registry_entries_cannot_claim_vanilla_namespace(self):
         payload = document()
         payload["items"][0]["registry_id"] = "minecraft:paper"
@@ -341,7 +360,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertTrue({
             "metalcore:testium_ore_smelting", "metalcore:testium_raw_chunk_smelting",
             "metalcore:testium_raw_chunk_blasting", "metalcore:testium_plate",
-            "metalcore:testium_ingots_to_block",
+            "metalcore:testium_ingots_to_block", "metalcore:testium_block_to_ingots",
         }.issubset(recipe_ids))
         self.assertEqual(result["worldgen"][0]["block_id"], "metalcore:testium_ore")
         self.assertEqual(result["worldgen"][0]["drop_id"], "metalcore:raw_testium_chunk")
@@ -570,6 +589,23 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(recipe_by_id["test_alloy_raw_chunk_blasting"]["output"], primary)
         self.assertEqual(recipe_by_id["test_alloy_dust"]["ingredients"], [primary])
         self.assertEqual(recipe_by_id["test_alloy_plate"]["ingredients"], [primary, primary])
+        self.assertEqual(
+            recipe_by_id["test_alloy_alloys_to_block"]["ingredients"],
+            [primary] * 9,
+        )
+        self.assertEqual(
+            recipe_by_id["test_alloy_alloys_to_block"]["output"],
+            "metalcore:test_alloy_block",
+        )
+        self.assertEqual(
+            recipe_by_id["test_alloy_block_to_alloys"]["ingredients"],
+            ["metalcore:test_alloy_block"],
+        )
+        self.assertEqual(
+            recipe_by_id["test_alloy_block_to_alloys"]["output"],
+            primary,
+        )
+        self.assertEqual(recipe_by_id["test_alloy_block_to_alloys"]["count"], 9)
         self.assertEqual(result["worldgen"][0]["drop_id"], "metalcore:raw_test_alloy_chunk")
 
     def test_alloy_without_recipe_does_not_require_component_plate_forms(self):
