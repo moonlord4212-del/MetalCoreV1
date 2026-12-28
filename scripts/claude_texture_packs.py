@@ -270,10 +270,11 @@ def apply_claude_texture_packs(
             raise ValueError(f"Expected {expected_metal_dust_count} metal dust IDs, found {len(dust_metal_ids)}")
         if len(dust_mineral_ids) != expected_mineral_dust_count:
             raise ValueError(f"Expected {expected_mineral_dust_count} mineral dust IDs, found {len(dust_mineral_ids)}")
-        if dust_metal_ids != catalogue_ids:
-            missing = sorted(catalogue_ids - dust_metal_ids)
-            unknown = sorted(dust_metal_ids - catalogue_ids)
-            raise ValueError(f"Dust archive metal IDs do not match catalogue; missing={missing}, unknown={unknown}")
+        unknown = sorted(dust_metal_ids - catalogue_ids)
+        if unknown:
+            raise ValueError(f"Dust archive contains metals absent from catalogue: {unknown}")
+        # A newer catalogue may contain metals not yet present in the approved archive.
+        # Their procedural dust textures remain in place as a safe fallback.
         if mineral_catalogue_ids is not None and dust_mineral_ids != set(mineral_catalogue_ids):
             missing = sorted(set(mineral_catalogue_ids) - dust_mineral_ids)
             unknown = sorted(dust_mineral_ids - set(mineral_catalogue_ids))
@@ -332,6 +333,8 @@ def apply_claude_texture_packs(
         "dust_pngs": dust_png_count,
         "superseded_resource_dust_pngs": superseded_resource_dust_pngs,
         "dust_metal_ids": sorted(dust_metal_ids),
+        "catalogue_ids_without_dust_archive": sorted(catalogue_ids - dust_metal_ids),
+        "dust_archive_only_ids": sorted(dust_metal_ids - catalogue_ids),
         "dust_mineral_ids": sorted(dust_mineral_ids),
         "copied_pngs": len(pending),
         "material_ids": material_ids,
