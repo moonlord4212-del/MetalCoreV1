@@ -328,6 +328,38 @@ class GenericContentGenerationTests(unittest.TestCase):
                 project, asset, source, self.root / "third-output", set()
             )
 
+    def test_empty_blockbench_block_model_uses_cube_all_texture_binding(self):
+        png_buffer = BytesIO()
+        Image.new("RGBA", (16, 16), (40, 80, 120, 255)).save(png_buffer, format="PNG")
+        embedded_png = "data:image/png;base64," + base64.b64encode(png_buffer.getvalue()).decode("ascii")
+        project = {
+            "meta": {"format_version": "4.10", "model_format": "java_block"},
+            "elements": [],
+            "textures": [{
+                "uuid": "empty-block-texture",
+                "name": "test_block",
+                "source": embedded_png,
+                "width": 16,
+                "height": 16,
+            }],
+        }
+        asset = {
+            "source": "assets/imports/empty_block.bbmodel",
+            "target": "metalcore:test_block",
+            "role": "block_model",
+            "resource": "metalcore:block/test_block",
+            "replace": False,
+            "scale": [1, 1, 1],
+            "pivot": [8, 8, 8],
+        }
+        source = self.root / asset["source"]
+        source.parent.mkdir(parents=True, exist_ok=True)
+        model = generate_catalog.convert_bbmodel_to_java_model(
+            project, asset, source, self.output, set()
+        )
+        self.assertEqual(model["parent"], "minecraft:block/cube_all")
+        self.assertEqual(model["textures"], {"all": "metalcore:block/test_block"})
+
     def test_imports_blockbench_project_and_extracts_embedded_texture(self):
         content = self.content()
         content["blocks"][0]["model"] = {"kind": "custom", "texture": "metalcore:block/unused_placeholder"}
