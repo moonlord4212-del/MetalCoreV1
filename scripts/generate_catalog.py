@@ -1155,6 +1155,13 @@ def gen_generic_content_resources(data):
             except Exception as exc:
                 raise ValueError("invalid imported PNG texture: "+asset["source"]) from exc
     for source_name,model in imported_models:
+        parent=model.get("parent")
+        if isinstance(parent,str) and parent.startswith("metalcore:"):
+            content_pipeline._resource_id(parent,source_name+" parent model")
+            parent_path=parent.split(":",1)[1]
+            parent_file=OUT/f"assets/metalcore/models/{parent_path}.json"
+            if not parent_file.is_file():
+                raise ValueError("imported model references missing parent model "+parent+" from "+source_name)
         textures=model.get("textures",{})
         if not isinstance(textures,dict):
             raise ValueError("imported model textures must be an object: "+source_name)
