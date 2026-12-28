@@ -184,6 +184,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "en": "Testium",
             "color": "#91A7B8",
             "forms": ["ore", "raw_chunk", "ingot", "nugget", "storage_block", "dust", "plate"],
+            "recipes": ["ore_smelting", "raw_chunk_smelting", "raw_chunk_blasting", "nugget_conversion", "storage_block_conversion", "dust", "plate"],
             "composition": None,
             "ore": {
                 "world": "overworld",
@@ -216,6 +217,27 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         self.assertEqual(result["worldgen"][0]["block_id"], "testium_ore")
         self.assertEqual(result["worldgen"][0]["drop_id"], "raw_testium_chunk")
 
+    def test_material_forms_can_be_added_without_generating_recipes(self):
+        payload = document()
+        payload["materials"] = [{
+            "id": "decorative_metal",
+            "kind": "metal",
+            "ru": "Декоративный металл",
+            "en": "Decorative Metal",
+            "color": "#778899",
+            "forms": ["ingot", "plate"],
+            "recipes": [],
+            "composition": None,
+            "ore": None,
+            "plate_input_count": 6,
+            "component_plate_count": 3,
+        }]
+        result = content_pipeline.compile_content_catalogue(payload)
+        generated = [item["registry_id"] for item in result["items"]]
+        self.assertIn("metalcore:decorative_metal_ingot", generated)
+        self.assertIn("metalcore:decorative_metal_plate", generated)
+        self.assertEqual(result["recipes"], [])
+
     def test_alloy_profile_expands_component_press_recipe(self):
         payload = document()
         payload["materials"] = [{
@@ -225,6 +247,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
             "en": "Test Alloy",
             "color": "#A0B0C0",
             "forms": ["alloy", "alloy_plate"],
+            "recipes": ["alloy", "alloy_plate"],
             "composition": [
                 {"kind": "metal", "id": "tin", "parts": 2},
                 {"kind": "metal", "id": "zinc", "parts": 1},
@@ -286,7 +309,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         payload = document()
         base = {
             "kind": "alloy", "ru": "Сплав", "en": "Alloy", "color": "#A0B0C0",
-            "forms": ["alloy", "alloy_plate"], "ore": None,
+            "forms": ["alloy", "alloy_plate"], "recipes": ["alloy"], "ore": None,
             "plate_input_count": 6, "component_plate_count": 3,
         }
         first = dict(base, id="alloy_a", composition=[{"kind": "alloy", "id": "alloy_b", "parts": 1},
@@ -318,6 +341,7 @@ class UnifiedContentPipelineTests(unittest.TestCase):
                 "en": None,
                 "color": None,
                 "forms": ["alloy"],
+                "recipes": ["alloy"],
                 "composition": [
                     {"kind": "metal", "id": first, "parts": first_parts},
                     {"kind": "metal", "id": second, "parts": 1},
