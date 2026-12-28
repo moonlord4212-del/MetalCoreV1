@@ -87,7 +87,7 @@ def _recipe(ident, suffix, kind, ingredients, output, count=1, pattern=None, key
     }
 
 
-def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known_material_names=None, known_material_colors=None, world_definitions=None):
+def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known_material_names=None, known_material_colors=None, known_alloy_compositions=(), world_definitions=None):
     """Expand high-level material profiles into generic items, blocks, recipes and ores."""
     if not isinstance(materials, list):
         _fail("catalogue", "materials must be an array")
@@ -224,7 +224,10 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
 
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
-    composition_keys = set()
+    composition_keys = {
+        tuple(sorted(tuple(component) for component in composition))
+        for composition in known_alloy_compositions
+    }
     alloy_dependencies = {}
     for ident, record in local_by_id.items():
         if record["kind"] == "alloy":
