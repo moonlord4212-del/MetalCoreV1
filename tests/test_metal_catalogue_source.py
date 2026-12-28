@@ -23,14 +23,12 @@ class MetalCatalogueSourceTests(unittest.TestCase):
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return path
 
-    def test_explicit_catalogue_contains_the_existing_99_stable_metals(self):
+    def test_catalogue_contains_existing_materials_without_a_fixed_roster_size(self):
         catalogue = generate_catalog.load_metal_catalogue()
-        self.assertEqual(len(catalogue), 99)
         ids = [entry["id"] for entry in catalogue]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertIn("iron", ids)
-        self.assertIn("copper", ids)
-        self.assertIn("gold", ids)
+        for ident in ("iron", "copper", "gold", "tin", "zinc"):
+            self.assertIn(ident, ids)
 
     def test_each_metal_owns_identity_localization_generation_and_equipment_reference(self):
         required = {
@@ -138,20 +136,22 @@ class MetalCatalogueSourceTests(unittest.TestCase):
 
     def test_metal_equipment_profiles_are_referenced_from_the_metal_entry(self):
         catalogue = generate_catalog.make_catalog()
-        profile_ids = {
-            metal["equipment_profile"] for metal in catalogue["metals"]
-        }
+        profile_ids = {metal["equipment_profile"] for metal in catalogue["metals"]}
         for metal in catalogue["metals"]:
             with self.subTest(metal=metal["id"]):
                 self.assertIn(metal["equipment_profile"], catalogue["metal_equipment"]["profiles"])
         self.assertEqual(profile_ids, set(catalogue["metal_equipment"]["profiles"]))
 
-    def test_vanilla_base_and_ore_generation_flags_replace_hardcoded_roster(self):
+    def test_vanilla_base_metals_keep_arcon_processing_without_duplicate_ore_chains(self):
         catalogue = generate_catalog.make_catalog()
         vanilla = {metal["id"] for metal in catalogue["metals"] if metal["vanilla_base"]}
         no_ore = {metal["id"] for metal in catalogue["metals"] if not metal["ore_enabled"]}
         self.assertEqual(vanilla, {"iron", "copper", "gold"})
         self.assertEqual(no_ore, {"iron", "copper", "gold"})
+        for metal in catalogue["metals"]:
+            if metal["id"] in vanilla:
+                self.assertTrue(metal["dust"])
+                self.assertIn(metal["plate_ingot_cost"], (3, 6, 9))
 
 
 if __name__ == "__main__":
