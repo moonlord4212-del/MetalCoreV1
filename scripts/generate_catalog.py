@@ -1160,7 +1160,7 @@ def validate_minecraft_model(model, source_name):
 def gen_generic_content_resources(data):
     content=data["content"]
     generated_texture_resources=set()
-    for material in content["materials"]:
+    for material in content.get("materials", []):
         ident=material["id"]
         forms=set(material["forms"])
         if "ore" in forms: generated_texture_resources.add(("block/"+ident+"_ore","metalcore:"+ident+"_ore"))
