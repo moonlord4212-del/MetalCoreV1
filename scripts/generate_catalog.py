@@ -987,7 +987,15 @@ def convert_bbmodel_to_java_model(payload, asset, source, output_root, generated
         converted_elements.append(converted)
     model={"textures":model_textures,"elements":converted_elements}
     if not converted_elements:
-        model["parent"]="minecraft:item/generated" if role=="item_model" else "minecraft:block/cube_all"
+        if not model_textures:
+            raise ValueError("Blockbench model without elements requires at least one texture: "+asset["source"])
+        if role=="item_model":
+            model["parent"]="minecraft:item/generated"
+        else:
+            if len(model_textures)!=1:
+                raise ValueError("Blockbench block model without elements requires exactly one texture: "+asset["source"])
+            model["parent"]="minecraft:block/cube_all"
+            model["textures"]={"all":next(iter(model_textures.values()))}
     display=payload.get("display")
     if display is not None:
         if not isinstance(display,dict):
