@@ -845,7 +845,7 @@ public final class ArconEnchantmentEvents {
                 || state.is(net.minecraft.tags.BlockTags.FLOWERS)
                 || state.is(net.minecraft.tags.BlockTags.SAPLINGS)
                 || state.is(net.minecraft.tags.BlockTags.CROPS);
-        if (!forgeShearable && !vegetation && !state.getBlock().asItem().toString().contains("wool")) return;
+        if (!forgeShearable && !vegetation && !state.is(net.minecraft.tags.BlockTags.WOOL)) return;
 
         LootParams.Builder loot = new LootParams.Builder(level)
                 .withParameter(LootContextParams.BLOCK_STATE, state)
