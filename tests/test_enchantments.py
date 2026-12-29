@@ -73,6 +73,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("Attributes.MOVEMENT_SPEED",source)
   self.assertIn("ArconArmorEnchantments.tick(entity)",events)
   self.assertIn("ArconArmorEnchantments.onJump(event)",events)
+  self.assertIn("ArconArmorEnchantments.onEffectAdded(event)",events)
+  self.assertIn('"status_resistance"',source)
+  self.assertIn('"exhaustion_save"',source)
+  hunger=(ROOT/"src/main/java/com/metalcore/mixin/HungerMobEffectMixin.java").read_text(encoding="utf-8")
+  self.assertIn("causeFoodExhaustion",hunger)
+  self.assertIn("HungerMobEffectMixin", (ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
  def test_hoe_runtime_covers_area_tilling_harvest_bonuses_and_green_thumb(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconHoeEnchantments.java").read_text(encoding="utf-8")
   data=(ROOT/"src/main/java/com/metalcore/ArconHoeData.java").read_text(encoding="utf-8")
