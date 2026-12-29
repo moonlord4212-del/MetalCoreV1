@@ -47,6 +47,39 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         ids = {entry["id"] for entry in self.entries}
         self.assertTrue({"lumberjack", "clearance", "sharp_edge", "precise_chop"}.isdisjoint(ids))
 
+
+    def test_axe_runtime_has_server_side_bonus_drops_and_data_driven_leaf_loot(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconAxeEnchantments.java").read_text(encoding="utf-8")
+        mixin = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
+        self.assertIn('arcon.spec().category().equals("axe")', helper)
+        self.assertIn('state.is(net.minecraft.tags.BlockTags.LOGS)', helper)
+        self.assertIn('state.is(net.minecraft.tags.BlockTags.LEAVES)', helper)
+        self.assertIn('getLootTable()', helper)
+        self.assertIn('getRandomItems(builder.create(LootContextParamSets.BLOCK))', helper)
+        self.assertIn('instanceof AxeItem', mixin)
+        self.assertIn('ArconAxeEnchantments.modifyDrops', mixin)
+
+    def test_axe_bark_items_are_registered_without_custom_textures(self):
+        content = json.loads((ROOT / "src/main/resources/data/metalcore/catalog/content.json").read_text(encoding="utf-8"))
+        barks = {item["id"]: item for item in content["items"] if item["id"].endswith("_bark")}
+        self.assertEqual(set(barks), {
+            "oak_bark", "spruce_bark", "birch_bark", "jungle_bark",
+            "acacia_bark", "dark_oak_bark", "mangrove_bark", "cherry_bark",
+        })
+        for item in barks.values():
+            self.assertEqual(item["model"]["texture"], "minecraft:item/stick")
+            self.assertEqual(item["creative_tab"], "blocks")
+
+    def test_forest_felling_tracks_player_placed_wood_and_has_no_block_limit(self):
+        source = (ROOT / "src/main/java/com/metalcore/ArconPlacedWoodData.java").read_text(encoding="utf-8")
+        self.assertIn("getPersistentData()", source)
+        self.assertIn("putLongArray(DATA_KEY", source)
+        self.assertIn("isPlayerPlaced(level, next)", source)
+        self.assertIn("level.hasChunkAt(next)", source)
+        self.assertIn("level.destroyBlock(pos, true, player)", source)
+        self.assertNotIn("MAX_BLOCKS", source)
+        self.assertNotIn("visited.size() >", source)
+
     def test_shield_catalogue_has_27_entries(self):
         self.assertEqual(sum(e["category"] == "shield" for e in self.entries), 27)
 
