@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "approved_pending_parameters_and_runtime",
+  "entries": [
+    {
+      "id": "berserk",
+      "ru": "Берсерк",
+      "en": "Berserk",
+      "category": "melee",
+      "effect": "berserk",
+      "max_level": 10,
+      "approved_behavior": "Increases damage when the wielder is at low health.",
+      "unresolved": [
+        "level values",
+        "low-health threshold",
+        "damage formula"
+      ]
+    },
+    {
+      "id": "immobilization",
+      "ru": "Обездвиживание",
+      "en": "Immobilization",
+      "category": "melee",
+      "effect": "immobilize",
+      "max_level": 10,
+      "approved_behavior": "A hit temporarily prevents the target from moving; the target continues to receive damage.",
+      "unresolved": [
+        "level values",
+        "proc chance",
+        "duration"
+      ]
+    },
+    {
+      "id": "energy_wave",
+      "ru": "Энергетическая волна",
+      "en": "Energy Wave",
+      "category": "melee",
+      "effect": "energy_wave",
+      "max_level": 10,
+      "approved_behavior": "A normal melee attack can release a forward-travelling wave that deals its own damage and slows targets. The wave must not trigger other weapon enchantments.",
+      "known_parameters": {
+        "level_1_chance_percent": 10,
+        "level_1_damage_hearts": 0.5,
+        "level_10_chance_percent": 100,
+        "level_10_damage_hearts": 4,
+        "level_10_slow_percent": 30,
+        "slow_duration_seconds_by_level": [
+          0.3,
+          0.6,
+          0.9,
+          1.2,
+          1.5,
+          1.8,
+          2.1,
+          2.4,
+          2.7,
+          3
+        ]
+      },
+      "unresolved": [
+        "chance values II–IX",
+        "damage values II–IX",
+        "slow percentage I–IX"
+      ]
+    },
+    {
+      "id": "thunder_blade",
+      "ru": "Громовой клинок",
+      "en": "Thunder Blade",
+      "category": "melee",
+      "effect": "lightning",
+      "max_level": 10,
+      "approved_behavior": "On a successful ordinary melee hit, calls vanilla Minecraft lightning on the struck target.",
+      "unresolved": [
+        "level values",
+        "proc chance"
+      ]
+    }
+  ]
+}

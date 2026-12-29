@@ -36,7 +36,7 @@ public final class ArconCrossbowEnchantments {
         double total = 0.0D;
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(stack).entrySet()) {
             if (entry.getKey() instanceof ArconEnchantment arcon
-                    && arcon.spec().category().equals("crossbow")
+                    && (arcon.spec().category().equals("crossbow") || arcon.spec().category().equals("ranged"))
                     && arcon.spec().effect().equals(effect)) {
                 total += arcon.spec().value(entry.getValue());
             }
@@ -48,7 +48,7 @@ public final class ArconCrossbowEnchantments {
         int maximum = 0;
         for (var registered : ModEnchantments.ALL) {
             if (!(registered.get() instanceof ArconEnchantment arcon)
-                    || !arcon.spec().category().equals("crossbow")
+                    || !(arcon.spec().category().equals("crossbow") || arcon.spec().category().equals("ranged"))
                     || !arcon.spec().effect().equals(effect)) continue;
             maximum = Math.max(maximum, arrow.getPersistentData().getInt(ARROW_PREFIX + arcon.spec().id()));
         }
@@ -59,7 +59,7 @@ public final class ArconCrossbowEnchantments {
         double total = 0.0D;
         for (var registered : ModEnchantments.ALL) {
             if (!(registered.get() instanceof ArconEnchantment arcon)
-                    || !arcon.spec().category().equals("crossbow")
+                    || !(arcon.spec().category().equals("crossbow") || arcon.spec().category().equals("ranged"))
                     || !arcon.spec().effect().equals(effect)) continue;
             int enchantmentLevel = arrow.getPersistentData().getInt(ARROW_PREFIX + arcon.spec().id());
             if (enchantmentLevel > 0) total += arcon.spec().value(enchantmentLevel);

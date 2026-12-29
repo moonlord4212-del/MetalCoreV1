@@ -56,6 +56,7 @@ public final class ArconEnchantment extends Enchantment {
             case "armor" -> stack.getItem() instanceof ArmorItem;
             case "shield" -> stack.getItem() instanceof ShieldItem;
             case "bow" -> stack.getItem() instanceof BowItem;
+            case "ranged" -> stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem;
             case "crossbow" -> stack.getItem() instanceof CrossbowItem;
             case "melee" -> stack.getItem() instanceof SwordItem;
             case "pickaxe" -> stack.getItem() instanceof PickaxeItem;

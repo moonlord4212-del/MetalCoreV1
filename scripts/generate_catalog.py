@@ -643,6 +643,7 @@ def gen_resources(data):
         "shield": ("Shields", "Щиты"),
         "bow": ("Bows", "Луки"),
         "crossbow": ("Crossbows", "Арбалеты"),
+        "ranged": ("Ranged weapons", "Дальнобойное оружие"),
         "melee": ("Melee weapons", "Оружие ближнего боя"),
         "pickaxe": ("Pickaxes", "Кирки"),
         "axe": ("Axes", "Топоры"),

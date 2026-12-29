@@ -230,7 +230,7 @@ def find_compatible_alloy_candidates(materials, rules):
 
 
 ENCHANTMENT_CATEGORIES = {
-    "armor", "shield", "bow", "crossbow", "melee",
+    "armor", "shield", "bow", "crossbow", "ranged", "melee",
     "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod",
 }
 

@@ -98,7 +98,7 @@ public final class ArconEnchantmentEvents {
         switch (spec.effect()) {
             case "fire" -> target.setSecondsOnFire(Math.max(1, level));
             case "poison" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) target.addEffect(new MobEffectInstance(
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) target.addEffect(new MobEffectInstance(
                         ArconMobEffects.BOW_POISON.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
                 else {
                     seconds = (int) Math.round(20.0D + value * 20.0D);
@@ -106,7 +106,7 @@ public final class ArconEnchantmentEvents {
                 }
             }
             case "wither" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) target.addEffect(new MobEffectInstance(
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) target.addEffect(new MobEffectInstance(
                         ArconMobEffects.BOW_WITHER.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
                 else {
                     seconds = (int) Math.round(20.0D + value * 20.0D);
@@ -114,23 +114,23 @@ public final class ArconEnchantmentEvents {
                 }
             }
             case "bleed" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) target.addEffect(new MobEffectInstance(
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) target.addEffect(new MobEffectInstance(
                         ArconMobEffects.BOW_BLEEDING.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
                 else target.addEffect(new MobEffectInstance(MobEffects.WITHER, 20 + level * 10, 0));
             }
             case "acid" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) ArconBowEnchantments.applyAcid(target, value);
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.applyAcid(target, value);
             }
             case "interrupt_dash" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) ArconBowEnchantments.interruptDash(target, value);
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.interruptDash(target, value);
             }
             case "slow" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) ArconBowEnchantments.applySlow(target, value);
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.applySlow(target, value);
                 else target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40,
                         Math.max(0, Math.min(4, (int) Math.ceil(value / 20.0D)))));
             }
             case "stun" -> {
-                if (spec.category().equals("bow") || spec.category().equals("crossbow")) ArconBowEnchantments.applyStun(target, value);
+                if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.applyStun(target, value);
                 else target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10,
                         Math.max(0, Math.min(4, (int) Math.ceil(value / 20.0D)))));
             }
@@ -147,7 +147,7 @@ public final class ArconEnchantmentEvents {
                 if (user.level().random.nextDouble() < value / 100.0D) {
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 4));
                     target.setTicksFrozen(Math.max(target.getTicksFrozen(), 40));
-                    if (spec.category().equals("bow") || spec.category().equals("crossbow")) ArconBowEnchantments.applySlow(target, 100.0D);
+                    if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.applySlow(target, 100.0D);
                 }
             }
             case "knockback" -> {
@@ -291,7 +291,7 @@ public final class ArconEnchantmentEvents {
                     arrow.setBaseDamage(arrow.getBaseDamage() + arcon.spec().value(level));
                 }
                 // Accuracy reduces only the random angular deviation of bow-fired arrows.
-                if (!crossbowShot && arcon.spec().category().equals("bow")
+                if (!crossbowShot && (arcon.spec().category().equals("bow") || arcon.spec().category().equals("ranged"))
                         && arcon.spec().effect().equals("accuracy")) {
                     reduceArrowDeviation(arrow, player, arcon.spec().value(level));
                 }
@@ -398,9 +398,9 @@ public final class ArconEnchantmentEvents {
             if (effect.equals("damage_armored") && target.getArmorValue() > 0) amount *= (float) (1.0D + value / 100.0D);
             if (effect.equals("damage_low_health") && target.getHealth() <= target.getMaxHealth() * 0.25F) amount *= (float) (1.0D + value / 100.0D);
             if (effect.equals("armor_penetration")) {
-                if (arcon.spec().category().equals("bow") && arrow.getPersistentData().getBoolean("arcon_bow_projectile"))
+                if ((arcon.spec().category().equals("bow") || arcon.spec().category().equals("ranged")) && arrow.getPersistentData().getBoolean("arcon_bow_projectile"))
                     amount = ArconBowEnchantments.applyArmorPenetration(arrow, target, amount, value);
-                else if (arcon.spec().category().equals("crossbow") && arrow.getPersistentData().getBoolean("arcon_crossbow_projectile"))
+                else if ((arcon.spec().category().equals("crossbow") || arcon.spec().category().equals("ranged")) && arrow.getPersistentData().getBoolean("arcon_crossbow_projectile"))
                     amount = ArconCrossbowEnchantments.applyArmorPenetration(arrow, target, amount, value);
                 else amount *= (float) (1.0D + value / 200.0D);
             }
