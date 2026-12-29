@@ -9,23 +9,22 @@ import net.minecraft.world.item.FishingRodItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FishingHook.class)
 public abstract class FishingHookMixin {
-    @ModifyArgs(
+    @ModifyArg(
             method = "retrieve",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/ExperienceOrb;<init>(Lnet/minecraft/world/level/Level;DDDI)V"
-            )
+            ),
+            index = 4
     )
-    private void arcon$applyExperiencedFisherBonus(Args args) {
-        int baseExperience = args.get(4);
-        args.set(4, ArconFishingRodEnchantments.modifyFishingExperience(
-                arcon$getOwnerFishingRod(), baseExperience));
+    private int arcon$applyExperiencedFisherBonus(int baseExperience) {
+        return ArconFishingRodEnchantments.modifyFishingExperience(
+                arcon$getOwnerFishingRod(), baseExperience);
     }
 
     private ItemStack arcon$getOwnerFishingRod() {
