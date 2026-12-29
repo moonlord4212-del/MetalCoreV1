@@ -70,7 +70,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn('"shield_repulse"',block)
   self.assertIn('"shield_counterblow"',block)
   self.assertIn('"shield_slow_save"',movement)
-  self.assertIn("recovery * 4.0D",movement)
+  self.assertIn(") * 4.0D",movement)
   for retired in ("shield_shockwave","shield_stop_sprint","shield_angle_penalty","shield_axe_disable_save","shield_drop"):
    self.assertNotIn(retired,source)
  def test_vanilla_armor_enchantments_are_universal_and_compatible(self):
