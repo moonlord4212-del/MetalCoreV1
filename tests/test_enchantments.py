@@ -294,22 +294,39 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_packaged_jar_validator_tracks_the_new_active_catalogue_count(self):
   v=(ROOT/"scripts/validate_mod.py").read_text(encoding="utf-8"); self.assertIn("len(enchantments)!=36",v); self.assertIn("expected 36 active Arcon enchantments",v)
 
- def test_enchantment_item_applicability_is_strictly_scoped_by_category(self):
+ def test_enchantment_item_applicability_uses_shared_category_tags(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
-  expected_cases={
-   '"armor"':'stack.getItem() instanceof ArmorItem',
-   '"shield"':'stack.getItem() instanceof ShieldItem',
-   '"melee"':'stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem',
-   '"pickaxe"':'stack.getItem() instanceof PickaxeItem',
-   '"axe"':'stack.getItem() instanceof AxeItem',
-   '"shovel"':'stack.getItem() instanceof ShovelItem',
-   '"hoe"':'stack.getItem() instanceof HoeItem',
-   '"shears"':'stack.getItem() instanceof ShearsItem',
-   '"fishing_rod"':'stack.getItem() instanceof FishingRodItem',
-  }
-  for category, predicate in expected_cases.items():
-   self.assertIn(f'case {category} -> {predicate};',source)
-  self.assertIn('if (stack.isEmpty()) return false;',source)
-  self.assertIn('return canEnchant(stack);',source.split('public boolean canApplyAtEnchantingTable',1)[1])
+  targets=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentTargets.java").read_text(encoding="utf-8")
+  self.assertIn("return ArconEnchantmentTargets.matches(stack, spec.category());",source)
+  for category in ("armor","shield","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"):
+   self.assertIn(f'case "{category}" -> stack.is(',targets)
+  self.assertIn("if (stack.isEmpty()) return false;",source)
+  self.assertIn("return canEnchant(stack);",source.split("public boolean canApplyAtEnchantingTable",1)[1])
   for excluded in ('"bow"','"crossbow"','"ranged"'):
-   self.assertNotIn(f'case {excluded}',source)
+   self.assertNotIn(f'case {excluded}',targets)
+
+ def test_enchantment_target_tags_include_vanilla_items_and_allow_addon_extension(self):
+  categories=("armor","shield","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod")
+  for category in categories:
+   path=ROOT/f"src/main/resources/data/metalcore/tags/items/enchantable/{category}.json"
+   payload=json.loads(path.read_text(encoding="utf-8"))
+   self.assertFalse(payload["replace"],category)
+   self.assertTrue(payload["values"],category)
+   self.assertTrue(all(isinstance(value,str) and ":" in value for value in payload["values"]),category)
+  armor=json.loads((ROOT/"src/main/resources/data/metalcore/tags/items/enchantable/armor.json").read_text(encoding="utf-8"))
+  melee=json.loads((ROOT/"src/main/resources/data/metalcore/tags/items/enchantable/melee.json").read_text(encoding="utf-8"))
+  self.assertIn("minecraft:netherite_chestplate",armor["values"])
+  self.assertIn("minecraft:trident",melee["values"])
+
+ def test_enchantment_runtime_uses_shared_tags_instead_of_vanilla_item_classes(self):
+  paths=(
+   "ArconAxeEnchantments.java","ArconPickaxeEnchantments.java",
+   "ArconFishingRodEnchantments.java","ArconShovelEnchantments.java",
+   "ArconHoeEnchantments.java","ArconShearsEnchantments.java",
+   "ArconEnchantmentEvents.java",
+  )
+  for filename in paths:
+   source=(ROOT/"src/main/java/com/metalcore"/filename).read_text(encoding="utf-8")
+   self.assertIn("ArconEnchantmentTargets.matches",source,filename)
+   for vanilla_type in ("ArmorItem","ShieldItem","PickaxeItem","AxeItem","ShovelItem","HoeItem","ShearsItem","FishingRodItem"):
+    self.assertNotIn(f"instanceof {vanilla_type}",source,(filename,vanilla_type))
