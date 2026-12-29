@@ -97,7 +97,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   source=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   self.assertIn('value(tool, "shear_yield")',source)
-  self.assertIn('value(tool, "leaf_yield")',source)
+  self.assertIn('value(tool, "vegetation_yield")',source)
   self.assertIn("isVegetation(state)",source)
   self.assertIn("MAX_CLEARED_LEAVES = 64",source)
   self.assertIn("BlockTags.LEAVES",source)
