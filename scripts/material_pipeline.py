@@ -300,6 +300,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
 
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
+    ordered_material_ids = sorted(local_by_id)
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
             continue
@@ -328,7 +329,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     # Independent alloys are already fully resolvable; avoid building a heap for this common case.
     # Kahn's algorithm remains in place for nested alloy chains and avoids recursion limits.
     if not has_local_dependencies:
-        resolution_order = sorted(local_alloys)
+        resolution_order = [ident for ident in ordered_material_ids if ident in local_alloys]
     else:
         remaining_dependencies = {
             ident: set(alloy_dependencies.get(ident, ())) for ident in local_alloys
@@ -418,7 +419,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                         _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form required by the alloy recipe")
 
     items, blocks, recipes, worldgen = [], [], [], []
-    for ident in sorted(local_by_id):
+    for ident in ordered_material_ids:
         record = local_by_id[ident]
         ru, en, forms = record["ru"], record["en"], set(record["forms"])
         primary_item = "metalcore:" + ident + ("_ingot" if record["kind"] == "metal" else "_alloy")
