@@ -1002,17 +1002,23 @@ class GenericContentGenerationTests(unittest.TestCase):
             java = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
             english = json.loads((snapshot_output / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
             russian = json.loads((snapshot_output / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
-            return paths, java, english, russian
+            recipes = {
+                path.relative_to(snapshot_output).as_posix(): path.read_bytes()
+                for path in snapshot_output.rglob("*.json")
+                if path.relative_to(snapshot_output).as_posix().startswith("data/metalcore/recipes/")
+            }
+            return paths, java, english, russian, recipes
 
-        first_paths, first_java, first_en, first_ru = generate_snapshot()
+        first_paths, first_java, first_en, first_ru, first_recipes = generate_snapshot()
         content["items"][0]["ru"] = "Новое название предмета"
         content["items"][0]["en"] = "Renamed Test Widget"
         content["blocks"][0]["ru"] = "Новое название блока"
         content["blocks"][0]["en"] = "Renamed Test Block"
-        second_paths, second_java, second_en, second_ru = generate_snapshot()
+        second_paths, second_java, second_en, second_ru, second_recipes = generate_snapshot()
 
         self.assertEqual(second_paths, first_paths)
         self.assertEqual(second_java, first_java)
+        self.assertEqual(second_recipes, first_recipes, "cosmetic renames must not alter recipe IDs or recipe data")
         self.assertNotEqual(second_en["item.metalcore.test_widget"], first_en["item.metalcore.test_widget"])
         self.assertNotEqual(second_ru["block.metalcore.test_block"], first_ru["block.metalcore.test_block"])
         self.assertEqual(second_en["item.metalcore.test_widget"], "Renamed Test Widget")
@@ -1051,6 +1057,11 @@ class GenericContentGenerationTests(unittest.TestCase):
                     for path in output.rglob("*")
                     if path.is_file()
                 },
+                "recipes": {
+                    path.relative_to(output).as_posix(): path.read_bytes()
+                    for path in output.rglob("*.json")
+                    if path.relative_to(output).as_posix().startswith("data/metalcore/recipes/")
+                },
             }
 
         first = generate_snapshot("asset_snapshot_before", content)
@@ -1068,6 +1079,7 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(second["item_registry"], first["item_registry"])
         self.assertEqual(second["block_registry"], first["block_registry"])
         self.assertEqual(second["java"], first["java"])
+        self.assertEqual(second["recipes"], first["recipes"], "asset changes must not alter recipe IDs or recipe data")
         self.assertNotEqual(second["item_texture"], first["item_texture"])
         self.assertNotEqual(second["block_texture"], first["block_texture"])
         self.assertIn("assets/metalcore/textures/item/test_widget_alt.png", second["paths"])
