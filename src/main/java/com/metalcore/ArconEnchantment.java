@@ -110,8 +110,4 @@ public final class ArconEnchantment extends Enchantment {
         ArconEnchantmentEvents.applyPostAttack(this, user, target, level);
     }
 
-    @Override
-    public void doPostHurt(LivingEntity user, net.minecraft.world.entity.Entity attacker, int level) {
-        ArconEnchantmentEvents.applyPostHurt(this, user, attacker, level);
-    }
 }
