@@ -327,8 +327,8 @@
         1
       ],
       "negative": false,
-      "description_ru": "При разрушении естественного блока дерева уничтожает всю связанную группу естественных брёвен и листвы. Блоки, поставленные игроком, не затрагиваются.",
-      "description_en": "Breaking a naturally generated tree block fells its connected group of natural logs and leaves. Player-placed blocks are excluded."
+      "description_ru": "При разрушении естественного блока дерева уничтожает до 64 связанных естественных брёвен и блоков листвы. Блоки, поставленные игроком, не затрагиваются.",
+      "description_en": "Breaking a naturally generated tree block fells up to 64 connected natural logs and leaves. Player-placed blocks are excluded."
     },
     {
       "id": "lucky_harvest",
@@ -438,8 +438,8 @@
         64
       ],
       "negative": false,
-      "description_ru": "Увеличивает dig area.",
-      "description_en": "Increases dig area."
+      "description_ru": "За одно применение лопатой разрушает до 64 соединённых блоков песка, гравия или песка душ. Работает только в загруженных чанках.",
+      "description_en": "With one shovel activation, breaks up to 64 connected sand, gravel, or soul sand blocks. Only loaded chunks are traversed."
     },
     {
       "id": "sifting",
@@ -669,8 +669,8 @@
         64
       ],
       "negative": false,
-      "description_ru": "При срезании листвы дополнительно уничтожает до трёх блоков листвы за уровень в небольшом радиусе без выпадения добычи.",
-      "description_en": "When shearing leaves, also clears up to three nearby leaf blocks per level without drops."
+      "description_ru": "При срезании листвы уничтожает до 64 соединённых блоков листвы без выпадения предметов. Работает только в загруженных чанках.",
+      "description_en": "When shearing leaves, clears up to 64 connected leaf blocks without drops. Only loaded chunks are traversed."
     },
     {
       "id": "vein_miner",
