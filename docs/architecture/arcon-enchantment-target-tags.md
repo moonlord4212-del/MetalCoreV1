@@ -18,7 +18,7 @@ The shared contract is implemented by `ArconEnchantmentTargets`. Both `ArconEnch
 | `metalcore:enchantable/shears` | `shears` | Shears |
 | `metalcore:enchantable/fishing_rod` | `fishing_rod` | Fishing rod |
 
-All tag files use `replace: false`, so additional data packs can extend them without replacing the vanilla entries.
+All authored category tag files use `replace: false`, so additional data packs can extend them without replacing the vanilla entries. Existing Arcon metal equipment is added automatically by the catalogue generator to separate `metalcore:enchantable/arcon/<category>` tags.
 
 ## Adding an item from another mod
 
@@ -35,7 +35,7 @@ An add-on data pack can extend a category tag by placing a file at the matching 
 }
 ```
 
-The item then becomes eligible for Arcon pickaxe-category enchantments and their tag-aware runtime checks. It does not need to inherit from Minecraft's `PickaxeItem`.
+The item then becomes eligible for Arcon pickaxe-category enchantments and their tag-aware runtime checks. It does not need to inherit from Minecraft's `PickaxeItem`. Existing Arcon metal pickaxes, axes, swords, armor, shovels and hoes are included automatically from the metal catalogue; they do not need a manually maintained list.
 
 Choose categories deliberately. A firearm is not a melee weapon by default, and a drill is not automatically a pickaxe. New categories and their gameplay hooks require a separate design block.
 
