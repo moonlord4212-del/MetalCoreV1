@@ -230,7 +230,7 @@ This diagram is a simplified map of the inspected code, not a complete runtime c
 6. **Effect-key branching:** enchantment values are data-driven but effect implementations are code-driven. New behavior should be isolated behind focused effect handlers/contracts only when a real need is established.
 7. **Asset provenance and portability:** source ZIPs and one Blockbench model exist, but no general source-asset metadata/export pipeline exists.
 8. **Persistence migration:** generator NBT already has a logic version and legacy conversion. This should become a reusable testing pattern before changing other machine save formats.
-9. **Documentation drift:** README and AGENTS.md are behind the 0.6.1 project/workflow state.
+9. **Documentation drift:** README and AGENTS.md are aligned with the 0.6.1 project/workflow state.
 10. **Verification boundary:** automated CI cannot replace client/world QA; keep those statuses separate in every handoff.
 
 ## 11. Recommended next implementation order
