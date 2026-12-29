@@ -1,18 +1,14 @@
 package com.metalcore;
 
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,21 +26,17 @@ public final class ArconPlacedWoodData {
         if (!isTreeBlock(state)) return;
         LevelChunk chunk = serverLevel.getChunkAt(pos);
         CompoundTag data = chunk.getPersistentData();
-        long[] old = data.getLongArray(DATA_KEY);
-        long packed = pos.asLong();
-        for (long value : old) if (value == packed) return;
-        long[] updated = java.util.Arrays.copyOf(old, old.length + 1);
-        updated[old.length] = packed;
-        data.putLongArray(DATA_KEY, updated);
+        CompoundTag placed = data.getCompound(DATA_KEY);
+        String key = Long.toString(pos.asLong());
+        if (placed.contains(key)) return;
+        placed.putBoolean(key, true);
+        data.put(DATA_KEY, placed);
     }
 
     public static boolean isPlayerPlaced(Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel serverLevel) || !level.hasChunkAt(pos)) return true;
-        long packed = pos.asLong();
-        for (long value : serverLevel.getChunkAt(pos).getPersistentData().getLongArray(DATA_KEY)) {
-            if (value == packed) return true;
-        }
-        return false;
+        CompoundTag placed = serverLevel.getChunkAt(pos).getPersistentData().getCompound(DATA_KEY);
+        return placed.contains(Long.toString(pos.asLong()));
     }
 
     public static boolean isTreeBlock(BlockState state) {
