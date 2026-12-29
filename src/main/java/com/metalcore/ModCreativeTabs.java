@@ -133,7 +133,7 @@ public final class ModCreativeTabs {
     // One tab, with positive books first and negative books last. Each enchantment
     // is represented by a level-I book and a max-level book for direct testing/use.
     private static final java.util.List<String> ENCHANTMENT_CATEGORY_ORDER = java.util.List.of(
-            "armor", "shield", "ranged", "bow", "crossbow", "melee",
+            "armor", "shield", "melee",
             "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod");
 
     public static final RegistryObject<CreativeModeTab> ENCHANTMENT_BOOKS = CREATIVE_TABS.register("enchantment_books", () -> CreativeModeTab.builder()
