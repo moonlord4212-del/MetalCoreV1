@@ -114,6 +114,18 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   hunger=(ROOT/"src/main/java/com/metalcore/mixin/PlayerFoodExhaustionMixin.java").read_text(encoding="utf-8")
   self.assertIn("causeFoodExhaustion",hunger)
   self.assertIn("PlayerFoodExhaustionMixin", (ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
+ def test_silk_touch_returns_intact_ore_and_vein_miner_drops_at_origin(self):
+  pickaxe=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+  events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  silk=pickaxe.split("if (silkTouching || hasSilkTouch(tool))",1)[1].split('if (value(tool, "auto_smelt")',1)[0]
+  self.assertIn("isOreBlock(state)",silk)
+  self.assertIn("new ItemStack(state.getBlock().asItem())",silk)
+  vein=events.split("public static void onBlockBreak",1)[1].split("private static boolean isArcon",1)[0]
+  self.assertIn("visited.size() < 64",vein)
+  self.assertIn("level.hasChunkAt(next)",vein)
+  self.assertIn("Block.dropResources(state, level, start",vein)
+  self.assertIn("level.destroyBlock(pos, false, player)",vein)
+  self.assertNotIn("player.gameMode.destroyBlock(pos)",vein)
  def test_hoe_runtime_covers_area_tilling_harvest_bonuses_and_green_thumb(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconHoeEnchantments.java").read_text(encoding="utf-8")
   data=(ROOT/"src/main/java/com/metalcore/ArconHoeData.java").read_text(encoding="utf-8")
