@@ -846,11 +846,14 @@ public final class ArconEnchantmentEvents {
     @SubscribeEvent
     public static void onPlayerPlaceWood(BlockEvent.EntityPlaceEvent event) {
         ArconPlacedWoodData.onBlockPlace(event);
+        ArconPlacedDigData.onBlockPlace(event);
     }
 
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
+        ArconPlacedDigData.breakConnected(event);
+        ArconPlacedDigData.clearPlayerPlaced(player.level(), event.getPos());
         ArconPlacedWoodData.fellConnectedTree(event);
         ArconPlacedWoodData.clearPlayerPlaced(player.level(), event.getPos());
         ItemStack tool = player.getMainHandItem();
