@@ -185,7 +185,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("bonusChance / 100.0D",source)
   self.assertIn("new ItemStack(Items.FLINT, drop.getCount())",source)
   self.assertIn("ArconShovelEnchantments.modifyDrops",mixin)
-  self.assertIn("activeTool.getItem() instanceof ShovelItem",mixin)
+  self.assertIn('ArconEnchantmentTargets.matches(activeTool, "shovel")',mixin)
 
  def test_double_hook_scales_each_bobber_fish_catch_to_ten(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
@@ -338,7 +338,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
    "ArconArmorEnchantments.java","ArconAxeEnchantments.java","ArconPickaxeEnchantments.java",
    "ArconFishingRodEnchantments.java","ArconShovelEnchantments.java",
    "ArconHoeEnchantments.java","ArconShearsEnchantments.java",
-   "ArconEnchantmentEvents.java",
+   "ArconEnchantmentEvents.java","mixin/BlockDropResourcesMixin.java",
   )
   for filename in paths:
    source=(ROOT/"src/main/java/com/metalcore"/filename).read_text(encoding="utf-8")
