@@ -60,7 +60,7 @@ public final class ArconArmorEnchantments {
         double bonus = Math.max(0.0D, value(entity, "jump")) / 100.0D;
         if (bonus <= 0.0D) return;
         var motion = entity.getDeltaMovement();
-        entity.setDeltaMovement(motion.x, motion.y * (1.0D + bonus), motion.z);
+        entity.setDeltaMovement(motion.x, motion.y * Math.sqrt(1.0D + bonus), motion.z);
         entity.hurtMarked = true;
     }
 
