@@ -805,6 +805,11 @@ public final class ArconEnchantmentEvents {
 
 
     @SubscribeEvent
+    public static void onArmorEffectAdded(net.minecraftforge.event.entity.living.MobEffectEvent.Added event) {
+        ArconArmorEnchantments.onEffectAdded(event);
+    }
+
+    @SubscribeEvent
     public static void onArmorJump(net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
         ArconArmorEnchantments.onJump(event);
     }
