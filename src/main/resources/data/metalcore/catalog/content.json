@@ -89,6 +89,28 @@
         "kind": "generated",
         "texture": "minecraft:item/stick"
       }
+    },
+    {
+      "id": "crimson_bark",
+      "registry_id": "metalcore:crimson_bark",
+      "ru": "Багровая кора",
+      "en": "Crimson Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "warped_bark",
+      "registry_id": "metalcore:warped_bark",
+      "ru": "Искажённая кора",
+      "en": "Warped Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
     }
   ],
   "blocks": [],
