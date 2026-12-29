@@ -63,6 +63,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn('state.is(net.minecraft.tags.BlockTags.LEAVES)', helper)
         self.assertIn('getLootTable()', helper)
         self.assertIn('new ResourceLocation(MetalCore.MOD_ID, barkPath)', helper)
+        self.assertIn('"_roots"', helper)
         self.assertIn('getRandomItems(builder.create(LootContextParamSets.BLOCK))', helper)
         self.assertIn('instanceof AxeItem', mixin)
         self.assertIn('ArconAxeEnchantments.modifyDrops', mixin)
