@@ -96,13 +96,12 @@
       "category": "fishing_rod",
       "effect": "experience",
       "max_level": 10,
-      "approved_behavior": "Grants additional experience from fishing catches.",
+      "approved_behavior": "Increases the normal fishing experience reward by a substantial percentage.",
       "source": "Notion Engineering Home",
       "source_date": "2026-12-29",
-      "catalogue_values_status": "Unconfirmed; do not interpret the 5–50 values as percentages.",
+      "catalogue_values_status": "Percentage-based behavior is approved. The exact percentage by level is not yet approved; do not infer it from the 5–50 catalogue values.",
       "unresolved": [
-        "XP formula by level",
-        "whether the bonus is flat or percentage"
+        "exact percentage bonus by enchantment level"
       ]
     },
     {

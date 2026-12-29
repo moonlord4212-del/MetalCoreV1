@@ -152,8 +152,8 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_experienced_fisher_waits_for_approved_xp_formula(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
   mixin=(ROOT/"src/main/java/com/metalcore/mixin/FishingHookMixin.java").read_text(encoding="utf-8")
-  self.assertIn("remain data-only",source)
-  self.assertIn("explicitly approved",source)
+  self.assertIn("percentage bonus by level is not yet approved",source)
+  self.assertNotIn("modifyFishingExperience",source)
   self.assertNotIn("modifyFishingExperience",source)
   self.assertNotIn("ExperienceOrb;<init>",mixin)
   self.assertNotIn("@ModifyArg",mixin)

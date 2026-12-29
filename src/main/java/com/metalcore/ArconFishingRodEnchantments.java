@@ -119,8 +119,9 @@ public final class ArconFishingRodEnchantments {
 
     /**
      * Only Multi-Bobber Rig has an approved fishing-rod runtime formula.
-     * Double Hook and Experienced Fisher remain data-only until their chance/XP
-     * mechanics are explicitly approved.
+     * Double Hook remains data-only until its chance/multiplier is approved.
+     * Experienced Fisher is approved as a substantial percentage bonus, but
+     * its exact percentage by level is still pending.
      */
     /** Called after each server-side hook tick; the first bite starts one shared timer. */
     public static void synchronizeBite(FishingHook source) {
