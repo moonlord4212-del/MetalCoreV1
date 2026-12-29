@@ -76,7 +76,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
             "crimson_bark", "warped_bark",
         })
         for item in barks.values():
-            self.assertEqual(item["model"]["texture"], "minecraft:item/stick")
+            self.assertEqual(item["model"]["texture"], "metalcore:item/bolt")
             self.assertEqual(item["creative_tab"], "blocks")
 
     def test_forest_felling_tracks_player_placed_wood_and_has_no_block_limit(self):
