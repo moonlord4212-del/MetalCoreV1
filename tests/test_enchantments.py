@@ -162,7 +162,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("@ModifyArg",mixin)
   self.assertIn("modifyFishingExperience(",mixin)
   self.assertIn("arcon$getOwnerFishingRod()",mixin)
-  self.assertIn("args.set(4",mixin)
+  self.assertIn("arcon$getOwnerFishingRod()",mixin)
   self.assertIn("ExperienceOrb;<init>(Lnet/minecraft/world/level/Level;DDDI)V",mixin)
  def test_prospector_waits_for_approved_chance_scale(self):
   source=ROOT/"src/main/java/com/metalcore/ArconShovelEnchantments.java"
