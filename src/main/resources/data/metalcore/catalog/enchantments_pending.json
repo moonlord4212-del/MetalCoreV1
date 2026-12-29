@@ -75,6 +75,19 @@
         "level values",
         "proc chance"
       ]
+    },
+    {
+      "id": "double_hook",
+      "ru": "Двойной крючок",
+      "en": "Double Hook",
+      "category": "fishing_rod",
+      "effect": "double_catch",
+      "max_level": 10,
+      "approved_behavior": "A single bobber catch can produce multiple fish, up to a maximum of ten fish from one bobber.",
+      "unresolved": [
+        "proc chance by level",
+        "whether catalogue values 1–10 describe extra fish or total fish multiplier"
+      ]
     }
   ]
 }
