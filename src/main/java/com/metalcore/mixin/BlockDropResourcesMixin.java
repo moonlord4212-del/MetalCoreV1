@@ -2,6 +2,7 @@ package com.metalcore.mixin;
 
 import java.util.List;
 import com.metalcore.ArconPickaxeEnchantments;
+import com.metalcore.ArconEnchantmentTargets;
 import com.metalcore.ArconAxeEnchantments;
 import com.metalcore.ArconShovelEnchantments;
 import net.minecraft.core.BlockPos;
@@ -34,17 +35,17 @@ public abstract class BlockDropResourcesMixin {
             Entity entity, ItemStack tool, CallbackInfoReturnable<List<ItemStack>> cir) {
         if (!(entity instanceof Player player)) return;
         ItemStack activeTool = tool.isEmpty() ? player.getMainHandItem() : tool;
-        if (activeTool.getItem() instanceof AxeItem) {
+        if (ArconEnchantmentTargets.matches(activeTool, "axe")) {
             cir.setReturnValue(ArconAxeEnchantments.modifyDrops(
                     cir.getReturnValue(), level, pos, state, entity, activeTool));
             return;
         }
-        if (activeTool.getItem() instanceof ShovelItem) {
+        if (ArconEnchantmentTargets.matches(activeTool, "shovel")) {
             cir.setReturnValue(ArconShovelEnchantments.modifyDrops(
                     cir.getReturnValue(), level, state, activeTool));
             return;
         }
-        if (!(activeTool.getItem() instanceof PickaxeItem)) return;
+        if (!ArconEnchantmentTargets.matches(activeTool, "pickaxe")) return;
 
         boolean silkTouching = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, activeTool) > 0;
         List<ItemStack> drops = ArconPickaxeEnchantments.modifyDrops(
