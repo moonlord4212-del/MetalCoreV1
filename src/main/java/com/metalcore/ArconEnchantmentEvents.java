@@ -157,7 +157,7 @@ public final class ArconEnchantmentEvents {
             }
             case "heavy_knockback", "shield_repulse" ->
                     target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
-            case "lifesteal" -> user.heal((float) Math.max(0.5D, value / 10.0D));
+            case "lifesteal" -> { /* Applied from final dealt damage in LivingDamageEvent. */ }
             case "disarm" -> {
                 if (target.getRandom().nextDouble() < Math.max(0.0D, Math.min(100.0D, value)) / 100.0D) {
                     ItemStack held = target.getMainHandItem();
@@ -445,6 +445,26 @@ public final class ArconEnchantmentEvents {
     @SubscribeEvent
     public static void onCrossbowKnockback(LivingKnockBackEvent event) {
         ArconCrossbowEnchantments.onKnockback(event);
+    }
+
+    @SubscribeEvent
+    public static void onMeleeLifesteal(net.minecraftforge.event.entity.living.LivingDamageEvent event) {
+        if (event.getEntity().level().isClientSide
+                || !(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
+        ItemStack weapon = attacker.getMainHandItem();
+        if (weapon.isEmpty()) weapon = attacker.getOffhandItem();
+        if (weapon.isEmpty()) return;
+        double percent = 0.0D;
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
+            if (entry.getKey() instanceof ArconEnchantment arcon
+                    && arcon.spec().category().equals("melee")
+                    && arcon.spec().effect().equals("lifesteal")) {
+                percent += arcon.spec().value(entry.getValue());
+            }
+        }
+        if (percent > 0.0D && event.getAmount() > 0.0F) {
+            attacker.heal((float) (event.getAmount() * percent / 100.0D));
+        }
     }
 
     @SubscribeEvent
