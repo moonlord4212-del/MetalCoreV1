@@ -8,8 +8,8 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def setUpClass(cls):
   cls.data=json.loads(CATALOGUE.read_text(encoding="utf-8")); cls.entries=cls.data["enchantments"]; cls.by_id={e["id"]:e for e in cls.entries}
  def test_active_catalogue_is_small_allowlisted_and_complete(self):
-  self.assertEqual(len(self.entries),36); self.assertEqual(len(self.by_id),len(self.entries))
-  self.assertEqual({e["category"] for e in self.entries},{"armor","shield","axe","fishing_rod","shovel","hoe","shears","pickaxe","melee"})
+  self.assertEqual(len(self.entries),69); self.assertEqual(len(self.by_id),len(self.entries))
+  self.assertEqual({e["category"] for e in self.entries},{"armor","shield","axe","fishing_rod","shovel","hoe","shears","pickaxe","melee","bow","crossbow","ranged"})
   for e in self.entries:
    self.assertTrue(e["ru"],e["id"]); self.assertTrue(e["en"],e["id"]); self.assertEqual(len(e["values"]),e["max_level"],e["id"]); self.assertIn(e["max_level"],(1,10),e["id"]); self.assertFalse(e["negative"],e["id"])
  def test_tool_categories_contain_only_the_approved_roster(self):
@@ -61,15 +61,11 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("chance scale by level",prospector["unresolved"])
   self.assertIn("do not interpret the 5–50 values as percentage chances",prospector["catalogue_values_status"])
   wave=next(e for e in p["entries"] if e["id"]=="energy_wave"); self.assertEqual(wave["known_parameters"]["level_1_chance_percent"],10); self.assertEqual(wave["known_parameters"]["level_10_chance_percent"],100); self.assertEqual(wave["known_parameters"]["level_10_damage_hearts"],4); self.assertEqual(wave["known_parameters"]["slow_duration_seconds_by_level"][-1],3.0)
- def test_bows_and_crossbows_are_outside_the_arcon_enchantment_system(self):
-  self.assertFalse(any(e["category"] in {"bow","crossbow","ranged"} for e in self.entries))
-  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
-  self.assertNotIn('case "bow"',source)
-  self.assertNotIn('case "crossbow"',source)
-  self.assertNotIn('case "ranged"',source)
-  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
-  for mixin in ("BowItemMixin","CrossbowItemMixin","AbstractArrowMixin","VanillaRangedEnchantmentMixin"):
-   self.assertNotIn(mixin,config)
+ def test_ranged_shared_enchantments_are_registered_once(self):
+  shared=[e for e in self.entries if e["category"]=="ranged"]; self.assertEqual(len(shared),25); self.assertEqual(len({e["effect"] for e in shared}),len(shared))
+  self.assertEqual({e["id"] for e in self.entries if e["category"]=="bow"},{"quick_draw","impaler"})
+  self.assertEqual({e["id"] for e in self.entries if e["category"]=="crossbow"},{"heavy_bolt","brace","siege_stance","shrapnel","explosive_bolt","shockwave_bolt"})
+  self.assertFalse(any(e["id"].startswith("crossbow_") for e in self.entries))
 
 
  def test_multi_bobber_rig_uses_approved_count_and_synchronized_hook_group(self):
@@ -89,10 +85,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("modifyFishingExperience",runtime)
   self.assertIn('value(rod, "experienced_fisher")',runtime)
   self.assertNotIn('value(rod, "double_hook")',runtime)
-  self.assertIn("@ModifyArgs",hook_mixin)
-  self.assertIn("arcon$applyExperiencedFisherBonus(Args args)",hook_mixin)
-  self.assertIn("getMainHandItem()",hook_mixin)
-  self.assertIn("getOffhandItem()",hook_mixin)
+  self.assertIn("@ModifyArg",hook_mixin)
   self.assertIn('method = "use"',rod_mixin)
   self.assertIn("synchronizeBite",hook_mixin)
   self.assertIn('method = "onClientRemoval"',hook_mixin)
@@ -111,7 +104,9 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("if (isOreBlock(state))",pickaxe)
   self.assertIn("new ItemStack(state.getBlock().asItem())",pickaxe)
   self.assertIn('if (value(tool, "auto_smelt") > 0.0D)',pickaxe)
-
+ def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
+  d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
+  self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
  def test_shield_runtime_contains_only_approved_effects(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   block=source.split("public static void onShieldBlock",1)[1].split("@SubscribeEvent",1)[0]

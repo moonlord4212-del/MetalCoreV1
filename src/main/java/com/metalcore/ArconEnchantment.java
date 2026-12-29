@@ -4,6 +4,8 @@ import java.util.List;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.FishingRodItem;
@@ -51,6 +53,9 @@ public final class ArconEnchantment extends Enchantment {
         return switch (spec.category()) {
             case "armor" -> stack.getItem() instanceof ArmorItem;
             case "shield" -> stack.getItem() instanceof ShieldItem;
+            case "bow" -> stack.getItem() instanceof BowItem;
+            case "ranged" -> stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem;
+            case "crossbow" -> stack.getItem() instanceof CrossbowItem;
             case "melee" -> stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem;
             case "pickaxe" -> stack.getItem() instanceof PickaxeItem;
             case "axe" -> stack.getItem() instanceof AxeItem;
