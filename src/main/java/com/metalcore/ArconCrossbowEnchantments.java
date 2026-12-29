@@ -1,7 +1,6 @@
 package com.metalcore;
 
 import java.util.Map;
-import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +24,6 @@ import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 public final class ArconCrossbowEnchantments {
     private static final String ARROW_PREFIX = "arcon_enchantment_";
     private static final String PROJECTILE = "arcon_crossbow_projectile";
-    private static final UUID RELOAD_MOVE = UUID.fromString("c8b5e1b4-9f4b-4b72-a5e3-1e7a0a4b3001");
 
     private ArconCrossbowEnchantments() {}
 
