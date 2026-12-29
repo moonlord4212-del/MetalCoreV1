@@ -31,7 +31,7 @@ public abstract class UniversalArmorEnchantmentMixin {
         }
     }
 
-    @Inject(method = "checkCompatibility", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "isCompatibleWith", at = @At("HEAD"), cancellable = true)
     private void arcon$allowArmorEnchantmentsTogether(Enchantment other,
             CallbackInfoReturnable<Boolean> cir) {
         Enchantment self = (Enchantment) (Object) this;
