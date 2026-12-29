@@ -966,9 +966,18 @@ class GenericContentGenerationTests(unittest.TestCase):
     def test_display_name_edits_do_not_change_registry_ids_or_generated_resource_paths(self):
         content = self.content()
 
+        snapshot_number = 0
+
         def generate_snapshot():
+            nonlocal snapshot_number
+            snapshot_number += 1
+            # Each run gets a clean output directory. The generator intentionally
+            # rejects registry IDs that already exist in its destination.
+            snapshot_output = self.root / f"snapshot_{snapshot_number}"
+            generate_catalog.OUT = snapshot_output
+            generate_catalog.CONTENT_JAVA = snapshot_output / "GeneratedContentCatalog.java"
             for relative in ("assets/metalcore/lang/en_us.json", "assets/metalcore/lang/ru_ru.json"):
-                path = self.output / relative
+                path = snapshot_output / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 if not path.exists():
                     path.write_text("{}", encoding="utf-8")
@@ -986,13 +995,13 @@ class GenericContentGenerationTests(unittest.TestCase):
             generate_catalog.gen_generic_content_resources({"content": compiled})
             generate_catalog.make_content_java({"content": compiled})
             paths = sorted(
-                str(path.relative_to(self.output))
-                for path in self.output.rglob("*")
+                str(path.relative_to(snapshot_output))
+                for path in snapshot_output.rglob("*")
                 if path.is_file()
             )
             java = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
-            english = json.loads((self.output / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
-            russian = json.loads((self.output / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
+            english = json.loads((snapshot_output / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
+            russian = json.loads((snapshot_output / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
             return paths, java, english, russian
 
         first_paths, first_java, first_en, first_ru = generate_snapshot()
