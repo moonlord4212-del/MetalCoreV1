@@ -28,7 +28,6 @@ public final class ArconCrossbowEnchantments {
     private static final String ARROW_PREFIX = "arcon_enchantment_";
     private static final String PROJECTILE = "arcon_crossbow_projectile";
     private static final UUID RELOAD_MOVE = UUID.fromString("c8b5e1b4-9f4b-4b72-a5e3-1e7a0a4b3001");
-    private static final String SHOT_DELAY_APPLIED = "arcon_crossbow_shot_delay_applied";
 
     private ArconCrossbowEnchantments() {}
 
@@ -67,24 +66,6 @@ public final class ArconCrossbowEnchantments {
         return total;
     }
 
-    public static int modifyChargeDuration(ItemStack crossbow, int baseTicks) {
-        double reduction = Math.min(50.0D, itemValue(crossbow, "reload_speed")) / 100.0D;
-        return reduction <= 0.0D ? baseTicks : Math.max(1, (int) Math.floor(baseTicks * (1.0D - reduction)));
-    }
-
-    public static boolean shouldCreateInfiniteBolt(LivingEntity shooter, ItemStack crossbow) {
-        return crossbow.getItem() instanceof CrossbowItem && itemValue(crossbow, "infinity") > 0.0D
-                && !CrossbowItem.isCharged(crossbow);
-    }
-
-    public static void addInfiniteBolt(ItemStack crossbow) {
-        if (crossbow.isEmpty() || !(crossbow.getItem() instanceof CrossbowItem)) return;
-        ListTag projectiles = new ListTag();
-        projectiles.add(new ItemStack(ModItems.get("bolt").get()).save(new CompoundTag()));
-        crossbow.getOrCreateTag().put("ChargedProjectiles", projectiles);
-        CrossbowItem.setCharged(crossbow, true);
-    }
-
     public static boolean shouldDamageCrossbow(ItemStack crossbow, LivingEntity user) {
         double save = Math.min(95.0D, itemValue(crossbow, "durability_save"));
         return save <= 0.0D || user.getRandom().nextDouble() >= save / 100.0D;
@@ -92,10 +73,12 @@ public final class ArconCrossbowEnchantments {
 
     public static void onShot(net.minecraft.world.level.Level level, LivingEntity shooter, ItemStack crossbow) {
         if (level.isClientSide || crossbow.isEmpty()) return;
-        crossbow.getOrCreateTag().remove(SHOT_DELAY_APPLIED);
         if (shooter instanceof Player player) {
-            int recovery = delayTicks(itemValue(crossbow, "recovery_speed"));
-            if (recovery > 0) player.getCooldowns().addCooldown(crossbow.getItem(), recovery);
+            double recovery = Math.max(0.0D, Math.min(90.0D, itemValue(crossbow, "recovery_speed")));
+            double shotDelay = Math.max(0.0D, Math.min(90.0D, itemValue(crossbow, "shot_delay")));
+            double combined = (1.0D - (1.0D - recovery / 100.0D) * (1.0D - shotDelay / 100.0D)) * 100.0D;
+            int delay = delayTicks(combined);
+            if (delay > 0) player.getCooldowns().addCooldown(crossbow.getItem(), delay);
         }
     }
 
@@ -342,25 +325,7 @@ public final class ArconCrossbowEnchantments {
         if (!(entity instanceof Player player)) return;
         updateStationaryTicks(player);
         ItemStack crossbow = heldCrossbow(player);
-        var movement = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
-        if (movement != null) {
-            movement.removeModifier(RELOAD_MOVE);
-            if (player.isUsingItem() && player.getUseItem().getItem() instanceof CrossbowItem) {
-                double bonus = itemValue(player.getUseItem(), "reload_slowdown") / 100.0D;
-                if (bonus > 0.0D) movement.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                        RELOAD_MOVE, "Arcon crossbow reload handling", 4.0D * bonus,
-                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
-            }
-        }
         if (crossbow.isEmpty()) return;
-        CompoundTag crossbowTag = crossbow.getOrCreateTag();
-        if (CrossbowItem.isCharged(crossbow)) {
-            if (!crossbowTag.getBoolean(SHOT_DELAY_APPLIED)) {
-                int delay = delayTicks(itemValue(crossbow, "shot_delay"));
-                if (delay > 0) player.getCooldowns().addCooldown(crossbow.getItem(), delay);
-                crossbowTag.putBoolean(SHOT_DELAY_APPLIED, true);
-            }
-        } else crossbowTag.remove(SHOT_DELAY_APPLIED);
     }
 
     private static void updateStationaryTicks(Player player) {
