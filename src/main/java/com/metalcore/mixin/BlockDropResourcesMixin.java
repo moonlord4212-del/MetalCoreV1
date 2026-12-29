@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Applies axe and pickaxe effects to the vanilla entity/tool-aware block loot result. */
+/** Applies pickaxe effects to the vanilla entity/tool-aware block loot result. */
 @Mixin(Block.class)
 public abstract class BlockDropResourcesMixin {
     @Inject(
@@ -37,11 +37,11 @@ public abstract class BlockDropResourcesMixin {
                     cir.getReturnValue(), level, pos, state, entity, activeTool));
             return;
         }
+        if (!(activeTool.getItem() instanceof PickaxeItem)) return;
+
         boolean silkTouching = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, activeTool) > 0;
-        if (activeTool.getItem() instanceof PickaxeItem) {
-            cir.setReturnValue(ArconPickaxeEnchantments.modifyDrops(
-                    cir.getReturnValue(), player, state, pos, silkTouching));
-            return;
-        }
+        List<ItemStack> drops = ArconPickaxeEnchantments.modifyDrops(
+                cir.getReturnValue(), player, state, pos, silkTouching);
+        cir.setReturnValue(drops);
     }
 }
