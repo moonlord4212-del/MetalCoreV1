@@ -40,7 +40,9 @@ public abstract class BlockDropResourcesMixin {
         if (!(activeTool.getItem() instanceof PickaxeItem)) return;
 
         boolean silkTouching = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, activeTool) > 0;
-        cir.setReturnValue(ArconPickaxeEnchantments.modifyDrops(
-                cir.getReturnValue(), player, state, pos, silkTouching));
+        List<ItemStack> drops = ArconPickaxeEnchantments.modifyDrops(
+                cir.getReturnValue(), player, state, pos, silkTouching);
+        drops = ArconShovelEnchantments.modifyDrops(drops, player, state, pos, activeTool, silkTouching);
+        cir.setReturnValue(drops);
     }
 }
