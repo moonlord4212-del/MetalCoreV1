@@ -17,7 +17,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_release_catalogue_has_unique_complete_entries(self):
         self.assertEqual(self.data["release"], "0.4.9")
-        self.assertEqual(len(self.entries), 293)
+        self.assertEqual(len(self.entries), 286)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
             self.assertTrue(entry["ru"], entry["id"])
@@ -46,12 +46,33 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
     def test_removed_axe_enchantments_are_not_registered(self):
         ids = {entry["id"] for entry in self.entries}
         self.assertTrue({"lumberjack", "clearance", "sharp_edge", "precise_chop"}.isdisjoint(ids))
+    
+    def test_pickaxe_catalogue_contains_only_the_three_approved_enchantments(self):
+        pickaxe = {entry["id"]: entry for entry in self.entries if entry["category"] == "pickaxe"}
+        self.assertEqual(set(pickaxe), {"vein_miner", "smelter", "adaptive_mining"})
+        self.assertEqual(pickaxe["vein_miner"]["max_level"], 1)
+        self.assertEqual(pickaxe["vein_miner"]["values"], [64])
+        self.assertEqual(pickaxe["smelter"]["max_level"], 1)
+        self.assertEqual(pickaxe["smelter"]["values"], [1])
+        self.assertEqual(pickaxe["adaptive_mining"]["max_level"], 10)
+        self.assertEqual(pickaxe["adaptive_mining"]["values"], [10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
+
+    def test_pickaxe_runtime_reduces_vanilla_environment_penalties_and_only_smelts_chunks(self):
+        helper = (ROOT / "src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+        events = (ROOT / "src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+        self.assertIn('value(tool, "adaptive_mining")', helper)
+        self.assertIn("FluidTags.WATER", helper)
+        self.assertIn("!player.onGround()", helper)
+        self.assertIn("Enchantments.AQUA_AFFINITY", helper)
+        self.assertIn("if (!isRawMetalChunk(drop))", helper)
+        self.assertIn("visited.size() < 64", events)
+        self.assertIn("ArconPickaxeEnchantments.modifyBreakSpeed", events)
 
 
 
     def test_packaged_jar_validator_tracks_the_revised_axe_catalogue_and_runtime(self):
         validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
-        self.assertIn("len(enchantments)!=293", validator)
+        self.assertIn("len(enchantments)!=286", validator)
         self.assertIn("ArconAxeEnchantments.class", validator)
         self.assertIn("ArconPlacedWoodData.class", validator)
 
