@@ -1018,6 +1018,63 @@ class GenericContentGenerationTests(unittest.TestCase):
         self.assertEqual(second_en["item.metalcore.test_widget"], "Renamed Test Widget")
         self.assertEqual(second_ru["block.metalcore.test_block"], "Новое название блока")
 
+    def test_asset_reference_edits_do_not_change_registry_ids_or_generated_java(self):
+        content = self.content()
+
+        def generate_snapshot(name, records):
+            output = self.root / name
+            java_path = output / "GeneratedContentCatalog.java"
+            for relative in ("assets/metalcore/lang/en_us.json", "assets/metalcore/lang/ru_ru.json"):
+                path = output / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}", encoding="utf-8")
+            compiled = content_pipeline.compile_content_catalogue({
+                "schema_version": 1,
+                "catalogue": "content",
+                "materials": [],
+                **records,
+            })
+            generate_catalog.OUT = output
+            generate_catalog.CONTENT_JAVA = java_path
+            generate_catalog.gen_generic_content_resources({"content": compiled})
+            generate_catalog.make_content_java({"content": compiled})
+            item_model = json.loads((output / "assets/metalcore/models/item/test_widget.json").read_text())
+            block_model = json.loads((output / "assets/metalcore/models/block/test_block.json").read_text())
+            return {
+                "java": java_path.read_text(encoding="utf-8"),
+                "item_registry": compiled["items"][0]["registry_id"],
+                "block_registry": compiled["blocks"][0]["registry_id"],
+                "item_texture": item_model["textures"]["layer0"],
+                "block_texture": block_model["textures"]["all"],
+                "paths": {
+                    path.relative_to(output).as_posix()
+                    for path in output.rglob("*")
+                    if path.is_file()
+                },
+            }
+
+        first = generate_snapshot("asset_snapshot_before", content)
+        changed = self.content()
+        changed["items"][0]["model"]["texture"] = "metalcore:item/test_widget_alt"
+        changed["blocks"][0]["model"]["texture"] = "metalcore:block/test_block_alt"
+        changed["assets"][0]["source"] = "assets/imports/test_widget_alt.png"
+        changed["assets"][0]["resource"] = "metalcore:item/test_widget_alt"
+        changed["assets"][1]["source"] = "assets/imports/test_block_alt.png"
+        changed["assets"][1]["resource"] = "metalcore:block/test_block_alt"
+        Image.new("RGBA", (16, 16), (90, 80, 70, 255)).save(self.root / "assets/imports/test_widget_alt.png")
+        Image.new("RGBA", (16, 16), (60, 50, 40, 255)).save(self.root / "assets/imports/test_block_alt.png")
+        second = generate_snapshot("asset_snapshot_after", changed)
+
+        self.assertEqual(second["item_registry"], first["item_registry"])
+        self.assertEqual(second["block_registry"], first["block_registry"])
+        self.assertEqual(second["java"], first["java"])
+        self.assertNotEqual(second["item_texture"], first["item_texture"])
+        self.assertNotEqual(second["block_texture"], first["block_texture"])
+        self.assertIn("assets/metalcore/textures/item/test_widget_alt.png", second["paths"])
+        self.assertIn("assets/metalcore/textures/block/test_block_alt.png", second["paths"])
+        self.assertNotIn("assets/metalcore/textures/item/test_widget.png", second["paths"])
+        self.assertNotIn("assets/metalcore/textures/block/test_block_surface.png", second["paths"])
+
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
