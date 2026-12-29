@@ -62,6 +62,17 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
+ def test_vanilla_ranged_runtime_levels_and_compatibility_are_applied(self):
+  source=(ROOT/"src/main/java/com/metalcore/mixin/VanillaRangedEnchantmentMixin.java").read_text(encoding="utf-8")
+  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
+  for name in ("POWER","PUNCH","FLAME","INFINITY_ARROWS","UNBREAKING","MENDING","VANISHING_CURSE","MULTISHOT","PIERCING","QUICK_CHARGE"):
+   self.assertIn("Enchantments."+name,source)
+  self.assertIn('method = "checkCompatibility"',source)
+  self.assertIn('method = "getMaxLevel"',source)
+  self.assertIn('"VanillaRangedEnchantmentMixin"',config)
+  max_level_body=source.split("private void arcon$overrideApprovedRangedLevel",1)[1]
+  self.assertIn("cir.setReturnValue(10)",max_level_body)
+  self.assertNotIn("self == Enchantments.UNBREAKING",max_level_body)
  def test_ranged_category_is_supported_by_registration_and_runtime(self):
   a=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8"); c=(ROOT/"src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8"); e=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8"); t=(ROOT/"src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
   self.assertIn('case "ranged" -> stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem;',a); self.assertIn('arcon.spec().category().equals("ranged")',c); self.assertIn('spec.category().equals("ranged")',e); self.assertIn('"ranged"',t)
