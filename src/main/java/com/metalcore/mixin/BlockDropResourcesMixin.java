@@ -2,7 +2,6 @@ package com.metalcore.mixin;
 
 import java.util.List;
 import com.metalcore.ArconPickaxeEnchantments;
-import com.metalcore.ArconShovelEnchantments;
 import com.metalcore.ArconAxeEnchantments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +9,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -22,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Applies pickaxe effects to the vanilla entity/tool-aware block loot result. */
+/** Applies axe and pickaxe effects to the vanilla entity/tool-aware block loot result. */
 @Mixin(Block.class)
 public abstract class BlockDropResourcesMixin {
     @Inject(
@@ -44,10 +42,6 @@ public abstract class BlockDropResourcesMixin {
             cir.setReturnValue(ArconPickaxeEnchantments.modifyDrops(
                     cir.getReturnValue(), player, state, pos, silkTouching));
             return;
-        }
-        if (activeTool.getItem() instanceof ShovelItem) {
-            cir.setReturnValue(ArconShovelEnchantments.modifyDrops(
-                    cir.getReturnValue(), player, state, pos, activeTool, silkTouching));
         }
     }
 }
