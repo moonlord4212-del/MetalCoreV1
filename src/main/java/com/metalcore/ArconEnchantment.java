@@ -82,27 +82,9 @@ public final class ArconEnchantment extends Enchantment {
 
     @Override
     protected boolean checkCompatibility(Enchantment other) {
-        String otherId = ForgeRegistries.ENCHANTMENTS.getKey(other) == null
-                ? "" : ForgeRegistries.ENCHANTMENTS.getKey(other).getPath();
-        boolean silkSmelterPair = (spec.id().equals("smelter") && otherId.equals("silk_touch"))
-                || (spec.id().equals("silk_touch") && otherId.equals("smelter"));
-        return !silkSmelterPair;
-    }
-
-    @Override
-    public float getDamageBonus(int level, MobType type) {
-        String effect = spec.effect();
-        if (effect.equals("damage_bonus") || effect.equals("damage_penalty")) {
-            double value = spec.value(level);
-            return (float) (effect.equals("damage_penalty") ? -value : value);
-        }
-        return 0.0F;
-    }
-
-    @Override
-    public int getDamageProtection(int level, DamageSource source) {
-        // Percentage-based armor stacking is handled once in LivingHurtEvent.
-        return 0;
+        // Reviewed Arcon enchantments have no custom incompatibility pairs.
+        // Silk Touch can coexist with Smelter; Silk Touch simply takes drop priority.
+        return true;
     }
 
     @Override
