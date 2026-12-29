@@ -40,9 +40,9 @@ class EnchantmentCatalogueValidationTests(unittest.TestCase):
                 expected,
             )
 
-    def test_current_enchantment_catalogue_preserves_all_295_records_and_order(self):
+    def test_current_enchantment_catalogue_preserves_all_36_active_records_and_order(self):
         loaded = generate_catalog.load_enchantment_catalogue()
-        self.assertEqual(len(loaded), 295)
+        self.assertEqual(len(loaded), 36)
         self.assertEqual(loaded, self.payload["enchantments"])
         self.assertEqual(self.payload["schema_version"], 1)
         self.assertEqual(self.payload["release"], "0.4.9")

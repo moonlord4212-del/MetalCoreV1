@@ -5,6 +5,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.SimpleContainer;
@@ -26,21 +28,24 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class ArconPickaxeEnchantments {
     private ArconPickaxeEnchantments() {}
 
-    public static float modifyBreakSpeed(ItemStack tool, BlockState state, Level level,
-                                         BlockPos pos, float speed) {
+    public static float modifyBreakSpeed(ItemStack tool, Player player, float speed) {
         if (tool.isEmpty() || !(tool.getItem() instanceof PickaxeItem)) return speed;
 
-        double bonus = 0.0D;
-        if (pos != null && pos.getY() <= 0 && isOreBlock(state)) {
-            bonus += value(tool, "deep_mining") * 5.0D;
+        double reduction = Math.max(0.0D, Math.min(100.0D, value(tool, "adaptive_mining"))) / 100.0D;
+        if (reduction <= 0.0D) return speed;
+
+        // Vanilla applies a 5x penalty for each condition. Reduce the penalty itself,
+        // rather than adding a flat speed bonus; Efficiency remains multiplicative.
+        double multiplier = 1.0D;
+        boolean aquaAffinity = EnchantmentHelper.getItemEnchantmentLevel(
+                Enchantments.AQUA_AFFINITY, player.getItemBySlot(EquipmentSlot.HEAD)) > 0;
+        if (player.isEyeInFluid(FluidTags.WATER) && !aquaAffinity) {
+            multiplier *= (0.2D + 0.8D * reduction) / 0.2D;
         }
-        if (pos != null && !level.canSeeSky(pos)) {
-            bonus += value(tool, "stone_speed");
+        if (!player.onGround()) {
+            multiplier *= (0.2D + 0.8D * reduction) / 0.2D;
         }
-        if (isBaseStone(state)) {
-            bonus += value(tool, "stone_damage");
-        }
-        return (float) (speed * (1.0D + bonus / 100.0D));
+        return (float) (speed * multiplier);
     }
 
     public static boolean hasVeinMining(ItemStack tool) {
@@ -66,35 +71,12 @@ public final class ArconPickaxeEnchantments {
         if (player.level().isClientSide || tool.isEmpty()
                 || !(tool.getItem() instanceof PickaxeItem) || original.isEmpty()) return original;
 
-        if (silkTouching || hasSilkTouch(tool)) return original;
-
-        String blockPath = blockPath(state);
-        boolean metalOre = isMetalCoreOre(state) && hasRawMetalChunk(original);
-        boolean mineralOre = isMetalCoreOre(state) && hasMineralDust(original);
-
-        if (metalOre && chance(tool, "crushed_ore", player)) {
-            for (ItemStack drop : new ArrayList<>(original)) {
-                if (isRawMetalChunk(drop)) original.add(drop.copyWithCount(1));
+        if (silkTouching || hasSilkTouch(tool)) {
+            if (isOreBlock(state)) {
+                ItemStack intactOre = new ItemStack(state.getBlock().asItem());
+                if (!intactOre.isEmpty()) return new ArrayList<>(List.of(intactOre));
             }
-        }
-
-        if (mineralOre && chance(tool, "mineral_yield", player)) {
-            for (ItemStack drop : new ArrayList<>(original)) {
-                if (isMetalCoreDust(drop)) original.add(drop.copyWithCount(1));
-            }
-        }
-
-        if (metalOre && chance(tool, "ore_enrichment", player)) {
-            String metalId = blockPath.substring(0, blockPath.length() - "_ore".length());
-            Item nugget = ForgeRegistries.ITEMS.getValue(new ResourceLocation(MetalCore.MOD_ID, metalId + "_nugget"));
-            if (nugget != null && nugget != net.minecraft.world.item.Items.AIR) {
-                original.add(new ItemStack(nugget));
-            }
-        }
-
-        if (isBaseStone(state) && chance(tool, "stone_mineral_byproduct", player)) {
-            Item dust = randomMetalCoreDust(player.level());
-            if (dust != null) original.add(new ItemStack(dust));
+            return original;
         }
 
         if (value(tool, "auto_smelt") > 0.0D) {
@@ -107,6 +89,10 @@ public final class ArconPickaxeEnchantments {
         List<ItemStack> smelted = new ArrayList<>();
         for (ItemStack drop : drops) {
             if (drop.isEmpty()) continue;
+            if (!isRawMetalChunk(drop)) {
+                smelted.add(drop.copy());
+                continue;
+            }
             var recipe = level.getRecipeManager().getRecipeFor(
                     RecipeType.SMELTING, new SimpleContainer(drop.copyWithCount(1)), level);
             if (recipe.isEmpty()) {

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "catalogue": "vanilla_ranged_enchantments",
+  "compatibility": {
+    "all_listed_enchantments_compatible_with_each_other": true
+  },
+  "entries": [
+    {
+      "id": "minecraft:power",
+      "ru": "Мощь",
+      "max_level": 10,
+      "applies_to": [
+        "bow"
+      ]
+    },
+    {
+      "id": "minecraft:punch",
+      "ru": "Отбрасывание",
+      "max_level": 10,
+      "applies_to": [
+        "bow"
+      ]
+    },
+    {
+      "id": "minecraft:flame",
+      "ru": "Горящая стрела",
+      "max_level": 10,
+      "applies_to": [
+        "bow"
+      ]
+    },
+    {
+      "id": "minecraft:infinity",
+      "ru": "Бесконечность",
+      "max_level": 1,
+      "applies_to": [
+        "bow"
+      ]
+    },
+    {
+      "id": "minecraft:unbreaking",
+      "ru": "Прочность",
+      "max_level": 10,
+      "applies_to": [
+        "bow",
+        "crossbow"
+      ]
+    },
+    {
+      "id": "minecraft:mending",
+      "ru": "Починка",
+      "max_level": 1,
+      "applies_to": [
+        "bow",
+        "crossbow"
+      ]
+    },
+    {
+      "id": "minecraft:vanishing_curse",
+      "ru": "Проклятие утраты",
+      "max_level": 1,
+      "applies_to": [
+        "bow",
+        "crossbow"
+      ]
+    },
+    {
+      "id": "minecraft:multishot",
+      "ru": "Мультивыстрел",
+      "max_level": 10,
+      "applies_to": [
+        "crossbow"
+      ]
+    },
+    {
+      "id": "minecraft:piercing",
+      "ru": "Пронзатель",
+      "max_level": 10,
+      "applies_to": [
+        "crossbow"
+      ]
+    },
+    {
+      "id": "minecraft:quick_charge",
+      "ru": "Быстрая перезарядка",
+      "max_level": 10,
+      "applies_to": [
+        "crossbow"
+      ]
+    }
+  ]
+}

@@ -3,23 +3,19 @@ package com.metalcore;
 import java.util.List;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /** Data-driven Arcon enchantment. The catalogue is the single source for names, categories and level curves. */
 public final class ArconEnchantment extends Enchantment {
@@ -55,9 +51,7 @@ public final class ArconEnchantment extends Enchantment {
         return switch (spec.category()) {
             case "armor" -> stack.getItem() instanceof ArmorItem;
             case "shield" -> stack.getItem() instanceof ShieldItem;
-            case "bow" -> stack.getItem() instanceof BowItem;
-            case "crossbow" -> stack.getItem() instanceof CrossbowItem;
-            case "melee" -> stack.getItem() instanceof SwordItem;
+            case "melee" -> stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem;
             case "pickaxe" -> stack.getItem() instanceof PickaxeItem;
             case "axe" -> stack.getItem() instanceof AxeItem;
             case "shovel" -> stack.getItem() instanceof ShovelItem;
@@ -80,27 +74,9 @@ public final class ArconEnchantment extends Enchantment {
 
     @Override
     protected boolean checkCompatibility(Enchantment other) {
-        String otherId = ForgeRegistries.ENCHANTMENTS.getKey(other) == null
-                ? "" : ForgeRegistries.ENCHANTMENTS.getKey(other).getPath();
-        boolean silkSmelterPair = (spec.id().equals("smelter") && otherId.equals("silk_touch"))
-                || (spec.id().equals("silk_touch") && otherId.equals("smelter"));
-        return !silkSmelterPair;
-    }
-
-    @Override
-    public float getDamageBonus(int level, MobType type) {
-        String effect = spec.effect();
-        if (effect.equals("damage_bonus") || effect.equals("damage_penalty")) {
-            double value = spec.value(level);
-            return (float) (effect.equals("damage_penalty") ? -value : value);
-        }
-        return 0.0F;
-    }
-
-    @Override
-    public int getDamageProtection(int level, DamageSource source) {
-        // Percentage-based armor stacking is handled once in LivingHurtEvent.
-        return 0;
+        // Reviewed Arcon enchantments have no custom incompatibility pairs.
+        // Silk Touch can coexist with Smelter; Silk Touch simply takes drop priority.
+        return true;
     }
 
     @Override
@@ -108,8 +84,4 @@ public final class ArconEnchantment extends Enchantment {
         ArconEnchantmentEvents.applyPostAttack(this, user, target, level);
     }
 
-    @Override
-    public void doPostHurt(LivingEntity user, net.minecraft.world.entity.Entity attacker, int level) {
-        ArconEnchantmentEvents.applyPostHurt(this, user, attacker, level);
-    }
 }

@@ -9,8 +9,10 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project name: Arcon; current project version: 0.5.9.
-- Current artifact name: `build/libs/Arcon-0.5.9.jar`.
+- Project name: Arcon; current project version: 0.6.1.
+- Current artifact name: `build/libs/Arcon-0.6.1.jar`.
+- Current development branch: `feature/arcon-axe-enchantments`; draft PR #89 is open and unmerged. Never merge without explicit user approval.
+- The older branch/PR notes below are historical snapshots, not the current development branch.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
 
 ## Current work — architecture foundation (2026-12-27)
@@ -56,7 +58,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.5.9.jar
+python scripts/validate_mod.py build/libs/Arcon-0.6.1.jar
 ```
 The CI workflow additionally validates the packaged JAR, smoke-tests dedicated Forge server startup, creates a checksum and uploads an artifact. This does not replace Minecraft client/world QA.
 

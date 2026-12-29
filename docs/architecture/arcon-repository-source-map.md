@@ -13,7 +13,7 @@ Fixed platform target:
 - Gradle 8.1.1 in CI
 - mod ID `metalcore`
 - Java root package `com.metalcore`
-- project/artifact version `0.5.9`
+- project/artifact version `0.6.1`
 - no Gradle Wrapper is present
 
 This map describes the repository at the inspected commit. It does not assert that every historical note in the repository is current.
@@ -167,7 +167,7 @@ There is no Gradle Wrapper in the inspected tree. Local build instructions must 
 ## 8. Documentation and workflow drift
 
 The inspected files disagree about the current milestone:
-- `build.gradle` and `.github/workflows/build.yml` identify version 0.5.9.
+- `build.gradle` and `.github/workflows/build.yml` identify version 0.6.1.
 - `AGENTS.md` still describes an older 0.5.8 milestone and old active PR/branch state.
 - `README.md` still identifies itself as Arcon 0.5.0 and points to an old artifact.
 
@@ -230,7 +230,7 @@ This diagram is a simplified map of the inspected code, not a complete runtime c
 6. **Effect-key branching:** enchantment values are data-driven but effect implementations are code-driven. New behavior should be isolated behind focused effect handlers/contracts only when a real need is established.
 7. **Asset provenance and portability:** source ZIPs and one Blockbench model exist, but no general source-asset metadata/export pipeline exists.
 8. **Persistence migration:** generator NBT already has a logic version and legacy conversion. This should become a reusable testing pattern before changing other machine save formats.
-9. **Documentation drift:** README and AGENTS.md are behind the 0.5.9 project/workflow state.
+9. **Documentation drift:** README and AGENTS.md are aligned with the 0.6.1 project/workflow state.
 10. **Verification boundary:** automated CI cannot replace client/world QA; keep those statuses separate in every handoff.
 
 ## 11. Recommended next implementation order
@@ -246,3 +246,19 @@ This map is the completed inventory block. It does not authorize or implement a 
 7. Use the press energy buffer as the first machine composition pilot after capturing its current behavior and persistence fixtures.
 
 Do not start item 2 until this inventory is reviewed and the first block's documentation/verification is reported. No Java, gameplay, registry, recipe, texture or model content was changed by this map.
+
+
+## 12. Snapshot validity and current branch boundary — 2026-12-29
+
+The inventory above was originally inspected on 2026-12-27 on `architecture/arcon-flexible-foundation`. Its repository counts, source paths, and implementation descriptions are a historical baseline, not a verified inventory of the current enchantment branch. Do not use the historical counts as current facts or assume every path/status is unchanged.
+
+Current verified branch context:
+- Branch: `feature/arcon-axe-enchantments`.
+- Draft PR: [#89](https://github.com/moonlord4212-del/MetalCoreV1/pull/89), based on `architecture/arcon-unified-content-pipeline`; keep open and unmerged until the user explicitly approves.
+- Current code head before this documentation note: `260057092dc511fd732e4ae4fb46a7d862a79d0a`.
+- The active Arcon enchantment catalogue has 36 entries. 34 have runtime implementations; `double_hook` and `sifting` remain intentionally data-only pending approved mechanics.
+- Four reviewed melee effects — Berserk, Immobilization, Energy Wave, Thunder Blade — remain pending missing parameters. Do not invent values or activate them without approval.
+- Bow/crossbow Arcon effects are deferred by the user. Their historical source records are retained, but they are excluded from active registration and active ranged mixin configuration. Vanilla bow/crossbow behavior must remain unchanged.
+- The latest CI run for code head `260057092dc511fd732e4ae4fb46a7d862a79d0a` passed the Python suite, catalogue generation, Forge build, packaged-JAR validation and dedicated-server startup. This is not Minecraft client/world QA.
+
+Before using this map to plan a structural refactor, re-inspect the current branch tree and update the inventory for the exact target commit. Keep historical snapshots labelled rather than silently rewriting their original inspection context.

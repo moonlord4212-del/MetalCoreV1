@@ -1,7 +1,118 @@
 {
   "schema_version": 1,
   "catalogue": "content",
-  "items": [],
+  "items": [
+    {
+      "id": "oak_bark",
+      "registry_id": "metalcore:oak_bark",
+      "ru": "Дубовая кора",
+      "en": "Oak Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "spruce_bark",
+      "registry_id": "metalcore:spruce_bark",
+      "ru": "Еловая кора",
+      "en": "Spruce Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "birch_bark",
+      "registry_id": "metalcore:birch_bark",
+      "ru": "Берёзовая кора",
+      "en": "Birch Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "jungle_bark",
+      "registry_id": "metalcore:jungle_bark",
+      "ru": "Тропическая кора",
+      "en": "Jungle Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "acacia_bark",
+      "registry_id": "metalcore:acacia_bark",
+      "ru": "Акациевая кора",
+      "en": "Acacia Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "dark_oak_bark",
+      "registry_id": "metalcore:dark_oak_bark",
+      "ru": "Кора тёмного дуба",
+      "en": "Dark Oak Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "mangrove_bark",
+      "registry_id": "metalcore:mangrove_bark",
+      "ru": "Мангровая кора",
+      "en": "Mangrove Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "cherry_bark",
+      "registry_id": "metalcore:cherry_bark",
+      "ru": "Вишнёвая кора",
+      "en": "Cherry Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "crimson_bark",
+      "registry_id": "metalcore:crimson_bark",
+      "ru": "Багровая кора",
+      "en": "Crimson Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    },
+    {
+      "id": "warped_bark",
+      "registry_id": "metalcore:warped_bark",
+      "ru": "Искажённая кора",
+      "en": "Warped Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "metalcore:item/bolt"
+      }
+    }
+  ],
   "blocks": [],
   "recipes": [],
   "assets": [],

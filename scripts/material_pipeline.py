@@ -68,7 +68,12 @@ def canonical_composition(composition):
 
 
 def _stable_alloy_id_from_canonical(composition):
-    encoded = json.dumps(composition, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    # Component kinds and IDs are restricted to ASCII identifiers, so this compact
+    # encoding is byte-for-byte identical to json.dumps(..., separators=(",", ":"))
+    # without paying for JSON encoder setup on thousands of derived alloy IDs.
+    encoded = ("[" + ",".join(
+        f'["{kind}","{ident}",{parts}]' for kind, ident, parts in composition
+    ) + "]").encode("ascii")
     return "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
 
 
@@ -295,6 +300,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
 
     local_metals = {ident for ident, record in local_by_id.items() if record["kind"] == "metal"}
     local_alloys = {ident for ident, record in local_by_id.items() if record["kind"] == "alloy"}
+    ordered_material_ids = sorted(local_by_id)
     for ident, record in local_by_id.items():
         if record["kind"] != "alloy":
             continue
@@ -323,7 +329,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
     # Independent alloys are already fully resolvable; avoid building a heap for this common case.
     # Kahn's algorithm remains in place for nested alloy chains and avoids recursion limits.
     if not has_local_dependencies:
-        resolution_order = sorted(local_alloys)
+        resolution_order = [ident for ident in ordered_material_ids if ident in local_alloys]
     else:
         remaining_dependencies = {
             ident: set(alloy_dependencies.get(ident, ())) for ident in local_alloys
@@ -413,7 +419,7 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                         _fail(ident, f"alloy component {component['id']!r} has no alloy_plate form required by the alloy recipe")
 
     items, blocks, recipes, worldgen = [], [], [], []
-    for ident in sorted(local_by_id):
+    for ident in ordered_material_ids:
         record = local_by_id[ident]
         ru, en, forms = record["ru"], record["en"], set(record["forms"])
         primary_item = "metalcore:" + ident + ("_ingot" if record["kind"] == "metal" else "_alloy")
@@ -477,7 +483,9 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 "metalcore:" + ident + "_plate"))
         if "alloy" in record["recipes"]:
             ingredients = []
-            for component in sorted(record["composition"], key=lambda value: (value["kind"], value["id"], value["parts"])):
+            # Composition was canonicalized and sorted during intake; sorting these
+            # same two-component lists again for every generated alloy is redundant.
+            for component in record["composition"]:
                 suffix = "_plate" if component["kind"] == "metal" else "_alloy_plate"
                 ingredient = "metalcore:" + component["id"] + suffix
                 ingredients.extend([ingredient] * (record["component_plate_count"] * component["parts"]))

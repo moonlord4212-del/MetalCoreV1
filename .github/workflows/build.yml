@@ -1,8 +1,9 @@
-name: Build Arcon 0.5.9
+name: Build Arcon 0.6.1
 
 on:
   push:
-    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system, feature/arcon-0.4.4-shields, feature/arcon-0.4.4-bow-accuracy, feature/arcon-0.4.7-shears, feature/arcon-0.4.8-crossbow, feature/arcon-0.4.9-pickaxes, feature/arcon-0.4.9-claude-armor-intake, feature/arcon-0.5.0, feature/arcon-0.5.2, feature/arcon-0.5.3-crystals, feature/arcon-0.5.3-ak47-static-item, fix/arcon-0.5.5-ingot-generated-models, feature/arcon-0.5.5-creative-tabs, feature/arcon-0.5.6-coal-generator-pipes, fix/arcon-0.5.8-press-energy-direction, feature/arcon-0.5.9-recipe-discovery, architecture/arcon-unified-content-pipeline]
+    # Keep the active Arcon integration branch covered by the same full CI gate on every push; verify fishing and pending-enchantment manifest.
+    branches: [main, feature/arcon-0.4.0-catalogue-correction, fix/arcon-0.4.2-gameplay-qa, feature/arcon-0.4.3-enchantment-system, feature/arcon-0.4.4-shields, feature/arcon-0.4.4-bow-accuracy, feature/arcon-0.4.7-shears, feature/arcon-0.4.8-crossbow, feature/arcon-0.4.9-pickaxes, feature/arcon-0.4.9-claude-armor-intake, feature/arcon-0.5.0, feature/arcon-0.5.2, feature/arcon-0.5.3-crystals, feature/arcon-0.5.3-ak47-static-item, fix/arcon-0.5.5-ingot-generated-models, feature/arcon-0.5.5-creative-tabs, feature/arcon-0.5.6-coal-generator-pipes, fix/arcon-0.5.8-press-energy-direction, feature/arcon-0.5.9-recipe-discovery, architecture/arcon-unified-content-pipeline, feature/arcon-axe-enchantments]
     paths:
       - 'src/**'
       - 'assets/reference/**'
@@ -62,7 +63,7 @@ jobs:
       - name: Build Forge mod
         run: gradle --no-daemon build
       - name: Validate packaged JAR
-        run: python scripts/validate_mod.py build/libs/Arcon-0.5.9.jar
+        run: python scripts/validate_mod.py build/libs/Arcon-0.6.1.jar
       - name: Smoke-test dedicated Forge server startup
         run: |
           mkdir -p run
@@ -88,12 +89,12 @@ jobs:
           echo "Forge dedicated server did not reach the Done state within 180 seconds."
           exit 1
       - name: Create SHA-256 checksum
-        run: sha256sum build/libs/Arcon-0.5.9.jar > build/libs/Arcon-0.5.9.jar.sha256
+        run: sha256sum build/libs/Arcon-0.6.1.jar > build/libs/Arcon-0.6.1.jar.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Arcon-0.5.9
+          name: Arcon-0.6.1
           path: |
-            build/libs/Arcon-0.5.9.jar
-            build/libs/Arcon-0.5.9.jar.sha256
+            build/libs/Arcon-0.6.1.jar
+            build/libs/Arcon-0.6.1.jar.sha256
           if-no-files-found: error
           retention-days: 30
