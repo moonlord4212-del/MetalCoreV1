@@ -18,9 +18,9 @@ public abstract class FishingHookMixin {
             method = "retrieve",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/Entity;spawnAtLocation(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
+                    target = "Lnet/minecraft/world/entity/item/ItemEntity;<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V"
             ),
-            index = 0
+            index = 4
     )
     private ItemStack arcon$applyDoubleHook(ItemStack caught) {
         return ArconFishingRodEnchantments.modifyFishingCatch(

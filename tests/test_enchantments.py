@@ -197,7 +197,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("Items.TROPICAL_FISH",source)
   self.assertIn("Items.PUFFERFISH",source)
   self.assertIn("modifyFishingCatch(",mixin)
-  self.assertIn("spawnAtLocation(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;",mixin)
+  self.assertIn("ItemEntity;<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V",mixin)
  def test_silk_touch_and_fortune_are_compatible(self):
   source=(ROOT/"src/main/java/com/metalcore/mixin/PickaxeEnchantmentCompatibilityMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
