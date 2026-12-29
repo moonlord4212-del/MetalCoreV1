@@ -43,10 +43,10 @@ public final class ArconPlacedDigData extends SavedData {
     }
 
     private static boolean isDiggable(BlockState state) {
-        return state.is(net.minecraft.tags.BlockTags.SAND)
-                || state.is(net.minecraft.tags.BlockTags.DIRT) && state.getBlock() == net.minecraft.world.level.block.Blocks.SOUL_SAND
-                || state.is(net.minecraft.tags.BlockTags.SAND) 
-                || state.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) && state.getBlock() == net.minecraft.world.level.block.Blocks.GRAVEL;
+        return state.is(net.minecraft.world.level.block.Blocks.SAND)
+                || state.is(net.minecraft.world.level.block.Blocks.RED_SAND)
+                || state.is(net.minecraft.world.level.block.Blocks.GRAVEL)
+                || state.is(net.minecraft.world.level.block.Blocks.SOUL_SAND);
     }
 
     public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
@@ -68,7 +68,10 @@ public final class ArconPlacedDigData extends SavedData {
                 || !(player.level() instanceof ServerLevel level)) return;
         ItemStack tool = player.getMainHandItem();
         if (tool.isEmpty() || !(tool.getItem() instanceof net.minecraft.world.item.ShovelItem)
-                || ArconEnchantment.valueFor(tool, "shovel", "dig_area") <= 0.0D) return;
+                || net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(tool).entrySet().stream()
+                        .noneMatch(entry -> entry.getKey() instanceof ArconEnchantment arcon
+                                && arcon.spec().category().equals("shovel")
+                                && arcon.spec().effect().equals("dig_area"))) return;
         BlockPos start = event.getPos().immutable();
         if (!isDiggable(event.getState()) || get(level).playerPlaced.contains(start.asLong())) return;
 
