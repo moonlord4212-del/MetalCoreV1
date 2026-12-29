@@ -29,6 +29,9 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("MAX_FELLED_BLOCKS = 64",source)
   self.assertIn("visited.size() < MAX_FELLED_BLOCKS",source)
   self.assertIn("level.hasChunkAt(next)",source)
+  self.assertIn("Block.dropResources(",source)
+  self.assertIn("level.getBlockEntity(pos), player, tool",source)
+  self.assertIn("level.destroyBlock(pos, false, player)",source)
  def test_melee_active_entries_are_only_the_existing_confirmed_subset(self):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="melee"},{"bloodletter","vampirism","disarm","quick_blade"})
   self.assertEqual(self.by_id["bloodletter"]["ru"],"Кровотечение"); self.assertEqual(self.by_id["quick_blade"]["ru"],"Мастерство")
