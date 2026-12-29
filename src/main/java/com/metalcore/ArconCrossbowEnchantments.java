@@ -4,7 +4,6 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -20,7 +19,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
-import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 
 /** Runtime mechanics for the Arcon crossbow category. */
@@ -41,17 +39,6 @@ public final class ArconCrossbowEnchantments {
             }
         }
         return total;
-    }
-
-    private static int arrowLevel(AbstractArrow arrow, String effect) {
-        int maximum = 0;
-        for (var registered : ModEnchantments.ALL) {
-            if (!(registered.get() instanceof ArconEnchantment arcon)
-                    || !(arcon.spec().category().equals("crossbow") || arcon.spec().category().equals("ranged"))
-                    || !arcon.spec().effect().equals(effect)) continue;
-            maximum = Math.max(maximum, arrow.getPersistentData().getInt(ARROW_PREFIX + arcon.spec().id()));
-        }
-        return maximum;
     }
 
     private static double arrowValue(AbstractArrow arrow, String effect) {
@@ -191,11 +178,6 @@ public final class ArconCrossbowEnchantments {
         double lucky = arrowValue(arrow, "lucky_shot");
         if (lucky > 0.0D && target.getRandom().nextDouble() < lucky / 100.0D) amount *= 1.25F;
 
-        if (arrowLevel(arrow, "pierce_targets") > 0) {
-            int hits = arrow.getPersistentData().getInt("arcon_crossbow_piercing_hits");
-            if (hits > 0) amount *= (float) Math.max(0.1D, 1.0D - 0.1D * hits);
-            arrow.getPersistentData().putInt("arcon_crossbow_piercing_hits", hits + 1);
-        }
         return amount;
     }
 
@@ -281,15 +263,6 @@ public final class ArconCrossbowEnchantments {
                 data.putDouble("arcon_crossbow_gravity_strength", 0.08D);
             }
         }
-    }
-
-    public static void onExperienceDrop(LivingExperienceDropEvent event) {
-        DamageSource source = event.getEntity().getLastDamageSource();
-        if (source == null || !(source.getDirectEntity() instanceof AbstractArrow arrow)
-                || !arrow.getPersistentData().getBoolean(PROJECTILE)) return;
-        double bonus = arrowValue(arrow, "experience");
-        if (bonus > 0.0D) event.setDroppedExperience(
-                (int) Math.ceil(event.getDroppedExperience() * (1.0D + bonus / 100.0D)));
     }
 
     public static void onKnockback(LivingKnockBackEvent event) {
