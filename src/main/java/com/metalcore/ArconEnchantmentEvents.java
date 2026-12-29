@@ -432,7 +432,7 @@ public final class ArconEnchantmentEvents {
         LivingEntity wearer = event.getEntity();
         double reduction = 0.0D;
         for (ItemStack armor : wearer.getArmorSlots()) {
-            if (!(armor.getItem() instanceof ArmorItem)) continue;
+            if (!ArconEnchantmentTargets.matches(armor, "armor")) continue;
             for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(armor).entrySet()) {
                 if (entry.getKey() instanceof ArconEnchantment arcon
                         && arcon.spec().category().equals("armor")
@@ -535,9 +535,9 @@ public final class ArconEnchantmentEvents {
 
     private static ItemStack getBlockingShield(LivingEntity entity) {
         ItemStack active = entity.getUseItem();
-        if (active.getItem() instanceof ShieldItem) return active;
-        if (entity.getOffhandItem().getItem() instanceof ShieldItem) return entity.getOffhandItem();
-        if (entity.getMainHandItem().getItem() instanceof ShieldItem) return entity.getMainHandItem();
+        if (ArconEnchantmentTargets.matches(active, "shield")) return active;
+        if (ArconEnchantmentTargets.matches(entity.getOffhandItem(), "shield")) return entity.getOffhandItem();
+        if (ArconEnchantmentTargets.matches(entity.getMainHandItem(), "shield")) return entity.getMainHandItem();
         return ItemStack.EMPTY;
     }
 
@@ -569,7 +569,7 @@ public final class ArconEnchantmentEvents {
     @SubscribeEvent
     public static void onPickaxeBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
-        if (!(tool.getItem() instanceof PickaxeItem)) return;
+        if (!ArconEnchantmentTargets.matches(tool, "pickaxe")) return;
         BlockPos pos = event.getPosition().orElse(null);
         event.setNewSpeed(ArconPickaxeEnchantments.modifyBreakSpeed(
                 tool, event.getEntity(), event.getNewSpeed()));
@@ -578,7 +578,7 @@ public final class ArconEnchantmentEvents {
     @SubscribeEvent
     public static void onShearsBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
-        if (tool.getItem() instanceof net.minecraft.world.item.ShearsItem) {
+        if (ArconEnchantmentTargets.matches(tool, "shears")) {
             event.setNewSpeed(ArconShearsEnchantments.modifyBreakSpeed(tool, event.getState(), event.getNewSpeed()));
         }
     }
