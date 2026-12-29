@@ -71,6 +71,15 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
    self.assertNotIn(mixin,config)
 
 
+ def test_removed_arcon_enchantments_are_not_preserved_as_legacy_placeholders(self):
+  pending=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments_pending.json").read_text(encoding="utf-8"))
+  retired_melee={"berserk","immobilization","energy_wave","thunder_blade"}
+  self.assertTrue(retired_melee.issubset({entry["id"] for entry in pending["entries"]}))
+  self.assertTrue(retired_melee.isdisjoint(self.by_id))
+  java_sources="\\n".join(path.read_text(encoding="utf-8") for path in (ROOT/"src/main/java").rglob("*.java"))
+  self.assertNotIn("MissingMappingsEvent",java_sources)
+  self.assertNotIn("legacy_enchantment_placeholder",java_sources)
+
  def test_multi_bobber_rig_uses_approved_count_and_synchronized_hook_group(self):
   self.assertEqual(self.by_id["multi_bobber_rig"]["values"],[2,3,4,5,6,7,8,9,10,14])
   runtime=(ROOT/"src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
