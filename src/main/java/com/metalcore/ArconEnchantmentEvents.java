@@ -70,6 +70,7 @@ public final class ArconEnchantmentEvents {
     private static final String ARCON_ARROW_PREFIX = "arcon_enchantment_";
     private static final UUID SHIELD_MOVE_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1001");
     private static final UUID SHIELD_ATTACK_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1002");
+    private static final UUID MELEE_SPEED_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1003");
 
     private ArconEnchantmentEvents() {}
 
@@ -723,6 +724,13 @@ public final class ArconEnchantmentEvents {
         AttributeInstance attackSpeed = entity.getAttribute(Attributes.ATTACK_SPEED);
         int slowTicks = entity.getPersistentData().getInt("arcon_shield_attack_slow_ticks");
         if (attackSpeed != null) {
+            attackSpeed.removeModifier(MELEE_SPEED_MODIFIER);
+            double mastery = meleeAttackSpeedBonus(entity.getMainHandItem());
+            if (mastery > 0.0D) {
+                attackSpeed.addTransientModifier(new AttributeModifier(MELEE_SPEED_MODIFIER,
+                        "Arcon melee mastery", mastery / 100.0D,
+                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+            }
             attackSpeed.removeModifier(SHIELD_ATTACK_MODIFIER);
             if (slowTicks > 0) {
                 double amount = entity.getPersistentData().getDouble("arcon_shield_attack_slow_amount");
@@ -732,6 +740,19 @@ public final class ArconEnchantmentEvents {
                 entity.getPersistentData().putInt("arcon_shield_attack_slow_ticks", slowTicks - 1);
             }
         }
+    }
+
+    private static double meleeAttackSpeedBonus(ItemStack weapon) {
+        if (weapon.isEmpty()) return 0.0D;
+        double total = 0.0D;
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
+            if (entry.getKey() instanceof ArconEnchantment arcon
+                    && arcon.spec().category().equals("melee")
+                    && arcon.spec().effect().equals("attack_speed")) {
+                total += arcon.spec().value(entry.getValue());
+            }
+        }
+        return Math.max(0.0D, total);
     }
 
     private static ItemStack getBlockingShield(LivingEntity entity) {
