@@ -96,12 +96,18 @@ public final class ArconPlacedWoodData extends SavedData {
             }
         }
 
-        // Vanilla handles the original block after this event; all connected natural
-        // logs/leaves are destroyed with the same held axe and their normal loot tables.
+        // Vanilla handles the original block after this event. For every additional
+        // block, explicitly pass the held axe into the loot table before removing it;
+        // destroyBlock(..., true, ...) would use an empty tool and lose tool enchantments.
         FELLING_GUARD.set(true);
         try {
             for (BlockPos pos : visited) {
-                if (!pos.equals(start)) level.destroyBlock(pos, true, player);
+                if (pos.equals(start)) continue;
+                net.minecraft.world.level.block.state.BlockState state = level.getBlockState(pos);
+                if (state.isAir()) continue;
+                net.minecraft.world.level.block.Block.dropResources(
+                        state, level, pos, level.getBlockEntity(pos), player, tool);
+                level.destroyBlock(pos, false, player);
             }
         } finally {
             FELLING_GUARD.set(false);
