@@ -116,7 +116,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   pickaxe=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
   self.assertNotIn('incomingId.equals("smelter")',events)
   self.assertNotIn('existingId.equals("silk_touch")',events)
-  self.assertIn("return true;",enchantment.split("protected boolean checkCompatibility",1)[1].split("@Override",1)[0])
+  self.assertIn("ArconEnchantmentCompatibility.isArconCompatible(this, other)",enchantment)
   self.assertIn("if (silkTouching || hasSilkTouch(tool))",pickaxe)
   self.assertIn("if (isOreBlock(state))",pickaxe)
   self.assertIn("new ItemStack(state.getBlock().asItem())",pickaxe)
@@ -135,14 +135,15 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   source=(ROOT/"src/main/java/com/metalcore/mixin/UniversalArmorEnchantmentMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
   self.assertIn('method = "canEnchant"',source)
-  self.assertIn('method = "isCompatibleWith"',source)
-  self.assertNotIn('method = "checkCompatibility"',source)
-  self.assertIn("stack.getItem() instanceof ArmorItem",source)
-  self.assertIn("arcon$isArmorEnchantment(other)",source)
-  self.assertIn("enchantment instanceof ArconEnchantment arcon",source)
-  self.assertIn('arcon.spec().category().equals("armor")',source)
+  self.assertIn('method = "canEnchant"',source)
+  self.assertNotIn('method = "isCompatibleWith"',source)
+  self.assertIn('ArconEnchantmentTargets.matches(stack, "armor")',source)
+  compatibility=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
+  self.assertIn("isArmorEnchantment",compatibility)
+  self.assertIn("enchantment instanceof ArconEnchantment arcon",compatibility)
+  self.assertIn('arcon.spec().category().equals("armor")',compatibility)
   for slot in ("IRON_HELMET","IRON_CHESTPLATE","IRON_LEGGINGS","IRON_BOOTS"):
-   self.assertIn("enchantment.category.canEnchant(Items."+slot+")",source)
+   self.assertIn("enchantment.category.canEnchant(Items."+slot+")",compatibility)
   self.assertNotIn("getSlotItems(",source)
   self.assertIn("UniversalArmorEnchantmentMixin",config)
  def test_armor_approved_attribute_effects_are_applied_from_all_armor_slots(self):
@@ -347,3 +348,24 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
    self.assertIn("ArconEnchantmentTargets.matches",source,filename)
    for vanilla_type in ("ArmorItem","ShieldItem","PickaxeItem","AxeItem","ShovelItem","HoeItem","ShearsItem","FishingRodItem"):
     self.assertNotIn(f"instanceof {vanilla_type}",source,(filename,vanilla_type))
+
+ 
+ def test_all_enchantment_compatibility_rules_are_centralized(self):
+  policy=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
+  arcon=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+  armor=(ROOT/"src/main/java/com/metalcore/mixin/UniversalArmorEnchantmentMixin.java").read_text(encoding="utf-8")
+  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
+  self.assertIn("INCOMPATIBLE_PAIRS",policy)
+  self.assertIn("EXPLICITLY_COMPATIBLE_PAIRS",policy)
+  self.assertIn("isArconCompatible",policy)
+  self.assertIn("ArconEnchantmentCompatibility.isArconCompatible(this, other)",arcon)
+  self.assertIn("ArconEnchantmentCompatibility.compatibilityOverride(self, other)",armor)
+  self.assertNotIn("PickaxeEnchantmentCompatibilityMixin",config)
+  self.assertNotIn("PickaxeEnchantmentCompatibilityMixin.java",policy)
+
+ def test_approved_silk_touch_exceptions_are_centralized(self):
+  policy=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
+  self.assertIn('pair("minecraft:silk_touch", "minecraft:fortune")',policy)
+  self.assertIn('pair("minecraft:silk_touch", "metalcore:smelter")',policy)
+  self.assertIn("return true;",policy)
+  self.assertIn("return false;",policy)
