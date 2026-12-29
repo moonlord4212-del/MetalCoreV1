@@ -30,7 +30,7 @@ public final class ArconAxeEnchantments {
     }
 
     public static boolean isAxe(ItemStack tool) {
-        return !tool.isEmpty() && tool.getItem() instanceof AxeItem;
+        return ArconEnchantmentTargets.matches(tool, "axe");
     }
 
     /** Applies additional log resources and a data-driven extra leaf-loot roll. */
