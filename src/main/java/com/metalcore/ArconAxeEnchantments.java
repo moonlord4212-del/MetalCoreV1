@@ -45,11 +45,11 @@ public final class ArconAxeEnchantments {
             Player player = entity instanceof Player p ? p : null;
             if (player == null) return drops;
             int cuttingLevel = level(tool, "wood_yield");
-            if (cuttingLevel > 0 && chance(tool, "cutting_plan", player)) {
+            if (cuttingLevel > 0 && chance(tool, "wood_yield", player)) {
                 addBonus(drops, state, cuttingLevel, false, player);
             }
             int barkLevel = level(tool, "bark_yield");
-            if (barkLevel > 0 && chance(tool, "bark_collector", player)) {
+            if (barkLevel > 0 && chance(tool, "bark_yield", player)) {
                 addBonus(drops, state, barkLevel, true, player);
             }
         }
@@ -96,7 +96,7 @@ public final class ArconAxeEnchantments {
         }
         ResourceLocation barkId = new ResourceLocation(block.getNamespace(), path + "_bark");
         Item item = ForgeRegistries.ITEMS.getValue(barkId);
-        return item == net.minecraft.world.item.Items.AIR ? null : item;
+        return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
     }
 
     private static boolean chance(ItemStack tool, String effect, Player player) {
