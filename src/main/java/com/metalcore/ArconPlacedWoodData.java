@@ -39,6 +39,16 @@ public final class ArconPlacedWoodData {
         return placed.contains(Long.toString(pos.asLong()));
     }
 
+    public static void clearPlayerPlaced(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel serverLevel) || !level.hasChunkAt(pos)) return;
+        LevelChunk chunk = serverLevel.getChunkAt(pos);
+        CompoundTag data = chunk.getPersistentData();
+        CompoundTag placed = data.getCompound(DATA_KEY);
+        placed.remove(Long.toString(pos.asLong()));
+        if (placed.isEmpty()) data.remove(DATA_KEY);
+        else data.put(DATA_KEY, placed);
+    }
+
     public static boolean isTreeBlock(BlockState state) {
         return state.is(net.minecraft.tags.BlockTags.LOGS) || state.is(net.minecraft.tags.BlockTags.LEAVES);
     }
