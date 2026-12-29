@@ -636,7 +636,7 @@ public final class ArconEnchantmentEvents {
         ArconPlacedWoodData.fellConnectedTree(event);
         ArconPlacedWoodData.clearPlayerPlaced(player.level(), event.getPos());
         ItemStack tool = player.getMainHandItem();
-        if (!(tool.getItem() instanceof PickaxeItem)) return;
+        if (!ArconEnchantmentTargets.matches(tool, "pickaxe")) return;
         if (!ArconPickaxeEnchantments.hasVeinMining(tool)) return;
         BlockState origin = event.getState();
         var key = ForgeRegistries.BLOCKS.getKey(origin.getBlock());
