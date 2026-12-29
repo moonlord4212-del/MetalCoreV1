@@ -15,6 +15,7 @@ import net.minecraftforge.event.level.BlockEvent;
 public final class ArconPlacedWoodData extends SavedData {
     private static final String DATA_KEY = "metalcore_player_placed_wood";
     private static final String POSITIONS_KEY = "positions";
+    private static final int MAX_FELLED_BLOCKS = 64;
     private static final ThreadLocal<Boolean> FELLING_GUARD = ThreadLocal.withInitial(() -> false);
     private final Set<Long> playerPlaced = new HashSet<>();
 
@@ -77,11 +78,11 @@ public final class ArconPlacedWoodData extends SavedData {
         java.util.Set<BlockPos> visited = new java.util.HashSet<>();
         queue.add(start);
         visited.add(start);
-        while (!queue.isEmpty()) {
+        while (!queue.isEmpty() && visited.size() < MAX_FELLED_BLOCKS) {
             BlockPos current = queue.remove();
-            for (int x = -1; x <= 1; x++) {
-                for (int y = -1; y <= 1; y++) {
-                    for (int z = -1; z <= 1; z++) {
+            for (int x = -1; x <= 1 && visited.size() < MAX_FELLED_BLOCKS; x++) {
+                for (int y = -1; y <= 1 && visited.size() < MAX_FELLED_BLOCKS; y++) {
+                    for (int z = -1; z <= 1 && visited.size() < MAX_FELLED_BLOCKS; z++) {
                         if (x == 0 && y == 0 && z == 0) continue;
                         BlockPos next = current.offset(x, y, z);
                         if (visited.contains(next) || !level.hasChunkAt(next)) continue;
