@@ -455,9 +455,9 @@ public final class ArconEnchantmentEvents {
         if (!(source instanceof LivingEntity attacker)) return;
         ItemStack weapon = attacker.getMainHandItem();
         if (weapon.isEmpty()) weapon = attacker.getOffhandItem();
-        int counterblow = attacker.getPersistentData().getInt("arcon_counterblow");
-        if (counterblow > 0) {
-            event.setAmount(event.getAmount() + counterblow);
+        double counterblow = attacker.getPersistentData().getDouble("arcon_counterblow");
+        if (counterblow > 0.0D) {
+            event.setAmount((float) (event.getAmount() + counterblow));
             attacker.getPersistentData().remove("arcon_counterblow");
         }
         if (weapon.isEmpty()) return;
@@ -548,8 +548,8 @@ public final class ArconEnchantmentEvents {
                     defender.getPersistentData().putInt("arcon_shield_sprint_lock_ticks",
                             Math.max(0, 100 - (int) (value * 20.0D)));
                 }
-                case "shield_counterblow" -> defender.getPersistentData().putInt("arcon_counterblow",
-                        Math.max(1, (int) value));
+                case "shield_counterblow" -> defender.getPersistentData().putDouble("arcon_counterblow",
+                        Math.max(0.0D, value));
                 case "shield_angle_penalty" -> minimumFacingDot = Math.max(minimumFacingDot,
                         Math.sin(Math.toRadians(value)));
                 case "shield_side_angle_penalty" -> minimumFacingDot = Math.min(1.0D,
