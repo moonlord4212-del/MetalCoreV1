@@ -63,9 +63,7 @@ public final class ArconEnchantment extends Enchantment {
 
     @Override
     protected boolean checkCompatibility(Enchantment other) {
-        // Reviewed Arcon enchantments have no custom incompatibility pairs.
-        // Silk Touch can coexist with Smelter; Silk Touch simply takes drop priority.
-        return true;
+        return ArconEnchantmentCompatibility.isArconCompatible(this, other);
     }
 
     @Override
