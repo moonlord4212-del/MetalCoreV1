@@ -21,6 +21,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_shield_contains_only_three_approved_arcon_enchantments_and_values(self):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="shield"},{"repulse","counterblow","light_grip"})
   self.assertEqual(self.by_id["repulse"]["values"],[5,8,12,17,23,30,39,50,64,80]); self.assertEqual(self.by_id["counterblow"]["values"],[0.5,0.75,1,1.5,2,2.5,3,4,5,6]); self.assertEqual(self.by_id["light_grip"]["values"],[5,8,12,17,23,30,39,50,64,80])
+ def test_melee_mastery_changes_attack_speed_only_for_melee_enchantments(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  self.assertIn('arcon.spec().category().equals("melee")',source)
+  self.assertIn('arcon.spec().effect().equals("attack_speed")',source)
+  self.assertIn('MELEE_SPEED_MODIFIER',source)
+  self.assertIn('mastery / 100.0D',source)
  def test_counterblow_preserves_fractional_damage_values(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   self.assertIn('getDouble("arcon_counterblow")',source)
