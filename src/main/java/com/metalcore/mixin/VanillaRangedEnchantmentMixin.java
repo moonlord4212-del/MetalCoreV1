@@ -15,9 +15,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Enchantment.class)
 public abstract class VanillaRangedEnchantmentMixin {
     private static boolean arcon$isApprovedRanged(Enchantment enchantment) {
-        return enchantment == Enchantments.POWER
-                || enchantment == Enchantments.PUNCH
-                || enchantment == Enchantments.FLAME
+        return enchantment == Enchantments.POWER_ARROWS
+                || enchantment == Enchantments.PUNCH_ARROWS
+                || enchantment == Enchantments.FLAMING_ARROWS
                 || enchantment == Enchantments.INFINITY_ARROWS
                 || enchantment == Enchantments.UNBREAKING
                 || enchantment == Enchantments.MENDING
@@ -39,9 +39,9 @@ public abstract class VanillaRangedEnchantmentMixin {
     @Inject(method = "getMaxLevel", at = @At("HEAD"), cancellable = true)
     private void arcon$overrideApprovedRangedLevel(CallbackInfoReturnable<Integer> cir) {
         Enchantment self = (Enchantment) (Object) this;
-        if (self == Enchantments.POWER
-                || self == Enchantments.PUNCH
-                || self == Enchantments.FLAME
+        if (self == Enchantments.POWER_ARROWS
+                || self == Enchantments.PUNCH_ARROWS
+                || self == Enchantments.FLAMING_ARROWS
                 || self == Enchantments.MULTISHOT
                 || self == Enchantments.PIERCING
                 || self == Enchantments.QUICK_CHARGE) {
