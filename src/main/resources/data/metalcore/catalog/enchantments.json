@@ -446,7 +446,7 @@
       "ru": "Старатель",
       "en": "Prospector",
       "category": "shovel",
-      "effect": "gravel_yield",
+      "effect": "flint_chance",
       "scale": 5,
       "max_level": 10,
       "values": [
@@ -638,7 +638,7 @@
       "ru": "Сборщик растительности",
       "en": "Vegetation Collector",
       "category": "shears",
-      "effect": "leaf_yield",
+      "effect": "vegetation_yield",
       "scale": 5,
       "max_level": 10,
       "values": [
