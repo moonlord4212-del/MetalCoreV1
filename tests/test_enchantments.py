@@ -1,7 +1,10 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import generate_catalog
 CATALOGUE=ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json"
 class ArconEnchantmentRosterTests(unittest.TestCase):
  @classmethod
@@ -317,6 +320,18 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   melee=json.loads((ROOT/"src/main/resources/data/metalcore/tags/items/enchantable/melee.json").read_text(encoding="utf-8"))
   self.assertIn("minecraft:netherite_chestplate",armor["values"])
   self.assertIn("minecraft:trident",melee["values"])
+
+ def test_generated_arcon_metal_equipment_is_added_to_matching_target_tags(self):
+  values=generate_catalog.enchantment_target_tag_values({"metals":[{"id":"tin"},{"id":"titanium"}]})
+  self.assertEqual(values["armor"],[
+   "metalcore:tin_helmet","metalcore:tin_chestplate","metalcore:tin_leggings","metalcore:tin_boots",
+   "metalcore:titanium_helmet","metalcore:titanium_chestplate","metalcore:titanium_leggings","metalcore:titanium_boots",
+  ])
+  self.assertEqual(values["melee"],[
+   "metalcore:tin_sword","metalcore:tin_axe","metalcore:titanium_sword","metalcore:titanium_axe",
+  ])
+  for category, suffix in (("pickaxe","pickaxe"),("axe","axe"),("shovel","shovel"),("hoe","hoe")):
+   self.assertEqual(values[category],["metalcore:tin_"+suffix,"metalcore:titanium_"+suffix])
 
  def test_enchantment_runtime_uses_shared_tags_instead_of_vanilla_item_classes(self):
   paths=(
