@@ -246,3 +246,19 @@ This map is the completed inventory block. It does not authorize or implement a 
 7. Use the press energy buffer as the first machine composition pilot after capturing its current behavior and persistence fixtures.
 
 Do not start item 2 until this inventory is reviewed and the first block's documentation/verification is reported. No Java, gameplay, registry, recipe, texture or model content was changed by this map.
+
+
+## 12. Snapshot validity and current branch boundary — 2026-12-29
+
+The inventory above was originally inspected on 2026-12-27 on `architecture/arcon-flexible-foundation`. Its repository counts, source paths, and implementation descriptions are a historical baseline, not a verified inventory of the current enchantment branch. Do not use the historical counts as current facts or assume every path/status is unchanged.
+
+Current verified branch context:
+- Branch: `feature/arcon-axe-enchantments`.
+- Draft PR: [#89](https://github.com/moonlord4212-del/MetalCoreV1/pull/89), based on `architecture/arcon-unified-content-pipeline`; keep open and unmerged until the user explicitly approves.
+- Current code head before this documentation note: `260057092dc511fd732e4ae4fb46a7d862a79d0a`.
+- The active Arcon enchantment catalogue has 36 entries. 34 have runtime implementations; `double_hook` and `sifting` remain intentionally data-only pending approved mechanics.
+- Four reviewed melee effects — Berserk, Immobilization, Energy Wave, Thunder Blade — remain pending missing parameters. Do not invent values or activate them without approval.
+- Bow/crossbow Arcon effects are deferred by the user. Their historical source records are retained, but they are excluded from active registration and active ranged mixin configuration. Vanilla bow/crossbow behavior must remain unchanged.
+- The latest CI run for code head `260057092dc511fd732e4ae4fb46a7d862a79d0a` passed the Python suite, catalogue generation, Forge build, packaged-JAR validation and dedicated-server startup. This is not Minecraft client/world QA.
+
+Before using this map to plan a structural refactor, re-inspect the current branch tree and update the inventory for the exact target commit. Keep historical snapshots labelled rather than silently rewriting their original inspection context.
