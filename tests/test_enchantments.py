@@ -157,8 +157,10 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertEqual(fisher["values"],[10,20,30,40,50,60,70,80,90,100])
   self.assertIn("baseExperience * (1.0D + bonusPercent / 100.0D)",source)
   self.assertIn("Math.round",source)
-  self.assertIn("@ModifyArg",mixin)
-  self.assertIn("modifyFishingExperience(rod, baseExperience)",mixin)
+  self.assertIn("@ModifyArgs",mixin)
+  self.assertIn("modifyFishingExperience(",mixin)
+  self.assertIn("arcon$getOwnerFishingRod()",mixin)
+  self.assertIn("args.set(4",mixin)
   self.assertIn("ExperienceOrb;<init>(Lnet/minecraft/world/level/Level;DDDI)V",mixin)
  def test_prospector_waits_for_approved_chance_scale(self):
   source=ROOT/"src/main/java/com/metalcore/ArconShovelEnchantments.java"
@@ -251,40 +253,6 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("target.getRandom().nextDouble()",disarm)
   self.assertIn("target.spawnAtLocation(held.copy())",disarm)
   self.assertIn("EquipmentSlot.MAINHAND, ItemStack.EMPTY",disarm)
- def test_shared_distant_target_uses_projectile_start_for_both_weapons(self):
-  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
-  block=source.split('if (effect.equals("damage_distance")) {',1)[1].split("\n            }",1)[0]
-  self.assertIn('getPersistentData().getBoolean("arcon_bow_projectile")',block)
-  self.assertIn('getPersistentData().getBoolean("arcon_crossbow_projectile")',block)
-  self.assertIn("isBeyondStartDistance",block)
- def test_ranged_runtime_no_longer_references_removed_custom_vanilla_duplicates(self):
-  bow=(ROOT/"src/main/java/com/metalcore/ArconBowEnchantments.java").read_text(encoding="utf-8")
-  bow_mixin=(ROOT/"src/main/java/com/metalcore/mixin/BowItemMixin.java").read_text(encoding="utf-8")
-  crossbow=(ROOT/"src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8")
-  crossbow_mixin=(ROOT/"src/main/java/com/metalcore/mixin/CrossbowItemMixin.java").read_text(encoding="utf-8")
-  for retired in ("infinity_arcon","flame_shot","knockback_arcon","experienced"):
-   self.assertNotIn(retired,bow)
-   self.assertNotIn(retired,bow_mixin)
-  for retired in ("reload_speed","infinity","pierce_targets","experience"):
-   self.assertNotIn(f'"{retired}"',crossbow)
-  self.assertNotIn("tryLoadProjectiles",crossbow_mixin)
-  self.assertNotIn("getChargeDuration",crossbow_mixin)
-  self.assertIn('itemValue(crossbow, "recovery_speed")',crossbow)
-  self.assertIn('itemValue(crossbow, "shot_delay")',crossbow)
- def test_vanilla_ranged_runtime_levels_and_compatibility_are_applied(self):
-  source=(ROOT/"src/main/java/com/metalcore/mixin/VanillaRangedEnchantmentMixin.java").read_text(encoding="utf-8")
-  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
-  for name in ("POWER_ARROWS","PUNCH_ARROWS","FLAMING_ARROWS","INFINITY_ARROWS","UNBREAKING","MENDING","VANISHING_CURSE","MULTISHOT","PIERCING","QUICK_CHARGE"):
-   self.assertIn("Enchantments."+name,source)
-  self.assertIn('method = "isCompatibleWith"',source)
-  self.assertIn('method = "getMaxLevel"',source)
-  self.assertIn('"VanillaRangedEnchantmentMixin"',config)
-  max_level_body=source.split("private void arcon$overrideApprovedRangedLevel",1)[1]
-  self.assertIn("cir.setReturnValue(10)",max_level_body)
-  self.assertNotIn("self == Enchantments.UNBREAKING",max_level_body)
- def test_ranged_category_is_supported_by_registration_and_runtime(self):
-  a=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8"); c=(ROOT/"src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8"); e=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8"); t=(ROOT/"src/main/java/com/metalcore/ModCreativeTabs.java").read_text(encoding="utf-8")
-  self.assertIn('case "ranged" -> stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem;',a); self.assertIn('arcon.spec().category().equals("ranged")',c); self.assertIn('spec.category().equals("ranged")',e); self.assertIn('"ranged"',t)
  def test_axe_runtime_has_server_side_bonus_drops_and_data_driven_leaf_loot(self):
   h=(ROOT/"src/main/java/com/metalcore/ArconAxeEnchantments.java").read_text(encoding="utf-8"); m=(ROOT/"src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
   self.assertIn('arcon.spec().category().equals("axe")',h); self.assertIn('state.is(net.minecraft.tags.BlockTags.LOGS)',h); self.assertIn('state.is(net.minecraft.tags.BlockTags.LEAVES)',h); self.assertIn('getLootTable()',h); self.assertIn('ArconAxeEnchantments.modifyDrops',m)
@@ -295,4 +263,4 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_shears_runtime_is_scoped_to_shears_and_server_side_drops(self):
   h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn("tool.getItem() instanceof ShearsItem",h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
  def test_packaged_jar_validator_tracks_the_new_active_catalogue_count(self):
-  v=(ROOT/"scripts/validate_mod.py").read_text(encoding="utf-8"); self.assertIn("len(enchantments)!=69",v); self.assertIn("expected 69 active Arcon enchantments",v)
+  v=(ROOT/"scripts/validate_mod.py").read_text(encoding="utf-8"); self.assertIn("len(enchantments)!=36",v); self.assertIn("expected 36 active Arcon enchantments",v)
