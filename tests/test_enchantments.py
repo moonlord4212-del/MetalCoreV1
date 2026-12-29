@@ -62,6 +62,17 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
+ def test_armor_approved_attribute_effects_are_applied_from_all_armor_slots(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconArmorEnchantments.java").read_text(encoding="utf-8")
+  events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  for effect in ("health","regeneration","knockback_resist","movement_speed","jump"):
+   self.assertIn(f'"{effect}"',source)
+  self.assertIn("entity.getArmorSlots()",source)
+  self.assertIn("Attributes.MAX_HEALTH",source)
+  self.assertIn("Attributes.KNOCKBACK_RESISTANCE",source)
+  self.assertIn("Attributes.MOVEMENT_SPEED",source)
+  self.assertIn("ArconArmorEnchantments.tick(entity)",events)
+  self.assertIn("ArconArmorEnchantments.onJump(event)",events)
  def test_hoe_runtime_covers_area_tilling_harvest_bonuses_and_green_thumb(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconHoeEnchantments.java").read_text(encoding="utf-8")
   data=(ROOT/"src/main/java/com/metalcore/ArconHoeData.java").read_text(encoding="utf-8")
