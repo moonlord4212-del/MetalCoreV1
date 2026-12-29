@@ -44,11 +44,11 @@ public final class ArconAxeEnchantments {
         if (state.is(net.minecraft.tags.BlockTags.LOGS)) {
             Player player = entity instanceof Player p ? p : null;
             if (player == null) return drops;
-            int cuttingLevel = level(tool, "cutting_plan");
+            int cuttingLevel = level(tool, "wood_yield");
             if (cuttingLevel > 0 && chance(tool, "cutting_plan", player)) {
                 addBonus(drops, state, cuttingLevel, false, player);
             }
-            int barkLevel = level(tool, "bark_collector");
+            int barkLevel = level(tool, "bark_yield");
             if (barkLevel > 0 && chance(tool, "bark_collector", player)) {
                 addBonus(drops, state, barkLevel, true, player);
             }
