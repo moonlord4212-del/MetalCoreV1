@@ -482,7 +482,9 @@ def expand_materials(materials, *, known_metal_ids=(), known_alloy_ids=(), known
                 "metalcore:" + ident + "_plate"))
         if "alloy" in record["recipes"]:
             ingredients = []
-            for component in sorted(record["composition"], key=lambda value: (value["kind"], value["id"], value["parts"])):
+            # Composition was canonicalized and sorted during intake; sorting these
+            # same two-component lists again for every generated alloy is redundant.
+            for component in record["composition"]:
                 suffix = "_plate" if component["kind"] == "metal" else "_alloy_plate"
                 ingredient = "metalcore:" + component["id"] + suffix
                 ingredients.extend([ingredient] * (record["component_plate_count"] * component["parts"]))
