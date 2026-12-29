@@ -180,7 +180,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   catalogue=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
   prospector=next(e for e in catalogue["enchantments"] if e["id"]=="sifting")
   self.assertEqual(prospector["values"],[5,10,15,20,25,30,35,40,45,50])
-  self.assertIn("tool.getItem() instanceof ShovelItem",source)
+  self.assertIn('ArconEnchantmentTargets.matches(tool, "shovel")',source)
   self.assertIn("state.is(Blocks.GRAVEL)",source)
   self.assertIn("bonusChance / 100.0D",source)
   self.assertIn("new ItemStack(Items.FLINT, drop.getCount())",source)
@@ -293,7 +293,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_pickaxe_runtime_keeps_the_three_approved_effects(self):
   h=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8"); self.assertIn('value(tool, "adaptive_mining")',h); self.assertIn("FluidTags.WATER",h); self.assertIn("if (!isRawMetalChunk(drop))",h)
  def test_shears_runtime_is_scoped_to_shears_and_server_side_drops(self):
-  h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn("tool.getItem() instanceof ShearsItem",h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
+  h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn('ArconEnchantmentTargets.matches(tool, "shears")',h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
  def test_packaged_jar_validator_tracks_the_new_active_catalogue_count(self):
   v=(ROOT/"scripts/validate_mod.py").read_text(encoding="utf-8"); self.assertIn("len(enchantments)!=36",v); self.assertIn("expected 36 active Arcon enchantments",v)
 
