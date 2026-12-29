@@ -13,7 +13,10 @@
     "CrossbowItemMixin",
     "VanillaRangedEnchantmentMixin",
     "UniversalArmorEnchantmentMixin",
-    "PlayerFoodExhaustionMixin"
+    "PlayerFoodExhaustionMixin",
+    "FishingRodItemMixin",
+    "FishingHookMixin",
+    "FishingHookAccessor"
   ],
   "client": [
     "MouseHandlerMixin"

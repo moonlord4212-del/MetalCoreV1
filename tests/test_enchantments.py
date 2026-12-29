@@ -61,6 +61,28 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="crossbow"},{"heavy_bolt","brace","siege_stance","shrapnel","explosive_bolt","shockwave_bolt"})
   self.assertFalse(any(e["id"].startswith("crossbow_") for e in self.entries))
 
+
+ def test_multi_bobber_rig_uses_approved_count_and_synchronized_hook_group(self):
+  self.assertEqual(self.by_id["multi_bobber_rig"]["values"],[2,3,4,5,6,7,8,9,10,14])
+  runtime=(ROOT/"src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
+  rod_mixin=(ROOT/"src/main/java/com/metalcore/mixin/FishingRodItemMixin.java").read_text(encoding="utf-8")
+  hook_mixin=(ROOT/"src/main/java/com/metalcore/mixin/FishingHookMixin.java").read_text(encoding="utf-8")
+  accessor=(ROOT/"src/main/java/com/metalcore/mixin/FishingHookAccessor.java").read_text(encoding="utf-8")
+  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
+  self.assertIn('value(rod, "multi_bobber_rig")',runtime)
+  self.assertIn("new FishingHook(player, level, luck, lure)",runtime)
+  self.assertIn("GROUP_SEARCH_RADIUS = 64.0D",runtime)
+  self.assertIn("findGroupHooks",runtime)
+  self.assertIn("findOwnedHooks",runtime)
+  self.assertIn("synchronizeGroupBite",runtime)
+  self.assertIn("Math.max(rodDamage",runtime)
+  self.assertIn('method = "use"',rod_mixin)
+  self.assertIn("synchronizeBite",hook_mixin)
+  self.assertIn('method = "onClientRemoval"',hook_mixin)
+  self.assertIn('@Accessor("nibble")',accessor)
+  self.assertIn('@Accessor("DATA_BITING")',accessor)
+  for mixin in ("FishingRodItemMixin","FishingHookMixin","FishingHookAccessor"):
+   self.assertIn(mixin,config)
  def test_silk_touch_can_coexist_with_smelter_but_takes_drop_priority(self):
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   enchantment=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
