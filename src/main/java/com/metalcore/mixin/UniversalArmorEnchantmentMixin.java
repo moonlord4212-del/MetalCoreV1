@@ -1,9 +1,9 @@
 package com.metalcore.mixin;
 
-import java.util.Set;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.metalcore.ArconEnchantment;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,10 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Enchantment.class)
 public abstract class UniversalArmorEnchantmentMixin {
     private static boolean arcon$isArmorEnchantment(Enchantment enchantment) {
-        Set<EquipmentSlot> slots = enchantment.getSlotItems();
-        return !slots.isEmpty() && slots.stream().allMatch(slot ->
-                slot == EquipmentSlot.HEAD || slot == EquipmentSlot.CHEST
-                        || slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET);
+        if (enchantment instanceof ArconEnchantment arcon) {
+            return arcon.spec().category().equals("armor");
+        }
+        return enchantment.category.canEnchant(Items.IRON_HELMET)
+                || enchantment.category.canEnchant(Items.IRON_CHESTPLATE)
+                || enchantment.category.canEnchant(Items.IRON_LEGGINGS)
+                || enchantment.category.canEnchant(Items.IRON_BOOTS);
     }
 
     @Inject(method = "canEnchant", at = @At("HEAD"), cancellable = true)
