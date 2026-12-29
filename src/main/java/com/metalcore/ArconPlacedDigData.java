@@ -73,8 +73,9 @@ public final class ArconPlacedDigData extends SavedData {
                                 && arcon.spec().category().equals("shovel")
                                 && arcon.spec().effect().equals("dig_area"))) return;
         BlockPos start = event.getPos().immutable();
-        if (!isDiggable(event.getState()) || get(level).playerPlaced.contains(start.asLong())) return;
+        if (!isDiggable(event.getState()) || placementData.playerPlaced.contains(start.asLong())) return;
 
+        ArconPlacedDigData placementData = get(level);
         Queue<BlockPos> queue = new ArrayDeque<>();
         Set<Long> visitedKeys = new HashSet<>();
         Set<BlockPos> visited = new HashSet<>();
@@ -91,7 +92,7 @@ public final class ArconPlacedDigData extends SavedData {
                         BlockPos next = current.offset(x, y, z);
                         if (!level.hasChunkAt(next) || visitedKeys.contains(next.asLong())) continue;
                         BlockState nextState = level.getBlockState(next);
-                        if (!isDiggable(nextState) || get(level).playerPlaced.contains(next.asLong())) continue;
+                        if (!isDiggable(nextState) || placementData.playerPlaced.contains(next.asLong())) continue;
                         visited.add(next.immutable());
                         visitedKeys.add(next.asLong());
                         queue.add(next.immutable());
