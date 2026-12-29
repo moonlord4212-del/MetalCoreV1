@@ -335,7 +335,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
 
  def test_enchantment_runtime_uses_shared_tags_instead_of_vanilla_item_classes(self):
   paths=(
-   "ArconAxeEnchantments.java","ArconPickaxeEnchantments.java",
+   "ArconArmorEnchantments.java","ArconAxeEnchantments.java","ArconPickaxeEnchantments.java",
    "ArconFishingRodEnchantments.java","ArconShovelEnchantments.java",
    "ArconHoeEnchantments.java","ArconShearsEnchantments.java",
    "ArconEnchantmentEvents.java",
