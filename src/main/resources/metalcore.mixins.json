@@ -14,6 +14,7 @@
     "VanillaRangedEnchantmentMixin",
     "UniversalArmorEnchantmentMixin",
     "PlayerFoodExhaustionMixin",
+    "PickaxeEnchantmentCompatibilityMixin",
     "FishingRodItemMixin",
     "FishingHookMixin",
     "FishingHookAccessor"
