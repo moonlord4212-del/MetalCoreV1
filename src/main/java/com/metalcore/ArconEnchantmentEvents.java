@@ -416,9 +416,9 @@ public final class ArconEnchantmentEvents {
             }
             if (effect.equals("damage_distance")) {
                 boolean beyond;
-                if (arcon.spec().category().equals("bow") && arrow.getPersistentData().getBoolean("arcon_bow_projectile"))
+                if (arrow.getPersistentData().getBoolean("arcon_bow_projectile"))
                     beyond = ArconBowEnchantments.isBeyondStartDistance(arrow, target, 20.0D);
-                else if (arcon.spec().category().equals("crossbow") && arrow.getPersistentData().getBoolean("arcon_crossbow_projectile"))
+                else if (arrow.getPersistentData().getBoolean("arcon_crossbow_projectile"))
                     beyond = ArconCrossbowEnchantments.isBeyondStartDistance(arrow, target, 20.0D);
                 else beyond = arrow.distanceTo(target) > 20.0D;
                 if (beyond) amount *= (float) (1.0D + value / 100.0D);
