@@ -127,6 +127,9 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("destroyBlock(pos, false, player)",source)
   self.assertIn("ArconPlacedDigData.breakConnected(event)",events)
   self.assertIn("ArconPlacedDigData.onBlockPlace(event)",events)
+ def test_melee_bleeding_uses_catalogue_duration(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  self.assertIn("Math.round(value * 20.0D)",source)
  def test_melee_disarm_roll_drops_and_clears_target_main_hand(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   disarm=source.split('case "disarm" -> {',1)[1].split('case "magic_damage"',1)[0]
