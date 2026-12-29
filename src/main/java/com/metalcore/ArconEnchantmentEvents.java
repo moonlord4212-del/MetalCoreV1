@@ -432,11 +432,6 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
-    public static void onBowNock(ArrowNockEvent event) {
-        ArconBowEnchantments.onBowNock(event);
-    }
-
-    @SubscribeEvent
     public static void onBowLoose(ArrowLooseEvent event) {
         ArconBowEnchantments.onBowLoose(event);
     }
@@ -448,14 +443,7 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
-    public static void onBowExperienceDrop(LivingExperienceDropEvent event) {
-        ArconBowEnchantments.onExperienceDrop(event);
-        ArconCrossbowEnchantments.onExperienceDrop(event);
-    }
-
-    @SubscribeEvent
-    public static void onBowKnockback(LivingKnockBackEvent event) {
-        ArconBowEnchantments.onKnockback(event);
+    public static void onCrossbowKnockback(LivingKnockBackEvent event) {
         ArconCrossbowEnchantments.onKnockback(event);
     }
 
