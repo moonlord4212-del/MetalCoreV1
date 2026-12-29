@@ -471,57 +471,27 @@ public final class ArconEnchantmentEvents {
     public static void onMeleeDamage(LivingHurtEvent event) {
         Entity source = event.getSource().getEntity();
         if (!(source instanceof LivingEntity attacker)) return;
-        ItemStack weapon = attacker.getMainHandItem();
-        if (weapon.isEmpty()) weapon = attacker.getOffhandItem();
         double counterblow = attacker.getPersistentData().getDouble("arcon_counterblow");
-        if (counterblow > 0.0D) {
-            event.setAmount((float) (event.getAmount() + counterblow));
-            attacker.getPersistentData().remove("arcon_counterblow");
-        }
-        if (weapon.isEmpty()) return;
-        float amount = event.getAmount();
-        LivingEntity target = event.getEntity();
-        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(weapon).entrySet()) {
-            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
-            String effect = arcon.spec().effect();
-            double value = arcon.spec().value(entry.getValue());
-            if (effect.equals("damage_full_health") && target.getHealth() >= target.getMaxHealth()) amount *= (float) (1.0D + value / 100.0D);
-            if (effect.equals("damage_low_health") && target.getHealth() <= target.getMaxHealth() * 0.25F) amount *= (float) (1.0D + value / 100.0D);
-            if (effect.equals("damage_armored") && target.getArmorValue() > 0) amount *= (float) (1.0D + value / 100.0D);
-            if (effect.equals("armor_penetration")) amount *= (float) (1.0D + value / 200.0D);
-            if (effect.equals("damage_penalty")) amount *= (float) Math.max(0.05D, 1.0D - value / 100.0D);
-            if (effect.equals("outgoing_damage_penalty")) amount *= (float) Math.max(0.05D, 1.0D - value / 100.0D);
-        }
-        event.setAmount(amount);
+        if (counterblow <= 0.0D) return;
+        event.setAmount((float) (event.getAmount() + counterblow));
+        attacker.getPersistentData().remove("arcon_counterblow");
     }
 
     @SubscribeEvent
     public static void onArmorDamage(LivingHurtEvent event) {
         LivingEntity wearer = event.getEntity();
         double reduction = 0.0D;
-        double increase = 0.0D;
         for (ItemStack armor : wearer.getArmorSlots()) {
             if (!(armor.getItem() instanceof ArmorItem)) continue;
             for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(armor).entrySet()) {
-                if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
-                String effect = arcon.spec().effect();
-                double value = arcon.spec().value(entry.getValue());
-                if (effect.equals("damage_reduction")) reduction += value;
-                if (effect.equals("incoming_damage_penalty")) increase += value;
-                Entity attacker = event.getSource().getEntity();
-                if (effect.equals("back_vulnerability") && attacker != null) {
-                    Vec3 toward = attacker.position().subtract(wearer.position()).normalize();
-                    Vec3 facing = wearer.getLookAngle();
-                    if (facing.dot(toward) < -0.5D) increase += value;
-                }
-                if (effect.equals("evasion") && wearer.getRandom().nextDouble() < value / 100.0D) {
-                    event.setAmount(0.0F);
-                    return;
+                if (entry.getKey() instanceof ArconEnchantment arcon
+                        && arcon.spec().category().equals("armor")
+                        && arcon.spec().effect().equals("damage_reduction")) {
+                    reduction += arcon.spec().value(entry.getValue());
                 }
             }
         }
-        double multiplier = Math.max(0.0D, 1.0D - reduction / 100.0D + increase / 100.0D);
-        event.setAmount((float) (event.getAmount() * multiplier));
+        event.setAmount((float) (event.getAmount() * Math.max(0.0D, 1.0D - reduction / 100.0D)));
     }
 
     @SubscribeEvent
@@ -529,181 +499,23 @@ public final class ArconEnchantmentEvents {
         LivingEntity defender = event.getEntity();
         ItemStack shield = getBlockingShield(defender);
         if (shield.isEmpty()) return;
-
         Entity attacker = event.getDamageSource().getEntity();
-        double minimumFacingDot = 0.0D;
-        boolean projectile = event.getDamageSource().getDirectEntity() instanceof AbstractArrow;
-        boolean axeHit = attacker instanceof LivingEntity living
-                && living.getMainHandItem().getItem() instanceof AxeItem;
-        boolean axeDisableSaved = false;
-        int axeDisablePenaltyTicks = 0;
-        int recoveryTicks = 20;
-        boolean recoveryModified = false;
-        double badBalanceSlowdown = 0.0D;
-
         for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
-            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
-            int level = entry.getValue();
-            double value = arcon.spec().value(level);
+            if (!(entry.getKey() instanceof ArconEnchantment arcon)
+                    || !arcon.spec().category().equals("shield")) continue;
+            double value = arcon.spec().value(entry.getValue());
             switch (arcon.spec().effect()) {
                 case "shield_repulse" -> {
-                    if (attacker instanceof LivingEntity living) living.knockback(value / 100.0D,
-                            defender.getX() - living.getX(), defender.getZ() - living.getZ());
-                }
-                case "shield_shockwave" -> {
-                    for (LivingEntity nearby : defender.level().getEntitiesOfClass(LivingEntity.class,
-                            defender.getBoundingBox().inflate(2.5D))) {
-                        if (nearby != defender && nearby != attacker) nearby.knockback(value / 100.0D,
-                                defender.getX() - nearby.getX(), defender.getZ() - nearby.getZ());
+                    if (attacker instanceof LivingEntity living) {
+                        living.knockback(value / 100.0D,
+                                defender.getX() - living.getX(), defender.getZ() - living.getZ());
                     }
                 }
-                case "shield_stop_sprint" -> {
-                    if (attacker instanceof LivingEntity living && living.isSprinting()
-                            && defender.getRandom().nextDouble() < value / 100.0D) living.setSprinting(false);
-                }
-                case "shield_sprint_lock" -> {
-                    defender.setSprinting(false);
-                    defender.getPersistentData().putInt("arcon_shield_sprint_lock_ticks",
-                            Math.max(0, 100 - (int) (value * 20.0D)));
-                }
-                case "shield_counterblow" -> defender.getPersistentData().putDouble("arcon_counterblow",
-                        Math.max(0.0D, value));
-                case "shield_angle_penalty" -> minimumFacingDot = Math.max(minimumFacingDot,
-                        Math.sin(Math.toRadians(value)));
-                case "shield_side_angle_penalty" -> minimumFacingDot = Math.min(1.0D,
-                        minimumFacingDot + Math.sin(Math.toRadians(value)));
-                case "shield_projectile_durability" -> {
-                    if (projectile && defender.getRandom().nextDouble() < value / 100.0D)
-                        event.setShieldTakesDamage(false);
-                }
-                case "shield_melee_durability_save" -> {
-                    if (!projectile && defender.getRandom().nextDouble() < value / 100.0D)
-                        event.setShieldTakesDamage(false);
-                }
-                case "shield_axe_disable_save" -> {
-                    if (axeHit && defender.getRandom().nextDouble() < value / 100.0D)
-                        axeDisableSaved = true;
-                }
-                case "shield_axe_disable_penalty" -> {
-                    if (axeHit) axeDisablePenaltyTicks = Math.max(axeDisablePenaltyTicks,
-                            100 + (int) (value * 2.0D));
-                }
-                case "shield_recovery" -> {
-                    recoveryTicks -= (int) value;
-                    recoveryModified = true;
-                }
-                case "shield_recovery_penalty" -> {
-                    recoveryTicks += (int) value;
-                    recoveryModified = true;
-                }
-                case "shield_strong_hit_delay" -> {
-                    if (event.getOriginalBlockedDamage() >= 6.0F) {
-                        recoveryTicks += 10 + (int) value;
-                        recoveryModified = true;
-                    }
-                }
-                case "shield_drop" -> {
-                    if (defender instanceof Player player && defender.getRandom().nextDouble() < value / 100.0D) {
-                        net.minecraft.world.InteractionHand hand = player.getUsedItemHand();
-                        ItemStack dropped = shield.copy();
-                        player.setItemInHand(hand, ItemStack.EMPTY);
-                        player.drop(dropped, true);
-                        player.stopUsingItem();
-                    }
-                }
-                case "shield_durability_penalty" -> {
-                    if (defender.getRandom().nextDouble() < value / 100.0D)
-                        damageShield(shield, defender, 1);
-                }
-                case "shield_cracks" -> {
-                    if (event.getOriginalBlockedDamage() >= 6.0F
-                            && defender.getRandom().nextDouble() < value / 100.0D)
-                        damageShield(shield, defender, 1);
-                }
-                case "shield_projectile_penalty" -> {
-                    if (projectile && defender.getRandom().nextDouble() < value / 100.0D)
-                        damageShield(shield, defender, 1);
-                }
-                case "shield_attack_speed_penalty" -> {
-                    defender.getPersistentData().putInt("arcon_shield_attack_slow_ticks", 20);
-                    defender.getPersistentData().putDouble("arcon_shield_attack_slow_amount", value / 100.0D);
-                }
-                case "shield_turn_after_block" -> badBalanceSlowdown = Math.max(badBalanceSlowdown, value);
+                case "shield_counterblow" -> defender.getPersistentData().putDouble(
+                        "arcon_counterblow", Math.max(0.0D, value));
                 default -> { }
             }
         }
-
-        Vec3 sourcePosition = event.getDamageSource().getSourcePosition();
-        if (sourcePosition != null && minimumFacingDot > 0.0D) {
-            Vec3 towardAttacker = new Vec3(sourcePosition.x - defender.getX(), 0.0D,
-                    sourcePosition.z - defender.getZ()).normalize();
-            Vec3 facing = new Vec3(defender.getLookAngle().x, 0.0D, defender.getLookAngle().z).normalize();
-            if (facing.dot(towardAttacker) < minimumFacingDot) {
-                event.setBlockedDamage(0.0F);
-                event.setShieldTakesDamage(false);
-            }
-        }
-        if (defender instanceof Player player) {
-            if (axeHit) {
-                if (axeDisableSaved) player.getCooldowns().removeCooldown(Items.SHIELD);
-                else if (axeDisablePenaltyTicks > 0)
-                    player.getCooldowns().addCooldown(Items.SHIELD, axeDisablePenaltyTicks);
-            }
-            if (recoveryModified) player.getCooldowns().addCooldown(Items.SHIELD, Math.max(0, recoveryTicks));
-        }
-        if (defender instanceof ServerPlayer serverPlayer
-                && event.getBlockedDamage() > 0.0F && badBalanceSlowdown > 0.0D) {
-            ArconNetwork.sendTurnPenalty(serverPlayer, 20, badBalanceSlowdown);
-        }
-    }
-
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onWideShieldGuard(LivingHurtEvent event) {
-        LivingEntity defender = event.getEntity();
-        if (defender.level().isClientSide || !defender.isBlocking()) return;
-        ItemStack shield = getBlockingShield(defender);
-        if (shield.isEmpty()) return;
-        Vec3 sourcePosition = event.getSource().getSourcePosition();
-        if (sourcePosition == null) return;
-
-        double extensionDegrees = 0.0D;
-        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
-            if (entry.getKey() instanceof ArconEnchantment arcon
-                    && arcon.spec().effect().equals("shield_angle")) {
-                extensionDegrees += arcon.spec().value(entry.getValue());
-            }
-        }
-        if (extensionDegrees <= 0.0D) return;
-
-        Vec3 towardAttacker = new Vec3(sourcePosition.x - defender.getX(), 0.0D,
-                sourcePosition.z - defender.getZ()).normalize();
-        Vec3 facing = new Vec3(defender.getLookAngle().x, 0.0D, defender.getLookAngle().z).normalize();
-        double facingDot = facing.dot(towardAttacker);
-        double minimumFacingDot = 0.0D;
-        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
-            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
-            double value = arcon.spec().value(entry.getValue());
-            if (arcon.spec().effect().equals("shield_angle_penalty"))
-                minimumFacingDot = Math.max(minimumFacingDot, Math.sin(Math.toRadians(value)));
-            if (arcon.spec().effect().equals("shield_side_angle_penalty"))
-                minimumFacingDot = Math.min(1.0D, minimumFacingDot + Math.sin(Math.toRadians(value)));
-        }
-        // Vanilla blocks the front-facing half-plane. Wide Guard extends it by its level value.
-        double outerDot = -Math.sin(Math.toRadians(Math.min(45.0D, extensionDegrees)));
-        if (facingDot <= 0.0D && facingDot >= outerDot && facingDot >= minimumFacingDot) {
-            event.setCanceled(true);
-            ShieldBlockEvent syntheticBlock = new ShieldBlockEvent(defender, event.getSource(), event.getAmount());
-            MinecraftForge.EVENT_BUS.post(syntheticBlock);
-            if (syntheticBlock.shieldTakesDamage() && syntheticBlock.getBlockedDamage() > 0.0F) {
-                damageShield(shield, defender, Math.max(1, (int) Math.ceil(syntheticBlock.getBlockedDamage())));
-            }
-        }
-    }
-
-    private static void damageShield(ItemStack shield, LivingEntity defender, int amount) {
-        if (defender.level().isClientSide || shield.isEmpty()) return;
-        net.minecraft.world.InteractionHand hand = defender.getUsedItemHand();
-        shield.hurtAndBreak(amount, defender, entity -> entity.broadcastBreakEvent(hand));
     }
 
     @SubscribeEvent
@@ -786,31 +598,6 @@ public final class ArconEnchantmentEvents {
         if (entity.getMainHandItem().getItem() instanceof ShieldItem) return entity.getMainHandItem();
         return ItemStack.EMPTY;
     }
-
-    @SubscribeEvent
-    public static void onShieldKnockback(LivingKnockBackEvent event) {
-        LivingEntity defender = event.getEntity();
-        if (!defender.isBlocking()) return;
-        ItemStack shield = getBlockingShield(defender);
-        if (shield.isEmpty()) return;
-
-        double resistance = 0.0D;
-        double penalty = 0.0D;
-        DamageSource recentDamage = defender.getLastDamageSource();
-        boolean projectileKnockback = recentDamage != null
-                && recentDamage.getDirectEntity() instanceof AbstractArrow;
-        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
-            if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
-            double value = arcon.spec().value(entry.getValue());
-            if (arcon.spec().effect().equals("shield_knockback_resist")) resistance += value;
-            if (arcon.spec().effect().equals("shield_knockback_penalty")) penalty += value;
-            if (arcon.spec().effect().equals("shield_projectile_knockback_save") && projectileKnockback)
-                resistance += value;
-        }
-        double multiplier = Math.max(0.0D, 1.0D - resistance / 100.0D + penalty / 100.0D);
-        event.setStrength((float) (event.getStrength() * multiplier));
-    }
-
 
     @SubscribeEvent
     public static void onArmorEffectAdded(net.minecraftforge.event.entity.living.MobEffectEvent.Added event) {
