@@ -4,13 +4,13 @@
 Authorized by the user on 2026-12-29. Work is on `feature/arcon-axe-enchantments`, draft PR #89, based on the unified content-pipeline branch. Keep the PR draft/open and do not merge without explicit user approval.
 
 ## Confirmed scope
-The current approved set contains 40 Arcon enchantments across reviewed categories:
+The latest reviewed allowlist contains 73 Arcon effects: 69 active catalogue entries plus four approved melee effects kept pending until their remaining mechanics are specified.
 - Tools: 21 (axe 4, fishing rod 3, shovel 2, hoe 6, pickaxe 3, shears 3).
 - Armor: 8.
 - Shield: 3.
-- Melee: 8 currently confirmed effects (Bloodletting, Vampirism, Berserk, Disarmament, Mastery, Immobilization, Energy Wave, Thunder Blade).
-
-This is not the final total for all future enchantments. Vanilla enchantments are tracked separately and are not included in 40. Ranged weapons and universal books have not been fully reviewed. The historical melee candidate pool of about 50 has not been recovered; the eight current entries are not to be represented as the full historical catalogue.
+- Melee: 8 reviewed effects; four currently active (Bleeding, Vampirism, Disarm, Mastery), while Berserk, Immobilization, Energy Wave and Thunder Blade remain in the pending file.
+- Ranged: 33 custom effects (25 shared bow/crossbow, 2 bow-only, 6 crossbow-only).
+Vanilla ranged enchantments are documented separately in `vanilla_ranged_enchantments.json`; runtime level overrides and compatibility are not yet wired. The historical melee candidate pool of about 50 has not been recovered; the eight reviewed entries are not the full historical catalogue.
 
 ## Integration rules
 - The approved user decisions and current Notion Engineering Home are the gameplay source of truth; the repository is the source of truth for code and generated assets.
@@ -26,7 +26,7 @@ This is not the final total for all future enchantments. Vanilla enchantments ar
 - PR #89 already implements the four reviewed axe enchantments and their bark items.
 - PR #89 full CI passed on code head `3663676edb41789c9948face3c38d22b85685d41`; a docs-only commit followed. The packaged Arcon 0.5.9 JAR was inspected.
 - Axe forest felling has an old-save limitation: player-placed logs/leaves placed before marker tracking cannot be reliably distinguished from natural blocks in Minecraft 1.20.1. Do not describe that protection as complete.
-- The current enchantment JSON still contains 293 legacy entries across 11 categories. It is not the approved final roster and must not be used as the new target count.
+- The active enchantment JSON now contains 69 approved entries. Four additional approved melee effects remain in `enchantments_pending.json`, not active. The separate vanilla ranged configuration is descriptive only and is not yet connected to runtime.
 
 ## Implementation sequence
 1. **Catalogue audit and reconciliation**
@@ -41,13 +41,15 @@ This is not the final total for all future enchantments. Vanilla enchantments ar
    - Integrate shovel: Prospector (flint chance from gravel; exact curve unresolved), Earthmover I (maximum 64 connected sand/gravel/soul-sand blocks; connectivity/protection details unresolved).
    - Integrate hoe: six approved effects; preserve the distinction between crop yield and reproduction-item yield; resolve the Green Thumb curve discrepancy before implementation.
    - Audit and repair fishing-rod runtime, then implement Multi-Bobber Rig, Double Hook and Experienced Fisher only after missing curves are specified.
+   - Ranged: shared effects use one `ranged` category; retain bow-only Quick Draw/Impaler and crossbow-only Heavy Bolt/Brace/Siege Stance/Shrapnel/Explosive Bolt/Shockwave Bolt. Wire the ten vanilla ranged entries from the config to runtime only after resolving the global Unbreaking level conflict.
 3. **Armor**
    - Integrate the eight approved Arcon effects and the agreed universal armor-slot/stacking rules. Validate attribute aggregation and avoid hidden caps.
    - Apply the accepted vanilla armor level changes only where explicitly approved.
 4. **Shield**
    - Integrate Repulse, Counterblow and Light Grip with the confirmed provisional level curves; retain Mending and Unbreaking as approved vanilla entries. All five can be applied through an anvil.
 5. **Melee**
-   - Integrate the five confirmed effects and the three newly confirmed mechanics, without claiming the eight are the complete historical pool.
+   - Four effects are active in the catalogue: Bleeding, Vampirism, Disarm and Mastery. Berserk, Immobilization, Energy Wave and Thunder Blade are preserved as pending approved entries; do not silently discard them or invent missing values.
+   - Shared melee applicability currently includes swords, axes and tridents; verify this against the user's intended definition of melee weapons.
    - Energy Wave: I chance 10%, I damage 0.5 hearts; X chance 100%, X damage 4 hearts, X slow 30%; slow duration 0.3 seconds per level (I–X: 0.3–3.0 seconds). Intermediate chance, damage and slow percentage values remain unspecified. The wave must not trigger other enchantment effects.
    - Thunder Blade: ordinary melee hit calls the vanilla lightning behavior on the struck target, preserving vanilla consequences such as charged creeper conversion. Proc chance/levels remain unspecified.
    - Immobilization: struck target cannot move temporarily but continues to take damage; duration/chance/levels and final stable ID remain unspecified.
@@ -58,7 +60,8 @@ This is not the final total for all future enchantments. Vanilla enchantments ar
 
 ## Open blockers — do not guess
 - Exact historical melee catalogue beyond the eight currently confirmed entries.
-- Ranged-weapon category review and universal-book applicability.
+- Universal-book applicability and final book assets.
+- Global vanilla Unbreaking conflict: ranged specifies X, while fishing rod was specified as III and shield was previously deferred. Vanilla `getMaxLevel()` is global, so do not silently make a category-specific override.
 - Prospector chance curve.
 - Shears bonus curves and remaining connectivity/player-build protection decisions.
 - Green Thumb numerical curve discrepancy.
