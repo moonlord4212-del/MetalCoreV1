@@ -62,6 +62,19 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
+ def test_shears_use_approved_bonus_effects_and_bounded_bush_cutter(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
+  events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  self.assertIn('value(tool, "shear_yield")',source)
+  self.assertIn('value(tool, "leaf_yield")',source)
+  self.assertIn("isVegetation(state)",source)
+  self.assertIn("MAX_CLEARED_LEAVES = 64",source)
+  self.assertIn("BlockTags.LEAVES",source)
+  self.assertIn("level.hasChunkAt(next)",source)
+  self.assertIn("ArconPlacedWoodData.isPlayerPlaced",source)
+  self.assertIn("destroyBlock(current, false)",source)
+  self.assertIn("event.setCanceled(true)",events)
+  self.assertIn("ArconShearsEnchantments.bonusDrops",events)
  def test_earthmover_is_bounded_loaded_only_and_protects_player_placed_blocks(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconPlacedDigData.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
