@@ -310,20 +310,18 @@ def validate(jar):
         except Exception as e:
             errors.append("missing or invalid Arcon enchantment catalogue: "+str(e)); return errors
         if enchant_data.get("release") != "0.4.9": errors.append("packaged enchantment catalogue release is not 0.4.9")
-        if sum(x.get("category")=="crossbow" for x in enchant_data.get("enchantments",[])) != 6:
-            errors.append("expected 6 crossbow-only enchantments")
         try:
             arrow_tag=json.loads(z.read("data/minecraft/tags/items/arrows.json").decode("utf-8"))
             if "metalcore:bolt" not in arrow_tag.get("values",[]): errors.append("custom bolt is missing from minecraft:arrows")
         except Exception as e:
             errors.append("missing or invalid minecraft:arrows item tag: "+str(e))
         enchantments=enchant_data.get("enchantments",[])
-        if sum(x.get("category")=="bow" for x in enchantments)!=2: errors.append("expected 2 bow-only enchantments")
-        if sum(x.get("category")=="ranged" for x in enchantments)!=25: errors.append("expected 25 shared ranged enchantments")
         if len(enchantments)!=36: errors.append(f"expected 36 active Arcon enchantments, found {len(enchantments)}")
         enchant_ids=[x.get("id") for x in enchantments]
         if len(enchant_ids)!=len(set(enchant_ids)): errors.append("duplicate Arcon enchantment IDs")
-        allowed_categories={"armor","shield","bow","crossbow","ranged","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"}
+        allowed_categories={"armor","shield","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"}
+        if any(x.get("category") in {"bow","crossbow","ranged"} for x in enchantments):
+            errors.append("Arcon bow/crossbow enchantments must remain deferred")
         for enchantment in enchantments:
             if enchantment.get("category") not in allowed_categories: errors.append("invalid enchantment category: "+str(enchantment.get("id")))
             if not enchantment.get("effect") or not enchantment.get("ru") or not enchantment.get("en") or "negative" not in enchantment: errors.append("incomplete enchantment definition: "+str(enchantment.get("id")))
