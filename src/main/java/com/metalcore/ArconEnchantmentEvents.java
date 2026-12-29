@@ -78,25 +78,10 @@ public final class ArconEnchantmentEvents {
         applyHitEffect(enchantment.spec(), user, living, level);
     }
 
-    public static void applyPostHurt(ArconEnchantment enchantment, LivingEntity wearer, Entity attacker, int level) {
-        String effect = enchantment.spec().effect();
-        double value = enchantment.spec().value(level);
-        if (!(attacker instanceof LivingEntity hostile) || !hostile.isAlive()) return;
-        switch (effect) {
-            case "reflect" -> hostile.hurt(wearer.damageSources().thorns(wearer), (float) (value / 100.0D * 4.0D));
-            case "counterstrike" -> hostile.knockback(value / 10.0D, wearer.getX() - hostile.getX(), wearer.getZ() - hostile.getZ());
-            case "guardian_pulse" -> slowNearby(wearer, value);
-            case "bleed_on_hit" -> wearer.addEffect(new MobEffectInstance(MobEffects.WITHER, 40 + level * 10, 0));
-            case "self_damage_on_hurt" -> wearer.hurt(wearer.damageSources().magic(), (float) value);
-            default -> { }
-        }
-    }
-
     private static void applyHitEffect(ArconEnchantment.Spec spec, LivingEntity user, LivingEntity target, int level) {
         double value = spec.value(level);
         int seconds;
         switch (spec.effect()) {
-            case "fire" -> target.setSecondsOnFire(Math.max(1, level));
             case "poison" -> {
                 if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) target.addEffect(new MobEffectInstance(
                         ArconMobEffects.BOW_POISON.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
@@ -150,12 +135,6 @@ public final class ArconEnchantmentEvents {
                     if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.applySlow(target, 100.0D);
                 }
             }
-            case "knockback" -> {
-                if (!spec.category().equals("bow"))
-                    target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
-            }
-            case "heavy_knockback", "shield_repulse" ->
-                    target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
             case "lifesteal" -> { /* Applied from final dealt damage in LivingDamageEvent. */ }
             case "disarm" -> {
                 if (target.getRandom().nextDouble() < Math.max(0.0D, Math.min(100.0D, value)) / 100.0D) {
@@ -166,22 +145,7 @@ public final class ArconEnchantmentEvents {
                     }
                 }
             }
-            case "magic_damage", "energy_wave" -> target.hurt(user.damageSources().magic(), (float) Math.max(0.5D, value / 5.0D));
-            case "self_damage" -> user.hurt(user.damageSources().magic(), (float) value);
-            case "self_poison" -> user.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
-            case "self_wither" -> user.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
-            case "self_slow" -> user.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
-            case "self_confusion" -> user.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60, 0));
             default -> { }
-        }
-    }
-
-    private static void slowNearby(LivingEntity center, double strength) {
-        for (LivingEntity nearby : center.level().getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(3.0D))) {
-            if (nearby != center && nearby.isAlive()) {
-                nearby.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40,
-                        Math.max(0, Math.min(3, (int) (strength / 25.0D)))));
-            }
         }
     }
 
