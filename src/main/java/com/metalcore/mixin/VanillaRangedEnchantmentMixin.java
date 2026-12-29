@@ -27,7 +27,7 @@ public abstract class VanillaRangedEnchantmentMixin {
                 || enchantment == Enchantments.QUICK_CHARGE;
     }
 
-    @Inject(method = "checkCompatibility", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "isCompatibleWith", at = @At("HEAD"), cancellable = true)
     private void arcon$allowApprovedRangedPair(Enchantment other,
             CallbackInfoReturnable<Boolean> cir) {
         Enchantment self = (Enchantment) (Object) this;
