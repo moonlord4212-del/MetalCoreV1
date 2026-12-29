@@ -808,8 +808,14 @@ public final class ArconEnchantmentEvents {
     }
 
     @SubscribeEvent
+    public static void onPlayerPlaceWood(BlockEvent.EntityPlaceEvent event) {
+        ArconPlacedWoodData.onBlockPlace(event);
+    }
+
+    @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
+        ArconPlacedWoodData.fellConnectedTree(event);
         ItemStack tool = player.getMainHandItem();
         if (!(tool.getItem() instanceof PickaxeItem)) return;
         if (!ArconPickaxeEnchantments.hasVeinMining(tool)) return;
