@@ -133,6 +133,20 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("target.getRandom().nextDouble()",disarm)
   self.assertIn("target.spawnAtLocation(held.copy())",disarm)
   self.assertIn("EquipmentSlot.MAINHAND, ItemStack.EMPTY",disarm)
+ def test_ranged_runtime_no_longer_references_removed_custom_vanilla_duplicates(self):
+  bow=(ROOT/"src/main/java/com/metalcore/ArconBowEnchantments.java").read_text(encoding="utf-8")
+  bow_mixin=(ROOT/"src/main/java/com/metalcore/mixin/BowItemMixin.java").read_text(encoding="utf-8")
+  crossbow=(ROOT/"src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8")
+  crossbow_mixin=(ROOT/"src/main/java/com/metalcore/mixin/CrossbowItemMixin.java").read_text(encoding="utf-8")
+  for retired in ("infinity_arcon","flame_shot","knockback_arcon","experienced"):
+   self.assertNotIn(retired,bow)
+   self.assertNotIn(retired,bow_mixin)
+  for retired in ("reload_speed","infinity","pierce_targets","experience"):
+   self.assertNotIn(f'"{retired}"',crossbow)
+  self.assertNotIn("tryLoadProjectiles",crossbow_mixin)
+  self.assertNotIn("getChargeDuration",crossbow_mixin)
+  self.assertIn('itemValue(crossbow, "recovery_speed")',crossbow)
+  self.assertIn('itemValue(crossbow, "shot_delay")',crossbow)
  def test_vanilla_ranged_runtime_levels_and_compatibility_are_applied(self):
   source=(ROOT/"src/main/java/com/metalcore/mixin/VanillaRangedEnchantmentMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
