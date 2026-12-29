@@ -11,7 +11,8 @@
     "DiggerItemMixin",
     "BlockDropResourcesMixin",
     "CrossbowItemMixin",
-    "VanillaRangedEnchantmentMixin"
+    "VanillaRangedEnchantmentMixin",
+    "HungerMobEffectMixin"
   ],
   "client": [
     "MouseHandlerMixin"
