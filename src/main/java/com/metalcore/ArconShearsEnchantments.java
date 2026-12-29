@@ -53,7 +53,7 @@ public final class ArconShearsEnchantments {
                                               ItemStack tool, Level level) {
         if (level.isClientSide || !isShears(tool) || original.isEmpty()) return List.of();
         double abundant = value(tool, "shear_yield");
-        double foliage = value(tool, "leaf_yield");
+        double foliage = value(tool, "vegetation_yield");
         if (abundant <= 0.0D && foliage <= 0.0D) return List.of();
 
         List<ItemStack> bonus = new ArrayList<>();
