@@ -94,9 +94,6 @@ public final class ArconCrossbowEnchantments {
         }
         reduceDeviation(arrow, shooter, accuracy);
 
-        int pierce = (int) Math.round(itemValue(crossbow, "pierce_targets"));
-        if (pierce > 0) arrow.setPierceLevel((byte) Math.max(arrow.getPierceLevel(), Math.min(10, pierce)));
-
         double heavy = itemValue(crossbow, "heavy_bolt");
         if (heavy > 0.0D) {
             arrow.setDeltaMovement(arrow.getDeltaMovement().scale(1.0D - Math.min(30.0D, heavy) / 200.0D));
