@@ -659,10 +659,16 @@ public final class ArconEnchantmentEvents {
             }
         }
         if (visited.size() <= 1) return;
+        ServerLevel level = (ServerLevel) player.level();
         VEIN_GUARD.set(true);
         try {
             for (BlockPos pos : visited) {
-                if (!pos.equals(start)) player.gameMode.destroyBlock(pos);
+                if (pos.equals(start) || tool.isEmpty()) continue;
+                BlockState state = level.getBlockState(pos);
+                if (!state.is(origin.getBlock())) continue;
+                Block.dropResources(state, level, start, level.getBlockEntity(pos), player, tool);
+                level.destroyBlock(pos, false, player);
+                tool.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(InteractionHand.MAIN_HAND));
             }
         } finally {
             VEIN_GUARD.set(false);
