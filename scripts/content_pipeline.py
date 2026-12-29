@@ -202,6 +202,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         if not isinstance(records, list):
             _fail(source, f"{kind} must be an array")
         normalized = []
+        authored_count = len(payload[kind])
         for index, record in enumerate(records):
             where = f"{source} {kind}[{index}]"
             _require_exact_fields(record, fields, where)
@@ -325,8 +326,12 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                         isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) for value in pivot
                     ):
                         _fail(where, "pivot must be three numbers or null")
-            normalized.append(dict(record))
-        collections[kind] = sorted(normalized, key=lambda value: value["id"])
+            # Processor outputs are freshly allocated and owned by this compilation.
+            # Keep authored records defensive-copied, but avoid duplicating thousands of
+            # generated item/recipe dictionaries in large material catalogues.
+            normalized.append(dict(record) if index < authored_count else record)
+        normalized.sort(key=lambda value: value["id"])
+        collections[kind] = normalized
 
     item_ids = {record["registry_id"] for record in collections["items"]}
     block_item_ids = {record["registry_id"] for record in collections["blocks"]}
