@@ -52,8 +52,9 @@ public final class ArconPlacedWoodData {
     }
 
     public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
-        if (event.getEntity() instanceof net.minecraft.world.entity.player.Player) {
-            markPlayerPlaced((Level) event.getLevel(), event.getPos());
+        if (event.getEntity() instanceof net.minecraft.world.entity.player.Player
+                && event.getLevel() instanceof Level level) {
+            markPlayerPlaced(level, event.getPos());
         }
     }
 
@@ -92,9 +93,5 @@ public final class ArconPlacedWoodData {
         for (BlockPos pos : visited) {
             if (!pos.equals(start)) level.destroyBlock(pos, true, player);
         }
-    }
-
-    private static boolean isTreeBlock(BlockState state) {
-        return ArconPlacedWoodData.isTreeBlock(state);
     }
 }
