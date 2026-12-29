@@ -51,7 +51,7 @@ public final class ArconFishingRodEnchantments {
     public static InteractionResultHolder<ItemStack> tryUse(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide) return null;
         ItemStack rod = player.getItemInHand(hand);
-        if (rod.isEmpty() || !(rod.getItem() instanceof FishingRodItem)) return null;
+        if (!ArconEnchantmentTargets.matches(rod, "fishing_rod")) return null;
 
         CompoundTag playerData = player.getPersistentData();
         if (playerData.hasUUID(GROUP_KEY)) {
