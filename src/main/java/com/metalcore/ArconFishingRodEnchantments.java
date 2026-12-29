@@ -1,7 +1,6 @@
 package com.metalcore;
 
 import com.metalcore.mixin.FishingHookAccessor;
-import com.metalcore.mixin.FishingHookAccessor;
 
 import java.util.List;
 import java.util.UUID;
