@@ -90,7 +90,10 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertNotIn('incomingId.equals("smelter")',events)
   self.assertNotIn('existingId.equals("silk_touch")',events)
   self.assertIn("return true;",enchantment.split("protected boolean checkCompatibility",1)[1].split("@Override",1)[0])
-  self.assertIn("if (silkTouching || hasSilkTouch(tool)) return original;",pickaxe)
+  self.assertIn("if (silkTouching || hasSilkTouch(tool))",pickaxe)
+  self.assertIn("if (isOreBlock(state))",pickaxe)
+  self.assertIn("new ItemStack(state.getBlock().asItem())",pickaxe)
+  self.assertIn('if (value(tool, "auto_smelt") > 0.0D)',pickaxe)
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
