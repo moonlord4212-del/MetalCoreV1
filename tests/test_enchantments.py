@@ -151,15 +151,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn('method = "retrieve"',mixin)
   self.assertIn("ExperienceOrb;<init>",mixin)
   self.assertIn("modifyFishingExperience",mixin)
- def test_prospector_replaces_gravel_drop_with_flint_on_success(self):
+ def test_prospector_waits_for_approved_chance_scale(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
   mixin=(ROOT/"src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
-  self.assertIn('value(tool, "flint_chance")',source)
-  self.assertIn("arcon.spec().effect().equals(effect)",source)
-  self.assertIn("state.is(Blocks.GRAVEL)",source)
-  self.assertIn("new ItemStack(Items.FLINT)",source)
-  self.assertIn("ArconShovelEnchantments.modifyDrops",mixin)
-  self.assertIn("return original",source)
+  self.assertIn("chance scale",source)
+  self.assertNotIn("Items.FLINT",source)
+  self.assertNotIn("ArconShovelEnchantments.modifyDrops",mixin)
  def test_silk_touch_and_fortune_are_compatible(self):
   source=(ROOT/"src/main/java/com/metalcore/mixin/PickaxeEnchantmentCompatibilityMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
