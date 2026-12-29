@@ -32,6 +32,9 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("Block.dropResources(",source)
   self.assertIn("level.getBlockEntity(pos), player, tool",source)
   self.assertIn("level.destroyBlock(pos, false, player)",source)
+ def test_shared_melee_category_accepts_swords_axes_and_tridents(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+  self.assertIn("case \"melee\" -> stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem;",source)
  def test_melee_active_entries_are_only_the_existing_confirmed_subset(self):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="melee"},{"bloodletter","vampirism","disarm","quick_blade"})
   self.assertEqual(self.by_id["bloodletter"]["ru"],"Кровотечение"); self.assertEqual(self.by_id["quick_blade"]["ru"],"Мастерство")
