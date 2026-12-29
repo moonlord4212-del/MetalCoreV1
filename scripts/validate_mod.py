@@ -320,7 +320,7 @@ def validate(jar):
         enchantments=enchant_data.get("enchantments",[])
         if sum(x.get("category")=="bow" for x in enchantments)!=2: errors.append("expected 2 bow-only enchantments")
         if sum(x.get("category")=="ranged" for x in enchantments)!=25: errors.append("expected 25 shared ranged enchantments")
-        if len(enchantments)!=69: errors.append(f"expected 69 active Arcon enchantments, found {len(enchantments)}")
+        if len(enchantments)!=36: errors.append(f"expected 36 active Arcon enchantments, found {len(enchantments)}")
         enchant_ids=[x.get("id") for x in enchantments]
         if len(enchant_ids)!=len(set(enchant_ids)): errors.append("duplicate Arcon enchantment IDs")
         allowed_categories={"armor","shield","bow","crossbow","ranged","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"}
