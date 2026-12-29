@@ -127,6 +127,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("destroyBlock(pos, false, player)",source)
   self.assertIn("ArconPlacedDigData.breakConnected(event)",events)
   self.assertIn("ArconPlacedDigData.onBlockPlace(event)",events)
+ def test_vampirism_heals_from_actual_damage_percentage(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  block=source.split("public static void onMeleeLifesteal",1)[1].split("@SubscribeEvent",1)[0]
+  self.assertIn('spec().effect().equals("lifesteal")',block)
+  self.assertIn("event.getAmount() * percent / 100.0D",block)
+  self.assertIn("LivingDamageEvent",source)
  def test_melee_bleeding_uses_catalogue_duration(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   self.assertIn("Math.round(value * 20.0D)",source)
