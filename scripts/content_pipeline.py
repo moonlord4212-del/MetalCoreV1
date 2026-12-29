@@ -312,7 +312,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                         _resource_id(ingredient, where, "key ingredient")
                 elif record["pattern"] is not None or record["key"] is not None:
                     _fail(where, "pattern and key must be null for shapeless/press recipes")
-            else:
+            elif kind == "assets":
                 _resource_id(record["target"], where, "target")
                 if not isinstance(record["role"], str) or record["role"] not in {"item_model", "block_model", "texture"}:
                     _fail(where, f"unsupported asset role {record['role']!r}")
