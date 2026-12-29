@@ -12,7 +12,8 @@
     "BlockDropResourcesMixin",
     "CrossbowItemMixin",
     "VanillaRangedEnchantmentMixin",
-    "HungerMobEffectMixin"
+    "HungerMobEffectMixin",
+    "UniversalArmorEnchantmentMixin"
   ],
   "client": [
     "MouseHandlerMixin"
