@@ -829,6 +829,14 @@ public final class ArconEnchantmentEvents {
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
 
+        boolean forgeShearable = state.getBlock() instanceof IForgeShearable shearable
+                && shearable.isShearable(tool, level, pos);
+        boolean vegetation = state.is(net.minecraft.tags.BlockTags.LEAVES)
+                || state.is(net.minecraft.tags.BlockTags.FLOWERS)
+                || state.is(net.minecraft.tags.BlockTags.SAPLINGS)
+                || state.is(net.minecraft.tags.BlockTags.CROPS);
+        if (!forgeShearable && !vegetation && !state.is(net.minecraft.tags.BlockTags.WOOL)) return;
+
         if (ArconShearsEnchantments.hasBushCutter(tool) && state.is(net.minecraft.tags.BlockTags.LEAVES)
                 && !ArconPlacedWoodData.isPlayerPlaced(level, pos)) {
             event.setCanceled(true);
@@ -838,14 +846,6 @@ public final class ArconEnchantmentEvents {
         if (ArconShearsEnchantments.hasBushCutter(tool)) {
             ArconShearsEnchantments.clearConnectedLeaves(level, pos, false);
         }
-
-        boolean forgeShearable = state.getBlock() instanceof IForgeShearable shearable
-                && shearable.isShearable(tool, level, pos);
-        boolean vegetation = state.is(net.minecraft.tags.BlockTags.LEAVES)
-                || state.is(net.minecraft.tags.BlockTags.FLOWERS)
-                || state.is(net.minecraft.tags.BlockTags.SAPLINGS)
-                || state.is(net.minecraft.tags.BlockTags.CROPS);
-        if (!forgeShearable && !vegetation && !state.is(net.minecraft.tags.BlockTags.WOOL)) return;
 
         LootParams.Builder loot = new LootParams.Builder(level)
                 .withParameter(LootContextParams.BLOCK_STATE, state)
