@@ -29,6 +29,18 @@ public final class ArconShearsEnchantments {
         return speed;
     }
 
+    public static List<ItemStack> modifyDrops(Object target, Player player, ItemStack tool,
+                                               Level level, BlockPos pos, List<ItemStack> original) {
+        List<ItemStack> result = new ArrayList<>(original);
+        result.addAll(bonusDrops(level.getBlockState(pos), original, tool, level));
+        return result;
+    }
+
+    public static boolean shouldDamageShears(ItemStack tool, net.minecraft.world.entity.LivingEntity user) {
+        // The approved shears set has no durability-saving enchantment.
+        return true;
+    }
+
     public static boolean hasBushCutter(ItemStack tool) {
         return level(tool, "leaf_clear") > 0;
     }
