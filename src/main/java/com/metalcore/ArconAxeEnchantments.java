@@ -85,7 +85,7 @@ public final class ArconAxeEnchantments {
         if (block == null) return null;
         String path = block.getPath();
         if (path.startsWith("stripped_")) path = path.substring("stripped_".length());
-        for (String suffix : List.of("_log", "_wood", "_stem", "_hyphae")) {
+        for (String suffix : List.of("_log", "_wood", "_stem", "_hyphae", "_roots", "_root")) {
             if (path.endsWith(suffix)) {
                 path = path.substring(0, path.length() - suffix.length());
                 break;
