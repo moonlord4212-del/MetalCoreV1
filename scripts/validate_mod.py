@@ -316,7 +316,7 @@ def validate(jar):
         except Exception as e:
             errors.append("missing or invalid minecraft:arrows item tag: "+str(e))
         enchantments=enchant_data.get("enchantments",[])
-        if len(enchantments)!=36: errors.append(f"expected 36 active Arcon enchantments, found {len(enchantments)}")
+        if len(enchantments)!=38: errors.append(f"expected 38 active Arcon enchantments, found {len(enchantments)}")
         enchant_ids=[x.get("id") for x in enchantments]
         if len(enchant_ids)!=len(set(enchant_ids)): errors.append("duplicate Arcon enchantment IDs")
         allowed_categories={"armor","shield","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"}

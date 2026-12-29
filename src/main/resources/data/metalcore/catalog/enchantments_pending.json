@@ -77,19 +77,6 @@
       ]
     },
     {
-      "id": "double_hook",
-      "ru": "Двойной крючок",
-      "en": "Double Hook",
-      "category": "fishing_rod",
-      "effect": "double_catch",
-      "max_level": 10,
-      "approved_behavior": "A single bobber catch can produce multiple fish, up to a maximum of ten fish from one bobber.",
-      "unresolved": [
-        "proc chance by level",
-        "whether catalogue values 1–10 describe extra fish or total fish multiplier"
-      ]
-    },
-    {
       "id": "experienced_fisher",
       "ru": "Опытный рыбак",
       "en": "Experienced Fisher",
@@ -115,22 +102,6 @@
           100
         ]
       }
-    },
-    {
-      "id": "sifting",
-      "ru": "Старатель",
-      "en": "Prospector",
-      "category": "shovel",
-      "effect": "flint_chance",
-      "max_level": 10,
-      "approved_behavior": "Increases the chance to obtain flint when mining gravel.",
-      "source": "Notion Engineering Home",
-      "source_date": "2026-12-29",
-      "catalogue_values_status": "Unconfirmed; do not interpret the 5–50 values as percentage chances.",
-      "unresolved": [
-        "chance scale by level",
-        "compatibility rules"
-      ]
     }
   ]
 }
