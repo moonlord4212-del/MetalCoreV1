@@ -139,6 +139,13 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   hunger=(ROOT/"src/main/java/com/metalcore/mixin/PlayerFoodExhaustionMixin.java").read_text(encoding="utf-8")
   self.assertIn("causeFoodExhaustion",hunger)
   self.assertIn("PlayerFoodExhaustionMixin", (ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
+ def test_silk_touch_and_fortune_are_compatible(self):
+  source=(ROOT/"src/main/java/com/metalcore/mixin/PickaxeEnchantmentCompatibilityMixin.java").read_text(encoding="utf-8")
+  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
+  self.assertIn("Enchantments.SILK_TOUCH",source)
+  self.assertIn("Enchantments.BLOCK_FORTUNE",source)
+  self.assertIn('method = "isCompatibleWith"',source)
+  self.assertIn("PickaxeEnchantmentCompatibilityMixin",config)
  def test_silk_touch_returns_intact_ore_and_vein_miner_drops_at_origin(self):
   pickaxe=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
