@@ -60,6 +60,15 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="bow"},{"quick_draw","impaler"})
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="crossbow"},{"heavy_bolt","brace","siege_stance","shrapnel","explosive_bolt","shockwave_bolt"})
   self.assertFalse(any(e["id"].startswith("crossbow_") for e in self.entries))
+
+ def test_silk_touch_can_coexist_with_smelter_but_takes_drop_priority(self):
+  events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  enchantment=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+  pickaxe=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
+  self.assertNotIn('incomingId.equals("smelter")',events)
+  self.assertNotIn('existingId.equals("silk_touch")',events)
+  self.assertIn("return true;",enchantment.split("protected boolean checkCompatibility",1)[1].split("@Override",1)[0])
+  self.assertIn("if (silkTouching || hasSilkTouch(tool)) return original;",pickaxe)
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})

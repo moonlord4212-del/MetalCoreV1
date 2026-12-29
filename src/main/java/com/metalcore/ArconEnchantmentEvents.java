@@ -204,14 +204,6 @@ public final class ArconEnchantmentEvents {
             Enchantment incoming = entry.getKey();
             int incomingLevel = entry.getValue();
             if (incoming instanceof ArconEnchantment arcon && !leftIsBook && !arcon.canEnchant(left)) return;
-            String incomingId = ForgeRegistries.ENCHANTMENTS.getKey(incoming) == null
-                    ? "" : ForgeRegistries.ENCHANTMENTS.getKey(incoming).getPath();
-            for (Enchantment existing : combined.keySet()) {
-                String existingId = ForgeRegistries.ENCHANTMENTS.getKey(existing) == null
-                        ? "" : ForgeRegistries.ENCHANTMENTS.getKey(existing).getPath();
-                if ((incomingId.equals("smelter") && existingId.equals("silk_touch"))
-                        || (incomingId.equals("silk_touch") && existingId.equals("smelter"))) return;
-            }
             int oldLevel = combined.getOrDefault(incoming, 0);
             int nextLevel = oldLevel == incomingLevel ? oldLevel + 1 : Math.max(oldLevel, incomingLevel);
             int max = incoming.getMaxLevel();
