@@ -38,11 +38,7 @@ public final class ArconHoeEnchantments {
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         ItemStack tool = event.getItemStack();
         if (!hasArconHoeEnchantments(tool)) return;
-        if (event.getLevel().isClientSide) {
-            event.setCanceled(true);
-            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-            return;
-        }
+        if (event.getLevel().isClientSide) return;
         if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
                 || !(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)) return;
 
@@ -60,7 +56,7 @@ public final class ArconHoeEnchantments {
                 BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false);
                 var context = new net.minecraft.world.item.context.UseOnContext(player, event.getHand(), hit);
                 BlockState modified = state.getToolModifiedState(context, ToolActions.HOE_TILL, false);
-                if (modified == null || modified == state) continue;
+                if (modified == null || modified.equals(state)) continue;
                 if (level.setBlock(pos, modified, 11)) {
                     tilled++;
                     if (greenThumbLevel > 0) ArconHoeData.mark(level, pos, greenThumbLevel);
