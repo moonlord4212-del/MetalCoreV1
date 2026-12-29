@@ -1158,6 +1158,8 @@ def validate_minecraft_model(model, source_name):
 def enchantment_target_tag_values(data):
     """Return generated Arcon metal equipment IDs grouped by enchantment category."""
     metal_ids = [metal["id"] for metal in data.get("metals", [])]
+    if not metal_ids:
+        return {}
     return {
         "armor": [f"metalcore:{metal}_{part}" for metal in metal_ids
                   for part in ("helmet", "chestplate", "leggings", "boots")],
