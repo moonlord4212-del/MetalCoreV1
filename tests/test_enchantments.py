@@ -65,7 +65,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_runtime_levels_and_compatibility_are_applied(self):
   source=(ROOT/"src/main/java/com/metalcore/mixin/VanillaRangedEnchantmentMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
-  for name in ("POWER","PUNCH","FLAME","INFINITY_ARROWS","UNBREAKING","MENDING","VANISHING_CURSE","MULTISHOT","PIERCING","QUICK_CHARGE"):
+  for name in ("POWER_ARROWS","PUNCH_ARROWS","FLAMING_ARROWS","INFINITY_ARROWS","UNBREAKING","MENDING","VANISHING_CURSE","MULTISHOT","PIERCING","QUICK_CHARGE"):
    self.assertIn("Enchantments."+name,source)
   self.assertIn('method = "checkCompatibility"',source)
   self.assertIn('method = "getMaxLevel"',source)
