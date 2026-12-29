@@ -962,6 +962,53 @@ class GenericContentGenerationTests(unittest.TestCase):
         )
         self.assertTrue((classes / "com/metalcore/GeneratedContentCatalog.class").is_file())
 
+
+    def test_display_name_edits_do_not_change_registry_ids_or_generated_resource_paths(self):
+        content = self.content()
+
+        def generate_snapshot():
+            for relative in ("assets/metalcore/lang/en_us.json", "assets/metalcore/lang/ru_ru.json"):
+                path = self.output / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if not path.exists():
+                    path.write_text("{}", encoding="utf-8")
+            for relative in ("assets/imports/test_widget.png", "assets/imports/test_block.png"):
+                path = self.root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if not path.exists():
+                    Image.new("RGBA", (16, 16), (1, 2, 3, 255)).save(path)
+            compiled = content_pipeline.compile_content_catalogue({
+                "schema_version": 1,
+                "catalogue": "content",
+                "materials": [],
+                **content,
+            })
+            generate_catalog.gen_generic_content_resources({"content": compiled})
+            generate_catalog.make_content_java({"content": compiled})
+            paths = sorted(
+                str(path.relative_to(self.output))
+                for path in self.output.rglob("*")
+                if path.is_file()
+            )
+            java = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
+            english = json.loads((self.output / "assets/metalcore/lang/en_us.json").read_text(encoding="utf-8"))
+            russian = json.loads((self.output / "assets/metalcore/lang/ru_ru.json").read_text(encoding="utf-8"))
+            return paths, java, english, russian
+
+        first_paths, first_java, first_en, first_ru = generate_snapshot()
+        content["items"][0]["ru"] = "Новое название предмета"
+        content["items"][0]["en"] = "Renamed Test Widget"
+        content["blocks"][0]["ru"] = "Новое название блока"
+        content["blocks"][0]["en"] = "Renamed Test Block"
+        second_paths, second_java, second_en, second_ru = generate_snapshot()
+
+        self.assertEqual(second_paths, first_paths)
+        self.assertEqual(second_java, first_java)
+        self.assertNotEqual(second_en["item.metalcore.test_widget"], first_en["item.metalcore.test_widget"])
+        self.assertNotEqual(second_ru["block.metalcore.test_block"], first_ru["block.metalcore.test_block"])
+        self.assertEqual(second_en["item.metalcore.test_widget"], "Renamed Test Widget")
+        self.assertEqual(second_ru["block.metalcore.test_block"], "Новое название блока")
+
     def test_generates_forge_descriptors_from_the_same_content_records(self):
         generate_catalog.make_content_java({"content": self.content()})
         generated = generate_catalog.CONTENT_JAVA.read_text(encoding="utf-8")
