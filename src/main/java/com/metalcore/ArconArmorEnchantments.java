@@ -38,6 +38,22 @@ public final class ArconArmorEnchantments {
         }
     }
 
+    public static void onEffectAdded(net.minecraftforge.event.entity.living.MobEffectEvent.Added event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide) return;
+        var effect = event.getEffectInstance();
+        if (effect == null || effect.getEffect().getCategory() != net.minecraft.world.effect.MobEffectCategory.HARMFUL)
+            return;
+        double reduction = Math.max(0.0D, Math.min(100.0D, value(entity, "status_resistance")));
+        if (reduction <= 0.0D || effect.isInfiniteDuration()) return;
+        effect.mapDuration(duration -> Math.max(0, (int) Math.floor(duration * (1.0D - reduction / 100.0D))));
+    }
+
+    public static float reduceHungerExhaustion(LivingEntity entity, float exhaustion) {
+        double reduction = Math.max(0.0D, Math.min(100.0D, value(entity, "exhaustion_save")));
+        return (float) (exhaustion * (1.0D - reduction / 100.0D));
+    }
+
     public static void onJump(net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide) return;
