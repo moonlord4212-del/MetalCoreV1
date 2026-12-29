@@ -68,7 +68,12 @@ def canonical_composition(composition):
 
 
 def _stable_alloy_id_from_canonical(composition):
-    encoded = json.dumps(composition, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    # Component kinds and IDs are restricted to ASCII identifiers, so this compact
+    # encoding is byte-for-byte identical to json.dumps(..., separators=(",", ":"))
+    # without paying for JSON encoder setup on thousands of derived alloy IDs.
+    encoded = ("[" + ",".join(
+        f'["{kind}","{ident}",{parts}]' for kind, ident, parts in composition
+    ) + "]").encode("ascii")
     return "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
 
 
