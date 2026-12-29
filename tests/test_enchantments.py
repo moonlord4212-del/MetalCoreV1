@@ -48,6 +48,13 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertTrue({"lumberjack", "clearance", "sharp_edge", "precise_chop"}.isdisjoint(ids))
 
 
+
+    def test_packaged_jar_validator_tracks_the_revised_axe_catalogue_and_runtime(self):
+        validator = (ROOT / "scripts/validate_mod.py").read_text(encoding="utf-8")
+        self.assertIn("len(enchantments)!=293", validator)
+        self.assertIn("ArconAxeEnchantments.class", validator)
+        self.assertIn("ArconPlacedWoodData.class", validator)
+
     def test_axe_runtime_has_server_side_bonus_drops_and_data_driven_leaf_loot(self):
         helper = (ROOT / "src/main/java/com/metalcore/ArconAxeEnchantments.java").read_text(encoding="utf-8")
         mixin = (ROOT / "src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
