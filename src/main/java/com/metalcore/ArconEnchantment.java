@@ -48,18 +48,7 @@ public final class ArconEnchantment extends Enchantment {
     @Override
     public boolean canEnchant(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        return switch (spec.category()) {
-            case "armor" -> stack.getItem() instanceof ArmorItem;
-            case "shield" -> stack.getItem() instanceof ShieldItem;
-            case "melee" -> stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem;
-            case "pickaxe" -> stack.getItem() instanceof PickaxeItem;
-            case "axe" -> stack.getItem() instanceof AxeItem;
-            case "shovel" -> stack.getItem() instanceof ShovelItem;
-            case "hoe" -> stack.getItem() instanceof HoeItem;
-            case "shears" -> stack.getItem() instanceof ShearsItem;
-            case "fishing_rod" -> stack.getItem() instanceof FishingRodItem;
-            default -> false;
-        };
+        return ArconEnchantmentTargets.matches(stack, spec.category());
     }
 
     /**
