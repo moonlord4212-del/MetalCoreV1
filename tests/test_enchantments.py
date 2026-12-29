@@ -63,6 +63,16 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
+ def test_shield_runtime_contains_only_approved_effects(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  block=source.split("public static void onShieldBlock",1)[1].split("@SubscribeEvent",1)[0]
+  movement=source.split("public static void onShieldMovementAndRecovery",1)[1].split("private static double meleeAttackSpeedBonus",1)[0]
+  self.assertIn('"shield_repulse"',block)
+  self.assertIn('"shield_counterblow"',block)
+  self.assertIn('"shield_slow_save"',movement)
+  self.assertIn("recovery * 4.0D",movement)
+  for retired in ("shield_shockwave","shield_stop_sprint","shield_angle_penalty","shield_axe_disable_save","shield_drop"):
+   self.assertNotIn(retired,source)
  def test_vanilla_armor_enchantments_are_universal_and_compatible(self):
   source=(ROOT/"src/main/java/com/metalcore/mixin/UniversalArmorEnchantmentMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
