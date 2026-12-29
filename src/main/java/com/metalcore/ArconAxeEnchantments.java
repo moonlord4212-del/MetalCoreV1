@@ -46,11 +46,11 @@ public final class ArconAxeEnchantments {
             if (player == null) return drops;
             int cuttingLevel = level(tool, "cutting_plan");
             if (cuttingLevel > 0 && chance(tool, "cutting_plan", player)) {
-                addBonus(drops, state, cuttingLevel, false);
+                addBonus(drops, state, cuttingLevel, false, player);
             }
             int barkLevel = level(tool, "bark_collector");
             if (barkLevel > 0 && chance(tool, "bark_collector", player)) {
-                addBonus(drops, state, barkLevel, true);
+                addBonus(drops, state, barkLevel, true, player);
             }
         }
 
@@ -71,9 +71,8 @@ public final class ArconAxeEnchantments {
         return drops;
     }
 
-    private static void addBonus(List<ItemStack> drops, BlockState state, int level, boolean bark) {
-        int count = level <= 2 ? 2 : 2 + state.getBlock().defaultBlockState().getBlock().hashCode() % 1;
-        count = level <= 2 ? 2 : 2 + (int) (Math.random() * (level - 1));
+    private static void addBonus(List<ItemStack> drops, BlockState state, int level, boolean bark, Player player) {
+        int count = level <= 2 ? 2 : 2 + player.getRandom().nextInt(level - 1);
         Item item = bark ? barkItem(state) : state.getBlock().asItem();
         if (item == null || item == net.minecraft.world.item.Items.AIR) return;
         int remaining = count;
