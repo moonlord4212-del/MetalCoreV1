@@ -825,22 +825,37 @@ public final class ArconEnchantmentEvents {
         if (!(event.getPlayer() instanceof ServerPlayer player)
                 || !(player.level() instanceof ServerLevel level)) return;
         ItemStack tool = player.getMainHandItem();
-        if (!(tool.getItem() instanceof net.minecraft.world.item.ShearsItem)
-                || !(event.getState().getBlock() instanceof IForgeShearable shearable)) return;
+        if (!ArconShearsEnchantments.isShears(tool)) return;
         BlockPos pos = event.getPos();
-        if (!shearable.isShearable(tool, level, pos)) return;
+        BlockState state = event.getState();
+
+        if (ArconShearsEnchantments.hasBushCutter(tool) && state.is(net.minecraft.tags.BlockTags.LEAVES)
+                && !ArconPlacedWoodData.isPlayerPlaced(level, pos)) {
+            event.setCanceled(true);
+            ArconShearsEnchantments.clearConnectedLeaves(level, pos, true);
+            return;
+        }
+        if (ArconShearsEnchantments.hasBushCutter(tool)) {
+            ArconShearsEnchantments.clearConnectedLeaves(level, pos, false);
+        }
+
+        boolean forgeShearable = state.getBlock() instanceof IForgeShearable shearable
+                && shearable.isShearable(tool, level, pos);
+        boolean vegetation = state.is(net.minecraft.tags.BlockTags.LEAVES)
+                || state.is(net.minecraft.tags.BlockTags.FLOWERS)
+                || state.is(net.minecraft.tags.BlockTags.SAPLINGS)
+                || state.is(net.minecraft.tags.BlockTags.CROPS);
+        if (!forgeShearable && !vegetation && !state.getBlock().asItem().toString().contains("wool")) return;
 
         LootParams.Builder loot = new LootParams.Builder(level)
+                .withParameter(LootContextParams.BLOCK_STATE, state)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withParameter(LootContextParams.TOOL, tool)
                 .withOptionalParameter(LootContextParams.BLOCK_ENTITY, level.getBlockEntity(pos))
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player);
-        List<ItemStack> normalDrops = event.getState().getDrops(loot);
-        List<ItemStack> modifiedDrops = ArconShearsEnchantments.modifyDrops(
-                event.getState().getBlock(), player, tool, level, pos, normalDrops);
-        for (int i = normalDrops.size(); i < modifiedDrops.size(); i++) {
-            Block.popResource(level, pos, modifiedDrops.get(i));
-        }
+        List<ItemStack> normalDrops = state.getDrops(loot);
+        List<ItemStack> bonusDrops = ArconShearsEnchantments.bonusDrops(state, normalDrops, tool, level);
+        for (ItemStack drop : bonusDrops) Block.popResource(level, pos, drop);
     }
 
     @SubscribeEvent
