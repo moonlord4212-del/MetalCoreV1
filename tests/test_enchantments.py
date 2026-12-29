@@ -21,6 +21,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_shield_contains_only_three_approved_arcon_enchantments_and_values(self):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="shield"},{"repulse","counterblow","light_grip"})
   self.assertEqual(self.by_id["repulse"]["values"],[5,8,12,17,23,30,39,50,64,80]); self.assertEqual(self.by_id["counterblow"]["values"],[0.5,0.75,1,1.5,2,2.5,3,4,5,6]); self.assertEqual(self.by_id["light_grip"]["values"],[5,8,12,17,23,30,39,50,64,80])
+ def test_counterblow_preserves_fractional_damage_values(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  self.assertIn('getDouble("arcon_counterblow")',source)
+  self.assertIn('putDouble("arcon_counterblow"',source)
+  self.assertNotIn('putInt("arcon_counterblow"',source)
+  self.assertNotIn('getInt("arcon_counterblow")',source)
  def test_mass_break_enchantments_are_level_one_and_capped_at_64(self):
   for ident in ("earthmover","bush_cutter"): self.assertEqual(self.by_id[ident]["max_level"],1); self.assertEqual(self.by_id[ident]["values"],[64])
   self.assertEqual(self.by_id["vein_miner"]["values"],[64])
