@@ -24,6 +24,11 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_mass_break_enchantments_are_level_one_and_capped_at_64(self):
   for ident in ("earthmover","bush_cutter"): self.assertEqual(self.by_id[ident]["max_level"],1); self.assertEqual(self.by_id[ident]["values"],[64])
   self.assertEqual(self.by_id["vein_miner"]["values"],[64])
+ def test_forest_felling_runtime_enforces_hard_64_block_limit(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconPlacedWoodData.java").read_text(encoding="utf-8")
+  self.assertIn("MAX_FELLED_BLOCKS = 64",source)
+  self.assertIn("visited.size() < MAX_FELLED_BLOCKS",source)
+  self.assertIn("level.hasChunkAt(next)",source)
  def test_melee_active_entries_are_only_the_existing_confirmed_subset(self):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="melee"},{"bloodletter","vampirism","disarm","quick_blade"})
   self.assertEqual(self.by_id["bloodletter"]["ru"],"Кровотечение"); self.assertEqual(self.by_id["quick_blade"]["ru"],"Мастерство")
