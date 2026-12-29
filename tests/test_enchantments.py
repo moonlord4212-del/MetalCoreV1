@@ -98,6 +98,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("Attributes.MOVEMENT_SPEED",source)
   self.assertIn("ArconArmorEnchantments.tick(entity)",events)
   self.assertIn("ArconArmorEnchantments.onJump(event)",events)
+  self.assertIn("Math.sqrt(1.0D + bonus)",source)
   self.assertIn("ArconArmorEnchantments.onEffectAdded(event)",events)
   self.assertIn('"status_resistance"',source)
   self.assertIn('"exhaustion_save"',source)
