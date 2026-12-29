@@ -136,6 +136,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("target.getRandom().nextDouble()",disarm)
   self.assertIn("target.spawnAtLocation(held.copy())",disarm)
   self.assertIn("EquipmentSlot.MAINHAND, ItemStack.EMPTY",disarm)
+ def test_shared_distant_target_uses_projectile_start_for_both_weapons(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  block=source.split('if (effect.equals("damage_distance")) {',1)[1].split("\n            }",1)[0]
+  self.assertIn('getPersistentData().getBoolean("arcon_bow_projectile")',block)
+  self.assertIn('getPersistentData().getBoolean("arcon_crossbow_projectile")',block)
+  self.assertIn("isBeyondStartDistance",block)
  def test_ranged_runtime_no_longer_references_removed_custom_vanilla_duplicates(self):
   bow=(ROOT/"src/main/java/com/metalcore/ArconBowEnchantments.java").read_text(encoding="utf-8")
   bow_mixin=(ROOT/"src/main/java/com/metalcore/mixin/BowItemMixin.java").read_text(encoding="utf-8")
