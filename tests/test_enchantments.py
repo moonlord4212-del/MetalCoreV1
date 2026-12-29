@@ -139,6 +139,14 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   hunger=(ROOT/"src/main/java/com/metalcore/mixin/PlayerFoodExhaustionMixin.java").read_text(encoding="utf-8")
   self.assertIn("causeFoodExhaustion",hunger)
   self.assertIn("PlayerFoodExhaustionMixin", (ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
+ def test_prospector_replaces_gravel_drop_with_flint_on_success(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
+  mixin=(ROOT/"src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
+  self.assertIn('spec().effect().equals("flint_chance")',source)
+  self.assertIn("state.is(Blocks.GRAVEL)",source)
+  self.assertIn("new ItemStack(Items.FLINT)",source)
+  self.assertIn("ArconShovelEnchantments.modifyDrops",mixin)
+  self.assertIn("return original",source)
  def test_silk_touch_and_fortune_are_compatible(self):
   source=(ROOT/"src/main/java/com/metalcore/mixin/PickaxeEnchantmentCompatibilityMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
