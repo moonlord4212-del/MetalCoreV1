@@ -17,7 +17,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_release_catalogue_has_unique_complete_entries(self):
         self.assertEqual(self.data["release"], "0.4.9")
-        self.assertEqual(len(self.entries), 295)
+        self.assertEqual(len(self.entries), 293)
         self.assertEqual(len(self.by_id), len(self.entries))
         for entry in self.entries:
             self.assertTrue(entry["ru"], entry["id"])
@@ -32,6 +32,20 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
             "armor", "shield", "bow", "crossbow", "melee",
             "pickaxe", "axe", "shovel", "hoe", "shears", "fishing_rod"
         })
+
+    def test_axe_catalogue_contains_only_the_four_approved_enchantments(self):
+        axe = {entry["id"]: entry for entry in self.entries if entry["category"] == "axe"}
+        self.assertEqual(set(axe), {"cutting_plan", "bark_collector", "forest_felling", "lucky_harvest"})
+        expected_chance = [5, 10, 20, 30, 40, 50, 60, 70, 85, 100]
+        for ident in ("cutting_plan", "bark_collector", "lucky_harvest"):
+            self.assertEqual(axe[ident]["values"], expected_chance)
+            self.assertEqual(axe[ident]["max_level"], 10)
+        self.assertEqual(axe["forest_felling"]["max_level"], 1)
+        self.assertEqual(axe["forest_felling"]["values"], [1])
+
+    def test_removed_axe_enchantments_are_not_registered(self):
+        ids = {entry["id"] for entry in self.entries}
+        self.assertTrue({"lumberjack", "clearance", "sharp_edge", "precise_chop"}.isdisjoint(ids))
 
     def test_shield_catalogue_has_27_entries(self):
         self.assertEqual(sum(e["category"] == "shield" for e in self.entries), 27)
