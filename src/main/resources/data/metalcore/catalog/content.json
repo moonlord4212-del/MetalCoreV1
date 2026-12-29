@@ -1,7 +1,96 @@
 {
   "schema_version": 1,
   "catalogue": "content",
-  "items": [],
+  "items": [
+    {
+      "id": "oak_bark",
+      "registry_id": "metalcore:oak_bark",
+      "ru": "Дубовая кора",
+      "en": "Oak Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "spruce_bark",
+      "registry_id": "metalcore:spruce_bark",
+      "ru": "Еловая кора",
+      "en": "Spruce Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "birch_bark",
+      "registry_id": "metalcore:birch_bark",
+      "ru": "Берёзовая кора",
+      "en": "Birch Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "jungle_bark",
+      "registry_id": "metalcore:jungle_bark",
+      "ru": "Тропическая кора",
+      "en": "Jungle Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "acacia_bark",
+      "registry_id": "metalcore:acacia_bark",
+      "ru": "Акациевая кора",
+      "en": "Acacia Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "dark_oak_bark",
+      "registry_id": "metalcore:dark_oak_bark",
+      "ru": "Кора тёмного дуба",
+      "en": "Dark Oak Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "mangrove_bark",
+      "registry_id": "metalcore:mangrove_bark",
+      "ru": "Мангровая кора",
+      "en": "Mangrove Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    },
+    {
+      "id": "cherry_bark",
+      "registry_id": "metalcore:cherry_bark",
+      "ru": "Вишнёвая кора",
+      "en": "Cherry Bark",
+      "creative_tab": "blocks",
+      "model": {
+        "kind": "generated",
+        "texture": "minecraft:item/stick"
+      }
+    }
+  ],
   "blocks": [],
   "recipes": [],
   "assets": [],
