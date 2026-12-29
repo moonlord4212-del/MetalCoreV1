@@ -1,7 +1,10 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import generate_catalog
 CATALOGUE=ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json"
 class ArconEnchantmentRosterTests(unittest.TestCase):
  @classmethod
@@ -47,7 +50,9 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("level.destroyBlock(pos, false, player)",source)
  def test_shared_melee_category_accepts_swords_axes_and_tridents(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
-  self.assertIn("case \"melee\" -> stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem;",source)
+  tag=(ROOT/"src/main/resources/data/metalcore/tags/items/enchantable/melee.json").read_text(encoding="utf-8")
+  self.assertIn("minecraft:wooden_sword",tag)
+  self.assertIn("minecraft:trident",tag)
  def test_melee_active_entries_are_only_the_existing_confirmed_subset(self):
   self.assertEqual({e["id"] for e in self.entries if e["category"]=="melee"},{"bloodletter","vampirism","disarm","quick_blade"})
   self.assertEqual(self.by_id["bloodletter"]["ru"],"Кровотечение"); self.assertEqual(self.by_id["quick_blade"]["ru"],"Мастерство")
@@ -111,7 +116,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   pickaxe=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
   self.assertNotIn('incomingId.equals("smelter")',events)
   self.assertNotIn('existingId.equals("silk_touch")',events)
-  self.assertIn("return true;",enchantment.split("protected boolean checkCompatibility",1)[1].split("@Override",1)[0])
+  self.assertIn("ArconEnchantmentCompatibility.isArconCompatible(this, other)",enchantment)
   self.assertIn("if (silkTouching || hasSilkTouch(tool))",pickaxe)
   self.assertIn("if (isOreBlock(state))",pickaxe)
   self.assertIn("new ItemStack(state.getBlock().asItem())",pickaxe)
@@ -130,14 +135,15 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   source=(ROOT/"src/main/java/com/metalcore/mixin/UniversalArmorEnchantmentMixin.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
   self.assertIn('method = "canEnchant"',source)
+  self.assertIn('method = "canEnchant"',source)
   self.assertIn('method = "isCompatibleWith"',source)
-  self.assertNotIn('method = "checkCompatibility"',source)
-  self.assertIn("stack.getItem() instanceof ArmorItem",source)
-  self.assertIn("arcon$isArmorEnchantment(other)",source)
-  self.assertIn("enchantment instanceof ArconEnchantment arcon",source)
-  self.assertIn('arcon.spec().category().equals("armor")',source)
+  self.assertIn('ArconEnchantmentTargets.matches(stack, "armor")',source)
+  compatibility=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
+  self.assertIn("isArmorEnchantment",compatibility)
+  self.assertIn("enchantment instanceof ArconEnchantment arcon",compatibility)
+  self.assertIn('arcon.spec().category().equals("armor")',compatibility)
   for slot in ("IRON_HELMET","IRON_CHESTPLATE","IRON_LEGGINGS","IRON_BOOTS"):
-   self.assertIn("enchantment.category.canEnchant(Items."+slot+")",source)
+   self.assertIn("enchantment.category.canEnchant(Items."+slot+")",compatibility)
   self.assertNotIn("getSlotItems(",source)
   self.assertIn("UniversalArmorEnchantmentMixin",config)
  def test_armor_approved_attribute_effects_are_applied_from_all_armor_slots(self):
@@ -177,12 +183,12 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   catalogue=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
   prospector=next(e for e in catalogue["enchantments"] if e["id"]=="sifting")
   self.assertEqual(prospector["values"],[5,10,15,20,25,30,35,40,45,50])
-  self.assertIn("tool.getItem() instanceof ShovelItem",source)
+  self.assertIn('ArconEnchantmentTargets.matches(tool, "shovel")',source)
   self.assertIn("state.is(Blocks.GRAVEL)",source)
   self.assertIn("bonusChance / 100.0D",source)
   self.assertIn("new ItemStack(Items.FLINT, drop.getCount())",source)
   self.assertIn("ArconShovelEnchantments.modifyDrops",mixin)
-  self.assertIn("activeTool.getItem() instanceof ShovelItem",mixin)
+  self.assertIn('ArconEnchantmentTargets.matches(activeTool, "shovel")',mixin)
 
  def test_double_hook_scales_each_bobber_fish_catch_to_ten(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
@@ -199,12 +205,11 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("modifyFishingCatch(",mixin)
   self.assertIn("ItemEntity;<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V",mixin)
  def test_silk_touch_and_fortune_are_compatible(self):
-  source=(ROOT/"src/main/java/com/metalcore/mixin/PickaxeEnchantmentCompatibilityMixin.java").read_text(encoding="utf-8")
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
-  self.assertIn("Enchantments.SILK_TOUCH",source)
-  self.assertIn("Enchantments.BLOCK_FORTUNE",source)
-  self.assertIn('method = "isCompatibleWith"',source)
-  self.assertIn("PickaxeEnchantmentCompatibilityMixin",config)
+  self.assertIn('pair("minecraft:silk_touch", "minecraft:fortune")',source)
+  self.assertIn('method = "isCompatibleWith"',(ROOT/"src/main/java/com/metalcore/mixin/UniversalArmorEnchantmentMixin.java").read_text(encoding="utf-8"))
+  self.assertNotIn("PickaxeEnchantmentCompatibilityMixin",config)
  def test_silk_touch_returns_intact_ore_and_vein_miner_drops_at_origin(self):
   pickaxe=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
@@ -290,26 +295,76 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_pickaxe_runtime_keeps_the_three_approved_effects(self):
   h=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8"); self.assertIn('value(tool, "adaptive_mining")',h); self.assertIn("FluidTags.WATER",h); self.assertIn("if (!isRawMetalChunk(drop))",h)
  def test_shears_runtime_is_scoped_to_shears_and_server_side_drops(self):
-  h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn("tool.getItem() instanceof ShearsItem",h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
+  h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn('ArconEnchantmentTargets.matches(tool, "shears")',h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
  def test_packaged_jar_validator_tracks_the_new_active_catalogue_count(self):
   v=(ROOT/"scripts/validate_mod.py").read_text(encoding="utf-8"); self.assertIn("len(enchantments)!=36",v); self.assertIn("expected 36 active Arcon enchantments",v)
 
- def test_enchantment_item_applicability_is_strictly_scoped_by_category(self):
+ def test_enchantment_item_applicability_uses_shared_category_tags(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
-  expected_cases={
-   '"armor"':'stack.getItem() instanceof ArmorItem',
-   '"shield"':'stack.getItem() instanceof ShieldItem',
-   '"melee"':'stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem',
-   '"pickaxe"':'stack.getItem() instanceof PickaxeItem',
-   '"axe"':'stack.getItem() instanceof AxeItem',
-   '"shovel"':'stack.getItem() instanceof ShovelItem',
-   '"hoe"':'stack.getItem() instanceof HoeItem',
-   '"shears"':'stack.getItem() instanceof ShearsItem',
-   '"fishing_rod"':'stack.getItem() instanceof FishingRodItem',
-  }
-  for category, predicate in expected_cases.items():
-   self.assertIn(f'case {category} -> {predicate};',source)
-  self.assertIn('if (stack.isEmpty()) return false;',source)
-  self.assertIn('return canEnchant(stack);',source.split('public boolean canApplyAtEnchantingTable',1)[1])
+  targets=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentTargets.java").read_text(encoding="utf-8")
+  self.assertIn("return ArconEnchantmentTargets.matches(stack, spec.category());",source)
+  for category in ("armor","shield","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod"):
+   self.assertIn(f'case "{category}" -> stack.is(',targets)
+  self.assertIn("if (stack.isEmpty()) return false;",source)
+  self.assertIn("return canEnchant(stack);",source.split("public boolean canApplyAtEnchantingTable",1)[1])
   for excluded in ('"bow"','"crossbow"','"ranged"'):
-   self.assertNotIn(f'case {excluded}',source)
+   self.assertNotIn(f'case {excluded}',targets)
+
+ def test_enchantment_target_tags_include_vanilla_items_and_allow_addon_extension(self):
+  categories=("armor","shield","melee","pickaxe","axe","shovel","hoe","shears","fishing_rod")
+  for category in categories:
+   path=ROOT/f"src/main/resources/data/metalcore/tags/items/enchantable/{category}.json"
+   payload=json.loads(path.read_text(encoding="utf-8"))
+   self.assertFalse(payload["replace"],category)
+   self.assertTrue(payload["values"],category)
+   self.assertTrue(all(isinstance(value,str) and ":" in value for value in payload["values"]),category)
+  armor=json.loads((ROOT/"src/main/resources/data/metalcore/tags/items/enchantable/armor.json").read_text(encoding="utf-8"))
+  melee=json.loads((ROOT/"src/main/resources/data/metalcore/tags/items/enchantable/melee.json").read_text(encoding="utf-8"))
+  self.assertIn("minecraft:netherite_chestplate",armor["values"])
+  self.assertIn("minecraft:trident",melee["values"])
+
+ def test_generated_arcon_metal_equipment_is_added_to_matching_target_tags(self):
+  values=generate_catalog.enchantment_target_tag_values({"metals":[{"id":"tin"},{"id":"titanium"}]})
+  self.assertEqual(values["armor"],[
+   "metalcore:tin_helmet","metalcore:tin_chestplate","metalcore:tin_leggings","metalcore:tin_boots",
+   "metalcore:titanium_helmet","metalcore:titanium_chestplate","metalcore:titanium_leggings","metalcore:titanium_boots",
+  ])
+  self.assertEqual(values["melee"],[
+   "metalcore:tin_sword","metalcore:tin_axe","metalcore:titanium_sword","metalcore:titanium_axe",
+  ])
+  for category, suffix in (("pickaxe","pickaxe"),("axe","axe"),("shovel","shovel"),("hoe","hoe")):
+   self.assertEqual(values[category],["metalcore:tin_"+suffix,"metalcore:titanium_"+suffix])
+
+ def test_enchantment_runtime_uses_shared_tags_instead_of_vanilla_item_classes(self):
+  paths=(
+   "ArconArmorEnchantments.java","ArconAxeEnchantments.java","ArconPickaxeEnchantments.java",
+   "ArconFishingRodEnchantments.java","ArconShovelEnchantments.java",
+   "ArconHoeEnchantments.java","ArconShearsEnchantments.java",
+   "ArconEnchantmentEvents.java","mixin/BlockDropResourcesMixin.java",
+  )
+  for filename in paths:
+   source=(ROOT/"src/main/java/com/metalcore"/filename).read_text(encoding="utf-8")
+   self.assertIn("ArconEnchantmentTargets.matches",source,filename)
+   for vanilla_type in ("ArmorItem","ShieldItem","PickaxeItem","AxeItem","ShovelItem","HoeItem","ShearsItem","FishingRodItem"):
+    self.assertNotIn(f"instanceof {vanilla_type}",source,(filename,vanilla_type))
+
+ 
+ def test_all_enchantment_compatibility_rules_are_centralized(self):
+  policy=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
+  arcon=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+  armor=(ROOT/"src/main/java/com/metalcore/mixin/UniversalArmorEnchantmentMixin.java").read_text(encoding="utf-8")
+  config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
+  self.assertIn("INCOMPATIBLE_PAIRS",policy)
+  self.assertIn("EXPLICITLY_COMPATIBLE_PAIRS",policy)
+  self.assertIn("isArconCompatible",policy)
+  self.assertIn("ArconEnchantmentCompatibility.isArconCompatible(this, other)",arcon)
+  self.assertIn("ArconEnchantmentCompatibility.compatibilityOverride(self, other)",armor)
+  self.assertNotIn("PickaxeEnchantmentCompatibilityMixin",config)
+  self.assertNotIn("PickaxeEnchantmentCompatibilityMixin.java",policy)
+
+ def test_approved_silk_touch_exceptions_are_centralized(self):
+  policy=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentCompatibility.java").read_text(encoding="utf-8")
+  self.assertIn('pair("minecraft:silk_touch", "minecraft:fortune")',policy)
+  self.assertIn('pair("minecraft:silk_touch", "metalcore:smelter")',policy)
+  self.assertIn("Boolean.TRUE",policy)
+  self.assertIn("Boolean.FALSE",policy)

@@ -37,7 +37,7 @@ public final class ArconShovelEnchantments {
      */
     public static List<ItemStack> modifyDrops(
             List<ItemStack> original, ServerLevel level, BlockState state, ItemStack tool) {
-        if (level.isClientSide || !(tool.getItem() instanceof ShovelItem)
+        if (level.isClientSide || !ArconEnchantmentTargets.matches(tool, "shovel")
                 || !state.is(Blocks.GRAVEL) || original.isEmpty()) return original;
 
         double bonusChance = chance(tool);

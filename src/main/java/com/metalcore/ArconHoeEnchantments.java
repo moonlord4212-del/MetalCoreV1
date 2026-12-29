@@ -29,7 +29,7 @@ public final class ArconHoeEnchantments {
     private ArconHoeEnchantments() {}
 
     public static boolean hasArconHoeEnchantments(ItemStack tool) {
-        return !tool.isEmpty() && tool.getItem() instanceof HoeItem
+        return ArconEnchantmentTargets.matches(tool, "hoe")
                 && EnchantmentHelper.getEnchantments(tool).keySet().stream()
                         .anyMatch(enchantment -> enchantment instanceof ArconEnchantment arcon
                                 && arcon.spec().category().equals("hoe"));
@@ -76,7 +76,7 @@ public final class ArconHoeEnchantments {
         if (!(event.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player)
                 || !(player.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
         ItemStack tool = player.getMainHandItem();
-        if (tool.isEmpty() || !(tool.getItem() instanceof HoeItem)
+        if (!ArconEnchantmentTargets.matches(tool, "hoe")
                 || !(event.getState().getBlock() instanceof CropBlock crop)
                 || !crop.isMaxAge(event.getState())) return;
 

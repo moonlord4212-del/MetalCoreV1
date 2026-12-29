@@ -29,7 +29,7 @@ public final class ArconPickaxeEnchantments {
     private ArconPickaxeEnchantments() {}
 
     public static float modifyBreakSpeed(ItemStack tool, Player player, float speed) {
-        if (tool.isEmpty() || !(tool.getItem() instanceof PickaxeItem)) return speed;
+        if (!ArconEnchantmentTargets.matches(tool, "pickaxe")) return speed;
 
         double reduction = Math.max(0.0D, Math.min(100.0D, value(tool, "adaptive_mining"))) / 100.0D;
         if (reduction <= 0.0D) return speed;
@@ -49,13 +49,13 @@ public final class ArconPickaxeEnchantments {
     }
 
     public static boolean hasVeinMining(ItemStack tool) {
-        return !tool.isEmpty() && tool.getItem() instanceof PickaxeItem
+        return ArconEnchantmentTargets.matches(tool, "pickaxe")
                 && value(tool, "vein_mine") > 0.0D;
     }
 
     /** Returns true when vanilla mining durability should be consumed. */
     public static boolean shouldDamagePickaxe(ItemStack tool, LivingEntity user) {
-        if (tool.isEmpty() || !(tool.getItem() instanceof PickaxeItem)) return true;
+        if (!ArconEnchantmentTargets.matches(tool, "pickaxe")) return true;
         double save = Math.min(100.0D, value(tool, "durability_save"));
         return save <= 0.0D || user.getRandom().nextFloat() >= save / 100.0D;
     }
@@ -69,7 +69,7 @@ public final class ArconPickaxeEnchantments {
                                                boolean silkTouching) {
         ItemStack tool = player.getMainHandItem();
         if (player.level().isClientSide || tool.isEmpty()
-                || !(tool.getItem() instanceof PickaxeItem) || original.isEmpty()) return original;
+                || !ArconEnchantmentTargets.matches(tool, "pickaxe") || original.isEmpty()) return original;
 
         if (silkTouching || hasSilkTouch(tool)) {
             if (isOreBlock(state)) {

@@ -46,7 +46,7 @@ public final class ArconShearsEnchantments {
     }
 
     public static boolean isShears(ItemStack tool) {
-        return !tool.isEmpty() && tool.getItem() instanceof ShearsItem;
+        return ArconEnchantmentTargets.matches(tool, "shears");
     }
 
     public static List<ItemStack> bonusDrops(BlockState state, List<ItemStack> original,

@@ -10,7 +10,6 @@
     "BlockDropResourcesMixin",
     "UniversalArmorEnchantmentMixin",
     "PlayerFoodExhaustionMixin",
-    "PickaxeEnchantmentCompatibilityMixin",
     "FishingRodItemMixin",
     "FishingHookMixin",
     "FishingHookAccessor"

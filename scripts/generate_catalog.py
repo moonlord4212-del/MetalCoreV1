@@ -1155,6 +1155,23 @@ def validate_minecraft_model(model, source_name):
         raise ValueError("imported model requires parent or elements: "+source_name)
 
 
+def enchantment_target_tag_values(data):
+    """Return generated Arcon metal equipment IDs grouped by enchantment category."""
+    metal_ids = [metal["id"] for metal in data.get("metals", [])]
+    if not metal_ids:
+        return {}
+    return {
+        "armor": [f"metalcore:{metal}_{part}" for metal in metal_ids
+                  for part in ("helmet", "chestplate", "leggings", "boots")],
+        "melee": [f"metalcore:{metal}_{part}" for metal in metal_ids
+                  for part in ("sword", "axe")],
+        "pickaxe": [f"metalcore:{metal}_pickaxe" for metal in metal_ids],
+        "axe": [f"metalcore:{metal}_axe" for metal in metal_ids],
+        "shovel": [f"metalcore:{metal}_shovel" for metal in metal_ids],
+        "hoe": [f"metalcore:{metal}_hoe" for metal in metal_ids],
+    }
+
+
 def gen_generic_content_resources(data):
     content=data["content"]
     generated_texture_resources=set()
@@ -1360,6 +1377,8 @@ def gen_generic_content_resources(data):
         for value in values:
             if value not in current: current.append(value)
         write_json(tag_path,tag)
+    for category, values in enchantment_target_tag_values(data).items():
+        append_tag(Path(f"data/metalcore/tags/items/enchantable/arcon/{category}.json"), values)
     pickaxe_values=["metalcore:"+block["registry_id"].split(":",1)[1] for block in content["blocks"]]
     append_tag(Path("data/minecraft/tags/blocks/mineable/pickaxe.json"),pickaxe_values)
     for tier in ("stone","iron","diamond"):
