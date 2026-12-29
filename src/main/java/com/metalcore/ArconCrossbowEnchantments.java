@@ -39,6 +39,18 @@ public final class ArconCrossbowEnchantments {
         return total;
     }
 
+    private static int arrowLevel(AbstractArrow arrow, String effect) {
+        int result = 0;
+        CompoundTag tag = arrow.getPersistentData();
+        for (var registered : ModEnchantments.ALL) {
+            if (!(registered.get() instanceof ArconEnchantment arcon)
+                    || !(arcon.spec().category().equals("crossbow") || arcon.spec().category().equals("ranged"))
+                    || !arcon.spec().effect().equals(effect)) continue;
+            result = Math.max(result, tag.getInt(ARROW_PREFIX + arcon.spec().id()));
+        }
+        return result;
+    }
+
     private static double arrowValue(AbstractArrow arrow, String effect) {
         double total = 0.0D;
         for (var registered : ModEnchantments.ALL) {
