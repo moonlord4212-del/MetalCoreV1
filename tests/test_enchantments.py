@@ -139,6 +139,14 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   hunger=(ROOT/"src/main/java/com/metalcore/mixin/PlayerFoodExhaustionMixin.java").read_text(encoding="utf-8")
   self.assertIn("causeFoodExhaustion",hunger)
   self.assertIn("PlayerFoodExhaustionMixin", (ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8"))
+ def test_experienced_fisher_modifies_only_fishing_xp_orbs(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconFishingRodEnchantments.java").read_text(encoding="utf-8")
+  mixin=(ROOT/"src/main/java/com/metalcore/mixin/FishingHookMixin.java").read_text(encoding="utf-8")
+  self.assertIn('value(rod, "experienced_fisher")',source)
+  self.assertIn("baseExperience * (1.0D + bonus / 100.0D)",source)
+  self.assertIn('method = "retrieve"',mixin)
+  self.assertIn("ExperienceOrb;<init>",mixin)
+  self.assertIn("modifyFishingExperience",mixin)
  def test_prospector_replaces_gravel_drop_with_flint_on_success(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
   mixin=(ROOT/"src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
