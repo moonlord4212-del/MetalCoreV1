@@ -705,6 +705,7 @@ public final class ArconEnchantmentEvents {
 
         ArconBowEnchantments.tickLiving(entity);
         ArconCrossbowEnchantments.tickLiving(entity);
+        ArconArmorEnchantments.tick(entity);
 
         int sprintLock = entity.getPersistentData().getInt("arcon_shield_sprint_lock_ticks");
         if (sprintLock > 0) {
@@ -802,6 +803,11 @@ public final class ArconEnchantmentEvents {
         event.setStrength((float) (event.getStrength() * multiplier));
     }
 
+
+    @SubscribeEvent
+    public static void onArmorJump(net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
+        ArconArmorEnchantments.onJump(event);
+    }
 
     @SubscribeEvent
     public static void onHoeRightClickBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
