@@ -47,8 +47,9 @@ public final class ArconPlacedWoodData extends SavedData {
         return get(level).playerPlaced.contains(pos.asLong());
     }
 
-    public static void clearPlayerPlaced(ServerLevel level, BlockPos pos) {
-        ArconPlacedWoodData data = get(level);
+    public static void clearPlayerPlaced(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel serverLevel)) return;
+        ArconPlacedWoodData data = get(serverLevel);
         if (data.playerPlaced.remove(pos.asLong())) data.setDirty();
     }
 
