@@ -197,7 +197,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   config=(ROOT/"src/main/resources/metalcore.mixins.json").read_text(encoding="utf-8")
   for name in ("POWER_ARROWS","PUNCH_ARROWS","FLAMING_ARROWS","INFINITY_ARROWS","UNBREAKING","MENDING","VANISHING_CURSE","MULTISHOT","PIERCING","QUICK_CHARGE"):
    self.assertIn("Enchantments."+name,source)
-  self.assertIn('method = "isCompatibleWith"',source)
+  self.assertIn('method = "checkCompatibility"',source)
   self.assertIn('method = "getMaxLevel"',source)
   self.assertIn('"VanillaRangedEnchantmentMixin"',config)
   max_level_body=source.split("private void arcon$overrideApprovedRangedLevel",1)[1]
