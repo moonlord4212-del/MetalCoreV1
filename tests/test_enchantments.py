@@ -29,10 +29,11 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn('mastery / 100.0D',source)
  def test_counterblow_preserves_fractional_damage_values(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
-  self.assertIn('getDouble("arcon_counterblow")',source)
-  self.assertIn('putDouble("arcon_counterblow"',source)
-  self.assertNotIn('putInt("arcon_counterblow"',source)
-  self.assertNotIn('getInt("arcon_counterblow")',source)
+  normalized = "".join(source.split())
+  self.assertIn('getDouble("arcon_counterblow")',normalized)
+  self.assertIn('putDouble("arcon_counterblow"',normalized)
+  self.assertNotIn('putInt("arcon_counterblow"',normalized)
+  self.assertNotIn('getInt("arcon_counterblow")',normalized)
  def test_mass_break_enchantments_are_level_one_and_capped_at_64(self):
   for ident in ("earthmover","bush_cutter"): self.assertEqual(self.by_id[ident]["max_level"],1); self.assertEqual(self.by_id[ident]["values"],[64])
   self.assertEqual(self.by_id["vein_miner"]["values"],[64])
