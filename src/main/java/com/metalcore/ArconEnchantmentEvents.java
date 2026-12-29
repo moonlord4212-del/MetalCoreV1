@@ -117,7 +117,7 @@ public final class ArconEnchantmentEvents {
             case "bleed" -> {
                 if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) target.addEffect(new MobEffectInstance(
                         ArconMobEffects.BOW_BLEEDING.get(), Math.max(1, (int) Math.round(value * 20.0D)), 0));
-                else target.addEffect(new MobEffectInstance(MobEffects.WITHER, Math.max(1, (int) Math.round(value * 20.0D)), 0));
+                else target.addEffect(new MobEffectInstance(ArconMobEffects.BOW_BLEEDING.get(), Math.max(20, (int) Math.round(value * 20.0D)), 0));
             }
             case "acid" -> {
                 if (spec.category().equals("bow") || spec.category().equals("crossbow") || spec.category().equals("ranged")) ArconBowEnchantments.applyAcid(target, value);
