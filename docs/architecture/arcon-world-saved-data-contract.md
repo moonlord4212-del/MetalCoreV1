@@ -43,6 +43,13 @@ Machine BlockEntity formats are tracked separately:
 
 Do not fabricate an old-world fixture from guessed NBT. A valid fixture must be produced by a known earlier Arcon build and then tested through load, save, and reload. Until that exists, describe the above as source-level compatibility contracts and known limitations, not proven historical-world compatibility.
 
+
+## Removed enchantment registry decision — 2026-12-29
+
+The user explicitly chose **not** to preserve removed Arcon enchantments for old saves. Do not add inert placeholder enchantments, registry remapping, or a `MissingMappingsEvent` compatibility handler for them. The 33 removed bow/crossbow enchantments and the four unfinished melee enchantments are not part of the active registry. If these mechanics are wanted later, design and implement them again as new work; do not restore the retired registry identities for save compatibility.
+
+This is an intentional compatibility break. This project does not promise that old enchanted items retain those removed enchantments after loading under this version. No replacement behavior or automatic migration is to be added unless the user explicitly changes this decision.
+
 ## Verification boundary
 
 `tests/test_world_saved_data_compatibility.py` checks stable storage keys, persisted field names, paired-array handling, and this contract's documented limitations. It is a source-contract guard only. No gameplay, registry, save-format, or runtime code is changed by this documentation/test block.
