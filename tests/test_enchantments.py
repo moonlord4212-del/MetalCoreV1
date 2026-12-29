@@ -53,7 +53,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertEqual(self.by_id["bloodletter"]["ru"],"Кровотечение"); self.assertEqual(self.by_id["quick_blade"]["ru"],"Мастерство")
  def test_melee_approved_entries_waiting_for_parameters_are_preserved_separately(self):
   p=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments_pending.json").read_text(encoding="utf-8"))
-  self.assertEqual({e["id"] for e in p["entries"]},{"berserk","immobilization","energy_wave","thunder_blade"})
+  self.assertEqual({e["id"] for e in p["entries"]},{"berserk","immobilization","energy_wave","thunder_blade","double_hook"})
   wave=next(e for e in p["entries"] if e["id"]=="energy_wave"); self.assertEqual(wave["known_parameters"]["level_1_chance_percent"],10); self.assertEqual(wave["known_parameters"]["level_10_chance_percent"],100); self.assertEqual(wave["known_parameters"]["level_10_damage_hearts"],4); self.assertEqual(wave["known_parameters"]["slow_duration_seconds_by_level"][-1],3.0)
  def test_ranged_shared_enchantments_are_registered_once(self):
   shared=[e for e in self.entries if e["category"]=="ranged"]; self.assertEqual(len(shared),25); self.assertEqual(len({e["effect"] for e in shared}),len(shared))
