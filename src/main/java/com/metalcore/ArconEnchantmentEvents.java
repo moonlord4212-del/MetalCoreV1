@@ -773,7 +773,7 @@ public final class ArconEnchantmentEvents {
         if (!(tool.getItem() instanceof PickaxeItem)) return;
         BlockPos pos = event.getPosition().orElse(null);
         event.setNewSpeed(ArconPickaxeEnchantments.modifyBreakSpeed(
-                tool, event.getState(), event.getEntity().level(), pos, event.getNewSpeed()));
+                tool, event.getEntity(), event.getNewSpeed()));
     }
 
     @SubscribeEvent
@@ -829,9 +829,10 @@ public final class ArconEnchantmentEvents {
         BlockPos start = event.getPos().immutable();
         queue.add(start);
         visited.add(start);
-        while (!queue.isEmpty()) {
+        while (!queue.isEmpty() && visited.size() < 64) {
             BlockPos current = queue.remove();
             for (Direction direction : Direction.values()) {
+                if (visited.size() >= 64) break;
                 BlockPos next = current.relative(direction);
                 if (visited.contains(next) || !player.level().hasChunkAt(next)) continue;
                 if (player.level().getBlockState(next).getBlock() == origin.getBlock()) {
