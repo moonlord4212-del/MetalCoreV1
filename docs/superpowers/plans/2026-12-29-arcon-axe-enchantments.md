@@ -8,7 +8,7 @@ Implementation is in progress on feature/arcon-axe-enchantments, draft PR #89. D
 - [x] Add server-side axe drop handling for extra logs, species bark and extra leaf loot-table rolls.
 - [x] Register separate bark items for vanilla 1.20.1 tree species and Nether stems using existing Arcon icon temporarily.
 - [x] Add persistent world SavedData for player-placed logs/leaves.
-- [x] Add unlimited connected log/leaf traversal over already-loaded chunks.
+- [x] Add connected log/leaf traversal over already-loaded chunks with the approved 64-block cap per activation.
 - [x] Add Python regression tests and update JAR validator's catalogue count/runtime-class expectations.
 - [x] Document the old-save provenance limitation.
 
