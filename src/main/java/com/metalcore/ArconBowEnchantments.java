@@ -3,7 +3,6 @@ package com.metalcore;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -20,10 +19,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
-import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
-import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
-import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ArconBowEnchantments {
@@ -50,10 +46,6 @@ public final class ArconBowEnchantments {
         return l<=0||h==null||!(h.get() instanceof ArconEnchantment a)?0.0D:a.spec().value(l);
     }
 
-    public static void onBowNock(ArrowNockEvent event) {
-        if(!event.hasAmmo()&&level(event.getBow(),"infinity_arcon")>0)
-            event.setAction(InteractionResultHolder.consume(event.getBow()));
-    }
     public static void onBowLoose(ArrowLooseEvent event) {
         int l=level(event.getBow(),"quick_draw");
         if(l>0&&event.getCharge()>0) {
@@ -84,14 +76,6 @@ public final class ArconBowEnchantments {
         t.putDouble("arcon_bow_start_z",arrow.getZ()); t.putDouble("arcon_bow_last_x",arrow.getX());
         t.putDouble("arcon_bow_last_y",arrow.getY()); t.putDouble("arcon_bow_last_z",arrow.getZ());
         t.putDouble("arcon_bow_travel_distance",0.0D);
-        double fire=arrowValue(arrow,"flame_shot");
-        if(fire>0.0D) arrow.setSecondsOnFire((int)Math.ceil(fire));
-        int k=arrowLevel(arrow,"knockback_arcon");
-        if(k>0) {
-            double force=k==1?1.0D:k==2?2.0D:2.0D*Math.pow(1.1D,k-2);
-            arrow.setKnockback(Math.min(2,k));
-            t.putDouble("arcon_bow_knockback_multiplier",k==1?1.0D:force/2.0D);
-        }
         double steady=arrowValue(arrow,"steady_hand")/100.0D;
         if(steady>0.0D) {
             Vec3 v=arrow.getDeltaMovement(); double speed=v.length();
@@ -236,18 +220,4 @@ public final class ArconBowEnchantments {
         } else if(until!=0L) { t.remove(untilKey); t.remove(pctKey); }
     }
 
-    public static void onExperienceDrop(LivingExperienceDropEvent event) {
-        DamageSource source=event.getEntity().getLastDamageSource();
-        if(source==null||!(source.getDirectEntity() instanceof AbstractArrow arrow)
-                ||!arrow.getPersistentData().getBoolean(BOW)) return;
-        double bonus=arrowValue(arrow,"experienced");
-        if(bonus>0.0D) event.setDroppedExperience((int)Math.ceil(event.getDroppedExperience()*(1.0D+bonus/100.0D)));
-    }
-    public static void onKnockback(LivingKnockBackEvent event) {
-        DamageSource source=event.getEntity().getLastDamageSource();
-        if(source==null||!(source.getDirectEntity() instanceof AbstractArrow arrow)
-                ||!arrow.getPersistentData().getBoolean(BOW)) return;
-        double multiplier=arrow.getPersistentData().getDouble("arcon_bow_knockback_multiplier");
-        if(multiplier>0.0D) event.setStrength((float)(event.getStrength()*multiplier));
-    }
 }
