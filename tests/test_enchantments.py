@@ -62,6 +62,20 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
+ def test_earthmover_is_bounded_loaded_only_and_protects_player_placed_blocks(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconPlacedDigData.java").read_text(encoding="utf-8")
+  events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  self.assertIn("MAX_BLOCKS = 64",source)
+  self.assertIn("Blocks.SAND",source)
+  self.assertIn("Blocks.RED_SAND",source)
+  self.assertIn("Blocks.GRAVEL",source)
+  self.assertIn("Blocks.SOUL_SAND",source)
+  self.assertIn("level.hasChunkAt(next)",source)
+  self.assertIn("playerPlaced.contains(next.asLong())",source)
+  self.assertIn("Block.dropResources(",source)
+  self.assertIn("destroyBlock(pos, false, player)",source)
+  self.assertIn("ArconPlacedDigData.breakConnected(event)",events)
+  self.assertIn("ArconPlacedDigData.onBlockPlace(event)",events)
  def test_melee_disarm_roll_drops_and_clears_target_main_hand(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
   disarm=source.split('case "disarm" -> {',1)[1].split('case "magic_damage"',1)[0]
