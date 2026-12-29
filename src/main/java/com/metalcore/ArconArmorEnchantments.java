@@ -82,7 +82,7 @@ public final class ArconArmorEnchantments {
     private static double value(LivingEntity entity, String effect) {
         double total = 0.0D;
         for (ItemStack armor : entity.getArmorSlots()) {
-            if (armor.isEmpty()) continue;
+            if (!ArconEnchantmentTargets.matches(armor, "armor")) continue;
             for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(armor).entrySet()) {
                 if (entry.getKey() instanceof ArconEnchantment arcon
                         && arcon.spec().category().equals("armor")
