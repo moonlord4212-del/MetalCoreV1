@@ -13,10 +13,10 @@ Implementation is in progress on feature/arcon-axe-enchantments, draft PR #89. D
 - [x] Document the old-save provenance limitation.
 
 ## Remaining
-- [ ] Pass the latest GitHub Actions run, including packaged-JAR validation and dedicated-server startup.
-- [ ] Inspect the packaged JAR for all four enchantments, bark items/models/localizations, runtime classes and mixin registration.
+- [x] Pass the latest GitHub Actions run #52460957664: unit tests, resource generation, Forge build, packaged-JAR validation, dedicated-server startup, SHA-256 and artifact upload.
+- [x] Inspect the packaged JAR: all four enchantments, ten bark models, required runtime classes, mixin registration, content/enchantment catalogues and bolt icon are present; embedded SHA-256 matches the downloaded JAR.
 - [ ] Resolve any CI findings and rerun the full workflow.
-- [ ] Update private Notion Engineering Home with final implementation status and verification evidence.
+- [x] Update private Notion Engineering Home with final implementation status and verification evidence.
 - [ ] User/Kent Minecraft client/world QA: bonus quantities at each level, bark species mapping, leaf-specific loot tables, connected forest behavior, player-placed block protection, world save/reload and large forests.
 
 ## Important constraint
