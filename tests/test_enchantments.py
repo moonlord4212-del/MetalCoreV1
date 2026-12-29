@@ -154,7 +154,8 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_prospector_replaces_gravel_drop_with_flint_on_success(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconShovelEnchantments.java").read_text(encoding="utf-8")
   mixin=(ROOT/"src/main/java/com/metalcore/mixin/BlockDropResourcesMixin.java").read_text(encoding="utf-8")
-  self.assertIn('spec().effect().equals("flint_chance")',source)
+  self.assertIn('value(tool, "flint_chance")',source)
+  self.assertIn("arcon.spec().effect().equals(effect)",source)
   self.assertIn("state.is(Blocks.GRAVEL)",source)
   self.assertIn("new ItemStack(Items.FLINT)",source)
   self.assertIn("ArconShovelEnchantments.modifyDrops",mixin)
