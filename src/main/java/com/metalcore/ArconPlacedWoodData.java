@@ -15,6 +15,7 @@ import net.minecraftforge.event.level.BlockEvent;
 public final class ArconPlacedWoodData extends SavedData {
     private static final String DATA_KEY = "metalcore_player_placed_wood";
     private static final String POSITIONS_KEY = "positions";
+    private static final ThreadLocal<Boolean> FELLING_GUARD = ThreadLocal.withInitial(() -> false);
     private final Set<Long> playerPlaced = new HashSet<>();
 
     private ArconPlacedWoodData() {}
@@ -65,7 +66,7 @@ public final class ArconPlacedWoodData extends SavedData {
     }
 
     public static void fellConnectedTree(BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer player)
+        if (FELLING_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)
                 || !(player.level() instanceof ServerLevel level)) return;
         ItemStack tool = player.getMainHandItem();
         if (!ArconAxeEnchantments.hasForestFelling(tool)) return;
@@ -96,8 +97,13 @@ public final class ArconPlacedWoodData extends SavedData {
 
         // Vanilla handles the original block after this event; all connected natural
         // logs/leaves are destroyed with the same held axe and their normal loot tables.
-        for (BlockPos pos : visited) {
-            if (!pos.equals(start)) level.destroyBlock(pos, true, player);
+        FELLING_GUARD.set(true);
+        try {
+            for (BlockPos pos : visited) {
+                if (!pos.equals(start)) level.destroyBlock(pos, true, player);
+            }
+        } finally {
+            FELLING_GUARD.set(false);
         }
     }
 }
