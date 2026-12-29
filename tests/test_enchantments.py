@@ -93,6 +93,11 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("CropGrowEvent.Post",events)
   self.assertIn("getLongArray",data)
   self.assertIn("getIntArray",data)
+ def test_renamed_tool_effects_have_explicit_runtime_semantics(self):
+  catalog=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/enchantments.json").read_text(encoding="utf-8"))
+  entries={entry["id"]:entry for entry in catalog["enchantments"]}
+  self.assertEqual(entries["sifting"]["effect"],"flint_chance")
+  self.assertEqual(entries["foliage_collector"]["effect"],"vegetation_yield")
  def test_shears_use_approved_bonus_effects_and_bounded_bush_cutter(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
