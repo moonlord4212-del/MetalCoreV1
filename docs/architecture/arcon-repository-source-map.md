@@ -13,7 +13,7 @@ Fixed platform target:
 - Gradle 8.1.1 in CI
 - mod ID `metalcore`
 - Java root package `com.metalcore`
-- project/artifact version `0.5.9`
+- project/artifact version `0.6.1`
 - no Gradle Wrapper is present
 
 This map describes the repository at the inspected commit. It does not assert that every historical note in the repository is current.
@@ -167,7 +167,7 @@ There is no Gradle Wrapper in the inspected tree. Local build instructions must 
 ## 8. Documentation and workflow drift
 
 The inspected files disagree about the current milestone:
-- `build.gradle` and `.github/workflows/build.yml` identify version 0.5.9.
+- `build.gradle` and `.github/workflows/build.yml` identify version 0.6.1.
 - `AGENTS.md` still describes an older 0.5.8 milestone and old active PR/branch state.
 - `README.md` still identifies itself as Arcon 0.5.0 and points to an old artifact.
 
@@ -230,7 +230,7 @@ This diagram is a simplified map of the inspected code, not a complete runtime c
 6. **Effect-key branching:** enchantment values are data-driven but effect implementations are code-driven. New behavior should be isolated behind focused effect handlers/contracts only when a real need is established.
 7. **Asset provenance and portability:** source ZIPs and one Blockbench model exist, but no general source-asset metadata/export pipeline exists.
 8. **Persistence migration:** generator NBT already has a logic version and legacy conversion. This should become a reusable testing pattern before changing other machine save formats.
-9. **Documentation drift:** README and AGENTS.md are behind the 0.5.9 project/workflow state.
+9. **Documentation drift:** README and AGENTS.md are behind the 0.6.1 project/workflow state.
 10. **Verification boundary:** automated CI cannot replace client/world QA; keep those statuses separate in every handoff.
 
 ## 11. Recommended next implementation order
