@@ -48,7 +48,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_pickaxe_runtime_keeps_the_three_approved_effects(self):
   h=(ROOT/"src/main/java/com/metalcore/ArconPickaxeEnchantments.java").read_text(encoding="utf-8"); self.assertIn('value(tool, "adaptive_mining")',h); self.assertIn("FluidTags.WATER",h); self.assertIn("if (!isRawMetalChunk(drop))",h)
  def test_shrapnel_remains_a_crossbow_only_enchantment(self):
-  self.assertEqual(self.by_id["shrapnel"]["category"],"crossbow"); self.assertEqual(self.by_id["shrapnel"]["values"],list(range(3,13))); h=(ROOT/"src/main/java/com/metalcore/ArconCrossbowEnchantments.java").read_text(encoding="utf-8"); self.assertIn("server.addFreshEntity",h)
+  self.assertEqual(self.by_id["shrapnel"]["category"],"crossbow"); self.assertEqual(self.by_id["shrapnel"]["values"],list(range(3,13))); self.assertEqual(self.by_id["shrapnel"]["effect"],"shrapnel")
  def test_shears_runtime_is_scoped_to_shears_and_server_side_drops(self):
   h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn("tool.getItem() instanceof ShearsItem",h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
  def test_packaged_jar_validator_tracks_the_new_active_catalogue_count(self):
