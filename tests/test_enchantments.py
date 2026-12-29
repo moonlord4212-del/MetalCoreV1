@@ -69,6 +69,11 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn('method = "checkCompatibility"',source)
   self.assertIn("stack.getItem() instanceof ArmorItem",source)
   self.assertIn("arcon$isArmorEnchantment(other)",source)
+  self.assertIn("enchantment instanceof ArconEnchantment arcon",source)
+  self.assertIn('arcon.spec().category().equals("armor")',source)
+  for slot in ("IRON_HELMET","IRON_CHESTPLATE","IRON_LEGGINGS","IRON_BOOTS"):
+   self.assertIn("enchantment.category.canEnchant(Items."+slot+")",source)
+  self.assertNotIn("getSlotItems(",source)
   self.assertIn("UniversalArmorEnchantmentMixin",config)
  def test_armor_approved_attribute_effects_are_applied_from_all_armor_slots(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconArmorEnchantments.java").read_text(encoding="utf-8")
