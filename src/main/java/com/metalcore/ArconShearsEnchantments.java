@@ -25,6 +25,10 @@ public final class ArconShearsEnchantments {
 
     private ArconShearsEnchantments() {}
 
+    public static float modifyBreakSpeed(ItemStack tool, BlockState state, float speed) {
+        return speed;
+    }
+
     public static boolean hasBushCutter(ItemStack tool) {
         return level(tool, "leaf_clear") > 0;
     }
@@ -82,6 +86,7 @@ public final class ArconShearsEnchantments {
                 BlockPos current = queue.remove();
                 if (level.hasChunkAt(current) && level.getBlockState(current).is(BlockTags.LEAVES)) {
                     level.destroyBlock(current, false);
+                    ArconPlacedWoodData.clearPlayerPlaced(level, current);
                 }
                 for (int x = -1; x <= 1 && visited.size() < MAX_CLEARED_LEAVES; x++) {
                     for (int y = -1; y <= 1 && visited.size() < MAX_CLEARED_LEAVES; y++) {
