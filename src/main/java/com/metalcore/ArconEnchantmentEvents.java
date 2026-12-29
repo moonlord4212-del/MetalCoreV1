@@ -804,6 +804,21 @@ public final class ArconEnchantmentEvents {
 
 
     @SubscribeEvent
+    public static void onHoeRightClickBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        ArconHoeEnchantments.onRightClickBlock(event);
+    }
+
+    @SubscribeEvent
+    public static void onHoeCropBreak(BlockEvent.BreakEvent event) {
+        ArconHoeEnchantments.onCropBreak(event);
+    }
+
+    @SubscribeEvent
+    public static void onHoeCropGrow(BlockEvent.CropGrowEvent.Post event) {
+        ArconHoeEnchantments.onCropGrow(event);
+    }
+
+    @SubscribeEvent
     public static void onPickaxeBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack tool = event.getEntity().getMainHandItem();
         if (!(tool.getItem() instanceof PickaxeItem)) return;
@@ -869,6 +884,7 @@ public final class ArconEnchantmentEvents {
         if (VEIN_GUARD.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
         ArconPlacedDigData.breakConnected(event);
         ArconPlacedDigData.clearPlayerPlaced(player.level(), event.getPos());
+        if (player.level() instanceof ServerLevel serverLevel) ArconHoeData.clear(serverLevel, event.getPos());
         ArconPlacedWoodData.fellConnectedTree(event);
         ArconPlacedWoodData.clearPlayerPlaced(player.level(), event.getPos());
         ItemStack tool = player.getMainHandItem();
