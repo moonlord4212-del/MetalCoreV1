@@ -89,6 +89,8 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("destroyBlock(current, false)",source)
   self.assertIn("event.setCanceled(true)",events)
   self.assertIn("ArconShearsEnchantments.bonusDrops",events)
+  self.assertIn("modifyDrops(Object target",source)
+  self.assertIn("shouldDamageShears(ItemStack tool",source)
  def test_earthmover_is_bounded_loaded_only_and_protects_player_placed_blocks(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconPlacedDigData.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
