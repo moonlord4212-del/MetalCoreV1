@@ -117,11 +117,18 @@ public final class ArconFishingRodEnchantments {
         return InteractionResultHolder.sidedSuccess(rod, level.isClientSide);
     }
 
+    /** Applies the approved percentage bonus to vanilla fishing XP. */
+    public static int modifyFishingExperience(ItemStack rod, int baseExperience) {
+        int enchantmentLevel = level(rod, "experienced_fisher");
+        if (enchantmentLevel <= 0 || baseExperience <= 0) return baseExperience;
+        double bonusPercent = value(rod, "experienced_fisher");
+        return Math.max(baseExperience,
+                (int) Math.round(baseExperience * (1.0D + bonusPercent / 100.0D)));
+    }
+
     /**
-     * Only Multi-Bobber Rig has an approved fishing-rod runtime formula.
      * Double Hook remains data-only until its chance/multiplier is approved.
-     * Experienced Fisher is approved as a substantial percentage bonus, but
-     * its exact percentage by level is still pending.
+     * Experienced Fisher uses the approved +10% per level progression.
      */
     /** Called after each server-side hook tick; the first bite starts one shared timer. */
     public static void synchronizeBite(FishingHook source) {

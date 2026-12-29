@@ -96,13 +96,25 @@
       "category": "fishing_rod",
       "effect": "experience",
       "max_level": 10,
-      "approved_behavior": "Increases the normal fishing experience reward by a substantial percentage.",
+      "approved_behavior": "Increases the normal fishing experience reward by 10% per enchantment level, reaching +100% (2x normal XP) at level 10.",
       "source": "Notion Engineering Home",
       "source_date": "2026-12-29",
-      "catalogue_values_status": "Percentage-based behavior is approved. The exact percentage by level is not yet approved; do not infer it from the 5–50 catalogue values.",
-      "unresolved": [
-        "exact percentage bonus by enchantment level"
-      ]
+      "catalogue_values_status": "Approved: values are percentage bonuses, +10 percentage points per level.",
+      "unresolved": [],
+      "approved_parameters": {
+        "bonus_percent_by_level": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ]
+      }
     },
     {
       "id": "sifting",

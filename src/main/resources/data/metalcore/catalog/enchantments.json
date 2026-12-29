@@ -360,23 +360,23 @@
       "en": "Experienced Fisher",
       "category": "fishing_rod",
       "effect": "experience",
-      "scale": 5,
+      "scale": 10,
       "max_level": 10,
       "values": [
-        5,
         10,
-        15,
         20,
-        25,
         30,
-        35,
         40,
-        45,
-        50
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
       ],
       "negative": false,
-      "description_ru": "Увеличивает experience.",
-      "description_en": "Increases experience."
+      "description_ru": "Увеличивает опыт за рыбалку на 10% за каждый уровень.",
+      "description_en": "Increases fishing experience by 10% per level."
     },
     {
       "id": "double_hook",
