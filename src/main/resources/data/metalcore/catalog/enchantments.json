@@ -399,8 +399,8 @@
         10
       ],
       "negative": false,
-      "description_ru": "Увеличивает количество рыбы, получаемой с одного крючка: до 10 рыб на X уровне.",
-      "description_en": "Increases the fish caught by one bobber, up to 10 fish at level X."
+      "description_ru": "Увеличивает double catch.",
+      "description_en": "Increases double catch."
     },
     {
       "id": "multi_bobber_rig",
@@ -462,8 +462,8 @@
         50
       ],
       "negative": false,
-      "description_ru": "Даёт дополнительный шанс превратить выпавший гравий в кремень при добыче лопатой.",
-      "description_en": "Adds a chance to turn the gravel drop into flint when mined with a shovel."
+      "description_ru": "Повышает шанс получить кремень при добыче гравия.",
+      "description_en": "Increases the chance to obtain flint when mining gravel."
     },
     {
       "id": "harvest",

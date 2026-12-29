@@ -127,25 +127,9 @@ public final class ArconFishingRodEnchantments {
     }
 
     /**
-     * Double Hook scales a fish catch to the enchantment level, capped at
-     * ten fish from each bobber. Non-fish loot is left untouched.
+     * Double Hook remains data-only until its chance/multiplier is approved.
+     * Experienced Fisher uses the approved +10% per level progression.
      */
-    public static ItemStack modifyFishingCatch(ItemStack rod, ItemStack caught) {
-        if (caught.isEmpty() || !isFish(caught)) return caught;
-        int enchantmentLevel = Math.max(0, Math.min(10, level(rod, "double_hook")));
-        if (enchantmentLevel <= 0) return caught;
-        ItemStack result = caught.copy();
-        result.setCount(Math.min(10, caught.getCount() * enchantmentLevel));
-        return result;
-    }
-
-    private static boolean isFish(ItemStack stack) {
-        return stack.is(net.minecraft.world.item.Items.COD)
-                || stack.is(net.minecraft.world.item.Items.SALMON)
-                || stack.is(net.minecraft.world.item.Items.TROPICAL_FISH)
-                || stack.is(net.minecraft.world.item.Items.PUFFERFISH);
-    }
-
     /** Called after each server-side hook tick; the first bite starts one shared timer. */
     public static void synchronizeBite(FishingHook source) {
         if (source.level().isClientSide) return;
