@@ -92,9 +92,10 @@ def _validate_model(model, where, allowed_kinds):
 
 PROCESSOR_OUTPUT_KEYS = ("items", "blocks", "recipes", "assets", "materials", "worldgen")
 CONTENT_PROCESSORS = {}
+TRUSTED_CONTENT_PROCESSORS = set()
 
 
-def register_content_processor(name, processor):
+def register_content_processor(name, processor, *, trusted_output=False):
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", name):
         raise ValueError(f"invalid content processor name {name!r}")
     if not callable(processor):
@@ -102,10 +103,15 @@ def register_content_processor(name, processor):
     if name in CONTENT_PROCESSORS:
         raise ValueError(f"content processor {name!r} is already registered")
     CONTENT_PROCESSORS[name] = processor
+    if trusted_output:
+        TRUSTED_CONTENT_PROCESSORS.add(name)
+    else:
+        TRUSTED_CONTENT_PROCESSORS.discard(name)
 
 
 def unregister_content_processor(name):
     CONTENT_PROCESSORS.pop(name, None)
+    TRUSTED_CONTENT_PROCESSORS.discard(name)
 
 
 def _material_processor(payload, context):
@@ -121,7 +127,7 @@ def _material_processor(payload, context):
     )
 
 
-register_content_processor("materials", _material_processor)
+register_content_processor("materials", _material_processor, trusted_output=True)
 
 
 def load_content_catalogue(path=None, *, known_metal_ids=(), known_alloy_ids=(), known_item_ids=(), known_block_ids=(), known_material_names=None, known_material_colors=None, known_alloy_compositions=(), world_definitions=None):
@@ -176,6 +182,7 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         "world_definitions": world_definitions,
     }
     expanded = {key: [] for key in PROCESSOR_OUTPUT_KEYS}
+    expanded_trusted = {key: [] for key in PROCESSOR_OUTPUT_KEYS}
     for processor_name, processor in sorted(CONTENT_PROCESSORS.items()):
         processor_result = processor(payload, processor_context)
         if not isinstance(processor_result, dict) or set(processor_result) != set(PROCESSOR_OUTPUT_KEYS):
@@ -186,11 +193,16 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
             if key == "materials" and processor_name != "materials" and processor_result[key]:
                 _fail(source, f"processor {processor_name!r} cannot bypass the material-family validator")
             expanded[key].extend(processor_result[key])
+            expanded_trusted[key].extend([processor_name in TRUSTED_CONTENT_PROCESSORS] * len(processor_result[key]))
     source_records = {
         "items": list(payload["items"]) + expanded["items"],
         "blocks": list(payload["blocks"]) + expanded["blocks"],
         "recipes": list(payload["recipes"]) + expanded["recipes"],
         "assets": list(payload["assets"]) + expanded["assets"],
+    }
+    source_trust = {
+        kind: [False] * len(payload[kind]) + expanded_trusted[kind]
+        for kind in ("items", "blocks", "recipes", "assets")
     }
     collections = {}
     seen_logical = set()
@@ -205,9 +217,11 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
         authored_count = len(payload[kind])
         for index, record in enumerate(records):
             where = f"{source} {kind}[{index}]"
-            _require_exact_fields(record, fields, where)
+            trusted_generated = source_trust[kind][index]
+            if not trusted_generated:
+                _require_exact_fields(record, fields, where)
             ident = _nonempty_string(record["id"], where, "id")
-            if not STABLE_ID.fullmatch(ident):
+            if not trusted_generated and not STABLE_ID.fullmatch(ident):
                 _fail(where, f"invalid stable id {ident!r}")
             logical_key = (kind, ident)
             if logical_key in seen_logical:
@@ -215,7 +229,12 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
             seen_logical.add(logical_key)
 
             if kind in ("items", "blocks", "recipes"):
-                registry_id = _metalcore_resource_id(record["registry_id"], where, "registry_id")
+                if trusted_generated:
+                    registry_id = record["registry_id"]
+                    if not isinstance(registry_id, str) or not registry_id.startswith("metalcore:"):
+                        _fail(where, "trusted processor registry IDs must use the metalcore namespace")
+                else:
+                    registry_id = _metalcore_resource_id(record["registry_id"], where, "registry_id")
                 if kind in ("items", "blocks") and registry_id in legacy_registry_ids:
                     _fail(where, f"registry ID {registry_id!r} collides with existing Arcon content")
                 if kind == "recipes":
@@ -226,28 +245,30 @@ def compile_content_catalogue(payload, *, source="<memory>", known_metal_ids=(),
                     if registry_id in seen_registry:
                         _fail(where, f"duplicate Forge registry identity {registry_id!r}")
                     seen_registry.add(registry_id)
-                if kind in ("items", "blocks"):
+                if kind in ("items", "blocks") and not trusted_generated:
                     _nonempty_string(record["ru"], where, "ru")
                     _nonempty_string(record["en"], where, "en")
 
             if kind == "items":
-                if not isinstance(record["creative_tab"], str) or record["creative_tab"] not in VALID_TABS:
-                    _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
-                _validate_model(record["model"], where, {"generated", "custom"})
+                if not trusted_generated:
+                    if not isinstance(record["creative_tab"], str) or record["creative_tab"] not in VALID_TABS:
+                        _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
+                    _validate_model(record["model"], where, {"generated", "custom"})
             elif kind == "blocks":
-                if not isinstance(record["creative_tab"], str) or record["creative_tab"] not in VALID_TABS:
-                    _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
-                _positive_number(record["hardness"], where, "hardness")
-                _positive_number(record["resistance"], where, "resistance")
-                if not isinstance(record["sound"], str) or record["sound"] not in {"stone", "metal", "wood"}:
-                    _fail(where, f"unknown block sound {record['sound']!r}")
-                if record["tool_tier"] is not None and (
-                    not isinstance(record["tool_tier"], str)
-                    or record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}
-                ):
-                    _fail(where, f"unknown block tool tier {record['tool_tier']!r}")
-                _validate_model(record["model"], where, {"cube_all", "custom"})
-            elif kind == "recipes":
+                if not trusted_generated:
+                    if not isinstance(record["creative_tab"], str) or record["creative_tab"] not in VALID_TABS:
+                        _fail(where, f"unknown creative_tab {record['creative_tab']!r}")
+                    _positive_number(record["hardness"], where, "hardness")
+                    _positive_number(record["resistance"], where, "resistance")
+                    if not isinstance(record["sound"], str) or record["sound"] not in {"stone", "metal", "wood"}:
+                        _fail(where, f"unknown block sound {record['sound']!r}")
+                    if record["tool_tier"] is not None and (
+                        not isinstance(record["tool_tier"], str)
+                        or record["tool_tier"] not in {"wood", "stone", "iron", "diamond", "netherite"}
+                    ):
+                        _fail(where, f"unknown block tool tier {record['tool_tier']!r}")
+                    _validate_model(record["model"], where, {"cube_all", "custom"})
+            elif kind == "recipes" and not trusted_generated:
                 if not isinstance(record["type"], str) or record["type"] not in {"shaped", "shapeless", "press", "smelting", "blasting"}:
                     _fail(where, f"unsupported recipe type {record['type']!r}")
                 if not isinstance(record["ingredients"], list) or not record["ingredients"]:
