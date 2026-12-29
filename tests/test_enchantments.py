@@ -87,6 +87,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertIn("isPlayerPlaced(level, next)", source)
         self.assertIn("level.hasChunkAt(next)", source)
         self.assertIn("level.destroyBlock(pos, true, player)", source)
+        self.assertIn("FELLING_GUARD", source)
         self.assertNotIn("MAX_BLOCKS", source)
         self.assertNotIn("visited.size() >", source)
 
