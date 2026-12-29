@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FishingHook.class)
 public abstract class FishingHookMixin {
-    @ModifyArg(method = "retrieve", at = @At(value = "INte void arcon$synchronizeMultiBobberBite(CallbackInfo ci) {
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void arcon$synchronizeMultiBobberBite(CallbackInfo ci) {
         ArconFishingRodEnchantments.synchronizeBite((FishingHook) (Object) this);
     }
 
