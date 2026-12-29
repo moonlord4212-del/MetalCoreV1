@@ -24,6 +24,15 @@ public final class ArconEnchantmentTargets {
     public static final TagKey<Item> SHEARS = tag("shears");
     public static final TagKey<Item> FISHING_ROD = tag("fishing_rod");
 
+    // Generated Arcon metal equipment is kept in separate generated tags so
+    // the authored category tags remain straightforward extension points.
+    private static final TagKey<Item> ARCON_ARMOR = tag("arcon/armor");
+    private static final TagKey<Item> ARCON_MELEE = tag("arcon/melee");
+    private static final TagKey<Item> ARCON_PICKAXE = tag("arcon/pickaxe");
+    private static final TagKey<Item> ARCON_AXE = tag("arcon/axe");
+    private static final TagKey<Item> ARCON_SHOVEL = tag("arcon/shovel");
+    private static final TagKey<Item> ARCON_HOE = tag("arcon/hoe");
+
     private ArconEnchantmentTargets() {}
 
     private static TagKey<Item> tag(String category) {
@@ -34,13 +43,13 @@ public final class ArconEnchantmentTargets {
     public static boolean matches(ItemStack stack, String category) {
         if (stack.isEmpty()) return false;
         return switch (category) {
-            case "armor" -> stack.is(ARMOR);
+            case "armor" -> stack.is(ARMOR) || stack.is(ARCON_ARMOR);
             case "shield" -> stack.is(SHIELD);
-            case "melee" -> stack.is(MELEE);
-            case "pickaxe" -> stack.is(PICKAXE);
-            case "axe" -> stack.is(AXE);
-            case "shovel" -> stack.is(SHOVEL);
-            case "hoe" -> stack.is(HOE);
+            case "melee" -> stack.is(MELEE) || stack.is(ARCON_MELEE);
+            case "pickaxe" -> stack.is(PICKAXE) || stack.is(ARCON_PICKAXE);
+            case "axe" -> stack.is(AXE) || stack.is(ARCON_AXE);
+            case "shovel" -> stack.is(SHOVEL) || stack.is(ARCON_SHOVEL);
+            case "hoe" -> stack.is(HOE) || stack.is(ARCON_HOE);
             case "shears" -> stack.is(SHEARS);
             case "fishing_rod" -> stack.is(FISHING_ROD);
             default -> false;
