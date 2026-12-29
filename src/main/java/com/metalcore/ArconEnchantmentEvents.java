@@ -724,12 +724,18 @@ public final class ArconEnchantmentEvents {
         AttributeInstance attackSpeed = entity.getAttribute(Attributes.ATTACK_SPEED);
         int slowTicks = entity.getPersistentData().getInt("arcon_shield_attack_slow_ticks");
         if (attackSpeed != null) {
-            attackSpeed.removeModifier(MELEE_SPEED_MODIFIER);
             double mastery = meleeAttackSpeedBonus(entity.getMainHandItem());
+            double masteryAmount = mastery / 100.0D;
+            AttributeModifier currentMastery = attackSpeed.getModifier(MELEE_SPEED_MODIFIER);
             if (mastery > 0.0D) {
-                attackSpeed.addTransientModifier(new AttributeModifier(MELEE_SPEED_MODIFIER,
-                        "Arcon melee mastery", mastery / 100.0D,
-                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+                if (currentMastery == null || Math.abs(currentMastery.getAmount() - masteryAmount) > 1.0E-9D) {
+                    attackSpeed.removeModifier(MELEE_SPEED_MODIFIER);
+                    attackSpeed.addTransientModifier(new AttributeModifier(MELEE_SPEED_MODIFIER,
+                            "Arcon melee mastery", masteryAmount,
+                            AttributeModifier.Operation.MULTIPLY_TOTAL));
+                }
+            } else if (currentMastery != null) {
+                attackSpeed.removeModifier(MELEE_SPEED_MODIFIER);
             }
             attackSpeed.removeModifier(SHIELD_ATTACK_MODIFIER);
             if (slowTicks > 0) {
