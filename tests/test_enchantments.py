@@ -73,8 +73,8 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
 
     def test_forest_felling_tracks_player_placed_wood_and_has_no_block_limit(self):
         source = (ROOT / "src/main/java/com/metalcore/ArconPlacedWoodData.java").read_text(encoding="utf-8")
-        self.assertIn("getPersistentData()", source)
-        self.assertIn("placed.putBoolean(key, true)", source)
+        self.assertIn("getDataStorage().computeIfAbsent", source)
+        self.assertIn("playerPlaced.add(pos.asLong())", source)
         self.assertIn("isPlayerPlaced(level, next)", source)
         self.assertIn("level.hasChunkAt(next)", source)
         self.assertIn("level.destroyBlock(pos, true, player)", source)
