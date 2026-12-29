@@ -5683,30 +5683,6 @@
       "description_en": "Gives a 5–50% chance to receive a random MetalCore mineral dust when mining base stone."
     },
     {
-      "id": "lumberjack",
-      "ru": "Лесоруб",
-      "en": "Lumberjack",
-      "category": "axe",
-      "effect": "tree_fell",
-      "scale": 1,
-      "max_level": 10,
-      "values": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает tree fell.",
-      "description_en": "Increases tree fell."
-    },
-    {
       "id": "cutting_plan",
       "ru": "Раскрой",
       "en": "Cutting Plan",
@@ -5717,66 +5693,18 @@
       "values": [
         5,
         10,
-        15,
         20,
-        25,
         30,
-        35,
         40,
-        45,
-        50
+        50,
+        60,
+        70,
+        85,
+        100
       ],
       "negative": false,
-      "description_ru": "Увеличивает wood yield.",
-      "description_en": "Increases wood yield."
-    },
-    {
-      "id": "clearance",
-      "ru": "Зачистка",
-      "en": "Clearance",
-      "category": "axe",
-      "effect": "leaf_clear",
-      "scale": 1,
-      "max_level": 10,
-      "values": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает leaf clear.",
-      "description_en": "Increases leaf clear."
-    },
-    {
-      "id": "sharp_edge",
-      "ru": "Острый край",
-      "en": "Sharp Edge",
-      "category": "axe",
-      "effect": "damage_bonus",
-      "scale": 0.5,
-      "max_level": 10,
-      "values": [
-        0.5,
-        1,
-        1.5,
-        2,
-        2.5,
-        3,
-        3.5,
-        4,
-        4.5,
-        5
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает damage bonus.",
-      "description_en": "Increases damage bonus."
+      "description_ru": "Даёт шанс получить дополнительную древесину при добыче бревна. При срабатывании выпадает от 2 до уровня зачарования дополнительных блоков древесины.",
+      "description_en": "Adds a chance to receive bonus wood when harvesting a log. On success, grants 2 to the enchantment level in additional wood blocks."
     },
     {
       "id": "bark_collector",
@@ -5789,42 +5717,18 @@
       "values": [
         5,
         10,
-        15,
         20,
-        25,
         30,
-        35,
         40,
-        45,
-        50
+        50,
+        60,
+        70,
+        85,
+        100
       ],
       "negative": false,
-      "description_ru": "Увеличивает bark yield.",
-      "description_en": "Increases bark yield."
-    },
-    {
-      "id": "precise_chop",
-      "ru": "Точная рубка",
-      "en": "Precise Chop",
-      "category": "axe",
-      "effect": "durability_save",
-      "scale": 5,
-      "max_level": 10,
-      "values": [
-        5,
-        10,
-        15,
-        20,
-        25,
-        30,
-        35,
-        40,
-        45,
-        50
-      ],
-      "negative": false,
-      "description_ru": "Увеличивает durability save.",
-      "description_en": "Increases durability save."
+      "description_ru": "Даёт шанс получить дополнительную кору соответствующего вида дерева при добыче бревна. При срабатывании выпадает от 2 до уровня зачарования коры.",
+      "description_en": "Adds a chance to receive bonus bark matching the tree species when harvesting a log. On success, grants 2 to the enchantment level in bark."
     },
     {
       "id": "earthmover",
@@ -7073,6 +6977,45 @@
       "negative": false,
       "description_ru": "Позволяет забрасывать несколько поплавков одновременно. Поклёвки всех поплавков одной оснастки синхронизированы.",
       "description_en": "Casts several bobbers at once. All bobbers in one rig share synchronized bite timing."
+    },
+    {
+      "id": "forest_felling",
+      "ru": "Валка леса",
+      "en": "Forest Felling",
+      "category": "axe",
+      "effect": "tree_fell",
+      "scale": 1,
+      "max_level": 1,
+      "values": [
+        1
+      ],
+      "negative": false,
+      "description_ru": "При разрушении естественного блока дерева уничтожает всю связанную группу естественных брёвен и листвы. Блоки, поставленные игроком, не затрагиваются.",
+      "description_en": "Breaking a naturally generated tree block fells its connected group of natural logs and leaves. Player-placed blocks are excluded."
+    },
+    {
+      "id": "lucky_harvest",
+      "ru": "Удачливый сбор",
+      "en": "Lucky Harvest",
+      "category": "axe",
+      "effect": "leaf_bonus_chance",
+      "scale": 5,
+      "max_level": 10,
+      "values": [
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        85,
+        100
+      ],
+      "negative": false,
+      "description_ru": "Даёт указанный шанс на дополнительную попытку дропа листвы по её таблице добычи. Не увеличивает количество предметов в выпавшем стеке.",
+      "description_en": "Adds the listed chance for an extra leaf-loot roll using that leaf's loot table. It does not increase item stack counts."
     }
   ]
 }
