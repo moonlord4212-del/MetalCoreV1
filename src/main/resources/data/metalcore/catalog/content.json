@@ -10,7 +10,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -21,7 +21,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -32,7 +32,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -43,7 +43,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -54,7 +54,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -65,7 +65,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -76,7 +76,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -87,7 +87,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -98,7 +98,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     },
     {
@@ -109,7 +109,7 @@
       "creative_tab": "blocks",
       "model": {
         "kind": "generated",
-        "texture": "minecraft:item/stick"
+        "texture": "metalcore:item/bolt"
       }
     }
   ],
