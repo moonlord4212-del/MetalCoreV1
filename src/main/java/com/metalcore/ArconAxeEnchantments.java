@@ -91,7 +91,11 @@ public final class ArconAxeEnchantments {
                 break;
             }
         }
-        ResourceLocation barkId = new ResourceLocation(block.getNamespace(), path + "_bark");
+        String barkPath = path + "_bark";
+        if (!block.getNamespace().equals("minecraft") && !block.getNamespace().equals(MetalCore.MOD_ID)) {
+            barkPath = block.getNamespace() + "_" + barkPath;
+        }
+        ResourceLocation barkId = new ResourceLocation(MetalCore.MOD_ID, barkPath);
         Item item = ForgeRegistries.ITEMS.getValue(barkId);
         return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
     }
