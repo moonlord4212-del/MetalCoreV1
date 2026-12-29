@@ -69,7 +69,6 @@ public final class ArconEnchantmentEvents {
     private static final ThreadLocal<Boolean> VEIN_GUARD = ThreadLocal.withInitial(() -> false);
     private static final String ARCON_ARROW_PREFIX = "arcon_enchantment_";
     private static final UUID SHIELD_MOVE_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1001");
-    private static final UUID SHIELD_ATTACK_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1002");
     private static final UUID MELEE_SPEED_MODIFIER = UUID.fromString("a7a5e1b4-9f4b-4b72-a5e3-1e7a0a4b1003");
 
     private ArconEnchantmentEvents() {}
@@ -527,32 +526,33 @@ public final class ArconEnchantmentEvents {
         ArconCrossbowEnchantments.tickLiving(entity);
         ArconArmorEnchantments.tick(entity);
 
-        int sprintLock = entity.getPersistentData().getInt("arcon_shield_sprint_lock_ticks");
-        if (sprintLock > 0) {
-            entity.setSprinting(false);
-            entity.getPersistentData().putInt("arcon_shield_sprint_lock_ticks", sprintLock - 1);
-        }
-
         AttributeInstance movement = entity.getAttribute(Attributes.MOVEMENT_SPEED);
         if (movement != null) {
-            movement.removeModifier(SHIELD_MOVE_MODIFIER);
+            double recovery = 0.0D;
             if (entity.isBlocking()) {
                 ItemStack shield = getBlockingShield(entity);
-                double modifier = 0.0D;
                 for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(shield).entrySet()) {
-                    if (!(entry.getKey() instanceof ArconEnchantment arcon)) continue;
-                    double value = arcon.spec().value(entry.getValue()) / 100.0D;
-                    if (arcon.spec().effect().equals("shield_slow_penalty")) modifier -= value;
-                    if (arcon.spec().effect().equals("shield_slow_save")) modifier += value;
+                    if (entry.getKey() instanceof ArconEnchantment arcon
+                            && arcon.spec().category().equals("shield")
+                            && arcon.spec().effect().equals("shield_slow_save")) {
+                        recovery += arcon.spec().value(entry.getValue()) / 100.0D;
+                    }
                 }
-                if (modifier != 0.0D) movement.addTransientModifier(new AttributeModifier(
-                        SHIELD_MOVE_MODIFIER, "Arcon shield movement adjustment", modifier,
-                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+            }
+            // Vanilla blocking leaves 20% of normal movement speed. Restore
+            // the selected share of the remaining 80% penalty.
+            double modifier = Math.max(0.0D, recovery) * 4.0D;
+            AttributeModifier current = movement.getModifier(SHIELD_MOVE_MODIFIER);
+            if (modifier <= 0.0D) {
+                if (current != null) movement.removeModifier(SHIELD_MOVE_MODIFIER);
+            } else if (current == null || Math.abs(current.getAmount() - modifier) > 1.0E-9D) {
+                movement.removeModifier(SHIELD_MOVE_MODIFIER);
+                movement.addTransientModifier(new AttributeModifier(SHIELD_MOVE_MODIFIER,
+                        "Arcon shield movement recovery", modifier, AttributeModifier.Operation.MULTIPLY_TOTAL));
             }
         }
 
         AttributeInstance attackSpeed = entity.getAttribute(Attributes.ATTACK_SPEED);
-        int slowTicks = entity.getPersistentData().getInt("arcon_shield_attack_slow_ticks");
         if (attackSpeed != null) {
             double mastery = meleeAttackSpeedBonus(entity.getMainHandItem());
             double masteryAmount = mastery / 100.0D;
@@ -561,19 +561,10 @@ public final class ArconEnchantmentEvents {
                 if (currentMastery == null || Math.abs(currentMastery.getAmount() - masteryAmount) > 1.0E-9D) {
                     attackSpeed.removeModifier(MELEE_SPEED_MODIFIER);
                     attackSpeed.addTransientModifier(new AttributeModifier(MELEE_SPEED_MODIFIER,
-                            "Arcon melee mastery", masteryAmount,
-                            AttributeModifier.Operation.MULTIPLY_TOTAL));
+                            "Arcon melee mastery", masteryAmount, AttributeModifier.Operation.MULTIPLY_TOTAL));
                 }
             } else if (currentMastery != null) {
                 attackSpeed.removeModifier(MELEE_SPEED_MODIFIER);
-            }
-            attackSpeed.removeModifier(SHIELD_ATTACK_MODIFIER);
-            if (slowTicks > 0) {
-                double amount = entity.getPersistentData().getDouble("arcon_shield_attack_slow_amount");
-                attackSpeed.addTransientModifier(new AttributeModifier(SHIELD_ATTACK_MODIFIER,
-                        "Arcon shield clumsiness", -Math.max(0.0D, amount),
-                        AttributeModifier.Operation.MULTIPLY_TOTAL));
-                entity.getPersistentData().putInt("arcon_shield_attack_slow_ticks", slowTicks - 1);
             }
         }
     }
