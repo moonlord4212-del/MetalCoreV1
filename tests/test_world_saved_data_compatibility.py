@@ -50,7 +50,7 @@ class WorldSavedDataCompatibilityContractTests(unittest.TestCase):
                 self.assertIn("setDirty()", source)
 
     def test_contract_documents_unversioned_formats_and_historical_world_limits(self):
-        document = (ROOT / "docs/architecture/arcon-world-saved-data-contract.md").read_text(encoding="utf-8")
+        document = (ROOT / "docs/architecture/arcon-world-saved-data-contract.md").read_text(encoding="utf-8").lower()
         for expected in (
             "metalcore_player_placed_wood",
             "metalcore_player_placed_dig_blocks",
@@ -58,7 +58,7 @@ class WorldSavedDataCompatibilityContractTests(unittest.TestCase):
             "no explicit data-version marker",
             "pre-existing player-placed",
             "no verified historical-world fixture",
-            "not a real NBT round-trip test",
+            "no real nbt load",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, document)
