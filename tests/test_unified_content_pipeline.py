@@ -457,6 +457,16 @@ class UnifiedContentPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "kind must be metal or alloy"):
             material_pipeline.stable_alloy_id([{"kind": [], "id": "tin", "parts": 1}])
 
+    def test_optimized_stable_alloy_id_matches_canonical_json_encoding(self):
+        import hashlib
+        composition = material_pipeline.canonical_composition([
+            {"kind": "metal", "id": "tin", "parts": 2},
+            {"kind": "metal", "id": "zinc", "parts": 1},
+        ])
+        encoded = json.dumps(composition, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+        expected = "alloy_" + hashlib.sha256(encoded).hexdigest()[:16]
+        self.assertEqual(material_pipeline._stable_alloy_id_from_canonical(composition), expected)
+
     def test_alloy_id_name_and_color_are_derived_from_composition(self):
         payload = document()
         payload["materials"] = [{
