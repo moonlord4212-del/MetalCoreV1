@@ -9,13 +9,16 @@ Implementation is in progress on feature/arcon-axe-enchantments, draft PR #89. D
 - [x] Register separate bark items for vanilla 1.20.1 tree species and Nether stems using existing Arcon icon temporarily.
 - [x] Add persistent world SavedData for player-placed logs/leaves.
 - [x] Add connected log/leaf traversal over already-loaded chunks with the approved 64-block cap per activation.
+- [x] Enforce the 64-block cap in the actual BFS traversal, counting the initially broken block.
+- [x] Generate drops for additional felled blocks with the held axe passed into the loot table, then remove blocks without duplicate drops.
+- [x] Add regression assertions for the cap, loaded-chunk boundary and held-tool loot context.
 - [x] Add Python regression tests and update JAR validator's catalogue count/runtime-class expectations.
 - [x] Document the old-save provenance limitation.
 
 ## Remaining
 - [x] Pass the latest GitHub Actions run #52460957664: unit tests, resource generation, Forge build, packaged-JAR validation, dedicated-server startup, SHA-256 and artifact upload.
 - [x] Inspect the packaged JAR: all four enchantments, ten bark models, required runtime classes, mixin registration, content/enchantment catalogues and bolt icon are present; embedded SHA-256 matches the downloaded JAR.
-- [ ] Resolve any CI findings and rerun the full workflow.
+- [ ] Resolve any CI findings and rerun the full workflow on the latest head, including the held-tool loot-context fix.
 - [x] Update private Notion Engineering Home with final implementation status and verification evidence.
 - [ ] User/Kent Minecraft client/world QA: bonus quantities at each level, bark species mapping, leaf-specific loot tables, connected forest behavior, player-placed block protection, world save/reload and large forests.
 
