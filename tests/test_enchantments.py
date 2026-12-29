@@ -264,3 +264,23 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   h=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8"); self.assertIn("tool.getItem() instanceof ShearsItem",h); self.assertIn('arcon.spec().category().equals("shears")',h); self.assertIn("if (level.isClientSide",h)
  def test_packaged_jar_validator_tracks_the_new_active_catalogue_count(self):
   v=(ROOT/"scripts/validate_mod.py").read_text(encoding="utf-8"); self.assertIn("len(enchantments)!=36",v); self.assertIn("expected 36 active Arcon enchantments",v)
+
+ def test_enchantment_item_applicability_is_strictly_scoped_by_category(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconEnchantment.java").read_text(encoding="utf-8")
+  expected_cases={
+   '"armor"':'stack.getItem() instanceof ArmorItem',
+   '"shield"':'stack.getItem() instanceof ShieldItem',
+   '"melee"':'stack.getItem() instanceof SwordItem || stack.getItem() instanceof AxeItem || stack.getItem() instanceof TridentItem',
+   '"pickaxe"':'stack.getItem() instanceof PickaxeItem',
+   '"axe"':'stack.getItem() instanceof AxeItem',
+   '"shovel"':'stack.getItem() instanceof ShovelItem',
+   '"hoe"':'stack.getItem() instanceof HoeItem',
+   '"shears"':'stack.getItem() instanceof ShearsItem',
+   '"fishing_rod"':'stack.getItem() instanceof FishingRodItem',
+  }
+  for category, predicate in expected_cases.items():
+   self.assertIn(f'case {category} -> {predicate};',source)
+  self.assertIn('if (stack.isEmpty()) return false;',source)
+  self.assertIn('return canEnchant(stack);',source.split('public boolean canApplyAtEnchantingTable',1)[1])
+  for excluded in ('"bow"','"crossbow"','"ranged"'):
+   self.assertNotIn(f'case {excluded}',source)
