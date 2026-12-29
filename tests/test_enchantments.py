@@ -65,6 +65,7 @@ class Arcon049EnchantmentCatalogueTests(unittest.TestCase):
         self.assertEqual(set(barks), {
             "oak_bark", "spruce_bark", "birch_bark", "jungle_bark",
             "acacia_bark", "dark_oak_bark", "mangrove_bark", "cherry_bark",
+            "crimson_bark", "warped_bark",
         })
         for item in barks.values():
             self.assertEqual(item["model"]["texture"], "minecraft:item/stick")
