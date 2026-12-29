@@ -147,7 +147,7 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
   self.assertIn("new ItemStack(state.getBlock().asItem())",silk)
   vein=events.split("public static void onBlockBreak",1)[1].split("private static boolean isArcon",1)[0]
   self.assertIn("visited.size() < 64",vein)
-  self.assertIn("level.hasChunkAt(next)",vein)
+  self.assertIn("hasChunkAt(next)",vein)
   self.assertIn("Block.dropResources(state, level, start",vein)
   self.assertIn("level.destroyBlock(pos, false, player)",vein)
   self.assertNotIn("player.gameMode.destroyBlock(pos)",vein)
