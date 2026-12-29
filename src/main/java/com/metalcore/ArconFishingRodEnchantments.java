@@ -118,6 +118,16 @@ public final class ArconFishingRodEnchantments {
         return InteractionResultHolder.sidedSuccess(rod, level.isClientSide);
     }
 
+    /** Applies the catalogue's 5–50% bonus to XP produced by a successful fishing retrieve. */
+    public static int modifyFishingExperience(FishingHook hook, int baseExperience) {
+        Player owner = hook.getPlayerOwner();
+        if (owner == null || baseExperience <= 0) return baseExperience;
+        ItemStack rod = owner.getMainHandItem();
+        if (!(rod.getItem() instanceof FishingRodItem)) rod = owner.getOffhandItem();
+        double bonus = value(rod, "experienced_fisher");
+        return Math.max(baseExperience, (int) Math.round(baseExperience * (1.0D + bonus / 100.0D)));
+    }
+
     /** Called after each server-side hook tick; the first bite starts one shared timer. */
     public static void synchronizeBite(FishingHook source) {
         if (source.level().isClientSide) return;
