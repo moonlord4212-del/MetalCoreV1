@@ -62,6 +62,20 @@ class ArconEnchantmentRosterTests(unittest.TestCase):
  def test_vanilla_ranged_roster_and_compatibility_are_explicit(self):
   d=json.loads((ROOT/"src/main/resources/data/metalcore/catalog/vanilla_ranged_enchantments.json").read_text(encoding="utf-8")); self.assertTrue(d["compatibility"]["all_listed_enchantments_compatible_with_each_other"])
   self.assertEqual({e["id"]:e["max_level"] for e in d["entries"]},{"minecraft:power":10,"minecraft:punch":10,"minecraft:flame":10,"minecraft:infinity":1,"minecraft:unbreaking":10,"minecraft:mending":1,"minecraft:vanishing_curse":1,"minecraft:multishot":10,"minecraft:piercing":10,"minecraft:quick_charge":10})
+ def test_hoe_runtime_covers_area_tilling_harvest_bonuses_and_green_thumb(self):
+  source=(ROOT/"src/main/java/com/metalcore/ArconHoeEnchantments.java").read_text(encoding="utf-8")
+  data=(ROOT/"src/main/java/com/metalcore/ArconHoeData.java").read_text(encoding="utf-8")
+  events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
+  for effect in ("till_area","crop_growth","harvest_area","crop_yield","seed_yield","replant"):
+   self.assertIn(f'"{effect}"',source)
+  self.assertIn("ToolActions.HOE_TILL",source)
+  self.assertIn("CropBlock.AGE",source)
+  self.assertIn("ArconHoeData.mark",source)
+  self.assertIn("ArconHoeData.getLevel",source)
+  self.assertIn("ArconHoeData.clear",events)
+  self.assertIn("CropGrowEvent.Post",events)
+  self.assertIn("getLongArray",data)
+  self.assertIn("getIntArray",data)
  def test_shears_use_approved_bonus_effects_and_bounded_bush_cutter(self):
   source=(ROOT/"src/main/java/com/metalcore/ArconShearsEnchantments.java").read_text(encoding="utf-8")
   events=(ROOT/"src/main/java/com/metalcore/ArconEnchantmentEvents.java").read_text(encoding="utf-8")
