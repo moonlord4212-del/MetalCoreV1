@@ -2,6 +2,7 @@ package com.metalcore.mixin;
 
 import java.util.List;
 import com.metalcore.ArconPickaxeEnchantments;
+import com.metalcore.ArconShovelEnchantments;
 import com.metalcore.ArconAxeEnchantments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
