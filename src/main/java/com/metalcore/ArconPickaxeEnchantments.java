@@ -71,7 +71,13 @@ public final class ArconPickaxeEnchantments {
         if (player.level().isClientSide || tool.isEmpty()
                 || !(tool.getItem() instanceof PickaxeItem) || original.isEmpty()) return original;
 
-        if (silkTouching || hasSilkTouch(tool)) return original;
+        if (silkTouching || hasSilkTouch(tool)) {
+            if (isOreBlock(state)) {
+                ItemStack intactOre = new ItemStack(state.getBlock().asItem());
+                if (!intactOre.isEmpty()) return new ArrayList<>(List.of(intactOre));
+            }
+            return original;
+        }
 
         if (value(tool, "auto_smelt") > 0.0D) {
             smeltDrops(original, player.level());
