@@ -158,6 +158,15 @@ public final class ArconEnchantmentEvents {
             case "heavy_knockback", "shield_repulse" ->
                     target.knockback(value / 100.0D, user.getX() - target.getX(), user.getZ() - target.getZ());
             case "lifesteal" -> user.heal((float) Math.max(0.5D, value / 10.0D));
+            case "disarm" -> {
+                if (target.getRandom().nextDouble() < Math.max(0.0D, Math.min(100.0D, value)) / 100.0D) {
+                    ItemStack held = target.getMainHandItem();
+                    if (!held.isEmpty()) {
+                        target.spawnAtLocation(held.copy());
+                        target.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                    }
+                }
+            }
             case "magic_damage", "energy_wave" -> target.hurt(user.damageSources().magic(), (float) Math.max(0.5D, value / 5.0D));
             case "self_damage" -> user.hurt(user.damageSources().magic(), (float) value);
             case "self_poison" -> user.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
