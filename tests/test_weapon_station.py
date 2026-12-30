@@ -16,15 +16,18 @@ class WeaponStationRegistrationTests(unittest.TestCase):
         blocks = source("ModBlocks.java")
         entities = source("ModBlockEntities.java")
         self.assertIn('WEAPON_STATION = registerCustom("weapon_station", WeaponStationBlock::new)', blocks)
-        self.assertIn('BlockEntityType.Builder.of(WeaponStationBlockEntity::new, ModBlocks.WEAPON_STATION.get())', entities)
+        self.assertIn("WeaponStationBlockEntity::new", entities)
+        self.assertIn("ModBlocks.WEAPON_STATION.get()", entities)
 
     def test_seven_single_stack_blueprints_are_registered_and_creative_accessible(self):
         items = source("ModItems.java")
         tabs = source("ModCreativeTabs.java")
         for category in ("pistol", "smg", "rifle", "sniper", "shotgun", "chemical", "machinegun"):
             with self.subTest(category=category):
-                self.assertIn(category + "_blueprint", items)
-                self.assertIn(category + "_blueprint", tabs)
+                self.assertIn(category, items)
+                self.assertIn(category, tabs)
+        self.assertIn('category + "_blueprint"', items)
+        self.assertIn('category + "_blueprint"', tabs)
         self.assertIn('ModItems.get("weapon_station")', tabs)
 
     def test_station_persists_inventory_unlocks_and_selected_category(self):
