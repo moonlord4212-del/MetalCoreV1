@@ -88,7 +88,7 @@ The code block is complete only after tests and all CI gates pass. Minecraft cli
 
 ## Final CI result — 2026-12-30
 
-- Latest head: `d2c0c0d7e8747789d9234dc7c8de81a3617c9642`.
+- CI-verified implementation head: `d2c0c0d7e8747789d9234dc7c8de81a3617c9642`; the later plan-status update is documentation-only.
 - CI run: [#52710300243](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52710300243), success.
 - 367 Python tests passed; resource generation passed; Forge build passed; packaged JAR validation passed; dedicated server reached `Done`; checksum and artifact upload succeeded.
 - Artifact ID: `18223888392`, expires 2027-01-29.
