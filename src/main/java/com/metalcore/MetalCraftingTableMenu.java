@@ -8,7 +8,6 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.Slot;
@@ -47,7 +46,7 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
         this.craftingGrid = table.getCraftingGrid();
         this.access = ContainerLevelAccess.create(table.getLevel(), table.getBlockPos());
         this.level = playerInventory.player.level();
-        this.craftingGrid.addListener(this);
+        this.table.addMenu(this);
 
         for (int slot = 0; slot < MetalCraftingTableBlockEntity.GRID_SIZE; slot++) {
             addSlot(new Slot(craftingGrid, slot, 30 + (slot % 3) * 18, 17 + (slot / 3) * 18));
@@ -85,10 +84,8 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
         slotsChanged(craftingGrid);
     }
 
-    @Override
-    public void slotsChanged(Container container) {
-        super.slotsChanged(container);
-        if (container == craftingGrid) updateResult();
+    void onCraftingGridChanged() {
+        updateResult();
     }
 
     private void updateResult() {
@@ -203,7 +200,7 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        craftingGrid.removeListener(this);
+        table.removeMenu(this);
     }
 
     @Override
