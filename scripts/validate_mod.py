@@ -198,8 +198,10 @@ def expected_texture_size(name, claude_texture_dimensions):
         return (22, 15)
     if name.endswith("/textures/gui/crusher_energy_fill.png"):
         return (13, 55)
+    if name.endswith("/textures/block/crusher_top.png"):
+        return (32, 32)
     if name.endswith("/textures/block/crusher_top_on.png"):
-        return (16, 128)
+        return (32, 256)
     return (16, 16)
 
 
