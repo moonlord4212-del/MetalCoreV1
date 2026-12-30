@@ -38,15 +38,11 @@ public final class CrusherMenu extends AbstractContainerMenu {
                 return false;
             }
         });
-        addSlot(new SlotItemHandler(crusher.getInventory(), 2, 111, 37) {
+        // The 16x16 hit area is centered around the 12x12 frame drawn in the panel.
+        addSlot(new SlotItemHandler(crusher.getInventory(), 2, 109, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
-            }
-
-            @Override
-            public boolean isHovering(double mouseX, double mouseY) {
-                return mouseX >= x && mouseX < x + 12 && mouseY >= y && mouseY < y + 12;
             }
         });
 
