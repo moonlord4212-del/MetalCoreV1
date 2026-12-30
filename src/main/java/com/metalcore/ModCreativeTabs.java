@@ -174,6 +174,7 @@ public final class ModCreativeTabs {
                 o.accept(ModItems.get("press").get());
                 o.accept(ModItems.get("crusher").get());
                 o.accept(ModItems.get("weapon_station").get());
+                o.accept(ModItems.get("metal_crafting_table").get());
                 o.accept(ModItems.get("stone_pebble").get());
             })
             .build());
