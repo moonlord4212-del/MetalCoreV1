@@ -272,6 +272,7 @@ def validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, all
             expected_vanilla.add(ident + "_dust")
     expected_vanilla.update(ore["id"] + "_ore_smelting" for ore in minerals + crystals)
     expected_vanilla.add("coal_generator")
+    expected_vanilla.add("metal_crafting_table")
     expected_vanilla.update(metal["id"] + "_" + part for metal in metals for part in equipment_parts)
 
     expected_press = {metal["id"] + "_plate" for metal in metals}
@@ -292,6 +293,29 @@ def validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, all
     for alloy in alloys:
         if alloy["id"] + "_alloy" in vanilla_recipe_ids or alloy["id"] + "_alloy_plate" in vanilla_recipe_ids:
             errors.append("alloy recipes must remain machine-only: " + alloy["id"])
+    return errors
+
+
+
+def validate_metal_crafting_table_recipe(archive, names):
+    path = "data/metalcore/recipes/metal_crafting_table.json"
+    if path not in names:
+        return ["missing metal crafting table recipe"]
+    errors = []
+    try:
+        recipe = json.loads(archive.read(path).decode("utf-8"))
+        if recipe.get("pattern") != ["PPP", "PWP", "PPP"]:
+            errors.append("metal crafting table recipe must place eight iron plates around a central crafting table")
+        expected_key = {
+            "P": {"item": "metalcore:iron_plate"},
+            "W": {"item": "minecraft:crafting_table"},
+        }
+        if recipe.get("key") != expected_key:
+            errors.append("metal crafting table recipe ingredients do not match the approved recipe")
+        if recipe.get("result", {}).get("item") != "metalcore:metal_crafting_table":
+            errors.append("metal crafting table recipe output is incorrect")
+    except Exception as error:
+        errors.append("invalid metal crafting table recipe: " + str(error))
     return errors
 
 
@@ -471,6 +495,7 @@ def validate(jar):
                 errors.append("missing or incorrect bolt localization")
         # Vanilla crafting and machine-only press recipes are validated separately.
         errors.extend(validate_recipe_sets(names, metals, minerals, crystals, equipment_parts, alloys))
+        errors.extend(validate_metal_crafting_table_recipe(z, names))
         generator_recipe_path="data/metalcore/recipes/coal_generator.json"
         if generator_recipe_path in have:
             try:
