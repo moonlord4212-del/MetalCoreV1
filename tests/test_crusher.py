@@ -36,6 +36,8 @@ class CrusherSourceContractTests(unittest.TestCase):
         self.assertIn("!crusher.canAcceptOutput(DUST_SLOT, dustResult)", source)
         self.assertIn("!crusher.canAcceptOutput(PEBBLE_SLOT, pebbleResult)", source)
         self.assertIn("if (crusher.energyStored < ENERGY_PER_TICK)", source)
+        self.assertIn("inventory.setStackInSlot(slot, result.copy())", source)
+        self.assertNotIn("inventory.insertItem(slot, result.copy(), false)", source)
         energy_pause = source.split("if (crusher.energyStored < ENERGY_PER_TICK)", 1)[1].split("}", 1)[0]
         self.assertNotIn("progress = 0", energy_pause)
         output_pause = source.split("if (!crusher.canAcceptOutput(DUST_SLOT", 1)[1].split("}", 1)[0]
