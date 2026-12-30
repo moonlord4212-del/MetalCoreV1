@@ -22,5 +22,8 @@ public final class ModMenuTypes {
     public static final RegistryObject<MenuType<WeaponStationMenu>> WEAPON_STATION =
             MENU_TYPES.register("weapon_station", () -> IForgeMenuType.create(WeaponStationMenu::new));
 
+    public static final RegistryObject<MenuType<MetalCraftingTableMenu>> METAL_CRAFTING_TABLE =
+            MENU_TYPES.register("metal_crafting_table", () -> IForgeMenuType.create(MetalCraftingTableMenu::new));
+
     private ModMenuTypes() {}
 }
