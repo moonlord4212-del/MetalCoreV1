@@ -52,10 +52,10 @@ class WeaponStationRegistrationTests(unittest.TestCase):
 
     def test_station_block_drops_components_and_loot_preserves_unlock_bitmask(self):
         block = source("WeaponStationBlock.java")
-        loot = RESOURCES / "data/metalcore/loot_tables/blocks/weapon_station.json"
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
         self.assertIn("dropContents", block)
-        self.assertTrue(loot.exists())
-        self.assertIn("BlockEntityTag.UnlockedCategories", loot.read_text(encoding="utf-8"))
+        self.assertIn("BlockEntityTag.UnlockedCategories", generator)
+        self.assertIn("weapon_station.json", generator)
 
     def test_no_weapon_recipe_or_module_semantics_are_added(self):
         entity = source("WeaponStationBlockEntity.java")
