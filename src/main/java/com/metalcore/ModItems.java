@@ -23,6 +23,7 @@ public final class ModItems {
  private static final Map<String,RegistryObject<Item>> BY_ID=new LinkedHashMap<>();
  static {
   register("bolt",()->new BoltItem(new Item.Properties()));
+  register("stone_pebble");
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
   for(String m:GeneratedCatalog.METALS){
    boolean vanillaBase = GeneratedCatalog.VANILLA_BASE_METALS.contains(m);
