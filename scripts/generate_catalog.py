@@ -345,8 +345,8 @@ public final class GeneratedContentCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press","item.metalcore.stone_pebble":"Stone Pebble","item.metalcore.weapon_station":"Weapon Station","item.metalcore.pistol_blueprint":"Pistol Blueprint","item.metalcore.smg_blueprint":"SMG Blueprint","item.metalcore.rifle_blueprint":"Rifle Blueprint","item.metalcore.sniper_blueprint":"Sniper Blueprint","item.metalcore.shotgun_blueprint":"Shotgun Blueprint","item.metalcore.chemical_blueprint":"Chemical Weapon Blueprint","item.metalcore.machinegun_blueprint":"Machinegun Blueprint"}
-    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс","item.metalcore.stone_pebble":"Камешек","item.metalcore.weapon_station":"Оружейный станок","item.metalcore.pistol_blueprint":"Чертёж пистолета","item.metalcore.smg_blueprint":"Чертёж пистолета-пулемёта","item.metalcore.rifle_blueprint":"Чертёж винтовки","item.metalcore.sniper_blueprint":"Чертёж снайперской винтовки","item.metalcore.shotgun_blueprint":"Чертёж дробовика","item.metalcore.chemical_blueprint":"Чертёж химического оружия","item.metalcore.machinegun_blueprint":"Чертёж пулемёта"}
+    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press","item.metalcore.stone_pebble":"Stone Pebble","item.metalcore.weapon_station":"Weapon Station","block.metalcore.metal_crafting_table":"Metal Crafting Table","item.metalcore.pistol_blueprint":"Pistol Blueprint","item.metalcore.smg_blueprint":"SMG Blueprint","item.metalcore.rifle_blueprint":"Rifle Blueprint","item.metalcore.sniper_blueprint":"Sniper Blueprint","item.metalcore.shotgun_blueprint":"Shotgun Blueprint","item.metalcore.chemical_blueprint":"Chemical Weapon Blueprint","item.metalcore.machinegun_blueprint":"Machinegun Blueprint"}
+    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс","item.metalcore.stone_pebble":"Камешек","item.metalcore.weapon_station":"Оружейный станок","block.metalcore.metal_crafting_table":"Металлический верстак","item.metalcore.pistol_blueprint":"Чертёж пистолета","item.metalcore.smg_blueprint":"Чертёж пистолета-пулемёта","item.metalcore.rifle_blueprint":"Чертёж винтовки","item.metalcore.sniper_blueprint":"Чертёж снайперской винтовки","item.metalcore.shotgun_blueprint":"Чертёж дробовика","item.metalcore.chemical_blueprint":"Чертёж химического оружия","item.metalcore.machinegun_blueprint":"Чертёж пулемёта"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
     write_json(OUT/"assets/metalcore/models/item/stone_pebble.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/stone_pebble"}})
     stone_pebble_source=REF/"crusher"/"stone_pebble.png"
@@ -364,13 +364,13 @@ def gen_resources(data):
         ru[description_key]=enchantment["description_ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     # Industrial blocks are authored here so generated resources stay reproducible.
-    industrial_ids=("coal_generator","press","crusher","weapon_station","energy_cable","fluid_pipe","gas_pipe","item_pipe")
+    industrial_ids=("coal_generator","press","crusher","weapon_station","metal_crafting_table","energy_cable","fluid_pipe","gas_pipe","item_pipe")
     for ident in industrial_ids:
         blocks.append(ident)
         if ident != "weapon_station":
             loot(ident,ident)
-        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс","crusher":"Дробилка","weapon_station":"Оружейный станок"}[ident]
-        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press","crusher":"Crusher","weapon_station":"Weapon Station"}[ident]
+        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс","crusher":"Дробилка","weapon_station":"Оружейный станок","metal_crafting_table":"Металлический верстак"}[ident]
+        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press","crusher":"Crusher","weapon_station":"Weapon Station","metal_crafting_table":"Metal Crafting Table"}[ident]
     # Weapon station keeps its unlock bitmask on the dropped block item.
     write_json(OUT/"data/metalcore/loot_tables/blocks/weapon_station.json", {
         "type":"minecraft:block",
@@ -395,6 +395,20 @@ def gen_resources(data):
         write_json(OUT/f"assets/metalcore/models/item/{category}_blueprint.json", {
             "parent":"minecraft:item/generated", "textures":{"layer0":"metalcore:item/weapon_blueprint"}
         })
+
+    metal_table_variants = {}
+    for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        variant = {"model":"metalcore:block/metal_crafting_table"}
+        if rotation:
+            variant["y"] = rotation
+        metal_table_variants["facing=" + facing] = variant
+    write_json(OUT/"assets/metalcore/blockstates/metal_crafting_table.json", {"variants":metal_table_variants})
+    write_json(OUT/"assets/metalcore/models/block/metal_crafting_table.json", {
+        "parent":"minecraft:block/cube_all", "textures":{"all":"metalcore:block/press_side"}
+    })
+    write_json(OUT/"assets/metalcore/models/item/metal_crafting_table.json", {
+        "parent":"metalcore:block/metal_crafting_table"
+    })
 
     # The generator has distinct front/back/top/side artwork and horizontal facing.
     for lit, model in ((False,"coal_generator"),(True,"coal_generator_on")):
@@ -577,6 +591,10 @@ def gen_resources(data):
         {"I":{"item":"minecraft:iron_block"},"O":{"item":"minecraft:obsidian"},
          "B":{"item":"minecraft:blast_furnace"},"C":{"item":"minecraft:copper_block"}},
         "coal_generator"))
+    write_json(OUT/"data/metalcore/recipes/metal_crafting_table.json",shaped(
+        ["PPP","PWP","PPP"],
+        {"P":item_ref("iron_plate"),"W":item_ref("minecraft:crafting_table")},
+        "metal_crafting_table"))
     industrial_textures=(
         "coal_generator_front.png","coal_generator_front_on.png","coal_generator_back.png",
         "coal_generator_top.png","coal_generator_side.png","energy_cable.png",
@@ -1704,9 +1722,9 @@ def make_catalog():
             else:
                 composition.append(("alloy",component["alloy"],component["parts"]))
         known_alloy_compositions.append(tuple(sorted(composition)))
-    known_item_ids={"metalcore:bolt","metalcore:ak47","metalcore:coal_generator","metalcore:press","metalcore:crusher","metalcore:stone_pebble",
+    known_item_ids={"metalcore:bolt","metalcore:ak47","metalcore:coal_generator","metalcore:press","metalcore:crusher","metalcore:stone_pebble","metalcore:metal_crafting_table",
                     "metalcore:energy_cable","metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
-    known_block_ids={"metalcore:coal_generator","metalcore:press","metalcore:crusher","metalcore:energy_cable",
+    known_block_ids={"metalcore:coal_generator","metalcore:press","metalcore:crusher","metalcore:metal_crafting_table","metalcore:energy_cable",
                      "metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
     equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
     for metal in metals:

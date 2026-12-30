@@ -71,6 +71,7 @@ public final class ArconClientEvents {
             MenuScreens.register(ModMenuTypes.PRESS.get(), PressScreen::new);
             MenuScreens.register(ModMenuTypes.CRUSHER.get(), CrusherScreen::new);
             MenuScreens.register(ModMenuTypes.WEAPON_STATION.get(), WeaponStationScreen::new);
+            MenuScreens.register(ModMenuTypes.METAL_CRAFTING_TABLE.get(), MetalCraftingTableScreen::new);
         });
     }
 }

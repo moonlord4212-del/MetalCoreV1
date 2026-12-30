@@ -9,11 +9,22 @@
 ## Fixed technical target
 - Minecraft 1.20.1; Forge 47.2.0; Java 17; Gradle 8.1.1 in CI.
 - Mod ID: `metalcore`; Java package: `com.metalcore`.
-- Project name: Arcon; current project version: 0.6.1.
-- Current artifact name: `build/libs/Arcon-0.6.1.jar`.
-- Current development branch: `feature/arcon-axe-enchantments`; draft PR #89 is open and unmerged. Never merge without explicit user approval.
+- Project name: Arcon; current project version: 0.6.3.
+- Current artifact name: `build/libs/Arcon-0.6.3.jar`.
+- Current development branch: `feature/arcon-0.6.3-metal-crafting-table`; draft PR #95 is open and unmerged, stacked on `feature/arcon-0.6.2-weapon-station-gui` / PR #94. Never merge without explicit user approval.
 - The older branch/PR notes below are historical snapshots, not the current development branch.
 - There is no Gradle Wrapper. Do not assume `./gradlew` exists.
+
+## Current work — persistent metal crafting table (2026-12-30)
+
+- Active implementation branch: `feature/arcon-0.6.3-metal-crafting-table`; draft PR #95 is open and unmerged, based on the open weapon-station PR #94 branch. Do not merge without explicit user approval.
+- The persistent metal crafting table uses a block-owned 3×3 grid. It supports normal `RecipeType.CRAFTING` recipes, including third-party recipes that use the standard crafting container/type. Press-only recipes remain excluded because they require the dedicated press input container.
+- Taking a result consumes ingredients and returns recipe remainder items. The result is transient and recalculated from the grid; it is not saved. Grid contents persist through GUI close and rejoin and drop when the block is broken.
+- Approved block recipe: eight `metalcore:iron_plate` around a central `minecraft:crafting_table`. GUI is 176×166 with the vanilla crafting-table layout: grid (30,17), result (124,35), player inventory (8,84), hotbar y=142.
+- Full CI run [#52736347995](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52736347995) passed on code head `a1aebb30e8a3385aecf2bc7fc069a65706121ba9`: 377 tests, resource generation, Forge build, packaged-JAR validation, dedicated server startup to `Done`, checksum and artifact upload. Artifact [Arcon-0.6.3, ID 18234982734](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52736347995/artifacts/18234982734) expires 2027-01-29.
+- Minecraft client/world QA has not been performed. It is the only remaining task for this block. Test GUI, vanilla and modded recipes, ingredient consumption and remainders, persistence after close/rejoin, and drops on block break.
+- The original `ARCON_METAL_VERSTAK.zip` / `TZ.txt` was not present in the accessible branch tree or Library search. Current visuals use the vanilla crafting-table GUI texture and an existing Arcon industrial block texture as temporary visuals.
+- Design and implementation plan: `docs/superpowers/specs/2026-12-30-arcon-metal-crafting-table-design.md` and `docs/superpowers/plans/2026-12-30-arcon-metal-crafting-table.md`.
 
 ## Current work — architecture foundation (2026-12-27)
 - Current architecture specification: draft PR [#67](https://github.com/moonlord4212-del/MetalCoreV1/pull/67).
@@ -58,7 +69,7 @@ python -m pip install -r requirements-build.txt
 python -m unittest discover -s tests -v
 python scripts/generate_catalog.py
 gradle --no-daemon build
-python scripts/validate_mod.py build/libs/Arcon-0.6.1.jar
+python scripts/validate_mod.py build/libs/Arcon-0.6.3.jar
 ```
 The CI workflow additionally validates the packaged JAR, smoke-tests dedicated Forge server startup, creates a checksum and uploads an artifact. This does not replace Minecraft client/world QA.
 
