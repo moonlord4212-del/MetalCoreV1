@@ -56,7 +56,7 @@ class MetalCraftingTableRegistrationTests(unittest.TestCase):
         for expected in (
             "RecipeType.CRAFTING",
             "getRecipesFor(RecipeType.CRAFTING, craftingGrid, level)",
-            "recipe.assemble(craftingGrid, level.registryAccess())",
+            "currentRecipe.assemble(craftingGrid, level.registryAccess())",
             "recipe.getRemainingItems(craftingGrid)",
             "player.awardRecipes(List.of(recipe))",
             "player.getInventory().add(remainder)",
