@@ -16,5 +16,8 @@ public final class ModMenuTypes {
     public static final RegistryObject<MenuType<PressMenu>> PRESS =
             MENU_TYPES.register("press", () -> IForgeMenuType.create(PressMenu::new));
 
+    public static final RegistryObject<MenuType<CrusherMenu>> CRUSHER =
+            MENU_TYPES.register("crusher", () -> IForgeMenuType.create(CrusherMenu::new));
+
     private ModMenuTypes() {}
 }

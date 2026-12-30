@@ -108,6 +108,19 @@ class PressAnimatedTextureValidatorTests(unittest.TestCase):
         self.assertEqual(expected_texture_size(
             "assets/metalcore/textures/block/press_top_on.png", {}), (16, 128))
 
+class CrusherTextureValidatorTests(unittest.TestCase):
+    def test_validator_accepts_crusher_panel_arrow_energy_and_animation_dimensions(self):
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/gui/crusher_panel.png", {}), (176, 86))
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/gui/crusher_arrow_full.png", {}), (22, 15))
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/gui/crusher_energy_fill.png", {}), (13, 55))
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/block/crusher_top.png", {}), (64, 64))
+        self.assertEqual(expected_texture_size(
+            "assets/metalcore/textures/block/crusher_top_on.png", {}), (64, 512))
+
 
 class AK47DisplayValidatorTests(unittest.TestCase):
     def test_validator_accepts_the_approved_first_and_third_person_transforms(self):

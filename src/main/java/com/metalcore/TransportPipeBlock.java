@@ -94,11 +94,11 @@ public final class TransportPipeBlock extends Block {
     private boolean canConnectTo(LevelReader level, BlockPos pos, Direction direction) {
         BlockPos neighborPos = pos.relative(direction);
         BlockState neighbor = level.getBlockState(neighborPos);
-        // The generator and press are energy-only machines. Their other
-        // capabilities (such as the generator's fuel inventory) must not
-        // make fluid, gas, or item pipes appear compatible.
+        // The generator, press, and crusher are energy-only machines. Their
+        // capabilities must not make fluid, gas, or item pipes appear compatible.
         if (neighbor.is(ModBlocks.COAL_GENERATOR.get())
-                || neighbor.is(ModBlocks.PRESS.get())) {
+                || neighbor.is(ModBlocks.PRESS.get())
+                || neighbor.is(ModBlocks.CRUSHER.get())) {
             return false;
         }
         if (neighbor.is(ModBlocks.get(networkId).get())) {

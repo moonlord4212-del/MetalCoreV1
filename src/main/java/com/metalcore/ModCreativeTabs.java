@@ -169,6 +169,8 @@ public final class ModCreativeTabs {
             .displayItems((p, o) -> {
                 o.accept(ModItems.get("coal_generator").get());
                 o.accept(ModItems.get("press").get());
+                o.accept(ModItems.get("crusher").get());
+                o.accept(ModItems.get("stone_pebble").get());
             })
             .build());
 

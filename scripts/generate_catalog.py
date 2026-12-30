@@ -345,9 +345,15 @@ public final class GeneratedContentCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press"}
-    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс"}
+    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press","item.metalcore.stone_pebble":"Stone Pebble"}
+    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс","item.metalcore.stone_pebble":"Камешек"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
+    write_json(OUT/"assets/metalcore/models/item/stone_pebble.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/stone_pebble"}})
+    stone_pebble_source=REF/"crusher"/"stone_pebble.png"
+    if not stone_pebble_source.is_file(): raise FileNotFoundError("missing approved stone pebble texture: "+str(stone_pebble_source))
+    stone_pebble_destination=OUT/"assets/metalcore/textures/item/stone_pebble.png"
+    stone_pebble_destination.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(stone_pebble_source,stone_pebble_destination)
     write_json(OUT/"data/minecraft/tags/items/arrows.json",{"replace":False,"values":["metalcore:bolt"]})
     for enchantment in load_enchantment_catalogue():
         key="enchantment.metalcore."+enchantment["id"]
@@ -358,12 +364,12 @@ def gen_resources(data):
         ru[description_key]=enchantment["description_ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     # Industrial blocks are authored here so generated resources stay reproducible.
-    industrial_ids=("coal_generator","press","energy_cable","fluid_pipe","gas_pipe","item_pipe")
+    industrial_ids=("coal_generator","press","crusher","energy_cable","fluid_pipe","gas_pipe","item_pipe")
     for ident in industrial_ids:
         blocks.append(ident)
         loot(ident,ident)
-        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс"}[ident]
-        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press"}[ident]
+        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс","crusher":"Дробилка"}[ident]
+        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press","crusher":"Crusher"}[ident]
     # The generator has distinct front/back/top/side artwork and horizontal facing.
     for lit, model in ((False,"coal_generator"),(True,"coal_generator_on")):
         variants={}
@@ -422,6 +428,39 @@ def gen_resources(data):
         source = REF/"industrial"/texture_name
         if not source.is_file(): raise FileNotFoundError("missing approved press GUI texture: "+str(source))
         shutil.copy2(source, press_gui_dir/texture_name)
+
+    # Crusher uses the supplied front/back/side/top textures without modification.
+    crusher_variants = {}
+    for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for lit, model in ((False, "crusher"), (True, "crusher_on")):
+            variant = {"model": "metalcore:block/" + model}
+            if rotation:
+                variant["y"] = rotation
+            crusher_variants["facing=" + facing + ",lit=" + str(lit).lower()] = variant
+    write_json(OUT/"assets/metalcore/blockstates/crusher.json", {"variants": crusher_variants})
+    crusher_faces = {
+        "down":{"texture":"#side","uv":[0,0,16,16]},
+        "up":{"texture":"#top","uv":[0,0,16,16]},
+        "north":{"texture":"#front","uv":[0,0,16,16]},
+        "south":{"texture":"#back","uv":[0,0,16,16]},
+        "east":{"texture":"#side","uv":[0,0,16,16]},
+        "west":{"texture":"#side","uv":[0,0,16,16]}}
+    for model_name, front_texture, top_texture in (
+        ("crusher", "crusher_front", "crusher_top"),
+        ("crusher_on", "crusher_front_on", "crusher_top_on")):
+        write_json(OUT/f"assets/metalcore/models/block/{model_name}.json", {
+            "parent": "minecraft:block/block",
+            "textures": {"particle":"metalcore:block/crusher_side","side":"metalcore:block/crusher_side",
+                         "front":"metalcore:block/"+front_texture,"back":"metalcore:block/crusher_back",
+                         "top":"metalcore:block/"+top_texture},
+            "elements": [{"from":[0,0,0],"to":[16,16,16],"faces":crusher_faces}]})
+    write_json(OUT/"assets/metalcore/models/item/crusher.json", {"parent":"metalcore:block/crusher"})
+    crusher_gui_dir = OUT/"assets/metalcore/textures/gui"
+    crusher_gui_dir.mkdir(parents=True, exist_ok=True)
+    for texture_name in ("crusher_panel.png","crusher_arrow_full.png","crusher_energy_fill.png"):
+        source = REF/"crusher"/texture_name
+        if not source.is_file(): raise FileNotFoundError("missing approved crusher GUI texture: "+str(source))
+        shutil.copy2(source, crusher_gui_dir/texture_name)
 
     # Directional network models are based on FIX_PROVODA_modeli.zip.
     # The archive uses the old "arcon" namespace; all generated resources use this mod's "metalcore" ID.
@@ -518,16 +557,20 @@ def gen_resources(data):
         "fluid_pipe.png","gas_pipe.png","item_pipe.png",
         "energy_cable_joint.png","fluid_pipe_joint.png","gas_pipe_joint.png","item_pipe_joint.png",
         "press_front.png","press_back.png","press_side.png","press_top.png",
-        "press_front_on.png","press_top_on.png")
+        "press_front_on.png","press_top_on.png",
+        "crusher_front.png","crusher_front_on.png","crusher_back.png","crusher_side.png",
+        "crusher_top.png","crusher_top_on.png")
     industrial_texture_dir=OUT/"assets/metalcore/textures/block"
     industrial_texture_dir.mkdir(parents=True,exist_ok=True)
     for texture_name in industrial_textures:
-        source=REF/"industrial"/texture_name
+        source_root = REF/"crusher" if texture_name.startswith("crusher_") else REF/"industrial"
+        source=source_root/texture_name
         if not source.is_file():
             raise FileNotFoundError("missing approved industrial texture source: "+str(source))
         shutil.copy2(source,industrial_texture_dir/texture_name)
-    for metadata_name in ("press_front_on.png.mcmeta","press_top_on.png.mcmeta"):
-        source=REF/"industrial"/metadata_name
+    for metadata_name in ("press_front_on.png.mcmeta","press_top_on.png.mcmeta","crusher_top_on.png.mcmeta"):
+        source_root = REF/"crusher" if metadata_name.startswith("crusher_") else REF/"industrial"
+        source=source_root/metadata_name
         if not source.is_file():
             raise FileNotFoundError("missing approved press animation metadata: "+str(source))
         shutil.copy2(source,industrial_texture_dir/metadata_name)
@@ -1627,9 +1670,9 @@ def make_catalog():
             else:
                 composition.append(("alloy",component["alloy"],component["parts"]))
         known_alloy_compositions.append(tuple(sorted(composition)))
-    known_item_ids={"metalcore:bolt","metalcore:ak47","metalcore:coal_generator","metalcore:press",
+    known_item_ids={"metalcore:bolt","metalcore:ak47","metalcore:coal_generator","metalcore:press","metalcore:crusher","metalcore:stone_pebble",
                     "metalcore:energy_cable","metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
-    known_block_ids={"metalcore:coal_generator","metalcore:press","metalcore:energy_cable",
+    known_block_ids={"metalcore:coal_generator","metalcore:press","metalcore:crusher","metalcore:energy_cable",
                      "metalcore:fluid_pipe","metalcore:gas_pipe","metalcore:item_pipe"}
     equipment_parts=("helmet","chestplate","leggings","boots","sword","pickaxe","axe","shovel","hoe")
     for metal in metals:

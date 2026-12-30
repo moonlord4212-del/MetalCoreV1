@@ -19,6 +19,7 @@ public final class ModBlocks {
     // Stable, typed handles for blocks used by runtime systems.
     public static final RegistryObject<Block> COAL_GENERATOR;
     public static final RegistryObject<Block> PRESS;
+    public static final RegistryObject<Block> CRUSHER;
     public static final RegistryObject<Block> ENERGY_CABLE;
     public static final RegistryObject<Block> FLUID_PIPE;
     public static final RegistryObject<Block> GAS_PIPE;
@@ -35,6 +36,7 @@ public final class ModBlocks {
         }
         COAL_GENERATOR = registerCustom("coal_generator", CoalGeneratorBlock::new);
         PRESS = registerCustom("press", PressBlock::new);
+        CRUSHER = registerCustom("crusher", CrusherBlock::new);
         ENERGY_CABLE = registerCustom("energy_cable", EnergyCableBlock::new);
         FLUID_PIPE = registerCustom("fluid_pipe", () -> new TransportPipeBlock("fluid_pipe"));
         GAS_PIPE = registerCustom("gas_pipe", () -> new TransportPipeBlock("gas_pipe"));
