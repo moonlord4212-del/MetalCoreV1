@@ -48,9 +48,7 @@ public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-
+    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         // Restore the panel's small frame over the vanilla 16x16 slot rendering,
         // then draw the pebble at 75% scale, centered inside the 12x12 frame.
         graphics.blit(PANEL, leftPos + 109, topPos + 35,
@@ -65,6 +63,7 @@ public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
             graphics.renderItemDecorations(font, pebble, leftPos + 110, topPos + 36);
             graphics.pose().popPose();
         }
+        super.renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override
