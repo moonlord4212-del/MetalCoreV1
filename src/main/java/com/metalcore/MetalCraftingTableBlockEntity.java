@@ -21,6 +21,7 @@ public final class MetalCraftingTableBlockEntity extends BlockEntity implements 
     private static final int SAVE_LOGIC_VERSION = 1;
 
     private boolean loading;
+    private final List<MetalCraftingTableMenu> openMenus = new ArrayList<>();
     private final PersistentCraftingGrid craftingGrid = new PersistentCraftingGrid(this);
 
     public MetalCraftingTableBlockEntity(BlockPos pos, BlockState state) {
@@ -28,7 +29,17 @@ public final class MetalCraftingTableBlockEntity extends BlockEntity implements 
     }
 
     private void onGridChanged() {
-        if (!loading) setChanged();
+        if (loading) return;
+        setChanged();
+        for (MetalCraftingTableMenu menu : List.copyOf(openMenus)) menu.onCraftingGridChanged();
+    }
+
+    void addMenu(MetalCraftingTableMenu menu) {
+        openMenus.add(menu);
+    }
+
+    void removeMenu(MetalCraftingTableMenu menu) {
+        openMenus.remove(menu);
     }
 
     public PersistentCraftingGrid getCraftingGrid() {
