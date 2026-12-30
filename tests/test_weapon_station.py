@@ -53,6 +53,12 @@ class WeaponStationRegistrationTests(unittest.TestCase):
         self.assertIn("unlockedMask", entity)
         self.assertIn("extractItem(0, 1, false)", entity)
 
+    def test_station_models_use_only_packaged_arcon_textures(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
+        self.assertIn('"metalcore:block/press_side"', generator)
+        self.assertIn('"metalcore:item/weapon_blueprint"', generator)
+        self.assertIn('weapon_blueprint.png', generator)
+
     def test_station_block_drops_components_and_loot_preserves_unlock_bitmask(self):
         block = source("WeaponStationBlock.java")
         generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
