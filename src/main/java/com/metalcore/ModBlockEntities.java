@@ -25,5 +25,9 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("crusher", () -> BlockEntityType.Builder
                     .of(CrusherBlockEntity::new, ModBlocks.CRUSHER.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<WeaponStationBlockEntity>> WEAPON_STATION =
+            BLOCK_ENTITIES.register("weapon_station", () -> BlockEntityType.Builder
+                    .of(WeaponStationBlockEntity::new, ModBlocks.WEAPON_STATION.get()).build(null));
+
     private ModBlockEntities() {}
 }
