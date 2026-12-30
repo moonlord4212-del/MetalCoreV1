@@ -50,6 +50,8 @@ The following are explicitly out of scope:
 
 ## Verification
 
+The original `DROB.zip` remains in the repository as the supplied source archive. Temporary archive-intake and source-snapshot workflows have been removed after extraction.
+
 Automated checks cover:
 - Registry and creative-tab registration.
 - Energy and processing constants, rear-only cable connection, and transport-pipe exclusions.
