@@ -36,6 +36,14 @@ class HostileMobSourceContractTests(unittest.TestCase):
         self.assertIn("getNavigation().moveTo", hearing)
         self.assertNotIn("setTarget(player)", hearing)
 
+    def test_hostile_mobs_do_not_damage_other_hostile_mobs(self):
+        handler = (JAVA / "HostileMobBehaviorHandler.java").read_text(encoding="utf-8")
+        self.assertIn("LivingHurtEvent", handler)
+        self.assertIn("event.getSource().getEntity()", handler)
+        self.assertIn("event.getEntity() instanceof Monster", handler)
+        self.assertIn("attacker instanceof Monster", handler)
+        self.assertIn("event.setCanceled(true)", handler)
+
     def test_skeleton_melee_has_visible_swing_and_cooldown(self):
         handler = (JAVA / "HostileMobBehaviorHandler.java").read_text(encoding="utf-8")
         self.assertIn("mob.swing(InteractionHand.MAIN_HAND, true)", handler)
