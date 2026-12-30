@@ -29,5 +29,9 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("weapon_station", () -> BlockEntityType.Builder
                     .of(WeaponStationBlockEntity::new, ModBlocks.WEAPON_STATION.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<MetalCraftingTableBlockEntity>> METAL_CRAFTING_TABLE =
+            BLOCK_ENTITIES.register("metal_crafting_table", () -> BlockEntityType.Builder
+                    .of(MetalCraftingTableBlockEntity::new, ModBlocks.METAL_CRAFTING_TABLE.get()).build(null));
+
     private ModBlockEntities() {}
 }
