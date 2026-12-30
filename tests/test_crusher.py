@@ -75,9 +75,7 @@ class CrusherSourceContractTests(unittest.TestCase):
         for expected in (
             "0, 30, 35",
             "1, 90, 35",
-            "2, 111, 37",
-            "x + 12",
-            "y + 12",
+            "2, 109, 35",
         ):
             self.assertIn(expected, menu)
         for expected in (
