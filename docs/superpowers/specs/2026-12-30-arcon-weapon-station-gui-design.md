@@ -23,7 +23,8 @@ Implement a usable weapon-station block and its GUI foundation now. The station 
 - Since the original GUI archive is not present in the accessible repository tree, implement the GUI with vanilla `GuiGraphics` drawing (dark panel, tab frames, slot frames and text), not invented replacement artwork. Keep the specified geometry and labels.
 - The Create control is visibly disabled and does not consume components or create an item. Show that assembly is unavailable until modules and the labelled slot map exist.
 - Add seven single-stack blueprint items for testing/unlocking. They use vanilla paper as a temporary icon; do not add weapon modules or weapon recipes.
-- No station crafting recipe is specified; do not invent one. Make the station available in the existing ranged-weapons Creative tab for testing.
+- Put the station in the existing industrial-blocks Creative tab and the seven blueprint items in the existing ranged-weapons tab. Do not add a new tab.
+- No station crafting recipe is specified; do not invent one. Make the station available in Creative for testing.
 
 ## Explicit non-goals
 - No AK-47 crafting or output, no other weapon crafting.
