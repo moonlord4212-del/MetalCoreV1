@@ -11,10 +11,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -67,6 +69,15 @@ public final class HostileMobBehaviorHandler {
             }
         }
         if (entity instanceof AbstractSkeleton skeleton) skeleton.goalSelector.addGoal(2, new KickGoal(skeleton));
+    }
+
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (event.getEntity() instanceof Monster
+                && event.getSource().getEntity() instanceof Monster attacker
+                && attacker != event.getEntity()) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent
