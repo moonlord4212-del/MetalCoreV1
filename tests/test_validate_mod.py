@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations, validate_press_recipe_catalogue, validate_recipe_sets
+from validate_mod import AK47_DISPLAY_EXPECTATIONS, CREATIVE_TAB_IDS, expected_texture_size, validate, validate_ak47_display, validate_alloy_catalogue_counts, validate_localizations, validate_press_recipe_catalogue, validate_recipe_sets, validate_metal_crafting_table_recipe
 
 
 class ValidateModTests(unittest.TestCase):
@@ -70,12 +70,48 @@ class RecipeSetValidatorTests(unittest.TestCase):
         vanilla = [
             "tin_ore_smelting", "tin_raw_chunk_smelting", "tin_raw_chunk_blasting",
             "tin_ingot_to_nuggets", "tin_nuggets_to_ingot", "tin_ingots_to_block",
-            "tin_block_to_ingots", "tin_dust", "coal_generator", "tin_helmet",
+            "tin_block_to_ingots", "tin_dust", "coal_generator", "metal_crafting_table", "tin_helmet",
         ]
         press = ["tin_plate", "bronze_alloy", "bronze_alloy_plate"]
         names = [f"data/metalcore/recipes/{name}.json" for name in vanilla]
         names += [f"data/metalcore/recipes/press/{name}.json" for name in press]
         self.assertEqual(validate_recipe_sets(names, metals, [], [], ["helmet"], alloys), [])
+
+
+class MetalCraftingTableRecipeValidatorTests(unittest.TestCase):
+    def validate_recipe(self, recipe):
+        path = "data/metalcore/recipes/metal_crafting_table.json"
+        with tempfile.TemporaryDirectory() as temp:
+            jar_path = Path(temp) / "metal-crafting-table.jar"
+            with zipfile.ZipFile(jar_path, "w") as archive:
+                archive.writestr(path, json.dumps(recipe))
+            with zipfile.ZipFile(jar_path, "r") as readback:
+                return validate_metal_crafting_table_recipe(readback, [path])
+
+    def test_validator_accepts_approved_eight_plates_and_crafting_table_recipe(self):
+        recipe = {
+            "type": "minecraft:crafting_shaped",
+            "pattern": ["PPP", "PWP", "PPP"],
+            "key": {
+                "P": {"item": "metalcore:iron_plate"},
+                "W": {"item": "minecraft:crafting_table"},
+            },
+            "result": {"item": "metalcore:metal_crafting_table"},
+        }
+        self.assertEqual(self.validate_recipe(recipe), [])
+
+    def test_validator_rejects_changed_pattern_or_ingredients(self):
+        recipe = {
+            "pattern": ["III", "ICI", "III"],
+            "key": {
+                "I": {"item": "minecraft:iron_ingot"},
+                "C": {"item": "minecraft:crafting_table"},
+            },
+            "result": {"item": "metalcore:metal_crafting_table"},
+        }
+        errors = self.validate_recipe(recipe)
+        self.assertTrue(any("eight iron plates" in error for error in errors))
+        self.assertTrue(any("ingredients" in error for error in errors))
 
 
 class PressRecipeCatalogueValidatorTests(unittest.TestCase):
