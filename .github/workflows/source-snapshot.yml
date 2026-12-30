@@ -1,0 +1,20 @@
+name: Temporary source snapshot
+on:
+  pull_request:
+    branches:
+      - feature/arcon-axe-enchantments
+jobs:
+  source-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Package source snapshot
+        run: |
+          zip -qr /tmp/arcon-source.zip . -x '.git/*' 'build/*' '.gradle/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arcon-source-snapshot
+          path: /tmp/arcon-source.zip
+          retention-days: 1
