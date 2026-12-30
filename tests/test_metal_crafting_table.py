@@ -48,7 +48,8 @@ class MetalCraftingTableRegistrationTests(unittest.TestCase):
         block = source("MetalCraftingTableBlock.java")
         menu = source("MetalCraftingTableMenu.java")
         self.assertIn("dropContents(level, pos, table.getInventoryForDrops())", block)
-        self.assertIn("craftingGrid.removeListener(this)", menu)
+        self.assertIn("table.removeMenu(this)", menu)
+        self.assertIn("table.addMenu(this)", menu)
         self.assertNotIn("clearContent()", menu)
 
     def test_menu_uses_general_crafting_recipes_and_vanilla_remainders(self):
