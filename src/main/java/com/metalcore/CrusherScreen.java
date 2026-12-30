@@ -5,7 +5,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
     private static final int PANEL_WIDTH = 176;
@@ -48,18 +48,23 @@ public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
     }
 
     @Override
-    protected void renderSlot(GuiGraphics graphics, Slot slot) {
-        if (slot.index != 2) {
-            super.renderSlot(graphics, slot);
-            return;
-        }
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
 
-        graphics.pose().pushPose();
-        graphics.pose().translate(leftPos + slot.x + 8.0D, topPos + slot.y + 8.0D, 0.0D);
-        graphics.pose().scale(0.75F, 0.75F, 1.0F);
-        graphics.pose().translate(-(leftPos + slot.x + 8.0D), -(topPos + slot.y + 8.0D), 0.0D);
-        super.renderSlot(graphics, slot);
-        graphics.pose().popPose();
+        // Restore the panel's small frame over the vanilla 16x16 slot rendering,
+        // then draw the pebble at 75% scale, centered inside the 12x12 frame.
+        graphics.blit(PANEL, leftPos + 109, topPos + 35,
+                109, 35, 16, 16, PANEL_WIDTH, PANEL_HEIGHT);
+        ItemStack pebble = menu.slots.get(2).getItem();
+        if (!pebble.isEmpty()) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(leftPos + 117.0D, topPos + 43.0D, 0.0D);
+            graphics.pose().scale(0.75F, 0.75F, 1.0F);
+            graphics.pose().translate(-(leftPos + 117.0D), -(topPos + 43.0D), 0.0D);
+            graphics.renderItem(pebble, leftPos + 110, topPos + 36);
+            graphics.renderItemDecorations(font, pebble, leftPos + 110, topPos + 36);
+            graphics.pose().popPose();
+        }
     }
 
     @Override
