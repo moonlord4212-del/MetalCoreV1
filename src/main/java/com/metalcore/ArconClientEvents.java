@@ -69,6 +69,7 @@ public final class ArconClientEvents {
         event.enqueueWork(() -> {
             MenuScreens.register(ModMenuTypes.COAL_GENERATOR.get(), CoalGeneratorScreen::new);
             MenuScreens.register(ModMenuTypes.PRESS.get(), PressScreen::new);
+            MenuScreens.register(ModMenuTypes.CRUSHER.get(), CrusherScreen::new);
         });
     }
 }
