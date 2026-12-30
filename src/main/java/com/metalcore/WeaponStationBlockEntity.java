@@ -106,7 +106,7 @@ public final class WeaponStationBlockEntity extends BlockEntity implements net.m
         processingBlueprint = true;
         try {
             unlockedMask |= 1 << category;
-            inventory.extractItem(BLUEPRINT_SLOT, 1, false);
+            inventory.extractItem(0, 1, false);
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         } finally {
