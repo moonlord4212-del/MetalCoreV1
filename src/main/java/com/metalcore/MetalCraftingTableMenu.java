@@ -47,6 +47,7 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
         this.craftingGrid = table.getCraftingGrid();
         this.access = ContainerLevelAccess.create(table.getLevel(), table.getBlockPos());
         this.level = playerInventory.player.level();
+        this.craftingGrid.addListener(this);
 
         for (int slot = 0; slot < MetalCraftingTableBlockEntity.GRID_SIZE; slot++) {
             addSlot(new Slot(craftingGrid, slot, 30 + (slot % 3) * 18, 17 + (slot / 3) * 18));
@@ -197,6 +198,12 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
         if (stack.getCount() == original.getCount()) return empty;
         slot.onTake(player, stack);
         return original;
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        craftingGrid.removeListener(this);
     }
 
     @Override
