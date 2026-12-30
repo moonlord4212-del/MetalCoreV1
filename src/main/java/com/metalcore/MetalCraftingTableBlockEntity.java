@@ -1,5 +1,6 @@
 package com.metalcore;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +31,7 @@ public final class MetalCraftingTableBlockEntity extends BlockEntity implements 
         if (!loading) setChanged();
     }
 
-    public CraftingContainer getCraftingGrid() {
+    public PersistentCraftingGrid getCraftingGrid() {
         return craftingGrid;
     }
 
@@ -95,7 +96,7 @@ public final class MetalCraftingTableBlockEntity extends BlockEntity implements 
         }
     }
 
-    private static final class PersistentCraftingGrid extends SimpleContainer implements CraftingContainer {
+    public static final class PersistentCraftingGrid extends SimpleContainer implements CraftingContainer {
         private final MetalCraftingTableBlockEntity owner;
 
         private PersistentCraftingGrid(MetalCraftingTableBlockEntity owner) {
@@ -115,7 +116,9 @@ public final class MetalCraftingTableBlockEntity extends BlockEntity implements 
 
         @Override
         public List<ItemStack> getItems() {
-            return super.getItems();
+            List<ItemStack> items = new ArrayList<>(getContainerSize());
+            for (int slot = 0; slot < getContainerSize(); slot++) items.add(getItem(slot));
+            return items;
         }
 
         @Override
