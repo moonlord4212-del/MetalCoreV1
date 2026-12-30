@@ -31,6 +31,8 @@ public final class WeaponStationMenu extends AbstractContainerMenu {
     private final WeaponStationBlockEntity station;
     private final ContainerLevelAccess access;
     private final ContainerData data;
+    private int lastPositionCategory = -1;
+    private int lastPositionMask = -1;
 
     public WeaponStationMenu(int id, Inventory playerInventory, FriendlyByteBuf buffer) {
         this(id, playerInventory, getStation(playerInventory, buffer));
@@ -50,22 +52,9 @@ public final class WeaponStationMenu extends AbstractContainerMenu {
         this.access = ContainerLevelAccess.create(station.getLevel(), station.getBlockPos());
         this.data = station.getContainerData();
 
-        addSlot(new SlotItemHandler(station.getInventory(), WeaponStationBlockEntity.BLUEPRINT_SLOT, 121, 48) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                int category = getSelectedCategory();
-                return super.mayPlace(stack) && isBlueprintForCategory(stack, category) && !isUnlocked(category);
-            }
-        });
-
+        addSlot(createBlueprintSlot(121, 48));
         for (int index = 0; index < WeaponStationBlockEntity.COMPONENT_SLOT_COUNT; index++) {
-            int inventorySlot = index + 1;
-            addSlot(new SlotItemHandler(station.getInventory(), inventorySlot, -1000, -1000) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return super.mayPlace(stack) && !WeaponStationBlockEntity.isBlueprint(stack);
-                }
-            });
+            addSlot(createComponentSlot(index + 1, -1000, -1000));
         }
 
         for (int row = 0; row < 3; row++) {
@@ -101,24 +90,44 @@ public final class WeaponStationMenu extends AbstractContainerMenu {
         return WeaponStationBlockEntity.getBlueprintCategory(stack) == category;
     }
 
+    private Slot createBlueprintSlot(int x, int y) {
+        return new SlotItemHandler(station.getInventory(), WeaponStationBlockEntity.BLUEPRINT_SLOT, x, y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                int category = getSelectedCategory();
+                return super.mayPlace(stack) && isBlueprintForCategory(stack, category) && !isUnlocked(category);
+            }
+        };
+    }
+
+    private Slot createComponentSlot(int inventorySlot, int x, int y) {
+        return new SlotItemHandler(station.getInventory(), inventorySlot, x, y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return super.mayPlace(stack) && !WeaponStationBlockEntity.isBlueprint(stack);
+            }
+        };
+    }
+
     public void updateSlotPositions() {
         int category = getSelectedCategory();
+        int mask = getUnlockedMask();
+        if (category == lastPositionCategory && mask == lastPositionMask) return;
+
         boolean unlocked = isUnlocked(category);
-        Slot blueprint = slots.get(0);
-        blueprint.x = unlocked ? -1000 : 121;
-        blueprint.y = unlocked ? -1000 : 48;
+        slots.set(0, createBlueprintSlot(unlocked ? -1000 : 121, unlocked ? -1000 : 48));
 
         int[] layout = SLOT_LAYOUTS[category];
         for (int index = 0; index < WeaponStationBlockEntity.COMPONENT_SLOT_COUNT; index++) {
-            Slot component = slots.get(index + 1);
             if (unlocked && index * 2 + 1 < layout.length) {
-                component.x = layout[index * 2];
-                component.y = layout[index * 2 + 1];
+                slots.set(index + 1, createComponentSlot(index + 1, layout[index * 2], layout[index * 2 + 1]));
             } else {
-                component.x = -1000;
-                component.y = -1000;
+                slots.set(index + 1, createComponentSlot(index + 1, -1000, -1000));
             }
         }
+
+        lastPositionCategory = category;
+        lastPositionMask = mask;
     }
 
     @Override
