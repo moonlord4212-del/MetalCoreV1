@@ -794,8 +794,9 @@ def validate(jar):
                 try:
                     h=z.read(n)[:24]
                     expected_size=expected_texture_size(n,claude_texture_dimensions)
-                    if h[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",h[16:24])!=expected_size:
-                        errors.append("texture has incorrect dimensions (expected "+str(expected_size)+"): "+n)
+                    actual_size = struct.unpack(">II", h[16:24]) if h[:8] == b"\x89PNG\r\n\x1a\n" else None
+                    if actual_size != expected_size:
+                        errors.append("texture has incorrect dimensions (expected "+str(expected_size)+", found "+str(actual_size)+"): "+n)
                     if n.endswith("/textures/item/ak47.png"):
                         with Image.open(BytesIO(z.read(n))) as ak47_texture:
                             ak47_texture.verify()
