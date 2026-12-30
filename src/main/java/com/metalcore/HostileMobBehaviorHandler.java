@@ -73,8 +73,9 @@ public final class HostileMobBehaviorHandler {
 
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
+        Entity attacker = event.getSource().getEntity();
         if (event.getEntity() instanceof Monster
-                && event.getSource().getEntity() instanceof Monster attacker
+                && attacker instanceof Monster
                 && attacker != event.getEntity()) {
             event.setCanceled(true);
         }
