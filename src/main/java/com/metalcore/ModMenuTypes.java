@@ -19,5 +19,8 @@ public final class ModMenuTypes {
     public static final RegistryObject<MenuType<CrusherMenu>> CRUSHER =
             MENU_TYPES.register("crusher", () -> IForgeMenuType.create(CrusherMenu::new));
 
+    public static final RegistryObject<MenuType<WeaponStationMenu>> WEAPON_STATION =
+            MENU_TYPES.register("weapon_station", () -> IForgeMenuType.create(WeaponStationMenu::new));
+
     private ModMenuTypes() {}
 }
