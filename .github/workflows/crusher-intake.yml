@@ -3,11 +3,10 @@ on:
   push:
     branches: [feature/arcon-0.6.1-crusher]
     paths:
-      - '.github/workflows/crusher-intake.yml'
+      - 'CRUSHER-INTAKE-TRIGGER.txt'
 permissions:
   contents: write
   actions: write
-  workflows: write
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -32,25 +31,12 @@ jobs:
           done
           echo "Archive contents:"
           find assets/reference/crusher -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
-      - name: Enable crusher branch in full CI
-        shell: bash
-        run: |
-          set -euo pipefail
-          sed -i 's/feature\/arcon-axe-enchantments\]/feature\/arcon-axe-enchantments, feature\/arcon-0.6.1-crusher]/' .github/workflows/build.yml
-          grep -q 'feature/arcon-0.6.1-crusher' .github/workflows/build.yml
-      - name: Remove temporary intake and snapshot workflows
-        run: |
-          rm -f .github/workflows/crusher-intake.yml .github/workflows/source-snapshot.yml
       - name: Commit extracted source assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/reference/crusher .github/workflows/build.yml
-          git add -u .github/workflows
+          git add assets/reference/crusher
           git commit -m "Add original crusher textures and specification"
           git push origin HEAD:feature/arcon-0.6.1-crusher
       - name: Dispatch full CI on extracted source
