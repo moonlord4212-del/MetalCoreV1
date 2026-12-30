@@ -23,7 +23,7 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
     private static final int PLAYER_SLOT_END = 46;
 
     private final MetalCraftingTableBlockEntity table;
-    private final CraftingContainer craftingGrid;
+    private final MetalCraftingTableBlockEntity.PersistentCraftingGrid craftingGrid;
     private final SimpleContainer resultInventory = new SimpleContainer(1);
     private final ContainerLevelAccess access;
     private final Level level;
