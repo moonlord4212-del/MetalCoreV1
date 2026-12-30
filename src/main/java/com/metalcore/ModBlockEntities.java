@@ -21,5 +21,9 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("energy_cable", () -> BlockEntityType.Builder
                     .of(EnergyCableBlockEntity::new, ModBlocks.ENERGY_CABLE.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<CrusherBlockEntity>> CRUSHER =
+            BLOCK_ENTITIES.register("crusher", () -> BlockEntityType.Builder
+                    .of(CrusherBlockEntity::new, ModBlocks.CRUSHER.get()).build(null));
+
     private ModBlockEntities() {}
 }
