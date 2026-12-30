@@ -117,9 +117,9 @@ class CrusherTextureValidatorTests(unittest.TestCase):
         self.assertEqual(expected_texture_size(
             "assets/metalcore/textures/gui/crusher_energy_fill.png", {}), (13, 55))
         self.assertEqual(expected_texture_size(
-            "assets/metalcore/textures/block/crusher_top.png", {}), (32, 32))
+            "assets/metalcore/textures/block/crusher_top.png", {}), (64, 64))
         self.assertEqual(expected_texture_size(
-            "assets/metalcore/textures/block/crusher_top_on.png", {}), (32, 256))
+            "assets/metalcore/textures/block/crusher_top_on.png", {}), (64, 512))
 
 
 class AK47DisplayValidatorTests(unittest.TestCase):
