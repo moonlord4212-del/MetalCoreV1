@@ -151,7 +151,14 @@ public final class CrusherBlockEntity extends BlockEntity implements net.minecra
     }
 
     private void insertOutput(int slot, ItemStack result) {
-        inventory.insertItem(slot, result.copy(), false);
+        ItemStack current = inventory.getStackInSlot(slot);
+        if (current.isEmpty()) {
+            inventory.setStackInSlot(slot, result.copy());
+        } else {
+            ItemStack merged = current.copy();
+            merged.grow(result.getCount());
+            inventory.setStackInSlot(slot, merged);
+        }
     }
 
     private void setLit(boolean lit) {
