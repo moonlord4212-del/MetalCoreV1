@@ -81,7 +81,7 @@ public final class MetalCraftingTableMenu extends AbstractContainerMenu {
             addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
 
-        slotsChanged(craftingGrid);
+        updateResult();
     }
 
     void onCraftingGridChanged() {
