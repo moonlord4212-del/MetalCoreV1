@@ -41,6 +41,14 @@ class CrusherSourceContractTests(unittest.TestCase):
         output_pause = source.split("if (!crusher.canAcceptOutput(DUST_SLOT", 1)[1].split("}", 1)[0]
         self.assertNotIn("progress = 0", output_pause)
 
+    def test_crusher_energy_cable_is_rear_only_and_transport_pipes_are_rejected(self):
+        cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlock.java").read_text(encoding="utf-8")
+        pipes = (ROOT / "src/main/java/com/metalcore/TransportPipeBlock.java").read_text(encoding="utf-8")
+        entity = (ROOT / "src/main/java/com/metalcore/CrusherBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("neighbor.getValue(CrusherBlock.FACING) == direction", cable)
+        self.assertIn("worldPosition.relative(rear).equals(cablePos)", entity)
+        self.assertIn("neighbor.is(ModBlocks.CRUSHER.get())", pipes)
+
     def test_crusher_maps_vanilla_deepslate_nether_and_arcon_metal_ores_to_dust(self):
         source = (ROOT / "src/main/java/com/metalcore/CrusherBlockEntity.java").read_text(encoding="utf-8")
         self.assertIn('path.startsWith("deepslate_")', source)
