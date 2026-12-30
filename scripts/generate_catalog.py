@@ -388,12 +388,12 @@ def gen_resources(data):
         weapon_station_variants["facing=" + facing] = variant
     write_json(OUT/"assets/metalcore/blockstates/weapon_station.json", {"variants":weapon_station_variants})
     write_json(OUT/"assets/metalcore/models/block/weapon_station.json", {
-        "parent":"minecraft:block/cube_all", "textures":{"all":"minecraft:block/iron_block"}
+        "parent":"minecraft:block/cube_all", "textures":{"all":"metalcore:block/press_side"}
     })
     write_json(OUT/"assets/metalcore/models/item/weapon_station.json", {"parent":"metalcore:block/weapon_station"})
     for category in ("pistol", "smg", "rifle", "sniper", "shotgun", "chemical", "machinegun"):
         write_json(OUT/f"assets/metalcore/models/item/{category}_blueprint.json", {
-            "parent":"minecraft:item/generated", "textures":{"layer0":"minecraft:item/paper"}
+            "parent":"minecraft:item/generated", "textures":{"layer0":"metalcore:item/weapon_blueprint"}
         })
 
     # The generator has distinct front/back/top/side artwork and horizontal facing.
@@ -1473,6 +1473,14 @@ def make_textures(data):
     bd.polygon([(3,11),(2,14),(6,13)],fill=(126,137,145,255),outline=(65,73,80,255))
     bd.polygon([(5,13),(7,15),(8,11)],fill=(163,171,177,255),outline=(65,73,80,255))
     bolt.save(item_dir/"bolt.png")
+    # Generic paper-plan icon only; it intentionally contains no weapon or module silhouette.
+    weapon_blueprint=Image.new("RGBA",(16,16),(0,0,0,0)); wbd=ImageDraw.Draw(weapon_blueprint)
+    wbd.polygon([(3,1),(11,1),(14,4),(14,14),(3,14)],fill=(220,229,237,255),outline=(67,91,116,255))
+    wbd.line((11,1,11,4,14,4),fill=(67,91,116,255),width=1)
+    wbd.line((5,6,12,6),fill=(54,111,161,255),width=1)
+    wbd.line((5,8,12,8),fill=(54,111,161,255),width=1)
+    wbd.line((5,10,10,10),fill=(54,111,161,255),width=1)
+    weapon_blueprint.save(item_dir/"weapon_blueprint.png")
     def tint(src,hexcol):
         c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
         for y in range(16):
