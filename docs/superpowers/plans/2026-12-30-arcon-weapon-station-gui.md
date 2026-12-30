@@ -1,6 +1,6 @@
 # Arcon Weapon Station GUI Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add the weapon-station block and a working seven-category GUI foundation without implementing weapon assembly or guessing component meanings.
 
@@ -48,12 +48,12 @@
 - `WeaponStationBlockEntity.isBlueprint(ItemStack): boolean` identifies the seven blueprint IDs.
 - `WeaponStationBlockEntity.getUnlockedMask(): int` returns the seven-bit unlock mask.
 
-- [ ] Add failing contract tests for registry IDs, blueprint categories, NBT persistence, drop preservation, and absence of weapon crafting.
-- [ ] Push tests first and confirm the CI run fails for the expected missing station support.
-- [ ] Register the custom block, block entity, seven single-stack blueprint items, Creative tab entries, model/blockstate and localization keys.
-- [ ] Implement versioned inventory/unlock persistence, matching blueprint consumption, duplicate-unlock protection and component drops.
-- [ ] Add the station loot table that copies the unlock bitmask into the dropped station item.
-- [ ] Run the targeted tests and full unit-test suite through GitHub Actions.
+- [x] Add failing contract tests for registry IDs, blueprint categories, NBT persistence, drop preservation, and absence of weapon crafting.
+- [x] Push tests first and confirm the CI run fails for the expected missing station support.
+- [x] Register the custom block, block entity, seven single-stack blueprint items, Creative tab entries, model/blockstate and localization keys.
+- [x] Implement versioned inventory/unlock persistence, matching blueprint consumption, duplicate-unlock protection and component drops.
+- [x] Add the station loot table that copies the unlock bitmask into the dropped station item.
+- [x] Run the targeted tests and full unit-test suite through GitHub Actions.
 
 ### Task 2: Menu and seven-category GUI
 
@@ -70,17 +70,27 @@
 - `WeaponStationMenu.getUnlockedMask(): int` reads synchronized unlock state.
 - `WeaponStationMenu.updateSlotPositions(): void` moves the six generic component slots to the active category's recorded coordinates and hides unused slots.
 
-- [ ] Add failing tests for all seven coordinate sets, GUI dimensions, inventory coordinates, blueprint prompt, and disabled Create control.
-- [ ] Implement category-specific slot positions, the locked/open states, blueprint slot filtering, item movement and server-side tab selection.
-- [ ] Draw the panel, tabs, frames, labels and disabled assembly control with vanilla `GuiGraphics`; no missing or invented PNGs.
-- [ ] Register the screen and run the full test suite.
+- [x] Add failing tests for all seven coordinate sets, GUI dimensions, inventory coordinates, blueprint prompt, and disabled Create control.
+- [x] Implement category-specific slot positions, the locked/open states, blueprint slot filtering, item movement and server-side tab selection.
+- [x] Draw the panel, tabs, frames, labels and disabled assembly control with vanilla `GuiGraphics`; no missing or invented PNGs.
+- [x] Register the screen and run the full test suite.
 
 ### Task 3: Full CI and review
 
-- [ ] Run resource generation, full Python unit tests, Forge build, packaged-JAR validation and dedicated Forge server startup.
-- [ ] Inspect changed files and confirm no weapon recipe/module mapping was added.
-- [ ] Open/update a draft PR targeting the crusher feature branch; do not merge.
-- [ ] Report CI verification separately from Minecraft client/world QA.
+- [x] Run resource generation, full Python unit tests, Forge build, packaged-JAR validation and dedicated Forge server startup.
+- [x] Inspect changed files and confirm no weapon recipe/module mapping was added.
+- [x] Open/update a draft PR targeting the crusher feature branch; do not merge.
+- [x] Report CI verification separately from Minecraft client/world QA.
 
 ## Completion Gate
 The code block is complete only after tests and all CI gates pass. Minecraft client/world QA remains the sole outstanding task only after that point. Do not claim in-game verification from CI.
+
+
+## Final CI result — 2026-12-30
+
+- Latest head: `d2c0c0d7e8747789d9234dc7c8de81a3617c9642`.
+- CI run: [#52710300243](https://github.com/moonlord4212-del/MetalCoreV1/actions/runs/52710300243), success.
+- 367 Python tests passed; resource generation passed; Forge build passed; packaged JAR validation passed; dedicated server reached `Done`; checksum and artifact upload succeeded.
+- Artifact ID: `18223888392`, expires 2027-01-29.
+- PR #94 is open, draft, unmerged, and stacked on PR #93.
+- Only Minecraft client/world QA remains. Verify actual GUI rendering, tab switching, matching blueprint consumption/unlock, inventory movement, save/rejoin, and block-break/drop/re-place persistence.
