@@ -563,12 +563,14 @@ def gen_resources(data):
     industrial_texture_dir=OUT/"assets/metalcore/textures/block"
     industrial_texture_dir.mkdir(parents=True,exist_ok=True)
     for texture_name in industrial_textures:
-        source=REF/"industrial"/texture_name
+        source_root = REF/"crusher" if texture_name.startswith("crusher_") else REF/"industrial"
+        source=source_root/texture_name
         if not source.is_file():
             raise FileNotFoundError("missing approved industrial texture source: "+str(source))
         shutil.copy2(source,industrial_texture_dir/texture_name)
     for metadata_name in ("press_front_on.png.mcmeta","press_top_on.png.mcmeta","crusher_top_on.png.mcmeta"):
-        source=REF/"industrial"/metadata_name
+        source_root = REF/"crusher" if metadata_name.startswith("crusher_") else REF/"industrial"
+        source=source_root/metadata_name
         if not source.is_file():
             raise FileNotFoundError("missing approved press animation metadata: "+str(source))
         shutil.copy2(source,industrial_texture_dir/metadata_name)
