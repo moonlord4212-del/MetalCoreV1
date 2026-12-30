@@ -241,13 +241,22 @@ class CoalGeneratorAndPipesContractTests(unittest.TestCase):
         self.assertIn("Block.box(6, 6, 6, 10, 10, 10)", cable)
         self.assertIn("Block.box(6, 6, 0, 10, 10, 6)", cable)
 
-    def test_non_energy_pipes_never_connect_to_generator_or_press(self):
+    def test_non_energy_pipes_never_connect_to_generator_press_or_crusher(self):
         pipe = (ROOT / "src/main/java/com/metalcore/TransportPipeBlock.java").read_text(encoding="utf-8")
         guard = 'neighbor.is(ModBlocks.COAL_GENERATOR.get())'
         press_guard = 'neighbor.is(ModBlocks.PRESS.get())'
+        crusher_guard = 'neighbor.is(ModBlocks.CRUSHER.get())'
         self.assertIn(guard, pipe)
         self.assertIn(press_guard, pipe)
+        self.assertIn(crusher_guard, pipe)
         self.assertIn("return false;", pipe[pipe.index(guard):pipe.index("BlockEntity machine", pipe.index(guard))])
+
+    def test_energy_cable_connects_to_the_crusher_only_on_its_rear_face(self):
+        cable = (ROOT / "src/main/java/com/metalcore/EnergyCableBlock.java").read_text(encoding="utf-8")
+        crusher = (ROOT / "src/main/java/com/metalcore/CrusherBlockEntity.java").read_text(encoding="utf-8")
+        self.assertIn("neighbor.is(ModBlocks.CRUSHER.get())", cable)
+        self.assertIn("neighbor.getValue(CrusherBlock.FACING) == direction", cable)
+        self.assertIn("worldPosition.relative(rear).equals(cablePos)", crusher)
 
     def test_all_four_industrial_networks_generate_archive_style_models_and_blockstates(self):
         old_out, old_java = generate_catalog.OUT, generate_catalog.JAVA
