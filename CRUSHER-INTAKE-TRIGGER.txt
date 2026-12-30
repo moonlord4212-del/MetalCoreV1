@@ -1,1 +1,1 @@
-Temporary trigger for one-time extraction of DROB.zip; remove after intake.
+Temporary one-time trigger for crusher full CI dispatch.
