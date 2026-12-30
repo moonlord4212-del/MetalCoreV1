@@ -90,9 +90,14 @@ public final class EnergyCableBlock extends BaseEntityBlock {
                 && neighbor.getValue(CoalGeneratorBlock.FACING) == direction) {
             return true;
         }
-        return neighbor.is(ModBlocks.PRESS.get())
+        if (neighbor.is(ModBlocks.PRESS.get())
                 && neighbor.hasProperty(PressBlock.FACING)
-                && neighbor.getValue(PressBlock.FACING) == direction;
+                && neighbor.getValue(PressBlock.FACING) == direction) {
+            return true;
+        }
+        return neighbor.is(ModBlocks.CRUSHER.get())
+                && neighbor.hasProperty(CrusherBlock.FACING)
+                && neighbor.getValue(CrusherBlock.FACING) == direction;
     }
 
     private static VoxelShape shapeFor(BlockState state) {
