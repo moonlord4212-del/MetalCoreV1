@@ -25,6 +25,9 @@ public final class ModItems {
   register("bolt",()->new BoltItem(new Item.Properties()));
   register("stone_pebble");
   register("ak47",()->new Item(new Item.Properties().stacksTo(1)));
+  for (String category : java.util.List.of("pistol", "smg", "rifle", "sniper", "shotgun", "chemical", "machinegun")) {
+   register(category + "_blueprint", () -> new Item(new Item.Properties().stacksTo(1)));
+  }
   for(String m:GeneratedCatalog.METALS){
    boolean vanillaBase = GeneratedCatalog.VANILLA_BASE_METALS.contains(m);
    if (!vanillaBase) { register("raw_"+m+"_chunk"); register(m+"_ingot"); register(m+"_nugget"); }

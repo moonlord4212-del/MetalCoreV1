@@ -345,8 +345,8 @@ public final class GeneratedContentCatalog {
 
 def gen_resources(data):
     if OUT.exists(): shutil.rmtree(OUT)
-    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press","item.metalcore.stone_pebble":"Stone Pebble"}
-    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс","item.metalcore.stone_pebble":"Камешек"}
+    en={"itemGroup.metalcore.industrial_blocks":"Arcon | Industrial Blocks","itemGroup.metalcore.pipes":"Arcon | Pipes","item.metalcore.coal_generator":"Coal Generator","item.metalcore.energy_cable":"Energy Cable","item.metalcore.fluid_pipe":"Fluid Pipe","item.metalcore.gas_pipe":"Gas Pipe","item.metalcore.item_pipe":"Item Pipe","itemGroup.metalcore.ores":"Arcon | Ores","itemGroup.metalcore.ingots":"Arcon | Metals","itemGroup.metalcore.alloys":"Arcon | Alloys","itemGroup.metalcore.blocks":"Arcon | Blocks","itemGroup.metalcore.dust":"Arcon | Dust","itemGroup.metalcore.crystals":"Arcon | Crystals","itemGroup.metalcore.melee_weapons":"Arcon | Melee Weapons","itemGroup.metalcore.armor":"Arcon | Armor","itemGroup.metalcore.tools":"Arcon | Tools","itemGroup.metalcore.ammunition":"Arcon | Ammunition","itemGroup.metalcore.ranged_weapons":"Arcon | Ranged Weapons","item.metalcore.ak47":"AK-47","itemGroup.metalcore.enchantment_books":"Arcon | Enchantment Books","item.metalcore.bolt":"Crossbow Bolt","screen.metalcore.coal_generator.heat":"Heat: %s%%","screen.metalcore.coal_generator.output":"Output: %s FE/s","item.metalcore.press":"Industrial Press","item.metalcore.stone_pebble":"Stone Pebble","item.metalcore.weapon_station":"Weapon Station","item.metalcore.pistol_blueprint":"Pistol Blueprint","item.metalcore.smg_blueprint":"SMG Blueprint","item.metalcore.rifle_blueprint":"Rifle Blueprint","item.metalcore.sniper_blueprint":"Sniper Blueprint","item.metalcore.shotgun_blueprint":"Shotgun Blueprint","item.metalcore.chemical_blueprint":"Chemical Weapon Blueprint","item.metalcore.machinegun_blueprint":"Machinegun Blueprint"}
+    ru={"itemGroup.metalcore.industrial_blocks":"Arcon | Промышленные блоки","itemGroup.metalcore.pipes":"Arcon | Трубы","item.metalcore.coal_generator":"Угольный генератор","item.metalcore.energy_cable":"Энергокабель","item.metalcore.fluid_pipe":"Труба для жидкостей","item.metalcore.gas_pipe":"Газовая труба","item.metalcore.item_pipe":"Предметная труба","itemGroup.metalcore.ores":"Arcon | Руда","itemGroup.metalcore.ingots":"Arcon | Слитки","itemGroup.metalcore.alloys":"Arcon | Сплавы","itemGroup.metalcore.blocks":"Arcon | Блоки","itemGroup.metalcore.dust":"Arcon | Пыль","itemGroup.metalcore.crystals":"Arcon | Кристаллы","itemGroup.metalcore.melee_weapons":"Arcon | Ближний бой","itemGroup.metalcore.armor":"Arcon | Броня","itemGroup.metalcore.tools":"Arcon | Инструменты","itemGroup.metalcore.ammunition":"Arcon | Боеприпасы","itemGroup.metalcore.ranged_weapons":"Arcon | Оружие дальнего боя","item.metalcore.ak47":"АК-47","itemGroup.metalcore.enchantment_books":"Arcon | Книги зачарований","item.metalcore.bolt":"Арбалетный болт","screen.metalcore.coal_generator.heat":"Нагрев: %s%%","screen.metalcore.coal_generator.output":"Выработка: %s FE/с","item.metalcore.press":"Промышленный пресс","item.metalcore.stone_pebble":"Камешек","item.metalcore.weapon_station":"Оружейный станок","item.metalcore.pistol_blueprint":"Чертёж пистолета","item.metalcore.smg_blueprint":"Чертёж пистолета-пулемёта","item.metalcore.rifle_blueprint":"Чертёж винтовки","item.metalcore.sniper_blueprint":"Чертёж снайперской винтовки","item.metalcore.shotgun_blueprint":"Чертёж дробовика","item.metalcore.chemical_blueprint":"Чертёж химического оружия","item.metalcore.machinegun_blueprint":"Чертёж пулемёта"}
     write_json(OUT/"assets/metalcore/models/item/bolt.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/bolt"}})
     write_json(OUT/"assets/metalcore/models/item/stone_pebble.json",{"parent":"minecraft:item/generated","textures":{"layer0":"metalcore:item/stone_pebble"}})
     stone_pebble_source=REF/"crusher"/"stone_pebble.png"
@@ -364,12 +364,38 @@ def gen_resources(data):
         ru[description_key]=enchantment["description_ru"]
     blocks=[]; tool={"stone":[],"iron":[],"diamond":[]}
     # Industrial blocks are authored here so generated resources stay reproducible.
-    industrial_ids=("coal_generator","press","crusher","energy_cable","fluid_pipe","gas_pipe","item_pipe")
+    industrial_ids=("coal_generator","press","crusher","weapon_station","energy_cable","fluid_pipe","gas_pipe","item_pipe")
     for ident in industrial_ids:
         blocks.append(ident)
-        loot(ident,ident)
-        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс","crusher":"Дробилка"}[ident]
-        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press","crusher":"Crusher"}[ident]
+        if ident != "weapon_station":
+            loot(ident,ident)
+        ru["block.metalcore."+ident]={"coal_generator":"Угольный генератор","energy_cable":"Энергокабель","fluid_pipe":"Труба для жидкостей","gas_pipe":"Газовая труба","item_pipe":"Предметная труба","press":"Промышленный пресс","crusher":"Дробилка","weapon_station":"Оружейный станок"}[ident]
+        en["block.metalcore."+ident]={"coal_generator":"Coal Generator","energy_cable":"Energy Cable","fluid_pipe":"Fluid Pipe","gas_pipe":"Gas Pipe","item_pipe":"Item Pipe","press":"Industrial Press","crusher":"Crusher","weapon_station":"Weapon Station"}[ident]
+    # Weapon station keeps its unlock bitmask on the dropped block item.
+    write_json(OUT/"data/metalcore/loot_tables/blocks/weapon_station.json", {
+        "type":"minecraft:block",
+        "pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"metalcore:weapon_station","functions":[
+            {"function":"minecraft:copy_nbt","source":"block_entity","ops":[
+                {"source":"UnlockedCategories","target":"BlockEntityTag.UnlockedCategories","op":"replace"}
+            ]}
+        ]}]}]
+    })
+    weapon_station_variants = {}
+    for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        variant = {"model":"metalcore:block/weapon_station"}
+        if rotation:
+            variant["y"] = rotation
+        weapon_station_variants["facing=" + facing] = variant
+    write_json(OUT/"assets/metalcore/blockstates/weapon_station.json", {"variants":weapon_station_variants})
+    write_json(OUT/"assets/metalcore/models/block/weapon_station.json", {
+        "parent":"minecraft:block/cube_all", "textures":{"all":"metalcore:block/press_side"}
+    })
+    write_json(OUT/"assets/metalcore/models/item/weapon_station.json", {"parent":"metalcore:block/weapon_station"})
+    for category in ("pistol", "smg", "rifle", "sniper", "shotgun", "chemical", "machinegun"):
+        write_json(OUT/f"assets/metalcore/models/item/{category}_blueprint.json", {
+            "parent":"minecraft:item/generated", "textures":{"layer0":"metalcore:item/weapon_blueprint"}
+        })
+
     # The generator has distinct front/back/top/side artwork and horizontal facing.
     for lit, model in ((False,"coal_generator"),(True,"coal_generator_on")):
         variants={}
@@ -1447,6 +1473,14 @@ def make_textures(data):
     bd.polygon([(3,11),(2,14),(6,13)],fill=(126,137,145,255),outline=(65,73,80,255))
     bd.polygon([(5,13),(7,15),(8,11)],fill=(163,171,177,255),outline=(65,73,80,255))
     bolt.save(item_dir/"bolt.png")
+    # Generic paper-plan icon only; it intentionally contains no weapon or module silhouette.
+    weapon_blueprint=Image.new("RGBA",(16,16),(0,0,0,0)); wbd=ImageDraw.Draw(weapon_blueprint)
+    wbd.polygon([(3,1),(11,1),(14,4),(14,14),(3,14)],fill=(220,229,237,255),outline=(67,91,116,255))
+    wbd.line((11,1,11,4,14,4),fill=(67,91,116,255),width=1)
+    wbd.line((5,6,12,6),fill=(54,111,161,255),width=1)
+    wbd.line((5,8,12,8),fill=(54,111,161,255),width=1)
+    wbd.line((5,10,10,10),fill=(54,111,161,255),width=1)
+    weapon_blueprint.save(item_dir/"weapon_blueprint.png")
     def tint(src,hexcol):
         c=tuple(int(hexcol[i:i+2],16) for i in (1,3,5)); out=Image.new("RGBA",(16,16))
         for y in range(16):

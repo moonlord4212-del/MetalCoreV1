@@ -70,6 +70,7 @@ public final class ArconClientEvents {
             MenuScreens.register(ModMenuTypes.COAL_GENERATOR.get(), CoalGeneratorScreen::new);
             MenuScreens.register(ModMenuTypes.PRESS.get(), PressScreen::new);
             MenuScreens.register(ModMenuTypes.CRUSHER.get(), CrusherScreen::new);
+            MenuScreens.register(ModMenuTypes.WEAPON_STATION.get(), WeaponStationScreen::new);
         });
     }
 }
