@@ -380,16 +380,16 @@ def gen_resources(data):
             ]}
         ]}]}]
     })
+    # Two-block station blockstate is generated here to avoid duplicate resource
+    # entries and to keep all eight facing/part variants reproducible.
     weapon_station_variants = {}
     for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-        variant = {"model":"metalcore:block/weapon_station"}
-        if rotation:
-            variant["y"] = rotation
-        weapon_station_variants["facing=" + facing] = variant
+        for part in ("left", "right"):
+            variant = {"model":f"metalcore:block/weapon_station_{part}"}
+            if rotation:
+                variant["y"] = rotation
+            weapon_station_variants[f"facing={facing},part={part}"] = variant
     write_json(OUT/"assets/metalcore/blockstates/weapon_station.json", {"variants":weapon_station_variants})
-    write_json(OUT/"assets/metalcore/models/block/weapon_station.json", {
-        "parent":"minecraft:block/cube_all", "textures":{"all":"metalcore:block/press_side"}
-    })
     write_json(OUT/"assets/metalcore/models/item/weapon_station.json", {"parent":"metalcore:block/weapon_station"})
     for category in ("pistol", "smg", "rifle", "sniper", "shotgun", "chemical", "machinegun"):
         write_json(OUT/f"assets/metalcore/models/item/{category}_blueprint.json", {
