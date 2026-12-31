@@ -53,19 +53,14 @@ class WeaponStationMultiblockContracts(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertIn(marker, entity)
 
-    def test_supplied_models_and_blockstate_are_packaged_under_project_namespace(self):
-        state_path = ASSETS / "blockstates/weapon_station.json"
+    def test_supplied_models_and_generated_blockstate_use_project_namespace(self):
+        generator = (ROOT / "scripts/generate_catalog.py").read_text(encoding="utf-8")
         left_path = ASSETS / "models/block/weapon_station_left.json"
         right_path = ASSETS / "models/block/weapon_station_right.json"
-        self.assertTrue(state_path.is_file())
+        self.assertIn('weapon_station_variants[f"facing={facing},part={part}"]', generator)
+        self.assertIn('f"metalcore:block/weapon_station_{part}"', generator)
         self.assertTrue(left_path.is_file())
         self.assertTrue(right_path.is_file())
-        state = json.loads(state_path.read_text(encoding="utf-8"))
-        self.assertEqual(len(state["variants"]), 8)
-        self.assertEqual(
-            {v["model"] for v in state["variants"].values()},
-            {"metalcore:block/weapon_station_left", "metalcore:block/weapon_station_right"},
-        )
         for path in (left_path, right_path):
             model = json.loads(path.read_text(encoding="utf-8"))
             for texture in model["textures"].values():
