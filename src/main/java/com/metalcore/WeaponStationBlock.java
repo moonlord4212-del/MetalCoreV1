@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -62,7 +63,7 @@ public final class WeaponStationBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, Player player,
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity player,
                             net.minecraft.world.item.ItemStack stack) {
         super.setPlacedBy(level, pos, state, player, stack);
         if (level.isClientSide || state.getValue(PART) != Part.LEFT) return;
