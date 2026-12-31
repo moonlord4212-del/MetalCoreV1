@@ -3,6 +3,7 @@ package com.metalcore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,7 +30,21 @@ import org.jetbrains.annotations.Nullable;
  * the RIGHT half is a visual/interaction partner.
  */
 public final class WeaponStationBlock extends BaseEntityBlock {
-    public enum Part { LEFT, RIGHT }
+    public enum Part implements StringRepresentable {
+        LEFT("left"),
+        RIGHT("right");
+
+        private final String serializedName;
+
+        Part(String serializedName) {
+            this.serializedName = serializedName;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return serializedName;
+        }
+    }
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
