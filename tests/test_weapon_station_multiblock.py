@@ -22,7 +22,9 @@ class WeaponStationMultiblockContracts(unittest.TestCase):
 
     def test_placement_checks_both_positions_before_committing_the_pair(self):
         block = source("WeaponStationBlock.java")
-        self.assertIn("canPlaceAt", block)
+        self.assertIn("getStateForPlacement", block)
+        self.assertIn("canBeReplaced", block)
+        self.assertIn("isUnobstructed", block)
         self.assertIn("getOtherHalfPos", block)
         self.assertIn("setPlacedBy", block)
         self.assertIn("PART", block)
@@ -36,7 +38,7 @@ class WeaponStationMultiblockContracts(unittest.TestCase):
 
     def test_breaking_either_half_removes_pair_and_drops_once(self):
         block = source("WeaponStationBlock.java")
-        for marker in ("removingPair", "removeOtherHalf", "dropContents", "getInventoryForDrops"):
+        for marker in ("REMOVING_PAIR", "getOtherHalfPos", "dropContents", "getInventoryForDrops"):
             with self.subTest(marker=marker):
                 self.assertIn(marker, block)
 
